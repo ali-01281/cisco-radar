@@ -1,1 +1,119 @@
-{"last_run": null, "new_items": 0, "ai": false, "feeds": []}
+{
+ "last_run": "2026-12-17T23:00:07Z",
+ "new_items": 72,
+ "ai_briefings": false,
+ "feeds": [
+  {
+   "name": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/services/i/servlets/newsroom/rssfeed.json",
+   "ok": true,
+   "entries": 20,
+   "new": 18,
+   "error": ""
+  },
+  {
+   "name": "Cisco Investor News",
+   "url": "https://investor.cisco.com/rss/pressrelease.aspx",
+   "ok": true,
+   "entries": 10,
+   "new": 2,
+   "error": ""
+  },
+  {
+   "name": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/feed",
+   "ok": true,
+   "entries": 9,
+   "new": 6,
+   "error": ""
+  },
+  {
+   "name": "Cisco Blogs: Security",
+   "url": "https://blogs.cisco.com/security/feed",
+   "ok": true,
+   "entries": 9,
+   "new": 5,
+   "error": ""
+  },
+  {
+   "name": "Cisco Blogs: Networking",
+   "url": "https://blogs.cisco.com/networking/feed",
+   "ok": true,
+   "entries": 9,
+   "new": 7,
+   "error": ""
+  },
+  {
+   "name": "Cisco Blogs: Data Center",
+   "url": "https://blogs.cisco.com/datacenter/feed",
+   "ok": true,
+   "entries": 9,
+   "new": 6,
+   "error": ""
+  },
+  {
+   "name": "Cisco Blogs: Collaboration",
+   "url": "https://blogs.cisco.com/collaboration/feed",
+   "ok": true,
+   "entries": 9,
+   "new": 0,
+   "error": ""
+  },
+  {
+   "name": "Cisco Blogs: Partner",
+   "url": "https://blogs.cisco.com/partner/feed",
+   "ok": true,
+   "entries": 9,
+   "new": 7,
+   "error": ""
+  },
+  {
+   "name": "Cisco Blogs: News",
+   "url": "https://blogs.cisco.com/news/feed",
+   "ok": false,
+   "entries": 0,
+   "new": 0,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "name": "Cisco Security Advisories",
+   "url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
+   "ok": true,
+   "entries": 50,
+   "new": 10,
+   "error": ""
+  },
+  {
+   "name": "Meraki Blog",
+   "url": "https://meraki.cisco.com/blog/feed/",
+   "ok": false,
+   "entries": 0,
+   "new": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Splunk Blog",
+   "url": "https://www.splunk.com/en_us/blog/feed.xml",
+   "ok": false,
+   "entries": 0,
+   "new": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/rss/",
+   "ok": true,
+   "entries": 15,
+   "new": 7,
+   "error": ""
+  },
+  {
+   "name": "ThousandEyes Blog",
+   "url": "https://www.thousandeyes.com/blog/feed",
+   "ok": true,
+   "entries": 5,
+   "new": 4,
+   "error": ""
+  }
+ ]
+}
