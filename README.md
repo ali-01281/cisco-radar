@@ -1,77 +1,69 @@
-# Cisco Radar
+# Cisco Radar · built for Ali Adnan
 
-A website that keeps itself up to date with new Cisco products, features and announcements, written for Solution Engineers.
+Cisco Radar is a website that keeps itself up to date with new Cisco products, features, platform support and security advisories. Each update is written up as a Solution Engineer briefing: the problem, before vs now, what actually changed, customer impact, commercial angle, who to talk to, talking points and a 30-second pitch.
 
-Every 2 hours a free robot (GitHub Actions) does this on its own:
+## How it stays up to date (no Claude, no laptop needed)
 
-1. Reads Cisco's official feeds: Newsroom, every Cisco Blogs channel, investor news, security advisories, Meraki, Splunk, Talos and ThousandEyes.
-2. Adds anything new, sorts it into an area (Security, Wireless, Networking and so on) and works out its impact and status.
-3. Rebuilds the website and publishes it.
-4. Optionally, Claude rewrites each new item in plain English with "why customers care" and an SE talking point.
-5. Optionally, it posts high-impact news to a Webex space.
-
-You don't need to run anything on your own computer.
-
-## What's on the site
-
-- **Top story** and a **60-second briefing** covering the high-impact news from the last 14 days
-- **New since your last visit** badges and count
-- **My watchlist**: type words like `Live Protect, Meraki, Ryerson` and matching updates get tagged
-- Filters for area, status, impact, time, unread, starred and watchlist, plus search (press `/`)
-- **Mark read**, **Star**, **Copy talking point** and **Copy link** on every update
-- **Copy weekly brief**: one click gives you a ready-to-paste summary of the week for Webex, Teams or email
-- Charts by area and by month, a **Coming up** list of announced dates, and a health check for each source
-- An **RSS feed** (`feed.xml`) so you can subscribe in Outlook, Feedly or Webex
-- Dark mode, works on a phone, and your read, star and watchlist choices stay in your own browser
-
-## Set it up (about 10 minutes, free)
-
-1. **Make a GitHub account** at github.com if you don't have one.
-2. **Create a repository**: click **+ → New repository**, name it `cisco-radar`, choose **Public** and click **Create**. Free GitHub Pages needs a public repository. Everything on the site is public Cisco news.
-3. **Upload the files**: unzip `cisco-radar.zip`. On the new repository's page, click **uploading an existing file** and drag in *everything inside* the unzipped folder, then click **Commit changes**.
-   - Check that `.github/workflows/update.yml` went up. Some computers hide folders that start with a dot. If it's missing, click **Add file → Create new file**, type `.github/workflows/update.yml` as the name, paste the contents of that file in, and commit.
-4. **Let the robot write**: go to **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions**, then **Save**.
-5. **Turn on the website**: go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-6. **First run**: open the **Actions** tab, click **Update Cisco Radar**, then **Run workflow**. After a minute or two your site is live at:
-   `https://<your-github-username>.github.io/cisco-radar/`
-
-From then on it refreshes every 2 hours by itself. To refresh straight away, use **Run workflow** again.
-
-## Optional extras
-
-All of these are under **Settings → Secrets and variables → Actions**.
-
-| What | Where | Name | Value |
-|---|---|---|---|
-| Plain-English AI summaries, plus filtering out marketing fluff | Secrets | `ANTHROPIC_API_KEY` | An API key from console.anthropic.com. Usually costs pennies a day. |
-| Webex alerts for high-impact news | Secrets | `WEBEX_WEBHOOK_URL` | In Webex, add the **Incoming Webhooks** app to a space and copy its URL |
-| Correct links in the RSS feed and alerts | Variables | `SITE_URL` | Your site address from step 6 |
-
-Without an API key the robot still works. New items show the feed's own summary instead of a rewritten one.
-
-## Changing what it watches
-
-Edit `config/feeds.json` on GitHub (click the file, then the pencil). Each line is one source: a name, an RSS or Atom address, and a kind (`news`, `blog`, `security` or `docs`). The **Sources the robot watches** panel on the site shows which feeds worked on the last run. If one shows red, the address has probably changed. Find the new RSS link on that site and paste it in.
-
-You can tune how updates are sorted into areas, and which words count as high impact, at the top of `scripts/update.py`.
-
-## Running it on your own computer (optional)
-
-```bash
-python scripts/update.py          # pull new updates (needs Python 3.9+, no extra packages)
-python -m http.server -d site     # then open http://localhost:8000
 ```
+every 2 hours ─► GitHub robot wakes up
+              ─► reads Cisco's own RSS feeds (config/feeds.json)
+              ─► keeps only links on Cisco-owned sites (cisco.com, meraki, splunk, thousandeyes, talos, webex, duo, isovalent)
+              ─► skips duplicates, items older than 30 days, investor/event admin, and Medium/Low security advisories
+              ─► opens each new article on Cisco's site and reads it
+              ─► Claude writes the full SE briefing (if an API key is set), and drops marketing fluff
+              ─► saves site/data/updates.json and republishes the website
+```
+
+The robot is **GitHub Actions**, a free scheduler that GitHub runs on its own servers. It runs whether or not your computer is on. The website is hosted free on **GitHub Pages**. When you open your bookmark you get the newest version. If you leave the tab open, it checks for new data every 10 minutes.
+
+**Sources it watches:** Cisco Newsroom, Cisco Investor News, Cisco Blogs (all, plus the Security, Networking, Data Center, Collaboration, Partner and News channels), Cisco Security Advisories (Critical and High only), the Meraki, Splunk, Talos and ThousandEyes blogs. You can edit the list in `config/feeds.json`. The site's "How this page stays up to date" panel shows which sources worked on the last scan.
+
+## Set it up (about 15 minutes, free)
+
+1. **GitHub account**: sign up at github.com.
+2. **New repository**: **+ → New repository**, name it `cisco-radar`, choose **Public**, then **Create**.
+3. **Upload the files**: unzip `cisco-radar.zip`. On the repository page click **uploading an existing file** and drag in everything *inside* the unzipped folder, then **Commit changes**. Check that `.github/workflows/update.yml` is there. Some computers hide folders that start with a dot. If it's missing, use **Add file → Create new file**, name it `.github/workflows/update.yml` and paste the contents in.
+4. **Let the robot save**: **Settings → Actions → General → Workflow permissions → Read and write permissions → Save**.
+5. **Turn on the website**: **Settings → Pages → Source: GitHub Actions**.
+6. **Turn on the full briefings (strongly recommended)**: get an API key at console.anthropic.com. Then go to **Settings → Secrets and variables → Actions → New repository secret**, name it `ANTHROPIC_API_KEY` and paste the key. Without it, new items still appear, but only with the feed's short summary. It usually costs pennies a day.
+7. **First run**: open the **Actions** tab, click **Update Cisco Radar**, then **Run workflow**. In a couple of minutes your site is live at `https://<your-username>.github.io/cisco-radar/`. Bookmark it.
+8. **Optional**:
+   - Add a variable `SITE_URL` set to that address, so RSS and alert links open the right briefing.
+   - Add a secret `WEBEX_WEBHOOK_URL` (from the Webex "Incoming Webhooks" app) to get high-impact news posted to a Webex space.
+
+To refresh straight away at any time, go to **Actions → Update Cisco Radar → Run workflow**.
+
+## Features
+
+- **Front page**: the biggest news of the last 14 days at the top (with other big items listed underneath), a "Just in" list of the newest updates. A small radar map shows the last 90 days by area.
+- **Briefing panel** for every update: an **In plain English** section with a glossary (for non-technical colleagues such as account managers), the problem, before vs now (with a comparison table), the details that matter, customer impact, commercial angle, who to talk to, numbered talking points with copy buttons, objection handling, and a 30-second pitch with a practise mode that hides the text.
+- **Quiz me**: flashcards on recent updates, with "I knew it / review again" progress saved in your browser.
+- **Weekly brief**: a ready-to-paste summary of the last 7 or 14 days, in an SE version or a plain-English version for account managers.
+- **Watchlist**: words like `Live Protect, Meraki, mining` get tagged and can be filtered.
+- Filters for area, time, impact, status, new, unread and starred, plus search (press `/`).
+- **Coming up**: a strip of dates Cisco has announced.
+- **NEW** badges since your last visit, an RSS feed, dark mode, and a phone-friendly layout.
+
+## Accuracy
+
+- Facts come only from Cisco-owned pages, and every briefing links to its source.
+- "Commercial angle" and talking points are SE analysis, not official Cisco statements.
+- Items marked **AI briefing** were written by Claude from the Cisco article. Check the source before quoting numbers to a customer.
+- The first 22 updates were researched by hand on 17 Dec 2026 (`scripts/seed_curated.py`).
 
 ## Files
 
 ```
-site/                  the website (index.html, style.css, app.js)
-site/data/updates.json all updates; the robot adds to this
-site/data/status.json  last run time and the health of each source
-site/feed.xml          RSS feed of the newest 50 updates
-scripts/update.py      the robot
-config/feeds.json      the sources it watches
-.github/workflows/     the schedule (every 2 hours)
+site/                     the website (index.html, style.css, app.js)
+site/data/updates.json    all updates; the robot adds to it
+site/data/status.json     last scan time and source health
+site/feed.xml             RSS feed
+scripts/update.py         the robot
+scripts/seed_curated.py   the hand-researched starter briefings
+config/feeds.json         the sources it watches
+.github/workflows/        the every-2-hours schedule
 ```
 
-The first 19 items were researched and written by hand on 17 Dec 2026, and are marked **Curated**. Items the robot adds are marked **Auto** or **AI summary**. Always open the source before quoting something to a customer. This is a personal tool and not an official Cisco site.
+Run locally (optional): `python scripts/update.py`, then `python -m http.server -d site` and open http://localhost:8000
+
+This is a personal tool and not an official Cisco site.
