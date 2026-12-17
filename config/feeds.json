@@ -13,7 +13,7 @@
     {"name": "Cisco Security Advisories", "url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml", "kind": "security"},
     {"name": "Meraki Blog", "url": "https://meraki.cisco.com/blog/feed/", "kind": "blog"},
     {"name": "Splunk Blog", "url": "https://www.splunk.com/en_us/blog/feed.xml", "kind": "blog"},
-    {"name": "Talos Intelligence Blog", "url": "https://blog.talosintelligence.com/rss/", "kind": "security"},
+    {"name": "Talos Intelligence Blog", "url": "https://blog.talosintelligence.com/rss/", "kind": "blog"},
     {"name": "ThousandEyes Blog", "url": "https://www.thousandeyes.com/blog/feed", "kind": "blog"}
   ]
 }
