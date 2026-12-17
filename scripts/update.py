@@ -111,10 +111,27 @@ def strip_tags(s):
     return re.sub(r"\n\s*\n+", "\n", s).strip()
 
 
+class OffCisco(Exception):
+    """The link redirects to a page that is not on a Cisco-owned site."""
+
+
+def final_url(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.geturl()
+
+
 def article_text(url, max_chars=14000):
-    """Main text of a Cisco page (best effort)."""
+    """Main text of a Cisco page (best effort). Raises OffCisco if the link lands on a non-Cisco site."""
     try:
-        raw = fetch(url, timeout=30).decode("utf-8", "ignore")
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            landed = r.geturl()
+            raw = r.read(3_000_000).decode("utf-8", "ignore")
+        if not allowed(landed):
+            raise OffCisco(landed)
+    except OffCisco:
+        raise
     except Exception as e:  # noqa: BLE001
         print(f"[page] {url}: {e}", file=sys.stderr)
         return ""
@@ -372,7 +389,12 @@ def main():
                 reject(e["url"])
                 continue
             kind = f.get("kind")
-            body = article_text(e["url"])
+            try:
+                body = article_text(e["url"])
+            except OffCisco as oc:
+                reject(e["url"])
+                print(f"  - skipped, link leaves Cisco ({oc}): {e['title'][:60]}")
+                continue
             full = f"{text0} {body[:4000]}"
             if kind == "security":
                 rating = re.search(r"Security Impact Rating:?\s*(Critical|High|Medium|Low|Informational)", body + " " + e["summary"], re.I)
@@ -392,7 +414,7 @@ def main():
             it = {"id": slug(e["title"], e["url"]), "date": pub.strftime("%Y-%m-%d"), "area": area, "product": "",
                   "title": e["title"], "summary": first_sentences(e["summary"] or body) or e["title"],
                   "status": status, "impact": impact, "details": [], "compare": [], "numbers": [], "talk": [],
-                  "source": f["name"], "url": e["url"], "origin": "auto", "added": run_at, "raw_title": e["title"], "kind": kind}
+                  "source": f["name"], "url": e["url"], "origin": "auto", "added": run_at, "raw_title": e["title"], "kind": kind, "src_ok": bool(body)}
             if api_key and budget > 0 and (body or e["summary"]):
                 budget -= 1
                 try:
@@ -427,6 +449,21 @@ def main():
         cleaned.append(it)
     items = cleaned
 
+    # Check once that every robot-found link really lands on a Cisco site (some newsroom links redirect to press coverage).
+    checked = []
+    for it in items:
+        if str(it.get("origin", "")).startswith("auto") and not it.get("src_ok"):
+            try:
+                if not allowed(final_url(it["url"])):
+                    reject(it["url"])
+                    print(f"  - removed, link leaves Cisco: {it['title'][:60]}")
+                    continue
+                it["src_ok"] = True
+            except Exception as ex:  # noqa: BLE001 - try again next run
+                print(f"[link check] {it['url']}: {ex}", file=sys.stderr)
+        checked.append(it)
+    items = checked
+
     # If an API key was added later, upgrade recent plain items to full briefings.
     if api_key:
         keep = []
@@ -443,6 +480,10 @@ def main():
                     apply_brief(it, d)
                     if it.get("kind") == "security":
                         it["status"], it["area"] = "Advisory", "Security"
+                except OffCisco as oc:
+                    reject(it["url"])
+                    print(f"  - dropped, link leaves Cisco ({oc}): {it['title'][:60]}")
+                    continue
                 except Exception as ex:  # noqa: BLE001
                     it["ai_tries"] = it.get("ai_tries", 0) + 1
                     print(f"[claude upgrade] {it['title'][:60]}: {ex}", file=sys.stderr)
