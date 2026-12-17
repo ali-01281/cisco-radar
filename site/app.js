@@ -22,7 +22,8 @@
   };
   const me = { reads: store.get('reads', {}), stars: store.get('stars', {}), watch: store.get('watch', []), known: store.get('known', {}) };
   const prevVisit = store.get('lastVisit', null);
-  const state = { area: 'All', range: 0, status: '', q: '', high: false, unread: false, starred: false, watch: false, shown: PAGE };
+  const DEFAULT_RANGE = 42; // days: the list shows the last 6 weeks unless 'All time' is chosen
+  const state = { area: 'All', range: DEFAULT_RANGE, status: '', q: '', high: false, unread: false, starred: false, watch: false, shown: PAGE };
   let items = [], status = null, current = [], openId = null, lastFocus = null;
 
   const $ = (s) => document.querySelector(s);
@@ -139,7 +140,8 @@
   function renderChips() {
     const box = $('#areaChips'); box.replaceChildren();
     [{ name: 'All' }, ...AREAS].forEach((a) => {
-      const n = a.name === 'All' ? items.length : items.filter((i) => i.area === a.name).length; if (!n) return;
+      const inRange = items.filter((i) => !state.range || ageDays(i.date) <= state.range);
+      const n = a.name === 'All' ? inRange.length : inRange.filter((i) => i.area === a.name).length; if (!n && state.area !== a.name) return;
       const b = el('button', 'chip' + (state.area === a.name ? ' on' : '')); b.type = 'button';
       if (a.c) b.append(dot(a.name)); b.append(a.name, el('small', null, n));
       b.addEventListener('click', () => setArea(a.name)); box.append(b);
@@ -151,12 +153,12 @@
   }
   function setArea(a) { state.area = a; state.shown = PAGE; renderChips(); renderRadar(); renderList(); }
   $$('.tg').forEach((b) => b.addEventListener('click', () => { state[b.dataset.k] = !state[b.dataset.k]; state.shown = PAGE; renderChips(); renderList(); }));
-  $('#range').addEventListener('change', (e) => { state.range = Number(e.target.value); state.shown = PAGE; renderList(); });
+  $('#range').addEventListener('change', (e) => { state.range = Number(e.target.value); state.shown = PAGE; renderChips(); renderList(); });
   $('#status').addEventListener('change', (e) => { state.status = e.target.value; state.shown = PAGE; renderList(); });
   $('#q').addEventListener('input', (e) => { state.q = e.target.value; state.shown = PAGE; renderList(); if (state.q && window.scrollY < 200) $('#all').scrollIntoView({ behavior: 'smooth' }); });
   $('#resetBtn').addEventListener('click', () => {
-    Object.assign(state, { area: 'All', range: 0, status: '', q: '', high: false, unread: false, starred: false, watch: false, shown: PAGE });
-    $('#q').value = ''; $('#range').value = '0'; $('#status').value = ''; renderChips(); renderRadar(); renderList();
+    Object.assign(state, { area: 'All', range: DEFAULT_RANGE, status: '', q: '', high: false, unread: false, starred: false, watch: false, shown: PAGE });
+    $('#q').value = ''; $('#range').value = String(DEFAULT_RANGE); $('#status').value = ''; renderChips(); renderRadar(); renderList();
   });
   $('#more').addEventListener('click', () => { state.shown += PAGE; renderList(); });
   document.addEventListener('keydown', (e) => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && $('#drawer').hidden && $('#modal').hidden) { e.preventDefault(); $('#q').focus(); } });
@@ -178,7 +180,7 @@
   function renderList() {
     const rows = filtered(); current = rows;
     const ul = $('#list'); ul.replaceChildren();
-    $('#count').textContent = `${rows.length} of ${items.length}`;
+    $('#count').textContent = state.range ? `${rows.length} in the last ${state.range === 42 ? '6 weeks' : state.range + ' days'}` : `${rows.length} in total`;
     if (!rows.length) { ul.append(el('li', 'empty', 'Nothing matches. Try “Clear”.')); $('#more').hidden = true; return; }
     rows.slice(0, state.shown).forEach((it) => {
       const li = el('li', 'row' + (me.reads[it.id] ? ' read' : ''));
@@ -201,15 +203,15 @@
   function renderRadar() {
     const svg = $('#radar'); svg.replaceChildren();
     const C = 160, R = 120, step = (Math.PI * 2) / AREAS.length, start = -Math.PI / 2;
-    [[40, '7d'], [80, '30d'], [120, '90d']].forEach(([r, l]) => { svg.append(sv('circle', { class: 'ring', cx: C, cy: C, r })); svg.append(sv('text', { class: 'rl', x: C + 3, y: C - r + 10 }, l)); });
+    [[40, '1 wk'], [80, '3 wks'], [120, '6 wks']].forEach(([r, l]) => { svg.append(sv('circle', { class: 'ring', cx: C, cy: C, r })); svg.append(sv('text', { class: 'rl', x: C + 3, y: C - r + 10 }, l)); });
     AREAS.forEach((a, i) => {
       const ang = start + i * step;
       svg.append(sv('line', { class: 'spoke', x1: C, y1: C, x2: C + R * Math.cos(ang), y2: C + R * Math.sin(ang) }));
       const mid = ang + step / 2, x = C + 140 * Math.cos(mid), y = C + 140 * Math.sin(mid);
       svg.append(sv('text', { class: 'sl', x, y: y + 3, 'text-anchor': 'middle' }, a.short));
     });
-    const toR = (d) => (d <= 7 ? 8 + (d / 7) * 32 : d <= 30 ? 40 + ((d - 7) / 23) * 40 : 80 + ((Math.min(d, 90) - 30) / 60) * 40);
-    items.filter((i) => ageDays(i.date) <= 90).forEach((it) => {
+    const toR = (d) => (d <= 7 ? 8 + (d / 7) * 32 : d <= 21 ? 40 + ((d - 7) / 14) * 40 : 80 + ((Math.min(d, 42) - 21) / 21) * 40);
+    items.filter((i) => ageDays(i.date) <= 42).forEach((it) => {
       const idx = AREAS.findIndex((a) => a.name === it.area);
       const ang = start + idx * step + step * (0.15 + 0.7 * hash(it.id)), r = toR(ageDays(it.date));
       const b = sv('circle', { class: 'blip' + (state.area !== 'All' && state.area !== it.area ? ' dim' : ''), cx: C + r * Math.cos(ang), cy: C + r * Math.sin(ang), r: it.impact === 'High' ? 6.5 : it.impact === 'Medium' ? 4.8 : 3.6, fill: colorOf(it.area), tabindex: '0', role: 'button', 'aria-label': it.title });
@@ -358,7 +360,7 @@
 
   let deck = [], qi = 0, shown = false;
   $('#quizBtn').addEventListener('click', () => {
-    const pool = items.filter((i) => i.summary && ageDays(i.date) <= 120);
+    const pool = items.filter((i) => i.summary && ageDays(i.date) <= 42);
     deck = pool.filter((i) => !me.known[i.id]).concat(pool.filter((i) => me.known[i.id])).slice(0, 15); qi = 0; shown = false;
     if (!deck.length) { toast('Nothing to quiz yet'); return; }
     openModal('Quiz me', renderQuiz);

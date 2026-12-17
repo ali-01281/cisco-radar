@@ -46,7 +46,7 @@
       <div class="h-row"><h2 id="allH">All updates</h2><span class="muted" id="count"></span></div>
       <div class="chips" id="areaChips" role="toolbar" aria-label="Filter by area"></div>
       <div class="fbar">
-        <select id="range" aria-label="Time range"><option value="0">Any time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+        <select id="range" aria-label="Time range"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="42" selected>Last 6 weeks</option><option value="0">All time</option></select>
         <select id="status" aria-label="Status"><option value="">Any status</option></select>
         <button type="button" class="tg" data-k="high">High impact</button>
         <button type="button" class="tg" data-k="unread">Unread</button>
@@ -60,8 +60,8 @@
 
     <aside class="side">
       <section class="box">
-        <div class="h-row"><h3>Last 90 days</h3><span class="muted">click a dot</span></div>
-        <svg id="radar" class="radar" viewBox="0 0 320 320" role="img" aria-label="Map of updates in the last 90 days by area and age"></svg>
+        <div class="h-row"><h3>Last 6 weeks</h3><span class="muted">click a dot</span></div>
+        <svg id="radar" class="radar" viewBox="0 0 320 320" role="img" aria-label="Map of updates in the last 6 weeks by area and age"></svg>
         <p class="tiny">Each slice is an area. Dots nearer the centre are newer, and bigger dots are higher impact.</p>
       </section>
       <section class="box">
