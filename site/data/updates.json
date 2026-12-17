@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T23:47:34Z",
+ "generated": "2026-12-17T23:56:51Z",
  "items": [
   {
    "id": "vulnerabilities-in-nginx-affecting-cisco-products-0face1",
@@ -146,7 +146,7 @@
     }
    ],
    "src_ok": true,
-   "ai_tries": 1
+   "ai_tries": 2
   },
   {
    "id": "network-as-code",
@@ -853,99 +853,100 @@
    "date": "2026-12-15",
    "area": "Networking",
    "product": "Cisco ThousandEyes (BGP Stuck Route Observatory)",
-   "title": "Research shows 'zombie' internet routes can vanish and return months later",
-   "summary": "ThousandEyes researchers found BGP zombies, stale routes that disappear from monitors and then reappear with no new announcement, with one lasting about 8.5 months. The work shows that short-term monitoring misses how long these routes really persist, and it calls for long-term observation through ThousandEyes' public BGP Stuck Route Observatory.",
+   "title": "Cisco ThousandEyes study finds BGP zombie routes can return months after withdrawal",
+   "summary": "ThousandEyes researchers found internet routes that were withdrawn, and seemingly gone, later reappeared with no new announcement from their origin, one of them twice over 8.5 months. The findings show that routing problems can linger far longer than operators expect, and that long-term monitoring is needed to measure them.",
    "status": "Insight",
    "impact": "Low",
    "details": [
-    "One zombie was observed for 8.5 months after a single 15-minute announcement, and it disappeared and reappeared twice.",
-    "Outbreaks lasting 35 to 37 days first became visible to RIS peers about a month after the last beacon withdrawal.",
-    "A group of zombies that cleared within 150 minutes of withdrawal reappeared 20 minutes later.",
-    "RIPE RIS beacons are re-announced every four hours, so their zombies cannot be followed for more than about two hours.",
-    "RIS RIB snapshots are taken every eight hours, so start and end times are only approximate.",
-    "Measured lifetimes are a lower bound, because routes may persist in routers that no monitor can see.",
-    "The research was presented at ACM IMC 2025; the beacons were announced from AS210312 and all routing data came from RIPE RIS.",
-    "ThousandEyes runs a public BGP Stuck Route Observatory and invites network operators to share zombie sightings."
+    "Study: 'A First Look into Long-lived BGP Zombies', presented at ACM IMC 2025, by Iliana Xygkou, Antonis Chariton, Xenofontas Dimitropoulos and Alberto Dainotti",
+    "One test prefix, 2a0d:3dc1:1851::/48, was announced for 15 minutes on 21 June 2024 and never announced again",
+    "The prefix reappeared on 29 June 2024, vanished in early October 2024, reappeared on 29 November 2024 and was last seen on 11 March 2025",
+    "Some outbreaks lasted 35 to 37 days and first became visible about a month after the last beacon withdrawal",
+    "Public RIPE RIS beacons are re-announced every four hours, so their zombies cannot be followed for more than about two hours",
+    "Public route collector snapshots are taken every eight hours, so start and end times are approximate",
+    "Measured lifetimes are a lower bound, because a zombie can persist in a router no monitor can see",
+    "Cisco ThousandEyes runs a public BGP Stuck Route Observatory and invites operators to report routes that came back"
    ],
    "compare": [
     {
-     "aspect": "Understanding zombie lifetime",
-     "before": "Studies focused mainly on when zombies appear.",
-     "now": "The study also examines when zombies end and how long they can persist."
+     "aspect": "Tracking zombie lifetimes",
+     "before": "Researchers inferred lifetimes from short-term public data and assumed a route that vanished was gone.",
+     "now": "Long-term experiments showed a vanished route can return after weeks or months with no new announcement."
     },
     {
-     "aspect": "Visibility of zombies",
-     "before": "Route collectors only see routes that reach a monitored peer.",
-     "now": "Researchers recognise hidden routers and model blind spots in the data."
+     "aspect": "Interpreting gaps",
+     "before": "A route missing from public views was treated as having died.",
+     "now": "Gaps may be blind spots where a router still holds the stale route, out of view."
     },
     {
-     "aspect": "Measurement approach",
-     "before": "Periodic snapshots and short-lived test prefixes.",
-     "now": "Long-term observation of rarely re-announced prefixes is recommended."
+     "aspect": "Monitoring approach",
+     "before": "One-off measurement campaigns.",
+     "now": "Continuous, long-term observation with rarely re-announced test prefixes, supported by the public BGP Stuck Route Observatory."
     }
    ],
    "numbers": [
     {
      "value": "8.5 months",
-     "label": "Longest observed zombie lifetime from a single 15-minute announcement"
+     "label": "Lifetime of the longest-lived revenant zombie observed in the experiment"
     },
     {
-     "value": "35–37 days",
-     "label": "Duration of outbreaks that became visible to RIS peers about a month after withdrawal"
+     "value": "35-37 days",
+     "label": "Duration of some outbreaks that first became visible about a month after the last withdrawal"
     },
     {
-     "value": "150 minutes",
-     "label": "Time within which some zombies cleared before reappearing 20 minutes later"
+     "value": "4 hours",
+     "label": "How often RIPE RIS beacons are re-announced, which limits how long their zombies can be followed"
     }
    ],
    "talk": [
-    "Discovery question: How do you currently detect when a withdrawn route is still being advertised somewhere in your network or upstream?",
-    "Explain that BGP zombies can persist for months and may return without any new announcement, so short checks can miss them.",
-    "Point out that ThousandEyes provides outside-in BGP visibility and a public BGP Stuck Route Observatory for tracking these events.",
-    "Suggest a follow-up conversation on routing visibility and whether current monitoring covers long-lived route anomalies."
+    "Discovery question: How do you currently find out when a route you withdrew is still being advertised somewhere on the internet?",
+    "Explain that a withdrawn route can stay in some routers and return weeks later, so a quiet internet path does not always mean a clean one.",
+    "Point to the research: a test prefix reappeared twice over 8.5 months with no new announcement, which shows short checks can miss problems.",
+    "Position ThousandEyes as continuous internet visibility, and mention the public BGP Stuck Route Observatory as a way to follow these issues."
    ],
    "source": "ThousandEyes Blog",
    "url": "https://www.thousandeyes.com/blog/gone-but-not-dead-revenant-bgp-zombies",
    "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Gone, But Not Dead: Revenant BGP Zombies",
-   "plain": "The internet uses a shared address book, called routing, to decide where data should go. Sometimes an old entry that should have been deleted is left behind, and it can send traffic to the wrong place. Cisco's ThousandEyes team found some of these leftover entries came back months after they seemed to have gone. This matters because it shows that a quick check can miss problems that last much longer than expected.",
-   "problem": "Old routes that should have been removed can keep sending traffic to addresses that have moved on, which can misdirect or silently drop data. Operators also cannot easily tell how long such routes will last, which affects when an address block is safe to reuse. Current tools only see part of the picture, so these problems are hard to measure.",
-   "before": "Researchers mainly studied when zombie routes first appeared, and they used route collectors that only show what is visible from a few monitored points. Measurements were often taken at intervals of hours, so start and end times were only approximate. Nobody had studied in depth when these routes finally ended.",
-   "now": "The team tracked routes they had deliberately triggered and found that some zombies lasted for months and some vanished and then reappeared without any new announcement from the origin network. They described how a zombie is born, how it can end inside a router, and how a downstream session reset can hide a route and then bring it back. The findings point to a need for continuous, long-term observation.",
-   "customer_impact": "Network operators may have stale routes lingering far longer than their monitoring suggests, which can affect traffic delivery and the safe reuse of address space. Customers who want visibility into these routing issues can use ThousandEyes' public observatory to compare their own observations.",
-   "commercial": "This is a thought-leadership and research piece rather than a product release, so it is best used to open conversations about routing visibility and internet health. It supports ThousandEyes positioning around outside-in monitoring of internet routing, which can help SEs discuss attach opportunities with network operations teams. Avoid overstating it as a near-term sale.",
-   "buyers": "Network operations (NetOps) leaders, internet and transit engineering teams, and network architects responsible for routing and address management.",
-   "objection": "Our routing is stable and we have never seen this problem. Answer: The research shows these events are largely hidden from standard monitoring, so a clean record may reflect blind spots rather than the absence of zombies. A quick review of current visibility coverage can confirm what you would actually see.",
-   "pitch": "ThousandEyes researchers found that some stale internet routes, called BGP zombies, can disappear from view and return months later. That means short-term checks can miss problems that persist much longer than expected. We can show you how ThousandEyes gives you outside-in visibility into routing, so you are not relying on blind spots.",
+   "plain": "When a network stops advertising an address on the internet, the rest of the internet should forget that route. Cisco's ThousandEyes team found cases where a route vanished, then came back months later even though the owner never re-announced it. This matters because these 'zombie' routes can send traffic to the wrong place or quietly take up space in routing tables. The research shows the problem lasts longer than most people assume, which is useful for anyone who depends on reliable internet paths.",
+   "problem": "Internet routes that should disappear after being withdrawn can linger in some routers, pointing traffic at addresses that have moved on. Because these leftover routes are hidden inside routers, it is very hard to measure how long they survive. Without that measurement, operators cannot judge how long an address stays unsafe to reuse.",
+   "before": "Researchers mostly studied when zombie routes first appeared, and they could only infer their lifetimes from public route collector data. Routes that vanished from public views were assumed to be dead. Short-term tests could not reveal routes that returned weeks or months later.",
+   "now": "The ThousandEyes team ran long-lived experiments, announcing its own test prefixes and then withdrawing them without further announcements. It tracked one prefix that vanished from public view, reappeared twice and stayed visible for around 8.5 months in total. The team concludes that the gaps were most likely blind spots where a router still held the route, and calls for continuous, long-term observation.",
+   "customer_impact": "Network operators gain a clearer picture of how long routing errors can persist, which helps them judge when address space is safe to reuse. Customers who rely on ThousandEyes for internet visibility can use the public observatory to watch for these issues.",
+   "commercial": "This is research content rather than a product change, so it works best as a conversation starter about internet routing visibility. It can support ThousandEyes conversations with network operations and internet-facing teams, especially where routing reliability matters. Use it to show Cisco's depth in internet measurement rather than to force a sale.",
+   "buyers": "Network operations and NetOps leads, internet or peering engineering teams, and network architects responsible for routing reliability.",
+   "objection": "Our routing is stable and we rarely see route problems. Answer: The research shows these failures are hidden by design, so a quiet dashboard does not prove a route is gone. Continuous monitoring is the only way to see the blind spots.",
+   "pitch": "Cisco ThousandEyes researchers found that some internet routes can disappear from public view and then return months later, even when the owner never re-announced them. These 'zombie' routes can send traffic to the wrong place and are very hard to measure with short checks. Continuous internet visibility from ThousandEyes helps operators see these problems before they become outages.",
    "glossary": [
     {
      "term": "BGP",
-     "meaning": "Border Gateway Protocol, the system routers use to share which networks can be reached through which paths on the internet."
-    },
-    {
-     "term": "BGP zombie",
-     "meaning": "A stale route that a router should have deleted but kept, so it still points traffic along an outdated path."
+     "meaning": "The Border Gateway Protocol, the system that networks use to tell each other which internet addresses they can reach."
     },
     {
      "term": "Prefix",
-     "meaning": "A block of internet addresses that a network announces as belonging to it."
+     "meaning": "A block of internet addresses that a network announces as a single unit."
+    },
+    {
+     "term": "BGP zombie",
+     "meaning": "A stale route that stays in some routers after its owner has withdrawn it, so the address still appears reachable."
     },
     {
      "term": "RIPE RIS",
-     "meaning": "A public service run by RIPE that collects routing information from networks around the world so researchers can study it."
+     "meaning": "A public service run by RIPE that collects routing information from many internet networks so researchers can watch changes."
     },
     {
-     "term": "Route withdrawal",
-     "meaning": "A message telling neighbouring routers that a network is no longer reachable through a particular path."
+     "term": "Beacon",
+     "meaning": "A test address that researchers announce and withdraw on a set schedule to see how the internet reacts."
     },
     {
-     "term": "RPKI",
-     "meaning": "Resource Public Key Infrastructure, a system that lets routers check whether a network is authorised to announce a given address block."
+     "term": "ThousandEyes",
+     "meaning": "Cisco's internet and network visibility platform, which monitors how networks and internet paths perform."
     }
    ],
    "src_ok": true,
-   "ai_tries": 1
+   "ai_tries": 1,
+   "pv": 2
   },
   {
    "id": "access-manager",
@@ -1167,7 +1168,7 @@
      "meaning": "The operating software that runs Cisco Nexus data centre switches."
     }
    ],
-   "ai_tries": 1
+   "ai_tries": 2
   },
   {
    "id": "cisco-secure-email-gateway-code-injection-vulnerab-0fd77d",
@@ -1533,7 +1534,7 @@
      "meaning": "A temporary configuration change that reduces risk without installing a software fix."
     }
    ],
-   "ai_tries": 1
+   "ai_tries": 2
   },
   {
    "id": "pqc-ota",
@@ -1724,26 +1725,6 @@
    "pv": 2
   },
   {
-   "id": "the-journey-from-active-military-service-to-cisco-a5016d",
-   "date": "2026-12-03",
-   "area": "Security",
-   "product": "",
-   "title": "The Journey from Active Military Service to Cisco",
-   "summary": "Meet three Cisconians who got their start through the Military in Sales and Leadership SkillBridge program. More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/the-journey-from-active-military-service-to-cisco.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The Journey from Active Military Service to Cisco",
-   "src_ok": true
-  },
-  {
    "id": "cisco-finesse-server-side-request-forgery-vulnerab-6938b8",
    "date": "2026-12-03",
    "area": "Security",
@@ -1761,7 +1742,8 @@
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco Finesse Server-Side Request Forgery Vulnerability",
-   "src_ok": true
+   "src_ok": true,
+   "ai_tries": 1
   },
   {
    "id": "an-ai-super-agent-for-90-000-employees-cisco-s-doi-fc615e",
