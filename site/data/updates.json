@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T23:32:59Z",
+ "generated": "2026-12-17T23:38:53Z",
  "items": [
   {
    "id": "vulnerabilities-in-nginx-affecting-cisco-products-0face1",
@@ -18,7 +18,8 @@
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026"
+   "raw_title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
+   "ai_tries": 1
   },
   {
    "id": "cisco-secure-firewall-adaptive-security-appliance-2d6924",
@@ -37,7 +38,8 @@
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software SSL VPN Vulnerabilities"
+   "raw_title": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software SSL VPN Vulnerabilities",
+   "ai_tries": 1
   },
   {
    "id": "building-quantum-resilience-how-cisco-thousandeyes-8ff4ce",
@@ -256,44 +258,6 @@
    ]
   },
   {
-   "id": "a-rising-young-golf-star-s-journey-to-the-pros-d90e37",
-   "date": "2026-12-16",
-   "area": "Data Center",
-   "product": "",
-   "title": "A rising young golf star's journey to the pros",
-   "summary": "\"If I hit a bad shot, it's on me,” said 18-year-old golfer Evan Pena. “An amazing shot?",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/a-rising-young-golf-star-journey-to-the-pros.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "A rising young golf star's journey to the pros"
-  },
-  {
-   "id": "cisco-earns-31-trustradius-2027-buyer-s-choice-awa-1e39b3",
-   "date": "2026-12-16",
-   "area": "Partners & Company",
-   "product": "",
-   "title": "Cisco earns 31 TrustRadius 2027 Buyer’s Choice Awards",
-   "summary": "We’re proud to share our 2027 Buyer’s Choice Award winners! Thank you to our customers for your feedback.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs",
-   "url": "https://blogs.cisco.com/customerexperience/cisco-earns-31-trustradius-2027-buyers-choice-awards",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco earns 31 TrustRadius 2027 Buyer’s Choice Awards"
-  },
-  {
    "id": "vulnerability-in-oracle-openjdk-java4shell-affecti-249c59",
    "date": "2026-12-16",
    "area": "Security",
@@ -310,26 +274,8 @@
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026"
-  },
-  {
-   "id": "bridging-pr-and-cyber-research-with-blake-thompson-25eedb",
-   "date": "2026-12-16",
-   "area": "Security",
-   "product": "",
-   "title": "Bridging PR and cyber research with Blake Thompson Heuer",
-   "summary": "PR Manager Blake Thompson Heuer explores the essential partnership between cybersecurity researchers and PR professionals, with the shared goal of bringing complex discoveries to a wider audience.",
-   "status": "Insight",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/bridging-pr-and-cyber-research-with-blake-thompson-heuer/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Bridging PR and cyber research with Blake Thompson Heuer"
+   "raw_title": "Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026",
+   "ai_tries": 1
   },
   {
    "id": "cisco-thousandeyes-mcp-apps-for-interactive-troubl-7a6220",
@@ -902,25 +848,6 @@
    ]
   },
   {
-   "id": "how-a-shared-platform-is-changing-the-way-cisco-re-f5b292",
-   "date": "2026-12-15",
-   "area": "Partners & Company",
-   "product": "",
-   "title": "How a Shared Platform Is Changing the Way Cisco Reaches Regulated Markets",
-   "summary": "Cisco's F9 Platform turns compliance from a per-product barrier into a shared, reusable engineering capability — cutting audit-readiness time by 90% and earning Cisco's 2026 Pinnacle Velocity Award.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs",
-   "url": "https://blogs.cisco.com/security/how-a-shared-platform-is-changing-the-way-cisco-reaches-regulated-markets",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "How a Shared Platform Is Changing the Way Cisco Reaches Regulated Markets"
-  },
-  {
    "id": "gone-but-not-dead-revenant-bgp-zombies-4e8452",
    "date": "2026-12-15",
    "area": "Networking",
@@ -1104,63 +1031,6 @@
      "meaning": "Automatically collected data about what is happening in networks, cloud services and user logins."
     }
    ]
-  },
-  {
-   "id": "talking-digital-resilience-scaling-ai-and-the-powe-302850",
-   "date": "2026-12-14",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Talking digital resilience, scaling AI, and the power of One Cisco with Oliver Tuszik",
-   "summary": "Join AB and Chief Sales Officer Oliver Tuszik as they discuss enterprise tech trends, scaling AI, digital resilience, AgenticOps, and the One Cisco strategy. More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/talking-digital-resilience-scaling-ai-and-the-power-of-one-cisco-with-oliver-tuszik.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Talking digital resilience, scaling AI, and the power of One Cisco with Oliver Tuszik"
-  },
-  {
-   "id": "conversations-with-cisco-leaders-58ed95",
-   "date": "2026-12-14",
-   "area": "Security",
-   "product": "",
-   "title": "Conversations with Cisco leaders",
-   "summary": "When AI moves faster than people can, staying in control is decided in the infrastructure. Meet the people building it.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/conversations-with-cisco.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Conversations with Cisco leaders"
-  },
-  {
-   "id": "recognizing-and-rewarding-the-partner-ecosystem-4c2fbf",
-   "date": "2026-12-14",
-   "area": "Partners & Company",
-   "product": "",
-   "title": "Recognizing and Rewarding the Partner Ecosystem",
-   "summary": "Modern technology decisions are rarely made by one partner. Buying is collaborative, and value creation is distributed.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/recognizing-and-rewarding-the-partner-ecosystem/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Recognizing and Rewarding the Partner Ecosystem"
   },
   {
    "id": "access-manager",
@@ -1358,45 +1228,8 @@
    "url": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Microsoft Releases Update to Address CVE-2026-105519"
-  },
-  {
-   "id": "how-cisco-doubled-down-on-identity-security-in-202-586520",
-   "date": "2026-12-10",
-   "area": "Security",
-   "product": "",
-   "title": "How Cisco doubled down on identity security in 2026",
-   "summary": "Identity is under attack. In 2026, Cisco invested in and expanded its identity portfolio to help defend against AI-powered adversaries.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Security",
-   "url": "https://blogs.cisco.com/security/cisco-doubles-down-on-identity/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "How Cisco doubled down on identity security in 2026"
-  },
-  {
-   "id": "small-business-cybersecurity-5-trends-to-watch-in-0f5719",
-   "date": "2026-12-10",
-   "area": "Security",
-   "product": "",
-   "title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
-   "summary": "AI is turbocharging cybercrime, making phishing and ransomware serious risks for SMBs. Don't face these threats alone.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/small-business-cybersecurity-5-trends-to-watch-in-2027-and-how-to-prepare/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare"
+   "raw_title": "Microsoft Releases Update to Address CVE-2026-105519",
+   "ai_tries": 1
   },
   {
    "id": "planning-for-the-holidays-and-your-next-cybersecur-5b9b6a",
@@ -1510,121 +1343,80 @@
    "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)"
-  },
-  {
-   "id": "cisco-is-a-2026-inc-best-in-business-34a14a",
-   "date": "2026-12-09",
-   "area": "Partners & Company",
-   "product": "",
-   "title": "Cisco is a 2026 Inc. Best in Business",
-   "summary": "Cisco is a 2026 Inc. Best in Business  More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/cisco-is-a-2026-inc-best-in-business.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco is a 2026 Inc. Best in Business"
-  },
-  {
-   "id": "liz-named-an-inc-business-leader-45c227",
-   "date": "2026-12-09",
-   "area": "Partners & Company",
-   "product": "",
-   "title": "Liz named an Inc. Business Leader",
-   "summary": "Liz named an Inc. Business Leader  More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/liz-named-an-inc-business-leader.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Liz named an Inc. Business Leader"
-  },
-  {
-   "id": "stellar-talent-and-a-world-class-network-at-the-br-c765d8",
-   "date": "2026-12-09",
-   "area": "Wireless",
-   "product": "",
-   "title": "Stellar talent and a world-class network at the Brooklyn Paramount",
-   "summary": "Cisco and Live Nation modernized an iconic 1928 venue. For Sting fans, that meant an evening of seamless, secure connectivity — and great music.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/stellar-talent-and-a-world-class-network-at-the-brooklyn-paramount.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Stellar talent and a world-class network at the Brooklyn Paramount"
+   "raw_title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+   "ai_tries": 1
   },
   {
    "id": "understanding-quantum-risk-and-the-role-of-pqc-in-1f6d2f",
    "date": "2026-12-09",
-   "area": "Security",
-   "product": "",
-   "title": "Understanding Quantum Risk and the Role of PQC in the WAN",
-   "summary": "Secure your WAN against quantum threats via awareness, prioritization, and crypto-agility. Cisco provides the tools and hybrid cryptography needed to transition to PQC-safe algorithms without disrupting network availability.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
+   "area": "Data Center",
+   "product": "Cisco MDS modular platforms and 64G Fabric Switches",
+   "title": "Cisco MDS adds quantum-safe protection to boot, image signing and Fibre Channel",
+   "summary": "Cisco is adding post-quantum cryptography (PQC) capabilities to its MDS storage networking platforms and 64G fabric switches. The features cover boot integrity, image signing, management protocols and Fibre Channel security, and are designed to support CNSA 2.0 requirements.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Covers MDS modular platforms and 64G Fabric Switches",
+    "PQC applied to boot integrity and image signing",
+    "PQC applied to management protocols and Fibre Channel security",
+    "Designed to support CNSA 2.0 requirements",
+    "Source teaser lists a date of 16 December 2026, while the post metadata shows 9 December 2026"
+   ],
+   "compare": [
+    {
+     "aspect": "Security approach",
+     "before": "Standard encryption used across switch boot, software, management and storage traffic.",
+     "now": "Post-quantum cryptography added across the same areas, designed to meet CNSA 2.0."
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Discovery question: How long does your data need to stay confidential, and how do you plan for quantum-era threats?",
+    "Explain that the MDS and 64G switch features add PQC to boot, software signing, management and Fibre Channel security.",
+    "Position the design as supporting CNSA 2.0 requirements where federal or regulated rules apply.",
+    "Ask whether storage security sits in the scope of their current post-quantum planning."
+   ],
    "source": "Cisco Blogs: Networking",
    "url": "https://blogs.cisco.com/networking/understanding-quantum-risk-and-the-role-of-pqc-in-the-wan/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Understanding Quantum Risk and the Role of PQC in the WAN"
-  },
-  {
-   "id": "introducing-ai-smart-search-from-incident-report-t-1c9455",
-   "date": "2026-12-09",
-   "area": "Security",
-   "product": "",
-   "title": "Introducing AI Smart Search: From incident report to footage, faster",
-   "summary": "With new AI Smart Search capabilities for Cisco Smart Cameras, help security teams locate footage faster by using simple, plain-English descriptions based on initial reports and bypassing manual filter configurations.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Networking",
-   "url": "https://blogs.cisco.com/networking/introducing-ai-smart-search-from-incident-report-to-footage-faster/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Introducing AI Smart Search: From incident report to footage, faster"
-  },
-  {
-   "id": "the-agentic-enterprise-is-here-is-your-infrastruct-d0dde7",
-   "date": "2026-12-09",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?",
-   "summary": "Scaling AI agents requires unified infrastructure. Learn how to secure your workforce, control token costs, and prove ROI through an integrated system.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Data Center",
-   "url": "https://blogs.cisco.com/datacenter/the-agentic-enterprise-is-here-is-your-infrastructure-ready-to-keep-up/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?"
+   "raw_title": "Understanding Quantum Risk and the Role of PQC in the WAN",
+   "plain": "Cisco is updating its storage networking switches so they use encryption designed to withstand future quantum computers. Quantum computers may one day be able to break today's standard codes, so data protected now could be at risk later. These updates cover how the switches start up, how their software is verified, how they are managed and how data travels between storage systems. This matters for customers who must meet strict government security rules.",
+   "problem": "Encryption used today could be broken by future quantum computers, putting stored and transmitted data at risk. Storage networks often carry critical business data and must meet strict government security standards. Customers need assurance that the switches and their software remain trustworthy over the long term.",
+   "before": "The article does not describe the previous approach in detail. Customers relying on existing storage switch security would need to plan their own route to quantum-safe protection.",
+   "now": "Cisco MDS modular platforms and 64G fabric switches gain PQC capabilities across boot integrity, image signing, management protocols and Fibre Channel security. The features are designed to support CNSA 2.0 requirements. The article is a preview, so further technical detail is expected in the full post.",
+   "customer_impact": "Customers with long-lived data or government-aligned security requirements gain a route to quantum-safe storage networking. They can plan these features into future storage network design.",
+   "commercial": "This supports refresh and expansion conversations for MDS and 64G switches in regulated sectors such as government and defence. It gives SEs a differentiator when customers ask about future-proofing storage security. Confirm availability and licensing with the product team before committing dates to customers.",
+   "buyers": "Storage network architects, data centre infrastructure leads, and information security or compliance teams.",
+   "objection": "Quantum computers are still years away, so why act now? Answer: data encrypted today may need protecting for many years, and standards such as CNSA 2.0 set timelines that customers must plan around.",
+   "pitch": "Cisco MDS and 64G switches now add post-quantum cryptography to boot, software signing, management and Fibre Channel security. The features are designed to support CNSA 2.0 requirements, which matters for government and regulated customers. It helps them future-proof their storage network before quantum threats arrive.",
+   "next": "Read the full Cisco blog post for detailed feature descriptions and availability.",
+   "glossary": [
+    {
+     "term": "PQC (post-quantum cryptography)",
+     "meaning": "Encryption methods designed to resist attacks from future quantum computers."
+    },
+    {
+     "term": "CNSA 2.0",
+     "meaning": "A US National Security Agency set of encryption requirements for protecting sensitive systems."
+    },
+    {
+     "term": "Fibre Channel",
+     "meaning": "A high-speed network protocol used to connect servers to shared storage in data centres."
+    },
+    {
+     "term": "Boot integrity",
+     "meaning": "A check that a device starts up using only trusted, unaltered software."
+    },
+    {
+     "term": "Image signing",
+     "meaning": "Attaching a verified digital seal to software so its authenticity can be checked before installation."
+    },
+    {
+     "term": "64G fabric switch",
+     "meaning": "A storage network switch that moves data over Fibre Channel links at 64 gigabits per second."
+    }
+   ]
   },
   {
    "id": "vulnerabilities-in-node-js-and-brotli-affecting-ci-8882cc",
