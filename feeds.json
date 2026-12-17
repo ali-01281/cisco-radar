@@ -1,0 +1,19 @@
+{
+  "_comment": "Feeds the robot checks. Add or remove freely. 'kind' is a hint for sorting: news, blog, security, docs. A feed that fails is skipped and shown as unhealthy on the site.",
+  "feeds": [
+    {"name": "Cisco Newsroom", "url": "https://newsroom.cisco.com/c/services/i/servlets/newsroom/rssfeed.json", "kind": "news"},
+    {"name": "Cisco Investor News", "url": "https://investor.cisco.com/rss/pressrelease.aspx", "kind": "news"},
+    {"name": "Cisco Blogs", "url": "https://blogs.cisco.com/feed", "kind": "blog"},
+    {"name": "Cisco Blogs: Security", "url": "https://blogs.cisco.com/security/feed", "kind": "blog"},
+    {"name": "Cisco Blogs: Networking", "url": "https://blogs.cisco.com/networking/feed", "kind": "blog"},
+    {"name": "Cisco Blogs: Data Center", "url": "https://blogs.cisco.com/datacenter/feed", "kind": "blog"},
+    {"name": "Cisco Blogs: Collaboration", "url": "https://blogs.cisco.com/collaboration/feed", "kind": "blog"},
+    {"name": "Cisco Blogs: Partner", "url": "https://blogs.cisco.com/partner/feed", "kind": "blog"},
+    {"name": "Cisco Blogs: News", "url": "https://blogs.cisco.com/news/feed", "kind": "blog"},
+    {"name": "Cisco Security Advisories", "url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml", "kind": "security"},
+    {"name": "Meraki Blog", "url": "https://meraki.cisco.com/blog/feed/", "kind": "blog"},
+    {"name": "Splunk Blog", "url": "https://www.splunk.com/en_us/blog/feed.xml", "kind": "blog"},
+    {"name": "Talos Intelligence Blog", "url": "https://blog.talosintelligence.com/rss/", "kind": "security"},
+    {"name": "ThousandEyes Blog", "url": "https://www.thousandeyes.com/blog/feed", "kind": "blog"}
+  ]
+}

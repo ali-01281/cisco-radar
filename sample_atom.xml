@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Advisories</title>
+<entry><title>Cisco IOS XE Software Web UI Privilege Escalation Vulnerability</title><link rel="alternate" href="https://sec.cloudapps.cisco.com/security/center/content/x"/><updated>2026-12-17T10:00:00Z</updated><summary>Security Impact Rating: Critical. A vulnerability in the web UI...</summary></entry>
+</feed>
