@@ -232,12 +232,12 @@ def key(s):
 
 BRIEF_PROMPT = """You write briefings for Cisco Solution Engineers (SEs). Below is one new item from a Cisco-owned source, with the article text.
 Return ONLY one JSON object, no prose, with these keys:
-"relevant": true if an SE or customer should know this (new product, feature, platform support, availability change, pricing/licensing change, important security advisory, partnership, acquisition, certification, a study with hard numbers). false for event logistics, investor admin, recruiting/culture posts, generic opinion or marketing with nothing new.
+"relevant": true only if the article is mainly about Cisco's own products, services, security advisories, company moves or research, and an SE or customer should know it (new product, feature, platform support, availability change, pricing/licensing change, important security advisory, partnership, acquisition, certification, a study with hard numbers). false for: event logistics, investor admin, recruiting/culture posts, generic opinion or marketing with nothing new; articles mainly about another vendor's products or patches (e.g. Microsoft Patch Tuesday round-ups); and anything that is the same news as an item in the ALREADY COVERED list below.
 "area": one of {areas}.
 "product": the Cisco product(s), short.
-"title": a headline that states the actual change and why it matters, max 14 words (e.g. "Live Protect now shields Secure Firewalls with no policy push or reboot"). Never a vague blog title.
+"title": a headline that states the article's main change and why it matters, max 14 words, accurate to what the article is mainly about (never headline a side mention) (e.g. "Live Protect now shields Secure Firewalls with no policy push or reboot"). Never a vague blog title.
 "summary": 2 sentences: what changed and the headline benefit.
-"status": one of {statuses} ("Advisory" for security advisories).
+"status": one of {statuses}. Use "Advisory" only for a Cisco security advisory about Cisco products; research, threat reports and other vendors' patches are "Insight".
 "impact": "High" (big new capability, availability change on a major product, critical advisory, or something SEs will be asked about this week), "Medium", or "Low".
 "plain": 4-5 sentences explaining the update for someone with NO technical knowledge (e.g. a non-technical account manager): what it is, what problem it solves and why it matters, in everyday words. No jargon; if a technical word is unavoidable, explain it in the same sentence.
 "glossary": 4-6 objects {{"term","meaning"}} defining every technical term or product name used anywhere in this briefing, each meaning one plain-English sentence.
@@ -257,6 +257,9 @@ Return ONLY one JSON object, no prose, with these keys:
 "next_date": "YYYY-MM" for that milestone, or "".
 Rules: only use facts from the article. Explain technical terms briefly in plain English. Write in your own words; do not copy sentences. British English.
 
+ALREADY COVERED (do not brief the same news again):
+{known}
+
 Source: {feed}
 Original title: {title}
 Published: {date}
@@ -266,10 +269,15 @@ Article text:
 """
 
 
+PROMPT_V = 2   # bump when the instructions change; older robot briefings get rewritten once
+KNOWN = []     # titles already on the site in the last 45 days, so the AI can spot duplicates
+
+
 def claude_brief(item, feed_name, text, api_key, model):
     body = {"model": model, "max_tokens": 3200, "messages": [{"role": "user", "content": BRIEF_PROMPT.format(
         areas=", ".join(f'"{a}"' for a in AREA_NAMES), statuses=", ".join(f'"{s}"' for s in STATUSES),
-        feed=feed_name, title=item["raw_title"], date=item["date"], url=item["url"], text=text[:14000])}]}
+        known="\n".join(f"- {t}" for t in KNOWN[:80] if t != item.get("title")) or "- (none)",
+        feed=feed_name, title=item.get("raw_title") or item["title"], date=item["date"], url=item["url"], text=text[:14000])}]}
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
                                  headers={"x-api-key": api_key, "anthropic-version": "2023-06-01",
                                           "content-type": "application/json"})
@@ -310,6 +318,8 @@ def apply_brief(it, d):
         it["numbers"] = [{"value": str(r.get("value", "")), "label": str(r.get("label", ""))}
                          for r in d["numbers"] if isinstance(r, dict) and r.get("value")][:4]
     it["origin"] = "auto+ai"
+    it["pv"] = PROMPT_V
+    KNOWN.insert(0, it.get("title", ""))
 
 
 # ---------- outputs ----------
@@ -355,6 +365,8 @@ def main():
     items = store.get("items", [])
     seen = {key(i.get("url")) for i in items} | {key(i.get("title")) for i in items} | {key(i.get("raw_title")) for i in items}
     rejected = json.loads(REJECTED.read_text()) if REJECTED.exists() else {}
+    KNOWN[:] = [i.get("title", "") for i in items
+                if i.get("origin") != "auto" and (now_utc() - (parse_date(i.get("date")) or now_utc())).days <= 45]
     seen |= set(rejected)
 
     def reject(url):
@@ -468,8 +480,10 @@ def main():
     if api_key:
         keep = []
         for it in items:
-            if (budget > 0 and it.get("origin") == "auto" and it.get("ai_tries", 0) < 2
-                    and (now_utc() - (parse_date(it.get("date")) or now_utc())).days <= 14):
+            age = (now_utc() - (parse_date(it.get("date")) or now_utc())).days
+            todo = ((it.get("origin") == "auto" and it.get("ai_tries", 0) < 2 and age <= 14)
+                    or (it.get("origin") == "auto+ai" and it.get("pv", 1) < PROMPT_V and it.get("ai_tries", 0) < 2 and age <= 42))
+            if budget > 0 and todo:
                 budget -= 1
                 try:
                     d = claude_brief(it, it.get("source", ""), article_text(it["url"]) or it.get("summary", ""), api_key, model)
