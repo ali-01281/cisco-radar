@@ -24,7 +24,7 @@
   const prevVisit = store.get('lastVisit', null);
   const DEFAULT_RANGE = 42; // days: the list shows the last 6 weeks unless 'All time' is chosen
   const state = { area: 'All', range: DEFAULT_RANGE, status: '', q: '', high: false, unread: false, starred: false, watch: false, shown: PAGE };
-  let items = [], status = null, current = [], openId = null, lastFocus = null;
+  let items = [], waiting = 0, status = null, current = [], openId = null, lastFocus = null;
 
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
@@ -84,7 +84,12 @@
         fetch('data/updates.json' + v).then((r) => r.json()),
         fetch('data/status.json' + v).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       ]);
-      items = (u.items || []).map(norm).sort(byNewest); status = s;
+      const all = (u.items || []).map(norm);
+      // Only show updates with a full briefing (hand-researched, or written by Claude from the Cisco article).
+      // Plain feed items wait in the data until the robot has briefed them.
+      items = all.filter((i) => i.origin !== 'auto').sort(byNewest);
+      waiting = all.filter((i) => i.origin === 'auto' && ageDays(i.date) <= 42).length;
+      status = s;
       renderAll(); routeFromHash();
     } catch {
       $('#lead').replaceChildren(el('p', 'muted', 'Could not load the updates. If you opened index.html straight from your computer, run a small local server instead (see README).'));
@@ -246,6 +251,7 @@
     const f = (status && status.feeds) || [];
     if (!f.length) { ul.append(el('li', 'tiny', 'Source health appears after the first automatic check.')); return; }
     ul.append(el('li', null, `${f.filter((x) => x.ok).length} of ${f.length} Cisco sources reachable last check`));
+    if (waiting) ul.append(el('li', 'tiny', `${waiting} more Cisco posts found, waiting for a full briefing (needs the AI key in GitHub).`));
     f.filter((x) => !x.ok).forEach((x) => ul.append(el('li', 'tiny', `Not reachable: ${x.name}`)));
   }
 
