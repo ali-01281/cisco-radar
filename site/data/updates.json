@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T23:56:51Z",
+ "generated": "2026-12-17T23:58:54Z",
  "items": [
   {
    "id": "vulnerabilities-in-nginx-affecting-cisco-products-0face1",
@@ -1743,7 +1743,7 @@
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco Finesse Server-Side Request Forgery Vulnerability",
    "src_ok": true,
-   "ai_tries": 1
+   "ai_tries": 2
   },
   {
    "id": "an-ai-super-agent-for-90-000-employees-cisco-s-doi-fc615e",
