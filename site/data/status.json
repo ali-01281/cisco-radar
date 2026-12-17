@@ -1,6 +1,6 @@
 {
- "last_run": "2026-12-17T23:03:50Z",
- "new_items": 10,
+ "last_run": "2026-12-17T23:05:28Z",
+ "new_items": 0,
  "ai_briefings": false,
  "feeds": [
   {
@@ -72,7 +72,7 @@
    "url": "https://blogs.cisco.com/news/feed",
    "ok": true,
    "entries": 9,
-   "new": 2,
+   "new": 0,
    "error": ""
   },
   {
@@ -104,7 +104,7 @@
    "url": "https://blog.talosintelligence.com/rss/",
    "ok": true,
    "entries": 15,
-   "new": 8,
+   "new": 0,
    "error": ""
   },
   {
