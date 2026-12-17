@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T23:11:03Z",
+ "generated": "2026-12-17T23:32:59Z",
  "items": [
   {
    "id": "vulnerabilities-in-nginx-affecting-cisco-products-0face1",
@@ -43,20 +43,104 @@
    "id": "building-quantum-resilience-how-cisco-thousandeyes-8ff4ce",
    "date": "2026-12-17",
    "area": "Security",
-   "product": "",
-   "title": "Building Quantum Resilience: How Cisco ThousandEyes is Preparing for a Post-Quantum World",
-   "summary": "Cisco ThousandEyes is addressing the \"Harvest Now, Decrypt Later\" threat by implementing NIST-standardized Post-Quantum Cryptography (PQC) across its platform. This roadmap secures network communications and software integrity through hybrid TLS and system-level updates targeted for completion by June 2027.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "product": "Cisco ThousandEyes, Cisco Quantum Safe",
+   "title": "ThousandEyes plans post-quantum encryption for agents and platform by June 2027",
+   "summary": "ThousandEyes is adding post-quantum cryptography to how its agents talk to its platform, how customers log in, and how agent software is signed. General availability is targeted for June 2027, with hybrid TLS on platform endpoints starting in January 2027, protecting data against future quantum attacks.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Enterprise Agent support for RHEL 10 has already shipped.",
+    "RHEL 10.1's system OpenSSL library supports hybrid TLS key exchange.",
+    "Cisco Application Hosting Framework (CAF) 5.2 image series added PQC support with its move to Alpine Linux 3.23.",
+    "Hybrid TLS on ThousandEyes platform endpoints is planned to start in January 2027.",
+    "General availability for in-scope ThousandEyes services and agents is targeted for June 2027, shown on the public Cisco Quantum Safe roadmap.",
+    "Virtual Appliance and Ubuntu-based Enterprise Agent packages are planned to move to Ubuntu 26.04 LTS before June 2027.",
+    "For Endpoint Agents, PQC support depends on the cryptographic libraries each platform provides.",
+    "Roadmap items are subject to change and delivery is on a when-and-if-available basis."
+   ],
+   "compare": [
+    {
+     "aspect": "Key exchange on agent connections",
+     "before": "Classical Diffie-Hellman only, vulnerable to a future quantum computer recording traffic today.",
+     "now": "Hybrid TLS adds ML-KEM alongside the classical method, planned for platform endpoints from January 2027."
+    },
+    {
+     "aspect": "Agent software signing",
+     "before": "Signatures relied on classical methods that future quantum computers could undermine.",
+     "now": "ML-DSA is planned as a post-quantum option to sign and verify agent packages."
+    },
+    {
+     "aspect": "Operating system support",
+     "before": "Customers had no PQC-capable agent base on their platforms.",
+     "now": "RHEL 10 Enterprise Agent support has shipped, and RHEL 10.1 supports hybrid TLS."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "21 hours",
+     "label": "Microsoft's estimate for a quantum computer to break a P-256 key"
+    },
+    {
+     "value": "January 2027",
+     "label": "Planned start of hybrid TLS on ThousandEyes platform endpoints"
+    },
+    {
+     "value": "June 2027",
+     "label": "General availability target for in-scope ThousandEyes services and agents"
+    }
+   ],
+   "talk": [
+    "Which systems hold data that must stay confidential for the next five to ten years?",
+    "Do you know where your TLS connections end today and which key exchange methods they use?",
+    "ThousandEyes is adding hybrid TLS and post-quantum signing to its agents, with general availability targeted for June 2027.",
+    "Start with a pilot on one service, use the inventory to plan, and follow the ThousandEyes changelog for rollout updates."
+   ],
    "source": "ThousandEyes Blog",
    "url": "https://www.thousandeyes.com/blog/building-quantum-resilience",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Building Quantum Resilience: How Cisco ThousandEyes is Preparing for a Post-Quantum World"
+   "raw_title": "Building Quantum Resilience: How Cisco ThousandEyes is Preparing for a Post-Quantum World",
+   "plain": "Quantum computers are not yet strong enough to break today's locks on internet traffic, but someone could record encrypted data now and try to unlock it later. ThousandEyes is upgrading its locks, and the way it checks its software, so that data stays private and trusted even against future quantum machines. The work is being rolled out in stages, with some parts already available and the main changes due by mid-2027. For customers, this means their monitoring data and software they install from ThousandEyes will be protected against this longer-term threat.",
+   "problem": "Encrypted data that must stay confidential for years could be recorded today and decrypted later by a future quantum computer. Software signatures used to prove that a package is genuine could also be undermined by such machines.",
+   "before": "Connections between ThousandEyes agents and the platform relied on classical key exchange and signatures, which future quantum computers could weaken. Customers had no post-quantum option for these links or for checking agent software.",
+   "now": "ThousandEyes is adding post-quantum support to agent-to-platform communications, to each way customers access the platform, and to how agent software is signed. Hybrid TLS combines a classical key exchange with ML-KEM, so the session stays protected even if one part is later broken. Eligible agents will negotiate hybrid TLS automatically once platform endpoints are enabled.",
+   "customer_impact": "Customers using ThousandEyes agents will get stronger protection for monitoring traffic and agent software as the rollout progresses. Those on RHEL 10 can already deploy Enterprise Agents with the supporting base, while other platforms depend on their own libraries.",
+   "commercial": "This gives SEs a forward-looking security story for regulated or long-retention customers, and a reason to review ThousandEyes agent deployments. It can support conversations on platform refreshes, such as moving to Ubuntu 26.04 LTS or newer RHEL versions, and on the wider Cisco Quantum Safe and Quantum Resilience Framework portfolio.",
+   "buyers": "CISOs and security architects, network and infrastructure leads, and teams responsible for cryptography policy and compliance.",
+   "objection": "Quantum computers that can break encryption do not exist yet, so why act now? Answer: data recorded today can be stored and decrypted later, and standards take a long time to deploy, so starting now reduces that risk.",
+   "pitch": "Quantum computers could one day break today's encryption, and attackers may already be recording traffic to unlock later. ThousandEyes is adding post-quantum protection to its agents and platform, with hybrid TLS planned from January 2027 and general availability targeted for June 2027. Ask your team which data needs to stay private for years, and we can plan a pilot now.",
+   "next": "Hybrid TLS is planned to start on ThousandEyes platform endpoints.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "Post-quantum cryptography (PQC)",
+     "meaning": "Newer encryption and signing methods designed to resist attacks from future quantum computers."
+    },
+    {
+     "term": "Quantum computer",
+     "meaning": "A very different kind of computer that could, in future, solve certain maths problems fast enough to break today's encryption."
+    },
+    {
+     "term": "Harvest Now, Decrypt Later (HNDL)",
+     "meaning": "An attack where someone stores encrypted traffic today and tries to decrypt it once a powerful quantum computer exists."
+    },
+    {
+     "term": "TLS (Transport Layer Security)",
+     "meaning": "The protocol that encrypts traffic between a browser or agent and a server, such as in HTTPS connections."
+    },
+    {
+     "term": "Hybrid TLS",
+     "meaning": "A setup that combines a classical key exchange with a post-quantum one, so the connection stays safe if either one is broken."
+    },
+    {
+     "term": "ML-KEM and ML-DSA",
+     "meaning": "NIST-standardised post-quantum methods: ML-KEM agrees on secret keys, and ML-DSA creates and checks digital signatures."
+    },
+    {
+     "term": "ThousandEyes Enterprise Agent",
+     "meaning": "Software installed inside a customer's network that runs tests and sends monitoring data to the ThousandEyes platform."
+    }
+   ]
   },
   {
    "id": "network-as-code",
@@ -250,21 +334,99 @@
   {
    "id": "cisco-thousandeyes-mcp-apps-for-interactive-troubl-7a6220",
    "date": "2026-12-16",
-   "area": "Networking",
-   "product": "",
-   "title": "Cisco ThousandEyes MCP Apps for Interactive Troubleshooting",
-   "summary": "Cisco ThousandEyes MCP Apps bring interactive network paths and metric charts into AI conversations. Explore routes and performance changes, then use what you find to guide your next question.",
+   "area": "Splunk & Observability",
+   "product": "Cisco ThousandEyes AI Assistant, ThousandEyes MCP Apps",
+   "title": "ThousandEyes MCP Apps bring interactive network path and latency charts into AI chats",
+   "summary": "Two ThousandEyes MCP Apps, Network Segmentation and Line Chart, are now generally available in the ThousandEyes AI Assistant and compatible MCP clients. They let engineers explore network routes and metric charts directly within an AI conversation, so troubleshooting is faster and based on the real measurements.",
    "status": "Available now",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Two MCP Apps are generally available: Network Segmentation and Line Chart.",
+    "Available in the Cisco ThousandEyes AI Assistant and in compatible MCP clients.",
+    "Network Segmentation groups hops into segments: your network and edge, ISP, internet transit and the provider network.",
+    "Segment details show IP addresses, available hostnames and latency measurements.",
+    "Line Chart shows metric trends, with hover values, multi-series comparison, and time-range and refresh controls.",
+    "Named MCP clients include GitHub Copilot in Visual Studio Code, Claude, OpenAI Codex and Cursor.",
+    "The client must support MCP Apps and have the ThousandEyes tool enabled for the widget to appear.",
+    "A 21-second demo of Network Segmentation in the AI Assistant is available."
+   ],
+   "compare": [
+    {
+     "aspect": "Troubleshooting visuals",
+     "before": "Charts and diagrams were generated on the fly by the AI for each answer.",
+     "now": "ThousandEyes supplies purpose-built, interactive charts and path views."
+    },
+    {
+     "aspect": "Time selection",
+     "before": "Timestamps had to be transcribed manually into follow-up questions.",
+     "now": "Users select a period on the chart and ask follow-ups about it directly."
+    },
+    {
+     "aspect": "Evidence access",
+     "before": "Users relied mainly on text explanations.",
+     "now": "Users can inspect the underlying measurements and ask the assistant to explain them."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "2",
+     "label": "MCP Apps now generally available"
+    },
+    {
+     "value": "21 seconds",
+     "label": "Length of the Network Segmentation demo"
+    },
+    {
+     "value": "24 hours",
+     "label": "Example latency window in the Line Chart prompt"
+    }
+   ],
+   "talk": [
+    "Discovery question: When an application slows down, how long does it take your team to find out whether the problem is in your network, your provider or the service itself?",
+    "Show the Network Segmentation app to highlight how latency is grouped by segment and by responsible party.",
+    "Point out that Line Chart lets users select a time window and ask follow-ups without copying timestamps.",
+    "Explain that the apps run inside the AI Assistant or compatible clients, so teams can keep their existing AI workflow."
+   ],
    "source": "ThousandEyes Blog",
    "url": "https://www.thousandeyes.com/blog/mcp-apps-for-interactive-troubleshooting",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco ThousandEyes MCP Apps for Interactive Troubleshooting"
+   "raw_title": "Cisco ThousandEyes MCP Apps for Interactive Troubleshooting",
+   "plain": "ThousandEyes watches how well a company's internet connections and online services are performing. Its new add-ons let people look at pictures of the network route and the speed charts directly inside an AI chat, instead of only reading typed answers. This means a person can click into the evidence, see exactly where a slowdown happens, and then ask the AI to explain it. It matters because it helps teams find the cause of a problem more quickly and with less guesswork.",
+   "problem": "When an application runs slowly, teams often struggle to tell whether the cause is their own network, an internet provider or the service itself. Answers from AI tools have usually been text, and charts generated on the fly can be inaccurate or hard to check. Teams need a reliable way to see the actual evidence while still getting help interpreting it.",
+   "before": "Customers had to read text-based AI answers or move into separate dashboards to examine routes and performance trends. Copying exact times from a chart into a follow-up question was a manual process. Any chart produced by the AI was generated fresh for each answer rather than being a fixed, purpose-built view.",
+   "now": "The assistant now brings a ThousandEyes-built interactive app into the conversation to show the network path or a metric chart. Users can hover over routes and timelines, open segment details, and select a time period to ask follow-up questions without retyping timestamps. The app can also request fresh data for the period chosen, while the assistant helps explain what the evidence shows.",
+   "customer_impact": "Network and operations teams can investigate slow applications faster, with evidence they can check themselves. They can decide which provider or team to involve sooner, using the AI assistant to guide the next question.",
+   "commercial": "This is a usability boost for existing ThousandEyes customers, and it can encourage wider use of the AI Assistant and MCP connections. It supports conversations about faster incident resolution and reduced time spent on manual diagnosis. Customers should be told that the apps are generally available now, and that future app requests should go through their ThousandEyes account team rather than being treated as committed features.",
+   "buyers": "Network operations leads, IT operations and service-level managers, and application owners who use ThousandEyes today. Also AI or developer teams building MCP-based workflows.",
+   "objection": "Customers may ask whether AI-generated answers can be trusted. Explain that ThousandEyes supplies the charts and measurements, so users can check the evidence directly while the assistant only helps interpret it.",
+   "pitch": "ThousandEyes now lets you see your network routes and performance charts directly inside your AI assistant. You can click into the exact segment or time period that looks wrong and ask follow-up questions without leaving the conversation. That means your team can find where a slowdown starts and who needs to act much faster.",
+   "glossary": [
+    {
+     "term": "MCP Apps",
+     "meaning": "Small interactive windows, such as charts or forms, that appear inside an AI conversation to show and control tool results."
+    },
+    {
+     "term": "MCP client",
+     "meaning": "An AI application, such as Claude or Cursor, that can connect to outside tools and data using a common standard."
+    },
+    {
+     "term": "Model Context Protocol (MCP)",
+     "meaning": "A shared standard that lets AI assistants safely connect to external tools and sources of information."
+    },
+    {
+     "term": "Latency",
+     "meaning": "The delay between sending data and receiving a response, usually measured in milliseconds."
+    },
+    {
+     "term": "Hop",
+     "meaning": "One step along a network route, where traffic passes through a router or device on its way to its destination."
+    },
+    {
+     "term": "ISP (internet service provider)",
+     "meaning": "The company that supplies a customer's internet connection."
+    }
+   ]
   },
   {
    "id": "asa-ftd-vpn-rce",
@@ -762,39 +924,186 @@
    "id": "gone-but-not-dead-revenant-bgp-zombies-4e8452",
    "date": "2026-12-15",
    "area": "Networking",
-   "product": "",
-   "title": "Gone, But Not Dead: Revenant BGP Zombies",
-   "summary": "We observed a withdrawn BGP route disappear from every RIPE RIS peer and reappear twice over 8.5 months, without another origin announcement. The case shows why a zombie's disappearance from monitors may conceal a route that remains stuck elsewhere.",
-   "status": "Announced",
+   "product": "Cisco ThousandEyes (BGP Stuck Route Observatory)",
+   "title": "Research shows 'zombie' internet routes can vanish and return months later",
+   "summary": "ThousandEyes researchers found BGP zombies, stale routes that disappear from monitors and then reappear with no new announcement, with one lasting about 8.5 months. The work shows that short-term monitoring misses how long these routes really persist, and it calls for long-term observation through ThousandEyes' public BGP Stuck Route Observatory.",
+   "status": "Insight",
    "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "details": [
+    "One zombie was observed for 8.5 months after a single 15-minute announcement, and it disappeared and reappeared twice.",
+    "Outbreaks lasting 35 to 37 days first became visible to RIS peers about a month after the last beacon withdrawal.",
+    "A group of zombies that cleared within 150 minutes of withdrawal reappeared 20 minutes later.",
+    "RIPE RIS beacons are re-announced every four hours, so their zombies cannot be followed for more than about two hours.",
+    "RIS RIB snapshots are taken every eight hours, so start and end times are only approximate.",
+    "Measured lifetimes are a lower bound, because routes may persist in routers that no monitor can see.",
+    "The research was presented at ACM IMC 2025; the beacons were announced from AS210312 and all routing data came from RIPE RIS.",
+    "ThousandEyes runs a public BGP Stuck Route Observatory and invites network operators to share zombie sightings."
+   ],
+   "compare": [
+    {
+     "aspect": "Understanding zombie lifetime",
+     "before": "Studies focused mainly on when zombies appear.",
+     "now": "The study also examines when zombies end and how long they can persist."
+    },
+    {
+     "aspect": "Visibility of zombies",
+     "before": "Route collectors only see routes that reach a monitored peer.",
+     "now": "Researchers recognise hidden routers and model blind spots in the data."
+    },
+    {
+     "aspect": "Measurement approach",
+     "before": "Periodic snapshots and short-lived test prefixes.",
+     "now": "Long-term observation of rarely re-announced prefixes is recommended."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "8.5 months",
+     "label": "Longest observed zombie lifetime from a single 15-minute announcement"
+    },
+    {
+     "value": "35–37 days",
+     "label": "Duration of outbreaks that became visible to RIS peers about a month after withdrawal"
+    },
+    {
+     "value": "150 minutes",
+     "label": "Time within which some zombies cleared before reappearing 20 minutes later"
+    }
+   ],
+   "talk": [
+    "Discovery question: How do you currently detect when a withdrawn route is still being advertised somewhere in your network or upstream?",
+    "Explain that BGP zombies can persist for months and may return without any new announcement, so short checks can miss them.",
+    "Point out that ThousandEyes provides outside-in BGP visibility and a public BGP Stuck Route Observatory for tracking these events.",
+    "Suggest a follow-up conversation on routing visibility and whether current monitoring covers long-lived route anomalies."
+   ],
    "source": "ThousandEyes Blog",
    "url": "https://www.thousandeyes.com/blog/gone-but-not-dead-revenant-bgp-zombies",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Gone, But Not Dead: Revenant BGP Zombies"
+   "raw_title": "Gone, But Not Dead: Revenant BGP Zombies",
+   "plain": "The internet uses a shared address book, called routing, to decide where data should go. Sometimes an old entry that should have been deleted is left behind, and it can send traffic to the wrong place. Cisco's ThousandEyes team found some of these leftover entries came back months after they seemed to have gone. This matters because it shows that a quick check can miss problems that last much longer than expected.",
+   "problem": "Old routes that should have been removed can keep sending traffic to addresses that have moved on, which can misdirect or silently drop data. Operators also cannot easily tell how long such routes will last, which affects when an address block is safe to reuse. Current tools only see part of the picture, so these problems are hard to measure.",
+   "before": "Researchers mainly studied when zombie routes first appeared, and they used route collectors that only show what is visible from a few monitored points. Measurements were often taken at intervals of hours, so start and end times were only approximate. Nobody had studied in depth when these routes finally ended.",
+   "now": "The team tracked routes they had deliberately triggered and found that some zombies lasted for months and some vanished and then reappeared without any new announcement from the origin network. They described how a zombie is born, how it can end inside a router, and how a downstream session reset can hide a route and then bring it back. The findings point to a need for continuous, long-term observation.",
+   "customer_impact": "Network operators may have stale routes lingering far longer than their monitoring suggests, which can affect traffic delivery and the safe reuse of address space. Customers who want visibility into these routing issues can use ThousandEyes' public observatory to compare their own observations.",
+   "commercial": "This is a thought-leadership and research piece rather than a product release, so it is best used to open conversations about routing visibility and internet health. It supports ThousandEyes positioning around outside-in monitoring of internet routing, which can help SEs discuss attach opportunities with network operations teams. Avoid overstating it as a near-term sale.",
+   "buyers": "Network operations (NetOps) leaders, internet and transit engineering teams, and network architects responsible for routing and address management.",
+   "objection": "Our routing is stable and we have never seen this problem. Answer: The research shows these events are largely hidden from standard monitoring, so a clean record may reflect blind spots rather than the absence of zombies. A quick review of current visibility coverage can confirm what you would actually see.",
+   "pitch": "ThousandEyes researchers found that some stale internet routes, called BGP zombies, can disappear from view and return months later. That means short-term checks can miss problems that persist much longer than expected. We can show you how ThousandEyes gives you outside-in visibility into routing, so you are not relying on blind spots.",
+   "glossary": [
+    {
+     "term": "BGP",
+     "meaning": "Border Gateway Protocol, the system routers use to share which networks can be reached through which paths on the internet."
+    },
+    {
+     "term": "BGP zombie",
+     "meaning": "A stale route that a router should have deleted but kept, so it still points traffic along an outdated path."
+    },
+    {
+     "term": "Prefix",
+     "meaning": "A block of internet addresses that a network announces as belonging to it."
+    },
+    {
+     "term": "RIPE RIS",
+     "meaning": "A public service run by RIPE that collects routing information from networks around the world so researchers can study it."
+    },
+    {
+     "term": "Route withdrawal",
+     "meaning": "A message telling neighbouring routers that a network is no longer reachable through a particular path."
+    },
+    {
+     "term": "RPKI",
+     "meaning": "Resource Public Key Infrastructure, a system that lets routers check whether a network is authorised to announce a given address block."
+    }
+   ]
   },
   {
    "id": "cisco-acquires-startup-crimson-ray-e82e32",
    "date": "2026-12-14",
-   "area": "Security",
-   "product": "",
-   "title": "Cisco acquires startup Crimson Ray",
-   "summary": "Crimson Ray, founded six months ago by engineering veterans from companies including Google and Microsoft, developed an AI harness designed to unify disconnected security systems. More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Insight",
-   "impact": "High",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "area": "AI & Agentic",
+   "product": "Splunk platform, Crimson Ray (acquired)",
+   "title": "Cisco buys AI security startup Crimson Ray to strengthen Splunk's agentic operations",
+   "summary": "Cisco has acquired Crimson Ray, a startup building AI security technology, to boost agentic security operations within its Splunk platform. The startup's technology aims to connect separate security tools and help security teams make decisions faster.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Cisco acquired Crimson Ray, an AI security startup, announced by Splunk business unit SVP and GM Kamal Hathi",
+    "This is Cisco's fourth acquisition of 2026",
+    "Crimson Ray was founded six months before the deal by engineers with experience at Google and Microsoft",
+    "Its AI harness unifies disconnected security systems and reduces decision-making time",
+    "The integration will use Cisco's network, cloud and identity telemetry",
+    "Financial terms were not disclosed",
+    "Other 2026 acquisitions include Galileo Technologies, Astrix Security and WideField Security"
+   ],
+   "compare": [
+    {
+     "aspect": "Security systems",
+     "before": "Disconnected tools that teams had to manually combine",
+     "now": "A unified AI harness and reasoning layer linking security systems"
+    },
+    {
+     "aspect": "Decision-making",
+     "before": "Slower decisions across separate tools",
+     "now": "Intended to reduce decision-making time for security teams"
+    },
+    {
+     "aspect": "Operations",
+     "before": "Limited agentic security capability within Splunk",
+     "now": "Agentic security operations strengthened within Splunk, with human governance"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "4th",
+     "label": "Cisco acquisition of 2026"
+    },
+    {
+     "value": "6 months",
+     "label": "Age of Crimson Ray at acquisition"
+    }
+   ],
+   "talk": [
+    "Discovery question: How many separate security tools does your team use today, and how much time goes into joining up their findings?",
+    "Crimson Ray's technology is aimed at linking those disconnected systems under one reasoning layer within Splunk.",
+    "Cisco is building agentic security operations with humans kept in control of decisions.",
+    "Cisco is making several acquisitions in 2026 to strengthen its AI, security and observability offerings."
+   ],
    "source": "Cisco Newsroom",
    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/cisco-acquires-startup-crimson-ray.html",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco acquires startup Crimson Ray"
+   "raw_title": "Cisco acquires startup Crimson Ray",
+   "plain": "Cisco has bought a small company called Crimson Ray, which builds artificial intelligence tools for keeping computer systems safe. Its technology joins up security tools that currently work separately, so security teams can spot and respond to threats more quickly. It will be added to Splunk, Cisco's software for collecting and analysing information from across a company's systems. The purchase price has not been shared, and this is one of several acquisitions Cisco has made this year.",
+   "problem": "Security teams often use many tools that do not share information, which slows down their decisions. Keeping pace with the security risks created by AI agents and complex enterprise environments is also becoming harder.",
+   "before": "Security systems were largely disconnected, so teams had to piece together information from several separate tools. Decision-making took longer as a result.",
+   "now": "Crimson Ray's AI harness brings disconnected security systems together under one reasoning layer. Cisco plans to combine this with its network, cloud and identity telemetry inside Splunk, keeping humans in control of agent-driven operations.",
+   "customer_impact": "Customers using Splunk may gain AI-assisted security tools that bring their disconnected systems together over time. No new product or pricing is available yet, as the article only announces the deal.",
+   "commercial": "This acquisition supports conversations about Splunk as a central security platform for AI-driven threat detection. SEs can use it to position Cisco's broader 2026 acquisitions as a joined-up portfolio in AI, security and observability. Because financial terms and timelines were not shared, avoid promising specific features or dates.",
+   "buyers": "Security operations (SOC) leaders, Splunk administrators, and CISOs.",
+   "objection": "Q: Is this a finished product we can buy today? A: The announcement covers the acquisition only; it does not set out availability or pricing, so confirm roadmap details with your Splunk product team before committing.",
+   "pitch": "Cisco has acquired Crimson Ray, an AI security startup whose technology connects separate security tools into one reasoning layer. It is being built into Splunk, helping security teams make faster decisions while keeping people in control. Ask your Splunk team for the latest roadmap details.",
+   "glossary": [
+    {
+     "term": "Splunk",
+     "meaning": "Cisco's software platform that gathers and analyses data from across a company's systems to spot problems and threats."
+    },
+    {
+     "term": "Agentic",
+     "meaning": "Describes AI systems that can carry out multi-step tasks on their own, under human oversight."
+    },
+    {
+     "term": "AI harness",
+     "meaning": "A framework that connects and coordinates several AI tools or systems so they work together."
+    },
+    {
+     "term": "Reasoning layer",
+     "meaning": "A part of a system that analyses information and suggests what action to take."
+    },
+    {
+     "term": "Telemetry",
+     "meaning": "Automatically collected data about what is happening in networks, cloud services and user logins."
+    }
+   ]
   },
   {
    "id": "talking-digital-resilience-scaling-ai-and-the-powe-302850",
@@ -957,21 +1266,80 @@
   {
    "id": "this-is-the-way-how-msps-turn-cisco-iq-apis-and-mc-6ebf08",
    "date": "2026-12-11",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps",
-   "summary": "Move from reactive NOC firefighting to AgenticOps. Learn how to leverage Cisco IQ APIs and the Model Context Protocol to operationalize production workflows across multi-tenant estates—with no custom code required.",
+   "area": "Security",
+   "product": "Cisco IQ",
+   "title": "Cisco IQ quantum readiness roadmap helps customers plan post-quantum encryption migration now",
+   "summary": "Cisco is positioning Cisco IQ as a way for customers to build a quantum readiness roadmap, following a US National Security Agency (NSA) advisory dated 2 December 2026. The benefit is a structured plan for moving to quantum-resistant encryption while keeping their security posture intact.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
+   "impact": "Medium",
+   "details": [
+    "Topic: migration to post-quantum cryptography (PQC)",
+    "Trigger: NSA advisory dated 2 December 2026",
+    "Cisco offering referenced: Cisco IQ quantum readiness roadmap",
+    "Stated goal: maintain security posture through the migration",
+    "Source: Cisco Customer Experience blog, published 10 December 2026, 7-minute read",
+    "No figures, pricing, licensing or availability dates are given in the article"
+   ],
+   "compare": [
+    {
+     "aspect": "Customer starting point",
+     "before": "Asking whether they are ready for quantum-resistant encryption",
+     "now": "Working from a written roadmap with a plan of next steps"
+    },
+    {
+     "aspect": "Urgency",
+     "before": "Treated as a future concern",
+     "now": "Described as an immediate operational necessity following the NSA advisory"
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Discovery question: How confident are you in knowing which of your systems and data rely on encryption that quantum computers could eventually break?",
+    "Explain that the NSA's 2 December 2026 advisory makes moving to post-quantum cryptography an immediate task, not a long-term project.",
+    "Position Cisco IQ as a way to build a quantum readiness roadmap that keeps security posture strong during the change.",
+    "Ask who owns the encryption roadmap in their organisation and whether it is funded this year."
+   ],
    "source": "Cisco Blogs: Partner",
    "url": "https://blogs.cisco.com/partner/this-is-the-way-how-msps-turn-cisco-iq-apis-and-mcp-into-practical-agenticops/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps"
+   "raw_title": "This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps",
+   "plain": "Quantum computers are expected to be powerful enough to break the codes that protect today's internet traffic and data. A US government security agency has now said that companies need to start switching to codes that quantum computers cannot break. Cisco says its Cisco IQ service can help customers work out a clear plan for that switch, so their networks stay protected. The article is a short overview, so the exact contents of the roadmap are not described.",
+   "problem": "The NSA's advisory dated 2 December 2026 has made moving to post-quantum cryptography an urgent operational task rather than a future project. Customers now need to know where their current encryption is exposed and what to change first.",
+   "before": "Customers were largely left to ask whether they were ready for the shift to quantum-resistant encryption, without a clear plan. The article does not describe the previous process in detail.",
+   "now": "Cisco presents Cisco IQ as the route to a quantum readiness roadmap that answers the question of what a customer should do next. The roadmap is intended to help customers keep their security posture strong through the migration. The article is a teaser, so the specific steps and deliverables are not confirmed here.",
+   "customer_impact": "Customers who rely on encryption for sensitive data or long-lived systems may need to start planning their migration now. A roadmap gives them a starting point for deciding priorities and budgets.",
+   "commercial": "This gives SEs a conversation starter on security posture and the NSA advisory, which customers will likely raise. It can lead to Cisco IQ engagements and a broader review of encryption across networks, data centres and applications. Confirm scope, delivery model and any cost with the Cisco IQ team before positioning it as a paid offer.",
+   "buyers": "Chief Information Security Officers (CISOs), security architects, compliance and risk leads, and network or infrastructure managers responsible for encryption.",
+   "objection": "Q: We have time before quantum computers can break encryption, so why act now? A: The NSA advisory has changed the timeline, and a roadmap shows what must be done first so the migration does not become a rushed, risky project later.",
+   "pitch": "A US government advisory has made moving to quantum-resistant encryption an immediate task for many organisations. Cisco IQ can help you build a practical quantum readiness roadmap so you know what to change and in what order. That keeps your security strong while the transition happens.",
+   "next": "No further milestones are given in the article.",
+   "glossary": [
+    {
+     "term": "Cisco IQ",
+     "meaning": "Cisco's service that uses data and tools to help customers monitor and improve their technology environment."
+    },
+    {
+     "term": "NSA",
+     "meaning": "The National Security Agency, the United States government body responsible for protecting official information systems and issuing security guidance."
+    },
+    {
+     "term": "PQC (post-quantum cryptography)",
+     "meaning": "Encryption methods designed to stay secure even against attacks from future quantum computers."
+    },
+    {
+     "term": "Cryptographic",
+     "meaning": "Relating to cryptography, the methods used to scramble data so only authorised people can read it."
+    },
+    {
+     "term": "Security posture",
+     "meaning": "The overall state of an organisation's defences against cyber threats at a given time."
+    },
+    {
+     "term": "Quantum readiness roadmap",
+     "meaning": "A step-by-step plan that sets out how an organisation will prepare its systems for quantum-resistant encryption."
+    }
+   ]
   },
   {
    "id": "microsoft-releases-update-to-address-cve-2026-1055-4426a9",
@@ -1034,20 +1402,96 @@
    "id": "planning-for-the-holidays-and-your-next-cybersecur-5b9b6a",
    "date": "2026-12-10",
    "area": "Security",
-   "product": "",
-   "title": "Planning for the holidays, and your next cybersecurity event",
-   "summary": "Pierre offers tips on staying ahead of new security threats while making sure to acknowledge your team's hard work during this busy season.",
-   "status": "Insight",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "product": "Microsoft Exchange Server, Azure API Management, Windows, SharePoint, Microsoft Office; Snort rules",
+   "title": "Microsoft's December 2026 update fixes 1,330 flaws; two already exploited in attacks",
+   "summary": "Microsoft's December 2026 security update fixes 1,330 vulnerabilities, including 108 rated critical and 79 remote code execution flaws. Two flaws, in Exchange Server and Azure API Management, are already being exploited, so they should be patched first.",
+   "status": "Advisory",
+   "impact": "High",
+   "details": [
+    "Microsoft December 2026 update covers 1,330 vulnerabilities across various products",
+    "108 vulnerabilities are rated critical, with 79 specifically identified as remote code execution flaws",
+    "Two actively exploited flaws: CVE-2026-145693 in Microsoft Exchange Server and CVE-2026-139934 in Azure API Management",
+    "Dozens of critical remote code execution flaws affect Windows Hyper-V, SharePoint and Microsoft Office",
+    "For the Exchange Server flaw, apply Microsoft Exchange Team interim mitigation guidance until the official update is fully deployed",
+    "Patch internet-facing and business-critical systems first, and keep all Microsoft products on their latest versions",
+    "Snort detection rules for these vulnerabilities are available in the Talos blog"
+   ],
+   "compare": [
+    {
+     "aspect": "Patch priority",
+     "before": "Teams sorted monthly Microsoft updates by their own judgement of risk.",
+     "now": "Two confirmed actively exploited flaws should be treated as the immediate priority, ahead of other critical flaws."
+    },
+    {
+     "aspect": "Exchange Server flaw",
+     "before": "Without the fix in place, teams relied on general protection measures.",
+     "now": "Microsoft's interim mitigation guidance should be applied until the official update is fully deployed."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1,330",
+     "label": "Vulnerabilities in Microsoft's December 2026 update"
+    },
+    {
+     "value": "108",
+     "label": "Rated critical"
+    },
+    {
+     "value": "79",
+     "label": "Remote code execution flaws"
+    },
+    {
+     "value": "2",
+     "label": "Flaws already exploited in the wild"
+    }
+   ],
+   "talk": [
+    "Discovery question: How does your team currently decide which monthly Microsoft patches to apply first?",
+    "Two of this month's flaws are already being exploited, so ask whether your Exchange Server and Azure API Management systems are covered.",
+    "Cisco's threat research team has published Snort detection rules for these flaws, which can help you spot attack attempts while patches roll out.",
+    "Offer a short review of internet-facing systems to identify which fixes are most urgent."
+   ],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/planning-for-the-holidays-and-your-next-cybersecurity-event/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Planning for the holidays, and your next cybersecurity event"
+   "raw_title": "Planning for the holidays, and your next cybersecurity event",
+   "plain": "Microsoft has released its monthly set of security fixes for its software, and this one is very large, covering 1,330 weaknesses. Some of these weaknesses could let an outsider take control of a computer or server over a network, and two are already being used by attackers. Customers need to install the fixes quickly, starting with the most dangerous ones on systems that face the internet. Cisco's threat research team has also published detection rules that help spot attempts to use these weaknesses.",
+   "problem": "Security teams are facing a very large monthly list of software weaknesses, which makes it hard to decide what to fix first. Some of these weaknesses are already being used by attackers, and they affect widely used Microsoft products. If they are left unfixed, attackers could spread across a network or take over systems.",
+   "before": "Teams had to work through each monthly Microsoft update and judge the risk of every weakness themselves. Where a fix was not yet available for a flaw, the only option was to follow Microsoft's interim guidance on reducing the risk.",
+   "now": "Microsoft has published 1,330 fixes for December 2026, with 108 rated critical and 79 classed as remote code execution flaws. Two issues, one in Exchange Server and one in Azure API Management, are confirmed as actively exploited and should be prioritised. Cisco's threat research team has published Snort detection rules to help identify attempts to exploit these weaknesses.",
+   "customer_impact": "Customers running Exchange Server or Azure API Management may be at active risk and should confirm that the fixes or interim measures are in place. Customers with many Microsoft systems will need help deciding what to patch first.",
+   "commercial": "This is a good opening for security conversations about vulnerability prioritisation, patch management and threat detection, which are areas where customers often ask for help. SEs can position Cisco detection content, such as the Snort rules, as one way to watch for attacks while patches are rolled out. It also gives a natural lead into discussions about broader security services and monitoring.",
+   "buyers": "Security operations managers, vulnerability management teams, IT infrastructure leads responsible for Exchange and cloud services, and CISOs.",
+   "objection": "We already get Microsoft's updates and don't need outside help. Answer: Agreed, the updates are the foundation. The added value is in knowing which of the 1,330 fixes matter most this month and having detection in place while patching is still under way.",
+   "pitch": "Microsoft has released 1,330 security fixes this month, and two flaws in Exchange Server and Azure API Management are already being used by attackers. Those two should be patched first, followed by the critical flaws on internet-facing systems. Cisco's threat research team has also published detection rules to help you spot attacks while you catch up.",
+   "glossary": [
+    {
+     "term": "CVE",
+     "meaning": "A standard public reference number that identifies one specific security weakness, such as CVE-2026-145693."
+    },
+    {
+     "term": "Remote code execution (RCE)",
+     "meaning": "A weakness that lets an attacker run their own commands on a computer from another location over a network."
+    },
+    {
+     "term": "Microsoft Exchange Server",
+     "meaning": "Microsoft's email server software that many businesses run to handle their company email."
+    },
+    {
+     "term": "Azure API Management",
+     "meaning": "A Microsoft cloud service that companies use to manage and share the software connections their applications rely on."
+    },
+    {
+     "term": "Patch",
+     "meaning": "A software update that fixes a security weakness or bug."
+    },
+    {
+     "term": "Snort rules",
+     "meaning": "Short detection instructions used by network security tools to spot known attack activity."
+    }
+   ]
   },
   {
    "id": "cve-2026-142748-nemesiis-and-cve-2026-145705-iis2b-151c95",
