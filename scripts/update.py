@@ -65,10 +65,20 @@ AREAS = [
 ]
 AREA_NAMES = [a for a, _ in AREAS]
 STATUSES = ["Advisory", "Available now", "Early access", "Beta", "Announced", "Insight"]
-HIGH_WORDS = ["introduces", "launches", "unveils", "announces", "now available", "generally available",
+HIGH_WORDS = ["introduces", "introducing", "launches", "unveils", "announces", "now available", "generally available",
               "general availability", "first", "expands", "critical", "acquire"]
 NOISE_WORDS = ["to participate in", "schedules conference call", "annual meeting of stockholders",
-               "declares quarterly dividend", "webinar replay", "event recap", "we are cisco"]
+               "declares quarterly dividend", "webinar replay", "event recap", "we are cisco", "newsletter",
+               "pour one out", "podcast", "episode", "talos takes", "what do ", "a day in the life", "year in review",
+               "call to global action", "empowering learners", "careers", "internship", "volunteer"]
+# Blog sections that are culture, careers, CSR or how-to content rather than product news.
+NOISE_PATHS = ["/wearecisco/", "/our-corporate-purpose/", "/csr/", "/learning/", "/diversity/", "/socialjustice/",
+               "/insidervoices/", "/cisco-devnet/", "/developer/", "/life-at-cisco/", "/news/category/corporate-social"]
+
+
+def is_noise(url, title, summary=""):
+    u, t = (url or "").lower(), f"{title} {summary}".lower()
+    return any(p in u for p in NOISE_PATHS) or any(w in t for w in NOISE_WORDS)
 
 
 def now_utc():
@@ -350,7 +360,8 @@ def main():
             if key(e["url"]) in seen or key(e["title"]) in seen:
                 continue
             text0 = f"{e['title']} {e['summary']}"
-            if any(w in text0.lower() for w in NOISE_WORDS):
+            if is_noise(e["url"], e["title"], e["summary"]):
+                seen.add(key(e["url"]))
                 continue
             kind = f.get("kind")
             body = article_text(e["url"])
@@ -364,12 +375,16 @@ def main():
                 status, impact, area = "Advisory", "High" if rating == "Critical" else "Medium", "Security"
             else:
                 status = guess_status(full)
-                impact = "High" if (kind == "news" and any(w in text0.lower() for w in HIGH_WORDS)) else ("Medium" if any(w in e["title"].lower() for w in HIGH_WORDS) else "Low")
+                launchy = any(w in e["title"].lower() for w in HIGH_WORDS)
+                if kind == "news":
+                    impact = "High" if launchy else "Medium"
+                else:  # blogs are never 'High' unless Claude reads the article and decides so
+                    impact = "Medium" if launchy else "Low"
                 area = classify_area(full)
             it = {"id": slug(e["title"], e["url"]), "date": pub.strftime("%Y-%m-%d"), "area": area, "product": "",
                   "title": e["title"], "summary": first_sentences(e["summary"] or body) or e["title"],
                   "status": status, "impact": impact, "details": [], "compare": [], "numbers": [], "talk": [],
-                  "source": f["name"], "url": e["url"], "origin": "auto", "added": run_at, "raw_title": e["title"]}
+                  "source": f["name"], "url": e["url"], "origin": "auto", "added": run_at, "raw_title": e["title"], "kind": kind}
             if api_key and budget > 0 and (body or e["summary"]):
                 budget -= 1
                 try:
@@ -387,6 +402,21 @@ def main():
             new_items.append(it)
             h["new"] += 1
         health.append(h)
+
+    # Re-apply today's rules to older plain feed items: drop noise, cap blog impact.
+    kinds = {f["name"]: f.get("kind") for f in feeds}
+    cleaned = []
+    for it in items:
+        if it.get("origin") == "auto":
+            if is_noise(it.get("url"), it.get("title", ""), it.get("summary", "")):
+                continue
+            k = it.get("kind") or kinds.get(it.get("source"))
+            if k != "security" and k != "news" and it.get("impact") == "High":
+                it["impact"] = "Medium"
+            if k != "security" and it.get("status") == "Advisory":
+                it["status"] = "Insight"
+        cleaned.append(it)
+    items = cleaned
 
     # If an API key was added later, upgrade recent plain items to full briefings.
     if api_key:
