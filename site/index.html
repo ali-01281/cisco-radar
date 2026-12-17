@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cisco Radar</title>
+<meta name="claude:search" content="Ali Adnan's self-updating Cisco news page for Solution Engineers. Shows the latest big Cisco news, a just-in list and a searchable list of updates; each opens a briefing with a plain-English explanation and glossary, before versus now, commercial angle, talking points and a pitch. Includes a quiz and a weekly brief. A calm news-reader layout.">
+<meta name="description" content="Ali Adnan's self-updating radar of new Cisco products, features and advisories, written for Solution Engineers.">
+<link rel="alternate" type="application/rss+xml" title="Cisco Radar" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23049fd9'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#all">Skip to all updates</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="Cisco Radar home">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15"/><circle cx="16" cy="16" r="9" class="r"/><circle cx="16" cy="16" r="3" class="d"/></svg>
+      <span><b>Cisco Radar</b><small>for Ali Adnan</small></span>
+    </a>
+    <label class="hsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search Cisco updates   ( / )" aria-label="Search updates"></label>
+    <nav class="tools" aria-label="Tools">
+      <button class="tb" id="briefBtn" type="button">Weekly brief</button>
+      <button class="tb" id="quizBtn" type="button">Quiz me</button>
+      <button class="tb icon" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="scan" id="scan"></p>
+
+  <section class="front">
+    <article class="lead" id="lead" aria-label="Latest big news"></article>
+    <section class="justin" aria-labelledby="jiH">
+      <div class="h-row"><h2 id="jiH">Just in</h2><span class="muted">Most recent first</span></div>
+      <ol class="ji" id="justIn"></ol>
+    </section>
+  </section>
+
+  <div class="body">
+    <section class="all" id="all" aria-labelledby="allH">
+      <div class="h-row"><h2 id="allH">All updates</h2><span class="muted" id="count"></span></div>
+      <div class="chips" id="areaChips" role="toolbar" aria-label="Filter by area"></div>
+      <div class="fbar">
+        <select id="range" aria-label="Time range"><option value="0">Any time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+        <select id="status" aria-label="Status"><option value="">Any status</option></select>
+        <button type="button" class="tg" data-k="high">High impact</button>
+        <button type="button" class="tg" data-k="unread">Unread</button>
+        <button type="button" class="tg" data-k="starred">Starred</button>
+        <button type="button" class="tg" data-k="watch">Watchlist</button>
+        <button type="button" class="link" id="resetBtn">Clear</button>
+      </div>
+      <ul class="rows" id="list"></ul>
+      <button class="more" id="more" type="button" hidden>Show more</button>
+    </section>
+
+    <aside class="side">
+      <section class="box">
+        <div class="h-row"><h3>Last 90 days</h3><span class="muted">click a dot</span></div>
+        <svg id="radar" class="radar" viewBox="0 0 320 320" role="img" aria-label="Map of updates in the last 90 days by area and age"></svg>
+        <p class="tiny">Each slice is an area. Dots nearer the centre are newer, and bigger dots are higher impact.</p>
+      </section>
+      <section class="box">
+        <div class="h-row"><h3>Coming up</h3></div>
+        <ul class="coming" id="coming"></ul>
+      </section>
+      <section class="box">
+        <div class="h-row"><h3>My watchlist</h3></div>
+        <form id="watchForm" class="wform"><input id="watchInput" placeholder="e.g. Live Protect, Meraki" aria-label="Add watchlist words"><button type="submit">Add</button></form>
+        <div id="watchChips" class="wchips"></div>
+      </section>
+      <section class="box">
+        <div class="h-row"><h3>How it stays current</h3></div>
+        <p class="tiny">A robot on GitHub checks Cisco's own feeds every 2 hours, adds anything new and rebuilds this page. Only Cisco-owned sites are used.</p>
+        <ul class="health" id="health"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="foot">Cisco Radar · built for <b>Ali Adnan</b>, Solution Engineer at Cisco. Facts come from Cisco-owned pages only. Commercial angles and talking points are SE analysis, not official Cisco positions. Personal tool, not an official Cisco site.</footer>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="d-top">
+    <div class="d-nav"><button type="button" id="dPrev" aria-label="Previous update">←</button><button type="button" id="dNext" aria-label="Next update">→</button><span class="muted" id="dPos"></span></div>
+    <div class="d-jump" id="dJump"></div>
+    <button type="button" class="x" id="dClose" aria-label="Close">✕</button>
+  </div>
+  <div class="d-body" id="dBody"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="m-card">
+    <div class="m-top"><h2 id="mTitle"></h2><button type="button" class="x" id="mClose" aria-label="Close">✕</button></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
