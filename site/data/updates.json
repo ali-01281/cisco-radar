@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T23:38:53Z",
+ "generated": "2026-12-17T23:41:50Z",
  "items": [
   {
    "id": "vulnerabilities-in-nginx-affecting-cisco-products-0face1",
@@ -19,7 +19,8 @@
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
-   "ai_tries": 1
+   "ai_tries": 2,
+   "src_ok": true
   },
   {
    "id": "cisco-secure-firewall-adaptive-security-appliance-2d6924",
@@ -39,7 +40,8 @@
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software SSL VPN Vulnerabilities",
-   "ai_tries": 1
+   "ai_tries": 2,
+   "src_ok": true
   },
   {
    "id": "building-quantum-resilience-how-cisco-thousandeyes-8ff4ce",
@@ -142,7 +144,8 @@
      "term": "ThousandEyes Enterprise Agent",
      "meaning": "Software installed inside a customer's network that runs tests and sends monitoring data to the ThousandEyes platform."
     }
-   ]
+   ],
+   "src_ok": true
   },
   {
    "id": "network-as-code",
@@ -275,7 +278,8 @@
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026",
-   "ai_tries": 1
+   "ai_tries": 2,
+   "src_ok": true
   },
   {
    "id": "cisco-thousandeyes-mcp-apps-for-interactive-troubl-7a6220",
@@ -372,7 +376,8 @@
      "term": "ISP (internet service provider)",
      "meaning": "The company that supplies a customer's internet connection."
     }
-   ]
+   ],
+   "src_ok": true
   },
   {
    "id": "asa-ftd-vpn-rce",
@@ -942,95 +947,8 @@
      "term": "RPKI",
      "meaning": "Resource Public Key Infrastructure, a system that lets routers check whether a network is authorised to announce a given address block."
     }
-   ]
-  },
-  {
-   "id": "cisco-acquires-startup-crimson-ray-e82e32",
-   "date": "2026-12-14",
-   "area": "AI & Agentic",
-   "product": "Splunk platform, Crimson Ray (acquired)",
-   "title": "Cisco buys AI security startup Crimson Ray to strengthen Splunk's agentic operations",
-   "summary": "Cisco has acquired Crimson Ray, a startup building AI security technology, to boost agentic security operations within its Splunk platform. The startup's technology aims to connect separate security tools and help security teams make decisions faster.",
-   "status": "Announced",
-   "impact": "Medium",
-   "details": [
-    "Cisco acquired Crimson Ray, an AI security startup, announced by Splunk business unit SVP and GM Kamal Hathi",
-    "This is Cisco's fourth acquisition of 2026",
-    "Crimson Ray was founded six months before the deal by engineers with experience at Google and Microsoft",
-    "Its AI harness unifies disconnected security systems and reduces decision-making time",
-    "The integration will use Cisco's network, cloud and identity telemetry",
-    "Financial terms were not disclosed",
-    "Other 2026 acquisitions include Galileo Technologies, Astrix Security and WideField Security"
    ],
-   "compare": [
-    {
-     "aspect": "Security systems",
-     "before": "Disconnected tools that teams had to manually combine",
-     "now": "A unified AI harness and reasoning layer linking security systems"
-    },
-    {
-     "aspect": "Decision-making",
-     "before": "Slower decisions across separate tools",
-     "now": "Intended to reduce decision-making time for security teams"
-    },
-    {
-     "aspect": "Operations",
-     "before": "Limited agentic security capability within Splunk",
-     "now": "Agentic security operations strengthened within Splunk, with human governance"
-    }
-   ],
-   "numbers": [
-    {
-     "value": "4th",
-     "label": "Cisco acquisition of 2026"
-    },
-    {
-     "value": "6 months",
-     "label": "Age of Crimson Ray at acquisition"
-    }
-   ],
-   "talk": [
-    "Discovery question: How many separate security tools does your team use today, and how much time goes into joining up their findings?",
-    "Crimson Ray's technology is aimed at linking those disconnected systems under one reasoning layer within Splunk.",
-    "Cisco is building agentic security operations with humans kept in control of decisions.",
-    "Cisco is making several acquisitions in 2026 to strengthen its AI, security and observability offerings."
-   ],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/cisco-acquires-startup-crimson-ray.html",
-   "origin": "auto+ai",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco acquires startup Crimson Ray",
-   "plain": "Cisco has bought a small company called Crimson Ray, which builds artificial intelligence tools for keeping computer systems safe. Its technology joins up security tools that currently work separately, so security teams can spot and respond to threats more quickly. It will be added to Splunk, Cisco's software for collecting and analysing information from across a company's systems. The purchase price has not been shared, and this is one of several acquisitions Cisco has made this year.",
-   "problem": "Security teams often use many tools that do not share information, which slows down their decisions. Keeping pace with the security risks created by AI agents and complex enterprise environments is also becoming harder.",
-   "before": "Security systems were largely disconnected, so teams had to piece together information from several separate tools. Decision-making took longer as a result.",
-   "now": "Crimson Ray's AI harness brings disconnected security systems together under one reasoning layer. Cisco plans to combine this with its network, cloud and identity telemetry inside Splunk, keeping humans in control of agent-driven operations.",
-   "customer_impact": "Customers using Splunk may gain AI-assisted security tools that bring their disconnected systems together over time. No new product or pricing is available yet, as the article only announces the deal.",
-   "commercial": "This acquisition supports conversations about Splunk as a central security platform for AI-driven threat detection. SEs can use it to position Cisco's broader 2026 acquisitions as a joined-up portfolio in AI, security and observability. Because financial terms and timelines were not shared, avoid promising specific features or dates.",
-   "buyers": "Security operations (SOC) leaders, Splunk administrators, and CISOs.",
-   "objection": "Q: Is this a finished product we can buy today? A: The announcement covers the acquisition only; it does not set out availability or pricing, so confirm roadmap details with your Splunk product team before committing.",
-   "pitch": "Cisco has acquired Crimson Ray, an AI security startup whose technology connects separate security tools into one reasoning layer. It is being built into Splunk, helping security teams make faster decisions while keeping people in control. Ask your Splunk team for the latest roadmap details.",
-   "glossary": [
-    {
-     "term": "Splunk",
-     "meaning": "Cisco's software platform that gathers and analyses data from across a company's systems to spot problems and threats."
-    },
-    {
-     "term": "Agentic",
-     "meaning": "Describes AI systems that can carry out multi-step tasks on their own, under human oversight."
-    },
-    {
-     "term": "AI harness",
-     "meaning": "A framework that connects and coordinates several AI tools or systems so they work together."
-    },
-    {
-     "term": "Reasoning layer",
-     "meaning": "A part of a system that analyses information and suggests what action to take."
-    },
-    {
-     "term": "Telemetry",
-     "meaning": "Automatically collected data about what is happening in networks, cloud services and user logins."
-    }
-   ]
+   "src_ok": true
   },
   {
    "id": "access-manager",
@@ -1209,27 +1127,98 @@
      "term": "Quantum readiness roadmap",
      "meaning": "A step-by-step plan that sets out how an organisation will prepare its systems for quantum-resistant encryption."
     }
-   ]
+   ],
+   "src_ok": true
   },
   {
    "id": "microsoft-releases-update-to-address-cve-2026-1055-4426a9",
    "date": "2026-12-11",
    "area": "Security",
-   "product": "",
-   "title": "Microsoft Releases Update to Address CVE-2026-105519",
-   "summary": "Cisco Talos is tracking the out-of-band (OOB) disclosure of CVE-2026-105519, affecting Microsoft IIS.",
-   "status": "Insight",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "product": "Snort (Cisco Talos rules), Microsoft IIS",
+   "title": "Critical Microsoft IIS flaw CVE-2026-105519 already exploited; patch immediately",
+   "summary": "Cisco Talos is tracking a critical flaw in Microsoft's IIS web server that attackers are already exploiting, and Microsoft has released an out-of-band fix. Talos has also updated Snort rules to detect attacks against both this flaw and the related NemesIIS flaw.",
+   "status": "Advisory",
+   "impact": "High",
+   "details": [
+    "CVE-2026-105519: critical remote code execution flaw in Microsoft IIS, CVSS 3.1 score of 8.1",
+    "Exploitable by an unauthenticated attacker via a specially crafted network request to an affected IIS application",
+    "Complexity is high: the application must use ASP.NET Forms authentication and configuration-based access restrictions on a protected host",
+    "Already exploited in the wild and added to the CISA KEV list",
+    "Microsoft out-of-band patch is designed to be cumulative; apply the applicable patches immediately",
+    "Snort2 SIDs: 67595, 67594, 67593",
+    "Snort3 SIDs: 301787, 301786, 67594, 67593",
+    "Coverage was modified to cover CVE-2026-142748 (NemesIIS) as well"
+   ],
+   "compare": [
+    {
+     "aspect": "Detection coverage",
+     "before": "Existing Snort rules were set up around the related NemesIIS flaw.",
+     "now": "Snort rules now cover both CVE-2026-105519 and CVE-2026-142748 (NemesIIS)."
+    },
+    {
+     "aspect": "Fix",
+     "before": "Customers waited for their normal update cycle for IIS fixes.",
+     "now": "Microsoft's out-of-band patch is issued immediately and should be applied right away."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "8.1",
+     "label": "CVSS 3.1 severity score (critical)"
+    },
+    {
+     "value": "7",
+     "label": "Snort SIDs published across Snort2 and Snort3"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you run Microsoft IIS for any public-facing sites or applications, and how quickly can you deploy an urgent Microsoft patch?",
+    "This flaw is already being exploited, so the first step is to confirm whether any IIS applications use ASP.NET Forms authentication.",
+    "Cisco Talos has updated Snort rules to detect attacks on both this flaw and the related NemesIIS flaw, giving protection while patching happens.",
+    "Check that Snort2 or Snort3 rule sets with the listed SIDs are deployed on your network security devices."
+   ],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Microsoft Releases Update to Address CVE-2026-105519",
-   "ai_tries": 1
+   "ai_tries": 1,
+   "src_ok": true,
+   "plain": "Microsoft's IIS is software that runs websites and web applications on Windows servers. A serious weakness has been found in it that lets an outsider take control of a server by sending it a specially crafted request, and criminals are already using it. Microsoft has released an urgent update, and Cisco's security team has updated its detection rules so that customers' security devices can spot these attacks. Customers running affected IIS sites should install the update straight away.",
+   "problem": "A critical weakness in Microsoft IIS allows an unauthenticated attacker to run commands on a server by sending one specially crafted network request. The flaw is already being exploited in the wild, so affected organisations face an active threat. It is also linked to a separate issue, CVE-2026-142748 (NemesIIS).",
+   "before": "Talos detection rules already covered the related NemesIIS flaw (CVE-2026-142748). The new flaw needed its own coverage, and customers had to watch for the out-of-band Microsoft fix.",
+   "now": "Microsoft has released an out-of-band patch, meaning an update issued outside its normal schedule, which is designed to be cumulative. Talos has modified its existing Snort coverage so that it covers both CVE-2026-105519 and CVE-2026-142748. Microsoft has also published extra guidance and mitigations.",
+   "customer_impact": "Customers running Microsoft IIS with ASP.NET Forms authentication should apply the Microsoft patch immediately, since the flaw is already being exploited. Customers using Snort-based Cisco security tools should make sure the updated rules are deployed.",
+   "commercial": "This is a strong reason to discuss threat intelligence and intrusion prevention with customers, since Cisco's detection rules give protection while patching is under way. It also supports conversations about Snort-based security tools and managed security services for teams that cannot patch quickly. Use it as an opener to review how fast the customer can deploy both vendor patches and detection updates.",
+   "buyers": "CISO and security operations leads, Windows server and web infrastructure teams, and IT managers responsible for public-facing websites.",
+   "objection": "We already patch our servers every month, so this isn't urgent. Answer: this is an out-of-band fix for a flaw already used in real attacks, so it should be applied immediately rather than in the normal cycle.",
+   "pitch": "Microsoft IIS has a critical flaw that attackers are already using to take control of servers, and Microsoft has released an urgent patch. Cisco Talos has updated its Snort detection rules to spot attacks on this flaw and the related NemesIIS issue. Customers should apply the patch now and make sure their Snort rules are current.",
+   "glossary": [
+    {
+     "term": "IIS",
+     "meaning": "Internet Information Services, Microsoft's software for running websites and web applications on Windows servers."
+    },
+    {
+     "term": "CVE",
+     "meaning": "A standard public reference number given to a specific security weakness so that everyone can talk about the same problem."
+    },
+    {
+     "term": "RCE (remote code execution)",
+     "meaning": "A weakness that lets an attacker run their own commands on a system from another location over the network."
+    },
+    {
+     "term": "CVSS",
+     "meaning": "The Common Vulnerability Scoring System, a 0 to 10 scale for how serious a security weakness is, where higher means more severe."
+    },
+    {
+     "term": "KEV (Known Exploited Vulnerabilities)",
+     "meaning": "A list kept by the US agency CISA of security weaknesses confirmed to be actively used in real attacks."
+    },
+    {
+     "term": "Snort",
+     "meaning": "Cisco's intrusion detection and prevention engine, which uses rules to spot and block malicious network traffic."
+    }
+   ]
   },
   {
    "id": "planning-for-the-holidays-and-your-next-cybersecur-5b9b6a",
@@ -1324,7 +1313,8 @@
      "term": "Snort rules",
      "meaning": "Short detection instructions used by network security tools to spot known attack activity."
     }
-   ]
+   ],
+   "src_ok": true
   },
   {
    "id": "cve-2026-142748-nemesiis-and-cve-2026-145705-iis2b-151c95",
@@ -1344,7 +1334,8 @@
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
-   "ai_tries": 1
+   "ai_tries": 2,
+   "src_ok": true
   },
   {
    "id": "understanding-quantum-risk-and-the-role-of-pqc-in-1f6d2f",
@@ -1416,26 +1407,107 @@
      "term": "64G fabric switch",
      "meaning": "A storage network switch that moves data over Fibre Channel links at 64 gigabits per second."
     }
-   ]
+   ],
+   "src_ok": true
   },
   {
    "id": "vulnerabilities-in-node-js-and-brotli-affecting-ci-8882cc",
    "date": "2026-12-09",
    "area": "Security",
-   "product": "",
-   "title": "Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026",
-   "summary": "On October 21, 2026, Node.js announced the availability of fixes for multiple vulnerabilities across the following supported release lines: 22.x, 24.x, and 26.x. These vulnerabilities impact critical operations such as the Brotli decoder, DNS resolution, and TLS certificate validation.",
+   "product": "Node.js-based and Brotli-affected Cisco products (e.g. Nexus 3000/9000 NX-OS, Secure Workload, Packet Tracer, Duo Authentication Proxy, Elastic Services Controller, Webex Connect-free list)",
+   "title": "Node.js and Brotli flaws hit several Cisco products; fixes ship, no workarounds",
+   "summary": "Cisco has published a High-rated advisory covering four vulnerabilities in Node.js and the Brotli decoder that affect a defined set of Cisco products. Customers should check the affected list and upgrade to the fixed release for each product, as no workarounds exist.",
    "status": "Advisory",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "High",
+   "details": [
+    "Advisory first published 27 October 2026; latest revision 9 December 2026 (version 1.17, final).",
+    "Four vulnerabilities rated High, including a Brotli decoder flaw that could allow remote code execution.",
+    "Base CVSS score 7.4; no workarounds are available for any affected product.",
+    "Node.js fixed releases were announced 21 October 2026 for the 22.x, 24.x and 26.x release lines.",
+    "Not impacted: Catalyst SD-WAN, ISE, IOS XE, IOS XR, ASA, FMC and FTD.",
+    "Nexus 3000 and 9000 standalone NX-OS (Guest Shell) fixed in 10.3.11, 10.4.9, 10.5.7, 10.6.5 and 10.7.1, with dates from December 2026 to February 2027.",
+    "Cisco PSIRT knows proof-of-concept exploit code exists but is not aware of malicious use against any Cisco product."
+   ],
+   "compare": [
+    {
+     "aspect": "Remediation",
+     "before": "No known fix path for affected products until a patch was released.",
+     "now": "Fixed releases published per product, with target dates from November 2026 to February 2027."
+    },
+    {
+     "aspect": "Workarounds",
+     "before": "Unknown whether any interim protection existed.",
+     "now": "Cisco states no workarounds are available, so upgrading is the only fix."
+    },
+    {
+     "aspect": "Scope",
+     "before": "Unclear which Cisco products used the affected components.",
+     "now": "Cisco lists affected products, unaffected products and products still under investigation."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "4",
+     "label": "vulnerabilities rated High in this advisory"
+    },
+    {
+     "value": "7.4",
+     "label": "base CVSS score"
+    },
+    {
+     "value": "5",
+     "label": "NX-OS release lines with fixes listed for Nexus Guest Shell"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you know which of your Cisco products run Nexus or Secure Workload in your environment today?",
+    "Cisco has confirmed which products are affected and published a fixed release for each, so you can plan rather than guess.",
+    "No workarounds exist, so upgrading to the listed fixed version is the only route to close the exposure.",
+    "Several major platforms, including Catalyst SD-WAN, ISE, IOS XE and ASA, are confirmed not impacted."
+   ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026"
+   "raw_title": "Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026",
+   "src_ok": true,
+   "plain": "Cisco has found security weaknesses in a piece of widely used open-source software that its own products rely on. Some of these weaknesses could let an attacker run harmful commands on a device or secretly read network traffic. Cisco has listed which of its products are affected and which fixed versions to install, and it says a few products are not affected at all. The fix is to install the updated software, because there is no temporary workaround.",
+   "problem": "Widely used open-source components inside Cisco products contain flaws that could let attackers run commands remotely or intercept traffic. Because the same components are bundled in many products, the exposure spreads across several Cisco product families.",
+   "before": "Customers relied on the software vendors and Cisco's own products to be free of these flaws. Where a product was affected, there was no interim workaround to block the flaw, so the only protection was to wait for a fixed release.",
+   "now": "Cisco has investigated its product line and published fixed software for the affected products, with release dates ranging from November 2026 to February 2027 for many items. Each affected product has a Cisco bug ID in the Bug Search Tool that lists the exact fixed version. Products not named in the advisory are stated by Cisco to be unaffected.",
+   "customer_impact": "Customers running any listed product should plan an upgrade to the fixed release, with no interim protection available. Customers on unaffected platforms such as Catalyst SD-WAN, ISE, IOS XE and ASA need no action from this advisory.",
+   "commercial": "This is a remediation conversation rather than a sale, but it opens doors to review the full estate and upgrade planning. Use it to offer an assessment of which installed products are affected and to bring up upgrade services or maintenance renewals where customers lack support.",
+   "buyers": "Security operations and vulnerability management leads, data centre network engineers running Nexus switches, and the IT managers who own patching schedules.",
+   "objection": "We are not sure our software versions are in scope. Answer: Check the Vulnerable Products table and each product's bug ID in the Bug Search Tool, which shows the exact fixed release for your version.",
+   "pitch": "Cisco has published a High-rated advisory on flaws in Node.js and Brotli that reach several of our products. Each affected product now has a fixed release, but there is no workaround, so upgrades are the only fix. Let's check your estate against the list and plan the updates together.",
+   "next": "Cisco will continue to update the advisory as more fixed releases are published, with several targets falling between December 2026 and February 2027.",
+   "next_date": "2027-02",
+   "glossary": [
+    {
+     "term": "Node.js",
+     "meaning": "A popular open-source software platform that many applications are built on."
+    },
+    {
+     "term": "Brotli",
+     "meaning": "A compression method used to shrink data so it travels faster across networks."
+    },
+    {
+     "term": "CVE",
+     "meaning": "A standard reference number that identifies a specific publicly known security weakness."
+    },
+    {
+     "term": "Remote code execution",
+     "meaning": "An attack where someone outside the device runs their own commands on it."
+    },
+    {
+     "term": "TLS certificate validation",
+     "meaning": "The check that confirms a secure connection really goes to the server it claims to be."
+    },
+    {
+     "term": "NX-OS",
+     "meaning": "The operating software that runs Cisco Nexus data centre switches."
+    }
+   ]
   },
   {
    "id": "cisco-secure-email-gateway-code-injection-vulnerab-0fd77d",
@@ -1454,7 +1526,9 @@
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco Secure Email Gateway Code Injection Vulnerability"
+   "raw_title": "Cisco Secure Email Gateway Code Injection Vulnerability",
+   "src_ok": true,
+   "ai_tries": 1
   },
   {
    "id": "secure-access-aws",
@@ -1557,99 +1631,102 @@
    ]
   },
   {
-   "id": "ai-writes-the-code-our-system-decides-if-it-ships-1497bb",
-   "date": "2026-12-08",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "AI Writes the Code. Our System Decides if It Ships.",
-   "summary": "AI is writing more code than ever. Learn how Cisco manages the development lifecycle to maintain trust, accountability, and security in every product release.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Security",
-   "url": "https://blogs.cisco.com/security/ai-writes-the-code-our-system-decides-if-it-ships/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "AI Writes the Code. Our System Decides if It Ships."
-  },
-  {
-   "id": "drive-netops-efficiency-with-the-cisco-agentic-wor-dcf466",
-   "date": "2026-12-08",
-   "area": "Networking",
-   "product": "",
-   "title": "Drive NetOps efficiency with the Cisco Agentic Workflows ecosystem",
-   "summary": "Shift from manual network operations tasks to outcome-based automation with Cisco Agentic Workflows. Discover verified partner workflows in the Cisco App Marketplace to securely accelerate your infrastructure goals and simplify complex IT tasks.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Networking",
-   "url": "https://blogs.cisco.com/networking/drive-netops-efficiency-with-the-cisco-agentic-workflows-ecosystem/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Drive NetOps efficiency with the Cisco Agentic Workflows ecosystem"
-  },
-  {
-   "id": "data-center-modernization-the-potential-21-7m-impa-4475e9",
-   "date": "2026-12-08",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Data center modernization: The potential $21.7M impact of Cisco UCS",
-   "summary": "You can’t build an AI-ready future on rigid legacy infrastructure. A commissioned Forrester TEI study reveals how Cisco UCS and Intersight helped organizations reduce data center TCO and automate operations.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Data Center",
-   "url": "https://blogs.cisco.com/datacenter/data-center-modernization-the-potential-21-7m-impact-of-cisco-ucs/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Data center modernization: The potential $21.7M impact of Cisco UCS"
-  },
-  {
-   "id": "bridging-the-timing-gap-how-cisco-capital-powers-a-655421",
-   "date": "2026-12-08",
-   "area": "Partners & Company",
-   "product": "",
-   "title": "Bridging the Timing Gap: How Cisco Capital Powers AI-Era Cyber Defense",
-   "summary": "Don't let budget constraints stall your AI-era modernization. Cisco Capital helps navigate tech debt and budget shocks with flexible, strategic financing solutions designed to keep your business moving at the speed of today’s market.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/bridging-the-timing-gap-how-cisco-capital-powers-ai-era-cyber-defense/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Bridging the Timing Gap: How Cisco Capital Powers AI-Era Cyber Defense"
-  },
-  {
    "id": "microsoft-patch-tuesday-for-december-2026-snort-ru-69d7bd",
    "date": "2026-12-08",
    "area": "Security",
-   "product": "",
-   "title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
-   "summary": "Microsoft has released its monthly security update for December 2026, which includes 1330 vulnerabilities affecting a range of products, including 108 that Microsoft marked as \"critical.\" Microsoft notes that 2 of the vulnerabilities disclosed this month have been exploited in the wild.",
-   "status": "Insight",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "product": "Microsoft Windows, Exchange Server, Hyper-V, SharePoint, Office Visio, Azure API Management, Copilot; Snort (Cisco Talos)",
+   "title": "Microsoft's December 2026 patch fixes 1,330 flaws, two already exploited in attacks",
+   "summary": "Microsoft has released its December 2026 security update covering 1,330 vulnerabilities, 108 of them rated critical. Microsoft says two of the flaws are already being exploited in the wild, so customers should prioritise patching them.",
+   "status": "Advisory",
+   "impact": "High",
+   "details": [
+    "Total vulnerabilities this month: 1,330 across a range of Microsoft products",
+    "Critical vulnerabilities: 108, of which 79 are remote code execution flaws",
+    "Two vulnerabilities have been exploited in the wild",
+    "CVE-2026-145693 (Exchange Server, cross-site scripting, CVSS 9.3): Microsoft says a security update is forthcoming; interim measures are in its Exchange Team guidance",
+    "CVE-2026-139934 (Azure API Management, elevation of privilege, CVSS 9.8)",
+    "CVE-2026-130134 (Office Visio, remote code execution, CVSS 9.8), flagged as more likely to be exploited",
+    "Many Windows Hyper-V flaws are listed, most rated CVSS 7.0 to 8.2 and mainly exploitable by an authorised local attacker",
+    "The excerpt references Snort rules in its title, but the rule details are not shown in the text provided"
+   ],
+   "compare": [
+    {
+     "aspect": "Volume of fixes",
+     "before": "Customers had to digest long monthly lists without a clear headline view",
+     "now": "Headline figures of 1,330 vulnerabilities, 108 critical and 2 exploited give a clear priority picture"
+    },
+    {
+     "aspect": "Priority",
+     "before": "Unclear which flaws attackers were already using",
+     "now": "Two exploited-in-the-wild flaws are called out for urgent attention"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1,330",
+     "label": "vulnerabilities in December 2026 update"
+    },
+    {
+     "value": "108",
+     "label": "rated critical by Microsoft"
+    },
+    {
+     "value": "79",
+     "label": "of the critical flaws allow remote code execution"
+    },
+    {
+     "value": "2",
+     "label": "already exploited in the wild"
+    }
+   ],
+   "talk": [
+    "Discovery question: How does your team currently decide which monthly Microsoft patches to apply first?",
+    "This month Microsoft flagged 108 critical flaws and two already being exploited, so speed matters.",
+    "The Exchange Server flaw has no full update yet, so interim measures are needed now.",
+    "Ask whether they have visibility into which Hyper-V and Exchange systems are exposed today."
+   ],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities"
+   "raw_title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
+   "src_ok": true,
+   "plain": "Microsoft has released its regular monthly set of security fixes for its software, and this month's set is very large. It covers 1,330 weaknesses, and 108 are rated critical, meaning attackers could do serious damage if they got in. Microsoft says two of these weaknesses are already being used by attackers, so those need attention first. For customers, this is a reminder to install the updates quickly and check which systems are affected.",
+   "problem": "Software weaknesses are found constantly, and attackers move quickly to use them once they are known. Organisations running many Microsoft products face a large monthly workload to decide what to fix first. Critical flaws and those already being exploited carry the greatest risk of a breach.",
+   "before": "Customers had to read Microsoft's lengthy monthly list and work out which of their systems were affected. Many relied on their own schedules to apply fixes, which could leave gaps while attackers were already active.",
+   "now": "Microsoft has published its December 2026 update, which covers 1,330 vulnerabilities across a range of products. Of these, 108 are marked critical, and 79 of the critical ones allow remote code execution. Microsoft has also flagged two vulnerabilities as exploited in the wild, and lists interim guidance for the Exchange Server flaw until its full update arrives.",
+   "customer_impact": "Customers running Microsoft Exchange, Hyper-V, SharePoint or Office should review their exposure and apply updates as soon as they are available. Where an update is not yet published, such as for the Exchange flaw, interim measures should be put in place.",
+   "commercial": "This is a good opening for conversations about vulnerability management, patch prioritisation and network protection for customers with large Microsoft estates. Talos's detection rules, referenced in the title, can support a conversation about layered defence, though the excerpt does not confirm specific Cisco product coverage. Use it to start a wider security assessment rather than as a direct product sale.",
+   "buyers": "Chief information security officers, security operations and vulnerability management teams, and IT infrastructure leads responsible for Microsoft servers.",
+   "objection": "We already patch every month, so this is not new. Acknowledge their process, then point out that two flaws are already being exploited and the Exchange fix is still pending, so the interim measures matter now.",
+   "pitch": "Microsoft has released 1,330 security fixes this month, with 108 rated critical and two already being used by attackers. Some fixes, including one for Exchange Server, are still coming, so interim steps are needed in the meantime. We can help you see your exposure and manage the response.",
+   "next": "Microsoft has said a security update for the Exchange Server flaw is forthcoming, but no date is given in the excerpt.",
+   "glossary": [
+    {
+     "term": "Patch Tuesday",
+     "meaning": "Microsoft's monthly release day for security updates, held on the second Tuesday of each month."
+    },
+    {
+     "term": "Vulnerability (CVE)",
+     "meaning": "A publicly listed weakness in software that could be abused, with each one given a unique CVE reference number."
+    },
+    {
+     "term": "Remote code execution (RCE)",
+     "meaning": "A flaw that lets an attacker run their own commands on a system, often from another location over a network."
+    },
+    {
+     "term": "CVSS base score",
+     "meaning": "A 0-to-10 severity rating for a vulnerability, where higher numbers mean more serious risk."
+    },
+    {
+     "term": "Exploited in the wild",
+     "meaning": "Attackers are already using the weakness against real targets, not just theoretically."
+    },
+    {
+     "term": "Hyper-V",
+     "meaning": "Microsoft's virtualisation software, which runs multiple virtual computers on one physical server."
+    }
+   ]
   },
   {
    "id": "gartner-lan",
@@ -1725,156 +1802,606 @@
    ]
   },
   {
-   "id": "the-switch-ep-2-optics-connecting-at-the-speed-of-fefbc3",
-   "date": "2026-12-07",
-   "area": "Networking",
-   "product": "",
-   "title": "The Switch Ep. 2: Optics - Connecting at the Speed of Light",
-   "summary": "The Switch is a video series exploring the technology and systems that power modern life. More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/the-switch-ep-2-optics-connecting-at-the-speed-of-light.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The Switch Ep. 2: Optics - Connecting at the Speed of Light"
-  },
-  {
    "id": "open-doors-smart-home-session-tokens-in-the-clear-871ebe",
    "date": "2026-12-07",
    "area": "Data Center",
-   "product": "",
-   "title": "Open Doors: Smart Home Session Tokens in the Clear",
-   "summary": "Read how the Cisco Live APJC Agentic SOC traced clear-text smart home tokens to their owners using Splunk, Endace and OSINT.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
+   "product": "Cisco MDS modular platforms, 64G Fabric switches",
+   "title": "Cisco MDS modular platforms and 64G switches gain quantum-safe protections",
+   "summary": "Cisco is adding post-quantum cryptography (encryption designed to resist future quantum computers) to its MDS storage networking platforms and 64G Fabric switches. The aim is to keep storage networks secure against future threats and to support CNSA 2.0 requirements, the US government's security standard.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Covers MDS modular platforms and 64G Fabric switches",
+    "PQC capabilities for boot integrity checks",
+    "PQC capabilities for software image signing",
+    "PQC capabilities for management protocols",
+    "PQC capabilities for Fibre Channel security",
+    "Designed to support CNSA 2.0 requirements",
+    "Source excerpt shows a 10-minute read; full article gives further detail"
+   ],
+   "compare": [
+    {
+     "aspect": "Encryption for storage networks",
+     "before": "Current cryptography only",
+     "now": "Post-quantum cryptography across boot, signing, management and Fibre Channel"
+    },
+    {
+     "aspect": "Compliance alignment",
+     "before": "No stated support for CNSA 2.0",
+     "now": "Designed to support CNSA 2.0 requirements"
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Discovery: How long does your organisation need to keep sensitive storage data secure?",
+    "Ask whether CNSA 2.0 or similar post-quantum rules apply to your environment.",
+    "Explain that PQC is built into boot, signing, management and Fibre Channel security on these platforms.",
+    "Position an MDS refresh as a way to plan for quantum-safe storage networking."
+   ],
    "source": "Cisco Blogs: Security",
    "url": "https://blogs.cisco.com/security/clapjc-agentic-soc-open-doors/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Open Doors: Smart Home Session Tokens in the Clear"
+   "raw_title": "Open Doors: Smart Home Session Tokens in the Clear",
+   "src_ok": true,
+   "plain": "Cisco makes the switches that connect a company's data storage systems. These are being upgraded so they use a new kind of locking method that future super-fast quantum computers would find much harder to break. Many organisations, especially government and regulated industries, will need this protection in the coming years. It means their storage network can stay secure without being replaced later.",
+   "problem": "Storage networks often hold a company's most valuable data for many years. Encryption that is secure today may be broken by future quantum computers, putting that data at risk. Customers in government and regulated sectors also face strict rules on which cryptography they must use.",
+   "before": "Customers had to rely on current encryption methods for their storage networks. Upgrading to quantum-resistant protection was not a built-in option on these platforms, according to the excerpt available.",
+   "now": "Cisco says its MDS modular platforms and 64G Fabric switches now include PQC capabilities. These cover boot integrity (checking the device starts from trusted software), image signing, management protocols and Fibre Channel security. The design is intended to support CNSA 2.0 requirements.",
+   "customer_impact": "Customers running Cisco MDS storage networks, especially government and regulated organisations, can plan quantum-safe protection into their upgrade roadmaps. Those with long data retention needs have a stronger reason to act now.",
+   "commercial": "This gives SEs a forward-looking reason to discuss MDS refreshes and 64G Fabric switch upgrades, particularly where CNSA 2.0 compliance is a requirement. It can support attach conversations around security services and planning. Confirm availability, licensing and platform support with the product team before committing to dates.",
+   "buyers": "Data centre infrastructure leads, storage architects, government and defence IT security teams, and compliance officers.",
+   "objection": "Quantum computers are still years away, so why act now? Answer: data stored today can be captured now and decrypted later, so planning early protects long-retention data.",
+   "pitch": "Cisco is adding post-quantum protections to its MDS storage switches and 64G Fabric switches. These cover how devices start up, how software is verified, and how the network is managed and secured. It helps customers prepare their storage networks for both future threats and CNSA 2.0 requirements.",
+   "next": "Confirm availability dates, licensing and platform support with Cisco product teams.",
+   "glossary": [
+    {
+     "term": "Post-quantum cryptography (PQC)",
+     "meaning": "Encryption methods designed to stay secure even against future quantum computers."
+    },
+    {
+     "term": "Quantum-safe",
+     "meaning": "Protected against the code-breaking power that future quantum computers are expected to have."
+    },
+    {
+     "term": "CNSA 2.0",
+     "meaning": "A US National Security Agency standard setting the cryptography that government systems must use."
+    },
+    {
+     "term": "MDS",
+     "meaning": "Cisco's family of modular storage networking switches that link servers to data storage."
+    },
+    {
+     "term": "Fibre Channel",
+     "meaning": "A high-speed networking standard used to connect servers to storage arrays."
+    },
+    {
+     "term": "Boot integrity",
+     "meaning": "A check that a device starts up using only trusted, unaltered software."
+    }
+   ]
   },
   {
    "id": "mail-in-the-clear-five-mailboxes-one-unencrypted-c-6b857a",
    "date": "2026-12-07",
    "area": "Data Center",
-   "product": "",
-   "title": "Mail in the Clear: Five Mailboxes, One Unencrypted Connection",
-   "summary": "Read how the Cisco Live APJC SOC confirmed clear-text IMAP logins with Splunk and Endace, then notified the attendee using Splunk Enterprise SOAR.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
+   "product": "Cisco MDS Modular Platforms, Cisco MDS 64G Fabric Switches",
+   "title": "Cisco MDS adds quantum-safe protections for boot, images, management and Fibre Channel",
+   "summary": "Cisco is adding post-quantum cryptography (PQC) capabilities to its MDS storage networking platforms and 64G fabric switches. The aim is to protect boot integrity, image signing, management protocols and Fibre Channel security against future quantum computer attacks, with the design intended to support CNSA 2.0 requirements.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Covers MDS Modular Platforms and 64G Fabric Switches",
+    "PQC capabilities for boot integrity",
+    "PQC capabilities for image signing",
+    "PQC capabilities for management protocols",
+    "PQC capabilities for Fibre Channel security",
+    "Designed to support CNSA 2.0 requirements",
+    "Source page lists a 10-minute read; the supplied body text is a teaser only"
+   ],
+   "compare": [
+    {
+     "aspect": "Quantum resilience of MDS storage networking",
+     "before": "Not described in the source text.",
+     "now": "PQC capabilities added across boot, image signing, management and Fibre Channel security."
+    },
+    {
+     "aspect": "Alignment with government standards",
+     "before": "Not stated in the source text.",
+     "now": "Designed to support CNSA 2.0 requirements."
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Discovery question: Do you have a plan for how your long-term data protection will hold up against future quantum computers?",
+    "Ask which storage fabrics carry your most sensitive or long-retention data.",
+    "Explain that Cisco MDS is adding PQC protections to boot, image signing, management and Fibre Channel security.",
+    "Point out the stated alignment with CNSA 2.0 requirements, and offer to confirm supported models and releases."
+   ],
    "source": "Cisco Blogs: Security",
    "url": "https://blogs.cisco.com/security/clapjc-agentic-soc-mailboxes/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Mail in the Clear: Five Mailboxes, One Unencrypted Connection"
+   "raw_title": "Mail in the Clear: Five Mailboxes, One Unencrypted Connection",
+   "src_ok": true,
+   "plain": "Cisco is adding new protection to its storage networking switches, which carry data between servers and storage systems. The protection is designed to resist future quantum computers, which could eventually break the encryption used today. It covers how the switches start up, how their software updates are verified, how they are managed, and how data travels over Fibre Channel links. Customers in government or highly regulated sectors are likely to care most, because the design aims to meet the US CNSA 2.0 security standard.",
+   "problem": "Storage networks hold critical data for long periods, so encryption that is safe today may be broken by future quantum computers. Organisations need their storage infrastructure to be prepared for that shift before it arrives. The source text does not give further detail on the specific attack scenarios.",
+   "before": "The source text does not describe how these protections worked on MDS platforms previously. It only states that the new capabilities are being introduced.",
+   "now": "Cisco is introducing PQC capabilities across MDS boot integrity, image signing, management protocols and Fibre Channel security. The stated design goal is to support CNSA 2.0 requirements. The full blog post gives the technical detail, which was not included in the supplied text.",
+   "customer_impact": "Customers running Cisco MDS storage networks, especially in government or regulated sectors, may need to plan for quantum-resistant security. SEs should check the full post for platform and software release details before committing to timelines.",
+   "commercial": "This gives SEs a forward-looking reason to discuss MDS refreshes or upgrades with customers planning long-term security roadmaps. It could also support conversations with government and regulated accounts that must meet CNSA 2.0 expectations. Confirm which models and software releases support the features before positioning them as available.",
+   "buyers": "Storage network architects, data centre infrastructure leads, and security or compliance teams in regulated or government organisations.",
+   "objection": "Quantum computers are still years away, so why should we act now? Answer that storage data often needs to stay secure for many years, so planning early reduces future risk, and the protections are being built into the platform.",
+   "pitch": "Cisco is adding post-quantum cryptography to its MDS storage networking switches, covering startup checks, software signing, management and Fibre Channel security. The design aims to support the US CNSA 2.0 standard that government and regulated organisations follow. It is a good time to review your storage roadmap so your critical data stays protected in the long term.",
+   "next": "Review the full blog post for model support, software release details and availability.",
+   "glossary": [
+    {
+     "term": "PQC (post-quantum cryptography)",
+     "meaning": "Encryption methods designed to stay secure even against future quantum computers."
+    },
+    {
+     "term": "Cisco MDS",
+     "meaning": "Cisco's family of storage networking switches and directors that connect servers to storage arrays."
+    },
+    {
+     "term": "Fibre Channel",
+     "meaning": "A high-speed networking protocol mainly used to link servers with SAN storage."
+    },
+    {
+     "term": "CNSA 2.0",
+     "meaning": "A US National Security Agency standard listing the cryptographic algorithms that government systems should adopt."
+    },
+    {
+     "term": "Boot integrity",
+     "meaning": "A check that a device starts up only with trusted, unaltered firmware."
+    },
+    {
+     "term": "Image signing",
+     "meaning": "Attaching a digital signature to software so its authenticity can be verified before installation."
+    }
+   ]
   },
   {
    "id": "agents-prepared-humans-decided-inside-the-cisco-li-01b1de",
    "date": "2026-12-07",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Agents Prepared, Humans Decided: Inside the Cisco Live APJC 2026 Agentic SOC",
-   "summary": "Read how Cisco Cloud Control and Splunk Enterprise Security powered the live Agentic SOC at Cisco Live APJC, to deliver unified TDIR across live event traffic.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
+   "area": "Data Center",
+   "product": "Cisco MDS modular platforms and 64G Fabric switches",
+   "title": "Cisco MDS storage switches gain post-quantum encryption protections for Fibre Channel traffic",
+   "summary": "Cisco is adding post-quantum cryptography to its MDS storage networking platforms and 64G Fabric switches, covering boot integrity, image signing, management protocols and Fibre Channel security. The capabilities are designed to support the US NSA's CNSA 2.0 requirements, which helps customers prepare storage networks for future quantum computer attacks.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Applies to Cisco MDS modular platforms and 64G Fabric switches",
+    "Covers boot integrity, image signing, management protocols and Fibre Channel security",
+    "Designed to support CNSA 2.0 requirements",
+    "Article teaser only; full specifics, availability and licensing not provided"
+   ],
+   "compare": [
+    {
+     "aspect": "Quantum-safe protection",
+     "before": "Storage switches relied on current cryptography with no stated post-quantum coverage in this teaser.",
+     "now": "Post-quantum cryptography covers boot, software signing, management and Fibre Channel security."
+    },
+    {
+     "aspect": "Standards alignment",
+     "before": "Customers had to plan their own route to future quantum-safe standards.",
+     "now": "Capabilities are designed to support CNSA 2.0 requirements."
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Discovery question: How long does your stored and transmitted data need to stay confidential, and have you assessed quantum risk?",
+    "Cisco MDS and 64G Fabric switches now add post-quantum cryptography across boot, software signing, management and Fibre Channel security.",
+    "The capabilities are designed to support CNSA 2.0 requirements, which matters for government-linked customers.",
+    "Confirm the specific models, software versions and licences with the product team before committing."
+   ],
    "source": "Cisco Blogs: Security",
    "url": "https://blogs.cisco.com/security/clapjc-agentic-soc/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Agents Prepared, Humans Decided: Inside the Cisco Live APJC 2026 Agentic SOC"
+   "raw_title": "Agents Prepared, Humans Decided: Inside the Cisco Live APJC 2026 Agentic SOC",
+   "src_ok": true,
+   "plain": "Cisco is adding new protection to its storage network switches, the equipment that links servers to data storage. The protection uses newer types of encryption designed to withstand future quantum computers, which could eventually break today's codes. This matters because data stored now may be targeted for decryption later, and government-style security standards are moving this way. The article's teaser does not give a release date, so check the full details before promising timing.",
+   "problem": "Storage networks hold business-critical data for many years, so they need protection that will still hold when quantum computers become capable of breaking today's encryption. Customers in regulated or government-linked sectors also face specific cryptography standards that they must meet.",
+   "before": "The article does not describe the previous state in detail. Customers relying on current cryptography would need to plan separate upgrades to meet future quantum-safe standards.",
+   "now": "Cisco MDS modular platforms and 64G Fabric switches now include post-quantum cryptography capabilities. These cover boot integrity, image signing, management protocols and Fibre Channel security. The features are designed to support CNSA 2.0 requirements.",
+   "customer_impact": "Customers running MDS storage networks in government, defence or regulated sectors can start planning quantum-safe upgrades. Teams should confirm which features are available on their hardware and software versions.",
+   "commercial": "This gives SEs a forward-looking reason to discuss storage network refresh with security and compliance-driven buyers. It can support conversations about 64G Fabric switch upgrades where quantum-safe requirements are a factor. Avoid quoting availability or pricing until the full article and product documentation are checked.",
+   "buyers": "Data centre and storage infrastructure leads, security architects, and compliance or risk teams in regulated sectors.",
+   "objection": "Quantum computers are still years away, so why act now? Answer: data captured today can be stored and decrypted later, so planning for quantum-safe protection now reduces that long-term exposure.",
+   "pitch": "Cisco is adding post-quantum cryptography to its MDS storage switches and 64G Fabric switches. It covers boot, software signing, management and Fibre Channel security, and is designed to support US CNSA 2.0 requirements. This helps customers protect long-lived storage data before quantum computers become a practical threat.",
+   "next": "Full article text was not supplied, so availability and timing are unconfirmed. Check the source page and product documentation before sharing dates.",
+   "glossary": [
+    {
+     "term": "Cisco MDS",
+     "meaning": "A family of Cisco storage networking switches used to connect servers to enterprise data storage."
+    },
+    {
+     "term": "Fabric switch",
+     "meaning": "A network switch that forms part of a storage fabric, the connected network carrying data between servers and storage."
+    },
+    {
+     "term": "Post-quantum cryptography (PQC)",
+     "meaning": "Encryption methods designed to remain secure even against attacks from future quantum computers."
+    },
+    {
+     "term": "Fibre Channel",
+     "meaning": "A high-speed networking protocol widely used to connect servers to storage arrays in data centres."
+    },
+    {
+     "term": "CNSA 2.0",
+     "meaning": "A US National Security Agency set of cryptography requirements for protecting sensitive systems, including against future quantum threats."
+    },
+    {
+     "term": "Boot integrity",
+     "meaning": "A check that a device starts up using only trusted, unaltered software."
+    },
+    {
+     "term": "Image signing",
+     "meaning": "Attaching a digital signature to software so that its origin and integrity can be verified before it is installed."
+    }
+   ]
   },
   {
    "id": "map-the-cryptography-in-your-cisco-network-a-pqc-f-afe3fc",
    "date": "2026-12-05",
-   "area": "Data Center",
-   "product": "",
-   "title": "Map the cryptography in your Cisco network: A PQC field guide",
-   "summary": "To effectively assess quantum exposure, network teams need to identify how each connection establishes keys, authenticates devices, and protects software.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
+   "area": "Security",
+   "product": "Cisco MDS modular platforms, Cisco MDS 64G fabric switches",
+   "title": "Cisco MDS gets post-quantum cryptography for boot, image signing and Fibre Channel security",
+   "summary": "Cisco is adding post-quantum cryptography (PQC), encryption designed to resist future quantum computers, to its MDS storage networking platforms and 64G fabric switches. The aim is to protect boot integrity, image signing, management protocols and Fibre Channel security, designed to support CNSA 2.0 requirements.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Covers Cisco MDS modular platforms and 64G fabric switches",
+    "PQC capabilities for boot integrity and image signing",
+    "PQC capabilities for management protocols and Fibre Channel security",
+    "Designed to support CNSA 2.0 requirements",
+    "Companion field guide covers mapping cryptography across the Cisco network",
+    "Article metadata dated 5 December 2026; the page shows 16 December 2026, so confirm the date before quoting it"
+   ],
+   "compare": [
+    {
+     "aspect": "Storage switch cryptography",
+     "before": "Existing encryption methods used for boot, software signing, management and Fibre Channel",
+     "now": "PQC capabilities added across these areas, designed to support CNSA 2.0 requirements"
+    },
+    {
+     "aspect": "Planning the transition",
+     "before": "Customers had to identify quantum-exposed cryptography themselves",
+     "now": "A Cisco field guide explains how to map cryptography across the network"
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Discovery: Do you know which encryption methods your storage network depends on today?",
+    "Ask whether your compliance rules require alignment with CNSA 2.0 or similar post-quantum standards.",
+    "Point out that PQC features cover boot, software signing, management and Fibre Channel traffic on MDS.",
+    "Suggest using the Cisco field guide to map cryptography before planning any switch refresh."
+   ],
    "source": "Cisco Blogs: Networking",
    "url": "https://blogs.cisco.com/networking/map-the-cryptography-in-your-cisco-network-a-pqc-field-guide/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Map the cryptography in your Cisco network: A PQC field guide"
+   "raw_title": "Map the cryptography in your Cisco network: A PQC field guide",
+   "src_ok": true,
+   "plain": "Cisco's storage network switches, which move data between servers and storage systems, are getting new locks designed to withstand future quantum computers. Quantum computers may eventually be able to break the locks that protect data today. The update covers how the switches start up, how their software is verified, how they are managed and how data travels over the storage network. It helps customers prepare early for stricter government security rules.",
+   "problem": "Storage networks hold some of an organisation's most sensitive data and rely on cryptography that may not withstand future quantum computers. Customers in regulated sectors also need to show they are meeting current government encryption requirements. Planning this transition across the whole network is difficult without a clear view of where cryptography is used.",
+   "before": "Storage switches depended on existing encryption methods for start-up checks, software verification, management access and Fibre Channel security. Customers had to work out for themselves which parts of their storage network would need changing as quantum-safe standards arrived.",
+   "now": "Cisco MDS modular platforms and 64G fabric switches now include PQC capabilities across boot integrity, image signing, management protocols and Fibre Channel security. These are designed to support CNSA 2.0 requirements. A related Cisco field guide explains how to map the cryptography used across a Cisco network.",
+   "customer_impact": "Customers running Cisco MDS storage networks in regulated or government-linked environments can start assessing their post-quantum readiness. Storage teams will need to understand which switch functions are affected.",
+   "commercial": "This gives SEs a reason to discuss storage network refreshes on MDS platforms and 64G switches with security-conscious customers. It can also open conversations about a wider cryptography review across the network, which may lead to assessment or services work. Positioning on CNSA 2.0 alignment may help in public sector and defence accounts.",
+   "buyers": "Storage network architects, data centre infrastructure leads, security and compliance officers, and public sector or defence IT leaders.",
+   "objection": "Quantum computers are still years away, so why act now? Answer: data stolen today can be stored and decrypted later, so planning early reduces future risk and rework.",
+   "pitch": "Cisco MDS storage switches now include post-quantum cryptography across boot, software signing, management and Fibre Channel security. These features are designed to support CNSA 2.0 requirements. Cisco also offers a field guide to help you map where your network uses cryptography.",
+   "glossary": [
+    {
+     "term": "Post-quantum cryptography (PQC)",
+     "meaning": "Encryption methods designed to stay secure even against future quantum computers."
+    },
+    {
+     "term": "CNSA 2.0",
+     "meaning": "A United States National Security Agency standard setting the encryption rules for national security systems."
+    },
+    {
+     "term": "Cisco MDS",
+     "meaning": "Cisco's family of storage networking switches and directors used to connect servers to storage arrays."
+    },
+    {
+     "term": "Fibre Channel",
+     "meaning": "A high-speed protocol widely used to carry data between servers and storage systems in data centres."
+    },
+    {
+     "term": "Boot integrity",
+     "meaning": "Checking that a device starts up using only trusted, unaltered software."
+    },
+    {
+     "term": "Image signing",
+     "meaning": "Attaching a digital seal to software so that any tampering can be detected before it is installed."
+    }
+   ]
   },
   {
    "id": "a-force-multiplier-for-the-noc-how-msps-can-unlock-372fb6",
    "date": "2026-12-04",
    "area": "AI & Agentic",
-   "product": "",
-   "title": "A Force Multiplier for the NOC: How MSPs Can Unlock Practical AgenticOps with Cisco IQ APIs",
-   "summary": "Scaling an MSP by adding headcount is obsolete. With enterprise networks facing 4,100 daily alerts, AgenticOps is the solution.",
+   "product": "Cisco IQ APIs, Model Context Protocol (MCP)",
+   "title": "Cisco IQ APIs and MCP let MSPs run AgenticOps without custom code",
+   "summary": "Cisco's partner blog says MSPs can use Cisco IQ APIs with the Model Context Protocol (MCP) to automate network operations work across multiple customer environments. The stated benefit is moving network operations centres away from reactive firefighting, without writing custom code.",
    "status": "Insight",
    "impact": "Low",
-   "details": [],
-   "compare": [],
+   "details": [
+    "Target audience: managed service providers and their network operations centre teams.",
+    "Tools covered: Cisco IQ APIs and the Model Context Protocol (MCP).",
+    "Scope: production workflows across multi-tenant customer estates.",
+    "Claimed benefit: no custom code required.",
+    "The article gives no specific product versions, licence details, pricing, availability dates or performance figures."
+   ],
+   "compare": [
+    {
+     "aspect": "Operations approach",
+     "before": "Reactive firefighting in the NOC",
+     "now": "Practical AgenticOps workflows"
+    },
+    {
+     "aspect": "Automation effort",
+     "before": "Custom code typically needed",
+     "now": "No custom code required, per the article"
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Discovery question: How much of your NOC team's time goes to reacting to alerts rather than planned improvements?",
+    "Ask whether they manage the same types of network across many customers, and how they handle that today.",
+    "Explain that Cisco IQ APIs with MCP are positioned to help build automated workflows without custom code.",
+    "Ask which routine tasks they would most like to automate first."
+   ],
    "source": "Cisco Blogs: Partner",
    "url": "https://blogs.cisco.com/partner/a-force-multiplier-for-the-noc-how-msps-can-unlock-practical-agenticops-with-cisco-iq-apis/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "A Force Multiplier for the NOC: How MSPs Can Unlock Practical AgenticOps with Cisco IQ APIs"
+   "raw_title": "A Force Multiplier for the NOC: How MSPs Can Unlock Practical AgenticOps with Cisco IQ APIs",
+   "src_ok": true,
+   "plain": "This post explains how managed service providers, companies that run IT systems for other businesses, can use Cisco's tools to handle routine monitoring and fixing work more automatically. It is aimed at the teams who watch over many customers' networks from one control room. The stated aim is to spend less time putting out fires and more time on planned work. The article is a general guide, so it does not list the specific features or prices.",
+   "problem": "MSPs often manage many customers' networks at once, and their operations teams spend much of their time reacting to alerts and problems. Building automation to handle this usually requires specialist programming work. The post frames this as a barrier to scaling operations.",
+   "before": "MSPs had to rely largely on manual, reactive work in their network operations centres. Automating workflows across customer environments typically meant writing custom code. The article does not describe a specific earlier process in detail.",
+   "now": "The post presents Cisco IQ APIs, combined with MCP, as a way to build practical AgenticOps workflows. Teams can run production workflows across multi-tenant estates. The article says this needs no custom code.",
+   "customer_impact": "MSP customers may eventually see faster responses and more consistent handling of network issues, if their provider adopts these workflows. The article does not state any direct change to customer contracts or services.",
+   "commercial": "This gives SEs a conversation starter with MSP partners about moving from manual monitoring to automated operations. It could support interest in Cisco IQ and related Cisco services, although the article does not name a licence or price. Position it as an early-stage idea until the partner confirms specific features and availability.",
+   "buyers": "MSP owners and CTOs, NOC managers, and partner technical leads responsible for managed network services.",
+   "objection": "Q: We already have automation scripts, so why change? A: Ask how much time those scripts need to maintain. The post positions this approach as avoiding custom code, so the comparison is worth testing in a pilot.",
+   "pitch": "Cisco IQ APIs combined with MCP let managed service providers automate network operations across many customers. The aim is to move the NOC from constant firefighting to more planned, AI-assisted work. It is worth a conversation about where your team's time goes today.",
+   "glossary": [
+    {
+     "term": "MSP",
+     "meaning": "Managed service provider, a company that looks after the IT systems of other businesses for a fee."
+    },
+    {
+     "term": "NOC",
+     "meaning": "Network operations centre, the team room where staff watch over a network and respond to problems."
+    },
+    {
+     "term": "Cisco IQ APIs",
+     "meaning": "Cisco's programming interfaces that let other software read data from and act on Cisco services."
+    },
+    {
+     "term": "MCP (Model Context Protocol)",
+     "meaning": "A common standard that lets AI tools connect safely to outside systems and data sources."
+    },
+    {
+     "term": "AgenticOps",
+     "meaning": "Running IT operations with AI agents that can carry out multi-step tasks on their own, under human oversight."
+    },
+    {
+     "term": "Multi-tenant",
+     "meaning": "A setup where one provider runs and separates the systems of many different customers on shared infrastructure."
+    }
+   ]
   },
   {
    "id": "clamav-vulnerabilities-affecting-cisco-products-no-a6b1ad",
    "date": "2026-12-04",
    "area": "Security",
-   "product": "",
-   "title": "ClamAV Vulnerabilities Affecting Cisco Products: November 2026",
-   "summary": "Multiple vulnerabilities in ClamAV could allow a remote attacker to bypass configured file and scan time limits and cause a denial of service (DoS) condition, interrupting scanning operations. For more information about these vulnerabilities, see the  Details section of this advisory.",
+   "product": "Cisco Secure Endpoint Connector (Windows, Linux, Mac); Secure Endpoint Private Cloud",
+   "title": "Ten ClamAV flaws in Secure Endpoint Connector can crash scanning; upgrade now, no workaround",
+   "summary": "Cisco has published a High-rated advisory covering ten vulnerabilities in the ClamAV scanning engine used by the Secure Endpoint Connector, which let a remote attacker crash scanning with crafted files. Fixed releases exist for Windows, Linux and Mac, and Cisco says there are no workarounds, so upgrading is the only full fix.",
    "status": "Advisory",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "High",
+   "details": [
+    "Advisory first published 18 November 2026; last updated 4 December 2026 (version 1.2, final).",
+    "Ten CVEs covered, including CVE-2026-76411, CVE-2026-76414 and CVE-2026-76515, with 14 Cisco bug IDs.",
+    "Secure Endpoint Connector for Windows: CVSS 7.5, Security Impact Rating High, fixed in 8.6.4.",
+    "Secure Endpoint Connector for Linux: CVSS 5.3, Security Impact Rating Medium, fixed in 1.29.3.",
+    "Secure Endpoint Connector for Mac: CVSS 5.3, Security Impact Rating Medium, fixed in 1.27.5.",
+    "Secure Endpoint Private Cloud is not itself impacted once remediated; the connector software is what is affected.",
+    "No workarounds available for any of the vulnerabilities.",
+    "Attack is remote and unauthenticated, triggered by a crafted file or URL being scanned."
+   ],
+   "compare": [
+    {
+     "aspect": "Fix availability",
+     "before": "Affected connector versions were exposed to ten scanning-engine flaws.",
+     "now": "Fixed releases are available: Windows 8.6.4, Linux 1.29.3, Mac 1.27.5."
+    },
+    {
+     "aspect": "Risk rating",
+     "before": "Not applicable until the advisory was published.",
+     "now": "Windows rated High (CVSS 7.5); Linux and Mac rated Medium (CVSS 5.3)."
+    },
+    {
+     "aspect": "Mitigation options",
+     "before": "No documented workarounds.",
+     "now": "Still no workarounds; upgrading is the fix."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "10",
+     "label": "CVEs addressed in this advisory"
+    },
+    {
+     "value": "7.5",
+     "label": "CVSS score for Windows connector"
+    },
+    {
+     "value": "5.3",
+     "label": "CVSS score for Linux and Mac connectors"
+    }
+   ],
+   "talk": [
+    "Discovery question: Which Secure Endpoint Connector versions are running across your Windows, Linux and Mac devices today?",
+    "Point out that Windows is rated High and needs priority patching, while Linux and Mac are rated Medium.",
+    "Explain that there is no workaround, so upgrading to the fixed releases is the only full fix.",
+    "Offer to help map the upgrade path and timing for the affected estate."
+   ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "ClamAV Vulnerabilities Affecting Cisco Products: November 2026"
+   "raw_title": "ClamAV Vulnerabilities Affecting Cisco Products: November 2026",
+   "src_ok": true,
+   "plain": "Cisco's security software on customers' computers uses a scanning engine called ClamAV to check files for threats. Researchers found ten weaknesses in that engine that let an outsider send a specially built file which stops the scanner from working. Cisco has released updated software that fixes these weaknesses, and the only full protection is to install it. Customers running the affected software should be told to update, especially Windows machines, where the risk is rated highest.",
+   "problem": "The scanning engine can be made to crash or hang when it opens specially crafted files, URLs or archives. An unauthenticated attacker can trigger this remotely, which stops scanning and leaves the device less protected. Because the attack needs no login, it is easy to start at scale.",
+   "before": "Customers running affected Secure Endpoint Connector versions were exposed to these ten flaws. Cisco states there are no workarounds, so the only way to remove the exposure was to wait for or install a fixed release.",
+   "now": "Cisco has released fixed software for the affected connector platforms, with first fixed releases for Linux, Mac and Windows. The fixes address all ten CVEs in the advisory, and the scanning engine should no longer stop when handling the crafted inputs. Cisco considers any temporary mitigation a stopgap until the upgrade is applied.",
+   "customer_impact": "Customers running Secure Endpoint Connector on Windows face the highest risk and should upgrade to 8.6.4 or later first. Linux and Mac users should move to the listed fixed releases to close the same denial-of-service exposure.",
+   "commercial": "This is a reason to check software currency across the endpoint estate, which can open conversations about upgrade services and managed updates. It also strengthens the case for Secure Endpoint as a managed, continuously patched product rather than something customers maintain alone.",
+   "buyers": "Security operations leads, endpoint or desktop management teams, and IT managers responsible for patching Windows and Mac fleets.",
+   "objection": "Q: We have other antivirus, so does this affect us? A: The advisory applies to Cisco Secure Endpoint Connector software that uses ClamAV; confirm which products are deployed before assuming exposure.",
+   "pitch": "Cisco has published a High-rated advisory affecting ten flaws in the scanning engine used by Secure Endpoint Connector. Fixed releases are available for Windows, Linux and Mac, and there is no workaround, so upgrading is the only full fix. Let's check your current versions and plan the updates this week.",
+   "next": "Secure Endpoint Private Cloud fixed release is listed as TBD for November 2026; check Cisco's advisory for the latest status.",
+   "next_date": "2026-11",
+   "glossary": [
+    {
+     "term": "ClamAV",
+     "meaning": "A widely used open-source antivirus scanning engine that checks files for malicious content."
+    },
+    {
+     "term": "Secure Endpoint Connector",
+     "meaning": "Cisco's agent software installed on laptops, desktops and servers that scans files and reports threats."
+    },
+    {
+     "term": "Denial of service (DoS)",
+     "meaning": "An attack that overloads or crashes a system so it can no longer do its job."
+    },
+    {
+     "term": "CVE",
+     "meaning": "A standard public identifier given to each individual security vulnerability so it can be tracked."
+    },
+    {
+     "term": "CVSS score",
+     "meaning": "A standard 0-10 score showing how severe a vulnerability is, with higher meaning more serious."
+    },
+    {
+     "term": "Workaround",
+     "meaning": "A temporary configuration change that reduces risk without installing a software fix."
+    }
+   ]
   },
   {
    "id": "scaling-mcp-tools-without-scaling-confusion-729ad8",
    "date": "2026-12-04",
    "area": "AI & Agentic",
-   "product": "",
-   "title": "Scaling MCP Tools Without Scaling Confusion",
-   "summary": "As MCP tool catalogs grow, overlapping and ambiguous tool descriptions quietly hurt agent accuracy. ThousandEyes addresses this with Tool Analyzer, an LLM-as-judge that reviews the catalog and catches design problems before they reach production.",
+   "product": "ThousandEyes MCP Server; Tool Analyzer (internal ThousandEyes tool, not for sale)",
+   "title": "ThousandEyes' internal Tool Analyzer caught 265 MCP tool design issues in six weeks",
+   "summary": "ThousandEyes describes an internal LLM-as-judge called Tool Analyzer that reviews its MCP tool catalogue for ambiguous descriptions and mismatched annotations, running automatically on pull requests. Over the first six weeks it reviewed 36 pull requests and flagged 265 distinct issues, catching most before the code shipped.",
    "status": "Insight",
    "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "details": [
+    "Runs automatically in diff mode on any pull request that changes a tool, flagging only issues the change introduces or worsens",
+    "Currently non-blocking; findings are posted as GitHub annotations on the pull request",
+    "Also runs in full audit mode to health-check the entire MCP server catalogue periodically",
+    "Flags two categories: ambiguity (underspecified tools or overlapping scopes) and inconsistency (mismatched names, descriptions, parameters or annotations)",
+    "Over the first six weeks: 422 reviews on 36 pull requests, 265 distinct issues (180 ambiguities, 85 inconsistencies)",
+    "First review of a tool-changing pull request raised three or four findings on average, mostly small wording fixes",
+    "Does not replace human review; it adds catalogue-level checks humans rarely spot"
+   ],
+   "compare": [
+    {
+     "aspect": "When issues are found",
+     "before": "Often after an agent fails a live task in production",
+     "now": "While the tool is still being written, during pull request validation"
+    },
+    {
+     "aspect": "Typical fix",
+     "before": "Investigating why an agent picked the wrong tool",
+     "now": "A one-line change to a tool description"
+    },
+    {
+     "aspect": "Scope of checking",
+     "before": "Single tool or literal name clashes",
+     "now": "Cross-tool overlap and consistency across the whole catalogue"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "265",
+     "label": "Distinct tool design issues flagged in six weeks"
+    },
+    {
+     "value": "422",
+     "label": "Tool Analyzer reviews across 36 pull requests"
+    },
+    {
+     "value": "97%",
+     "label": "Public MCP tool descriptions with at least one quality defect, per an external study"
+    },
+    {
+     "value": "10–30",
+     "label": "Tools in context before accuracy starts to degrade, per cited architecture research"
+    }
+   ],
+   "talk": [
+    "Discovery question: Are your teams building AI agents on shared tools, and how do you keep those tool lists consistent?",
+    "Tool Analyzer is an internal ThousandEyes process that reviews tool descriptions automatically before code is merged.",
+    "Its first six weeks flagged 265 issues, most of them small wording fixes caught before production.",
+    "The same principle of clear, non-overlapping tool definitions applies to any agent deployment, not just ThousandEyes'."
+   ],
    "source": "ThousandEyes Blog",
    "url": "https://www.thousandeyes.com/blog/scaling-mcp-tools-without-scaling-confusion",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Scaling MCP Tools Without Scaling Confusion"
+   "raw_title": "Scaling MCP Tools Without Scaling Confusion",
+   "src_ok": true,
+   "plain": "AI assistants use a list of tools, each with a short description, to decide what to do. When teams add tools independently, two tools can end up sounding so alike that the assistant picks the wrong one. ThousandEyes built an automated checker that reads that list and flags confusing or contradictory entries before the change goes live. In its first six weeks it flagged 265 such problems, most of them quick wording fixes.",
+   "problem": "As a tool catalogue grows, especially when several teams add tools independently, two tools can do similar jobs with different wording. An AI agent then struggles to tell them apart and may pick the wrong one or use it incorrectly. Most existing fixes only catch identical names, not tools that overlap in meaning.",
+   "before": "Teams relied on namespacing, shared gateways and runtime benchmarks. These catch naming clashes or failed tasks, but only after a problem has appeared in production. Design flaws in tool descriptions often went unnoticed until an agent made a mistake.",
+   "now": "Tool Analyzer reviews the whole catalogue as a pull request is validated, comparing the proposed branch with the target branch. It flags ambiguous tools, overlapping scopes and inconsistencies between a tool's name, description, parameters and annotations. Findings appear as GitHub annotations on the pull request, and the check is currently non-blocking.",
+   "customer_impact": "Customers building AI agents on MCP tools can expect fewer wrong-tool errors if vendors check tool descriptions before release. The article suggests the quality of the tool catalogue matters as much as the tools themselves.",
+   "commercial": "This is a thought-leadership and proof-point piece rather than a product release, so there is nothing to price or sell directly. SEs can use it to show that ThousandEyes applies its own governance to its MCP Server, which supports conversations about trustworthy AI agents for network and digital experience monitoring. It is a useful reference when discussing the ThousandEyes MCP Server with customers building agents.",
+   "buyers": "Network and digital operations leads exploring AI agents, platform or automation architects, and engineering leaders building MCP integrations.",
+   "objection": "Is Tool Analyzer available for customers to use?",
+   "pitch": "ThousandEyes has been reviewing its own AI tool catalogue with an automated checker that flags confusing or overlapping tools. In six weeks it raised 265 issues before they reached production. It shows that reliable AI agents depend on well-organised tools, which is a useful point for any customer building agents.",
+   "next": "No upcoming milestone is stated in the article.",
+   "glossary": [
+    {
+     "term": "MCP (Model Context Protocol)",
+     "meaning": "A standard way of connecting AI agents to outside tools and data sources."
+    },
+    {
+     "term": "Tool catalogue",
+     "meaning": "The full list of actions an AI agent is allowed to call, each with a name and description."
+    },
+    {
+     "term": "LLM-as-judge",
+     "meaning": "Using one AI language model to grade or review the output of another."
+    },
+    {
+     "term": "Pull request (PR)",
+     "meaning": "A proposed code change that a developer submits for review before it is merged into the main codebase."
+    },
+    {
+     "term": "Annotation (readOnlyHint)",
+     "meaning": "A label on a tool that tells the AI whether the tool only reads data or can also change things."
+    },
+    {
+     "term": "Namespacing",
+     "meaning": "Adding a team or service prefix to tool names so that similar names do not clash."
+    },
+    {
+     "term": "API linting",
+     "meaning": "Automatically checking an interface definition against a set of style and design rules."
+    }
+   ]
   },
   {
    "id": "pqc-ota",
@@ -1988,7 +2515,8 @@
    "url": "https://blog.talosintelligence.com/the-good-chocolate/",
    "origin": "auto",
    "added": "2026-12-17T23:03:50Z",
-   "raw_title": "The Good Chocolate"
+   "raw_title": "The Good Chocolate",
+   "src_ok": true
   },
   {
    "id": "countering-ai-with-ai-reconstructing-uat-10147-s-o-82c6ef",
@@ -2007,7 +2535,8 @@
    "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
    "origin": "auto",
    "added": "2026-12-17T23:03:50Z",
-   "raw_title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain"
+   "raw_title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
+   "src_ok": true
   },
   {
    "id": "ai-just-stress-tested-post-quantum-cryptography-do-1b4830",
@@ -2026,7 +2555,8 @@
    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/ai-just-stress-tested-post-quantum-cryptography-don-t-pause-accelerate.html",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "AI Just Stress-Tested Post-Quantum Cryptography. Don’t Pause. Accelerate."
+   "raw_title": "AI Just Stress-Tested Post-Quantum Cryptography. Don’t Pause. Accelerate.",
+   "src_ok": true
   },
   {
    "id": "the-journey-from-active-military-service-to-cisco-a5016d",
@@ -2045,7 +2575,8 @@
    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/the-journey-from-active-military-service-to-cisco.html",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The Journey from Active Military Service to Cisco"
+   "raw_title": "The Journey from Active Military Service to Cisco",
+   "src_ok": true
   },
   {
    "id": "cisco-finesse-server-side-request-forgery-vulnerab-6938b8",
@@ -2064,7 +2595,8 @@
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco Finesse Server-Side Request Forgery Vulnerability"
+   "raw_title": "Cisco Finesse Server-Side Request Forgery Vulnerability",
+   "src_ok": true
   },
   {
    "id": "an-ai-super-agent-for-90-000-employees-cisco-s-doi-fc615e",
@@ -2083,7 +2615,8 @@
    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/an-ai-super-agent-for-90-000-employees-cisco-doing-it.html",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "An AI super-agent for 90,000 employees? Cisco’s doing it."
+   "raw_title": "An AI super-agent for 90,000 employees? Cisco’s doing it.",
+   "src_ok": true
   },
   {
    "id": "cisco-agrees-with-f-a-a-s-conclusion-on-groundstop-96c8cc",
@@ -2121,7 +2654,8 @@
    "url": "https://blogs.cisco.com/datacenter/the-changing-economics-of-agentic-ai/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The changing economics of agentic AI"
+   "raw_title": "The changing economics of agentic AI",
+   "src_ok": true
   },
   {
    "id": "the-times-they-are-a-changing-a-look-at-evolving-t-0e7ca4",
@@ -2140,26 +2674,8 @@
    "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/",
    "origin": "auto",
    "added": "2026-12-17T23:03:50Z",
-   "raw_title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era"
-  },
-  {
-   "id": "washington-d-c-s-capital-one-arena-scores-with-fan-334453",
-   "date": "2026-12-01",
-   "area": "Security",
-   "product": "",
-   "title": "Washington, D.C.’s Capital One Arena Scores With Fans, Assisted by New Technology",
-   "summary": "In the middle of an ongoing renovation, Monumental Sports & Entertainment partnered with Cisco for a major tech upgrade to deliver an optimal fan experience. More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/washington-d-c-capital-one-arena-scores-with-fans-assisted-by-new-technology.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Washington, D.C.’s Capital One Arena Scores With Fans, Assisted by New Technology"
+   "raw_title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
+   "src_ok": true
   },
   {
    "id": "from-racked-to-ready-engineering-ai-factories-that-8e621a",
@@ -2178,7 +2694,8 @@
    "url": "https://blogs.cisco.com/datacenter/from-racked-to-ready-engineering-ai-factories-that-prove-their-performance/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "From racked to ready: Engineering AI factories that prove their performance"
+   "raw_title": "From racked to ready: Engineering AI factories that prove their performance",
+   "src_ok": true
   },
   {
    "id": "bringing-enterprise-ai-to-private-data-with-cisco-42aade",
@@ -2197,7 +2714,8 @@
    "url": "https://blogs.cisco.com/datacenter/bringing-enterprise-ai-to-private-data-with-cisco-and-h2o-ai/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Bringing enterprise AI to private data with Cisco and H2O.ai"
+   "raw_title": "Bringing enterprise AI to private data with Cisco and H2O.ai",
+   "src_ok": true
   },
   {
    "id": "vulnerability-in-php-affecting-cisco-products-nove-630724",
@@ -2216,26 +2734,8 @@
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Vulnerability in PHP Affecting Cisco Products: November 2026"
-  },
-  {
-   "id": "jeetu-joins-tbpn-to-highlight-cisco-s-open-source-3a44e7",
-   "date": "2026-11-30",
-   "area": "Security",
-   "product": "",
-   "title": "Jeetu joins TBPN to highlight Cisco’s open-source security collaboration with OpenAI",
-   "summary": "Discuss the importance of industry-wide partnerships to protect organizations and enable trusted AI adoption  More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/jeetu-joins-tbpn-to-highlight-cisco-open-source-security-collaboration-with-openai.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Jeetu joins TBPN to highlight Cisco’s open-source security collaboration with OpenAI"
+   "raw_title": "Vulnerability in PHP Affecting Cisco Products: November 2026",
+   "src_ok": true
   },
   {
    "id": "cisco-launches-security-operations-solution-with-a-cd6c91",
@@ -2254,7 +2754,8 @@
    "url": "https://investor.cisco.com/news/news-details/2026/Cisco-Launches-Security-Operations-Solution-with-AWS-for-the-Agentic-Era/default.aspx",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco Launches Security Operations Solution with AWS for the Agentic Era"
+   "raw_title": "Cisco Launches Security Operations Solution with AWS for the Agentic Era",
+   "src_ok": true
   },
   {
    "id": "secure-innovation-in-financial-services-building-l-3c89be",
@@ -2273,7 +2774,8 @@
    "url": "https://blogs.cisco.com/networking/secure-innovation-in-financial-services-building-lasting-trust-in-the-ai-era/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Secure innovation in financial services: Building lasting trust in the AI era"
+   "raw_title": "Secure innovation in financial services: Building lasting trust in the AI era",
+   "src_ok": true
   },
   {
    "id": "ai-answers-are-easy-trusted-action-is-hard-147245",
@@ -2292,7 +2794,8 @@
    "url": "https://blogs.cisco.com/networking/ai-answers-are-easy-trusted-action-is-hard/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "AI Answers Are Easy. Trusted Action Is Hard."
+   "raw_title": "AI Answers Are Easy. Trusted Action Is Hard.",
+   "src_ok": true
   },
   {
    "id": "splunk-secops-aws",
@@ -2396,25 +2899,6 @@
    ]
   },
   {
-   "id": "architecting-the-future-how-wireless-infrastructur-eaa415",
-   "date": "2026-11-27",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Architecting the future: How wireless infrastructure enables human-on-the-loop AI",
-   "summary": "In an agentic world, success is defined by relevance and speed  More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/architecting-the-future-how-wireless-infrastructure-enables-human-on-the-loop-ai.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Architecting the future: How wireless infrastructure enables human-on-the-loop AI"
-  },
-  {
    "id": "oh-is-it-thanksgiving-i-hadn-t-noticed-50b8b7",
    "date": "2026-11-25",
    "area": "Security",
@@ -2431,7 +2915,8 @@
    "url": "https://blog.talosintelligence.com/oh-is-it-thanksgiving-i-hadnt-noticed/",
    "origin": "auto",
    "added": "2026-12-17T23:03:50Z",
-   "raw_title": "Oh, is it Thanksgiving? I hadn’t noticed!"
+   "raw_title": "Oh, is it Thanksgiving? I hadn’t noticed!",
+   "src_ok": true
   },
   {
    "id": "the-great-escape-tradecraft-insights-from-an-agent-d0e888",
@@ -2450,7 +2935,8 @@
    "url": "https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/",
    "origin": "auto",
    "added": "2026-12-17T23:03:50Z",
-   "raw_title": "The Great Escape: Tradecraft insights from an agentic swarm"
+   "raw_title": "The Great Escape: Tradecraft insights from an agentic swarm",
+   "src_ok": true
   },
   {
    "id": "securing-grandma-s-groceries-with-pierre-cadieux-719498",
@@ -2469,7 +2955,8 @@
    "url": "https://blog.talosintelligence.com/securing-grandmas-groceries-with-pierre-cadieux/",
    "origin": "auto",
    "added": "2026-12-17T23:03:50Z",
-   "raw_title": "Securing Grandma's groceries with Pierre Cadieux"
+   "raw_title": "Securing Grandma's groceries with Pierre Cadieux",
+   "src_ok": true
   },
   {
    "id": "from-vision-to-reality-agentic-ai-at-cisco-live-me-ec8222",
@@ -2488,7 +2975,8 @@
    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m11/from-vision-to-reality-agentic-ai-at-cisco-live-melbourne.html",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "From vision to reality: agentic AI at Cisco Live Melbourne"
+   "raw_title": "From vision to reality: agentic AI at Cisco Live Melbourne",
+   "src_ok": true
   },
   {
    "id": "cisco-ucs-and-ucs-based-appliances-uefi-shell-secu-2b9589",
@@ -2507,7 +2995,8 @@
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ucs-uefi-sb-bypass-eb6xC5GW",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco UCS and UCS-Based Appliances UEFI Shell Secure Boot Bypass Vulnerability"
+   "raw_title": "Cisco UCS and UCS-Based Appliances UEFI Shell Secure Boot Bypass Vulnerability",
+   "src_ok": true
   },
   {
    "id": "the-intelligent-workplace-is-taking-shape-we-re-bu-7cc655",
@@ -2526,7 +3015,8 @@
    "url": "https://blogs.cisco.com/networking/the-intelligent-workplace-is-taking-shape-were-building-it-ourselves/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The intelligent workplace is taking shape. We’re building it ourselves."
+   "raw_title": "The intelligent workplace is taking shape. We’re building it ourselves.",
+   "src_ok": true
   },
   {
    "id": "expanding-the-defender-s-window-with-self-defendin-c30be6",
@@ -2545,7 +3035,8 @@
    "url": "https://blogs.cisco.com/news/expanding-the-defenders-window-with-self-defending-infrastructure/",
    "origin": "auto",
    "added": "2026-12-17T23:03:50Z",
-   "raw_title": "Expanding the Defender’s Window with Self-defending Infrastructure"
+   "raw_title": "Expanding the Defender’s Window with Self-defending Infrastructure",
+   "src_ok": true
   },
   {
    "id": "cisco-and-openai-launch-shirudo-a-new-project-to-s-a0b0fb",
@@ -2564,7 +3055,8 @@
    "url": "https://investor.cisco.com/news/news-details/2026/Cisco-and-OpenAI-Launch-Shirudo-A-New-Project-to-Safeguard-Agentic-AI/default.aspx",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco and OpenAI Launch Shirudo, A New Project to Safeguard Agentic AI"
+   "raw_title": "Cisco and OpenAI Launch Shirudo, A New Project to Safeguard Agentic AI",
+   "src_ok": true
   },
   {
    "id": "expanding-the-reach-of-scientific-discovery-throug-e858c6",
@@ -2583,7 +3075,8 @@
    "url": "https://blogs.cisco.com/datacenter/expanding-the-reach-of-scientific-discovery-through-shared-ai-infrastructure/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Expanding the Reach of Scientific Discovery Through Shared AI Infrastructure"
+   "raw_title": "Expanding the Reach of Scientific Discovery Through Shared AI Infrastructure",
+   "src_ok": true
   },
   {
    "id": "cisco-expressway-series-remote-code-execution-vuln-6c4713",
@@ -2602,7 +3095,8 @@
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco Expressway Series Remote Code Execution Vulnerability"
+   "raw_title": "Cisco Expressway Series Remote Code Execution Vulnerability",
+   "src_ok": true
   },
   {
    "id": "shirudo",
@@ -2711,7 +3205,8 @@
    "url": "https://blogs.cisco.com/partner/secure-networking-the-new-default-for-partner-growth/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Secure Networking: The New Default for Partner Growth"
+   "raw_title": "Secure Networking: The New Default for Partner Growth",
+   "src_ok": true
   },
   {
    "id": "the-internet-needs-a-nap-and-you-do-too-d0c7e1",
@@ -2730,7 +3225,8 @@
    "url": "https://blog.talosintelligence.com/the-internet-needs-a-nap-and-you-do-too/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The internet needs a nap (and you do, too)"
+   "raw_title": "The internet needs a nap (and you do, too)",
+   "src_ok": true
   },
   {
    "id": "from-flashlight-to-floodlight-what-six-months-of-f-cbc5ee",
@@ -2749,7 +3245,8 @@
    "url": "https://blogs.cisco.com/news/from-flashlight-to-floodlight-what-six-months-of-frontier-ai-has-changed-at-cisco/",
    "origin": "auto",
    "added": "2026-12-17T23:03:50Z",
-   "raw_title": "From Flashlight to Floodlight: What Six Months of Frontier AI Has Changed at Cisco"
+   "raw_title": "From Flashlight to Floodlight: What Six Months of Frontier AI Has Changed at Cisco",
+   "src_ok": true
   },
   {
    "id": "the-challenge-of-defending-against-bulletproof-dea-e3a245",
@@ -2768,7 +3265,8 @@
    "url": "https://blog.talosintelligence.com/the-challenge-of-defending-against-bulletproof-dead-drops-on-public-blockchains/",
    "origin": "auto",
    "added": "2026-12-17T23:03:50Z",
-   "raw_title": "The challenge of defending against bulletproof dead drops on public blockchains"
+   "raw_title": "The challenge of defending against bulletproof dead drops on public blockchains",
+   "src_ok": true
   },
   {
    "id": "uat-12643-suspected-north-korea-aligned-actor-blen-a3cef9",
@@ -2787,7 +3285,8 @@
    "url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/",
    "origin": "auto",
    "added": "2026-12-17T23:03:50Z",
-   "raw_title": "UAT-12643: Suspected North Korea-aligned actor blends blockchain resilience with targeted infostealing"
+   "raw_title": "UAT-12643: Suspected North Korea-aligned actor blends blockchain resilience with targeted infostealing",
+   "src_ok": true
   },
   {
    "id": "the-power-of-agenticops-how-a-crew-of-4-specialize-5c708e",
@@ -2806,7 +3305,8 @@
    "url": "https://blogs.cisco.com/partner/the-power-of-agenticops-how-a-crew-of-4-specialized-ai-agents-can-supercharge-your-managed-services/",
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The Power of AgenticOps: How a Crew of 4 Specialized AI Agents Can Supercharge Your Managed Services"
+   "raw_title": "The Power of AgenticOps: How a Crew of 4 Specialized AI Agents Can Supercharge Your Managed Services",
+   "src_ok": true
   },
   {
    "id": "ai-defense-redteam",
