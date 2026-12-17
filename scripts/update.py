@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FEEDS = ROOT / "config" / "feeds.json"
 DATA = ROOT / "site" / "data" / "updates.json"
 STATUS = ROOT / "site" / "data" / "status.json"
+REJECTED = ROOT / "site" / "data" / "rejected.json"  # posts already judged not SE news, so they are never paid for twice
 RSS_OUT = ROOT / "site" / "feed.xml"
 SITE_URL = os.environ.get("SITE_URL", "")
 MAX_ITEMS = 800
@@ -336,6 +337,13 @@ def main():
     store = json.loads(DATA.read_text()) if DATA.exists() else {"items": []}
     items = store.get("items", [])
     seen = {key(i.get("url")) for i in items} | {key(i.get("title")) for i in items} | {key(i.get("raw_title")) for i in items}
+    rejected = json.loads(REJECTED.read_text()) if REJECTED.exists() else {}
+    seen |= set(rejected)
+
+    def reject(url):
+        k = key(url)
+        rejected[k] = iso(now_utc())[:10]
+        seen.add(k)
     cutoff = now_utc() - timedelta(days=LOOKBACK_DAYS)
     api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     model = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5")
@@ -361,7 +369,7 @@ def main():
                 continue
             text0 = f"{e['title']} {e['summary']}"
             if is_noise(e["url"], e["title"], e["summary"]):
-                seen.add(key(e["url"]))
+                reject(e["url"])
                 continue
             kind = f.get("kind")
             body = article_text(e["url"])
@@ -370,7 +378,7 @@ def main():
                 rating = re.search(r"Security Impact Rating:?\s*(Critical|High|Medium|Low|Informational)", body + " " + e["summary"], re.I)
                 rating = rating.group(1).title() if rating else ("Critical" if "critical" in full.lower() else "")
                 if rating not in ("Critical", "High"):
-                    seen.add(key(e["url"]))
+                    reject(e["url"])
                     continue
                 status, impact, area = "Advisory", "High" if rating == "Critical" else "Medium", "Security"
             else:
@@ -390,13 +398,14 @@ def main():
                 try:
                     d = claude_brief(it, f["name"], body or e["summary"], api_key, model)
                     if d.get("relevant") is False:
-                        seen.add(key(e["url"]))
+                        reject(e["url"])
                         print(f"  - skipped as not SE-relevant: {e['title'][:70]}")
                         continue
                     apply_brief(it, d)
                     if kind == "security":  # advisories always stay advisories
                         it["status"], it["area"] = "Advisory", "Security"
                 except Exception as ex:  # noqa: BLE001
+                    it["ai_tries"] = 1
                     print(f"[claude] {e['title'][:60]}: {ex}", file=sys.stderr)
             seen.update({key(e["url"]), key(e["title"])})
             new_items.append(it)
@@ -420,22 +429,32 @@ def main():
 
     # If an API key was added later, upgrade recent plain items to full briefings.
     if api_key:
+        keep = []
         for it in items:
-            if budget <= 0:
-                break
-            if it.get("origin") == "auto" and (now_utc() - (parse_date(it.get("date")) or now_utc())).days <= 14:
+            if (budget > 0 and it.get("origin") == "auto" and it.get("ai_tries", 0) < 2
+                    and (now_utc() - (parse_date(it.get("date")) or now_utc())).days <= 14):
                 budget -= 1
                 try:
                     d = claude_brief(it, it.get("source", ""), article_text(it["url"]) or it.get("summary", ""), api_key, model)
-                    if d.get("relevant") is not False:
-                        apply_brief(it, d)
+                    if d.get("relevant") is False:
+                        reject(it["url"])
+                        print(f"  - dropped as not SE-relevant: {it['title'][:70]}")
+                        continue
+                    apply_brief(it, d)
+                    if it.get("kind") == "security":
+                        it["status"], it["area"] = "Advisory", "Security"
                 except Exception as ex:  # noqa: BLE001
+                    it["ai_tries"] = it.get("ai_tries", 0) + 1
                     print(f"[claude upgrade] {it['title'][:60]}: {ex}", file=sys.stderr)
+            keep.append(it)
+        items = keep
 
     items = new_items + items
     items.sort(key=lambda i: (i.get("date", ""), i.get("added", "")), reverse=True)
     items = items[:MAX_ITEMS]
     DATA.write_text(json.dumps({"generated": run_at, "items": items}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    old = iso(now_utc() - timedelta(days=LOOKBACK_DAYS + 15))[:10]
+    REJECTED.write_text(json.dumps({k: v for k, v in rejected.items() if v >= old}, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     STATUS.write_text(json.dumps({"last_run": run_at, "new_items": len(new_items), "ai_briefings": bool(api_key),
                                   "feeds": health}, indent=1) + "\n", encoding="utf-8")
     write_rss(items)
