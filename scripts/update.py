@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""Cisco Radar robot.
+
+Every run (GitHub Actions, every 2 hours):
+  1. Reads the Cisco-owned feeds in config/feeds.json.
+  2. Keeps only items whose link is on a Cisco-owned domain (ALLOWED_DOMAINS).
+  3. Skips anything already on the site, too old, or noise (event logistics, investor admin).
+  4. Opens each new article on Cisco's site and reads its text.
+  5. If ANTHROPIC_API_KEY is set, Claude turns the article into a full SE briefing:
+     problem, before vs now, details, customer impact, commercial angle, buyers,
+     talking points, objection, 30-second pitch, what's next. It also drops marketing fluff.
+     Without a key, the item still appears with the feed's own summary.
+  6. Writes site/data/updates.json, site/data/status.json and site/feed.xml.
+  7. Optionally posts high-impact items to a Webex space (WEBEX_WEBHOOK_URL).
+
+Standard library only. Environment:
+  ANTHROPIC_API_KEY  optional. Enables the rich briefings.
+  ANTHROPIC_MODEL    optional, default claude-haiku-5-5.
+  MAX_AI_ITEMS       optional, default 20 new briefings per run.
+  WEBEX_WEBHOOK_URL  optional.
+  SITE_URL           optional. Your site address, for links in alerts and RSS.
+"""
+import email.utils
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FEEDS = ROOT / "config" / "feeds.json"
+DATA = ROOT / "site" / "data" / "updates.json"
+STATUS = ROOT / "site" / "data" / "status.json"
+RSS_OUT = ROOT / "site" / "feed.xml"
+SITE_URL = os.environ.get("SITE_URL", "")
+MAX_ITEMS = 800
+LOOKBACK_DAYS = 30
+UA = "Mozilla/5.0 (compatible; CiscoRadar/2.0; personal SE news dashboard)"
+
+# Only these Cisco-owned domains (and their subdomains) are accepted as sources.
+ALLOWED_DOMAINS = ["cisco.com", "meraki.com", "splunk.com", "thousandeyes.com", "talosintelligence.com",
+                   "webex.com", "duo.com", "isovalent.com", "appdynamics.com"]
+
+AREAS = [
+    ("Security", ["security", "firewall", "live protect", "hypershield", "secure access", "zero trust", "ztna",
+                  "sase", "duo", "xdr", "talos", "vulnerability", "advisory", "identity", "umbrella", "ise",
+                  "post-quantum", "pqc", "ransomware", "threat", "malware"]),
+    ("Wireless", ["wi-fi", "wifi", "wireless", "access point", "802.11", "cw91", "9800", "spaces", "urwb"]),
+    ("Networking", ["switch", "catalyst", "meraki", "router", "sd-wan", "sdwan", "routing", "campus", "branch",
+                    "ios xe", "network as code", "thousandeyes", "silicon one", "smart switch", "access manager"]),
+    ("Data Center", ["data center", "datacenter", "nexus", "ucs", "mds", "ai factory", "aci", "hyperfabric",
+                     "nvidia", "gpu", "storage", "unified edge"]),
+    ("Splunk & Observability", ["splunk", "observability", "appdynamics", "soc", "siem", "secops"]),
+    ("Collaboration", ["webex", "roomos", "collaboration", "contact center", "calling", "meeting", "headset"]),
+    ("AI & Agentic", ["agentic", "ai agent", "ai defense", "cloud control", "ai canvas", "agent", "llm",
+                      "artificial intelligence", "cisco iq", "assistant", "model"]),
+    ("Partners & Company", ["partner", "earnings", "acquire", "acquisition", "gartner", "certification",
+                            "learning", "investor", "award", "cisco live", "ccna", "ccnp"]),
+]
+AREA_NAMES = [a for a, _ in AREAS]
+STATUSES = ["Advisory", "Available now", "Early access", "Beta", "Announced", "Insight"]
+HIGH_WORDS = ["introduces", "launches", "unveils", "announces", "now available", "generally available",
+              "general availability", "first", "expands", "critical", "acquire"]
+NOISE_WORDS = ["to participate in", "schedules conference call", "annual meeting of stockholders",
+               "declares quarterly dividend", "webinar replay", "event recap", "we are cisco"]
+
+
+def now_utc():
+    return datetime.now(timezone.utc)
+
+
+def iso(dt):
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def allowed(url):
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in ALLOWED_DOMAINS)
+
+
+def fetch(url, timeout=30, limit=3_000_000):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(limit)
+
+
+def strip_tags(s):
+    s = re.sub(r"<(script|style|noscript|svg|nav|footer|header)[^>]*>.*?</\1>", " ", s or "", flags=re.S | re.I)
+    s = re.sub(r"<br\s*/?>|</p>|</li>|</h\d>", "\n", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s)
+    s = re.sub(r"The post .*? appeared first on .*?\.?$", "", s.strip())
+    s = re.sub(r"[ \t\r\f\v]+", " ", s)
+    return re.sub(r"\n\s*\n+", "\n", s).strip()
+
+
+def article_text(url, max_chars=14000):
+    """Main text of a Cisco page (best effort)."""
+    try:
+        raw = fetch(url, timeout=30).decode("utf-8", "ignore")
+    except Exception as e:  # noqa: BLE001
+        print(f"[page] {url}: {e}", file=sys.stderr)
+        return ""
+    m = re.search(r"<article[^>]*>(.*?)</article>", raw, re.S | re.I) or re.search(r"<main[^>]*>(.*?)</main>", raw, re.S | re.I)
+    return strip_tags(m.group(1) if m else raw)[:max_chars]
+
+
+def parse_date(s):
+    if not s:
+        return None
+    s = s.strip()
+    try:
+        dt = email.utils.parsedate_to_datetime(s)
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError, IndexError):
+        pass
+    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S.%f%z", "%Y-%m-%d"):
+        try:
+            dt = datetime.strptime(s.replace("Z", "+0000") if "%z" in fmt else s[:10], fmt)
+            return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
+def local(tag):
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def parse_feed(raw):
+    """Entries from RSS 2.0, RSS 1.0 or Atom: {title, url, summary, published}."""
+    root = ET.fromstring(raw)
+    out = []
+    for el in root.iter():
+        if local(el.tag) not in ("item", "entry"):
+            continue
+        rec = {"title": "", "url": "", "summary": "", "published": None}
+        for ch in el:
+            n, text = local(ch.tag), (ch.text or "").strip()
+            if n == "title":
+                rec["title"] = strip_tags(text)
+            elif n == "link":
+                href, rel = ch.attrib.get("href"), ch.attrib.get("rel", "alternate")
+                if href and rel == "alternate":
+                    rec["url"] = href
+                elif text and not rec["url"]:
+                    rec["url"] = text
+            elif n in ("description", "summary", "encoded", "content") and not rec["summary"]:
+                rec["summary"] = strip_tags(text)
+            elif n in ("pubdate", "published", "updated", "date", "issued") and not rec["published"]:
+                rec["published"] = parse_date(text)
+            elif n == "guid" and not rec["url"] and text.startswith("http"):
+                rec["url"] = text
+        if rec["title"] and rec["url"]:
+            rec["url"] = re.sub(r"[?&](source|vs_\w+)=[^&]*", "", rec["url"]).rstrip("?&")
+            out.append(rec)
+    return out
+
+
+def classify_area(text):
+    t = " " + text.lower() + " "
+    best, score = "Partners & Company", 0
+    for area, words in AREAS:
+        s = sum(t.count(w) for w in words)
+        if s > score:
+            best, score = area, s
+    return best
+
+
+def guess_status(text):
+    t = text.lower()
+    if "early access" in t:
+        return "Early access"
+    if re.search(r"\bbeta\b|\bpreview\b", t):
+        return "Beta"
+    if any(w in t for w in ("generally available", "now available", "available today", "available now")):
+        return "Available now"
+    if any(w in t for w in ("announces", "introduces", "unveils", "launches", "will be available", "coming")):
+        return "Announced"
+    return "Insight"
+
+
+def first_sentences(text, n=2, limit=380):
+    s = " ".join(re.split(r"(?<=[.!?])\s+", text.replace("\n", " "))[:n]).strip()
+    return (s[: limit - 1] + "…") if len(s) > limit else s
+
+
+def slug(title, url):
+    base = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:50].strip("-")
+    return f"{base}-{hashlib.sha1(url.encode()).hexdigest()[:6]}"
+
+
+def key(s):
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+# ---------- Claude briefing ----------
+
+BRIEF_PROMPT = """You write briefings for Cisco Solution Engineers (SEs). Below is one new item from a Cisco-owned source, with the article text.
+Return ONLY one JSON object, no prose, with these keys:
+"relevant": true if an SE or customer should know this (new product, feature, platform support, availability change, pricing/licensing change, important security advisory, partnership, acquisition, certification, a study with hard numbers). false for event logistics, investor admin, recruiting/culture posts, generic opinion or marketing with nothing new.
+"area": one of {areas}.
+"product": the Cisco product(s), short.
+"title": a headline that states the actual change and why it matters, max 14 words (e.g. "Live Protect now shields Secure Firewalls with no policy push or reboot"). Never a vague blog title.
+"summary": 2 sentences: what changed and the headline benefit.
+"status": one of {statuses} ("Advisory" for security advisories).
+"impact": "High" (big new capability, availability change on a major product, critical advisory, or something SEs will be asked about this week), "Medium", or "Low".
+"plain": 4-5 sentences explaining the update for someone with NO technical knowledge (e.g. a non-technical account manager): what it is, what problem it solves and why it matters, in everyday words. No jargon; if a technical word is unavoidable, explain it in the same sentence.
+"glossary": 4-6 objects {{"term","meaning"}} defining every technical term or product name used anywhere in this briefing, each meaning one plain-English sentence.
+"problem": 2-3 sentences: the customer problem this addresses.
+"before": 2-3 sentences: how it worked or what customers had to do before.
+"now": 3-4 sentences: exactly what is new and how it works.
+"details": 4-7 short bullet strings with the important specifics: models, versions, licences, limits, dates, numbers. Include every important fact from the article.
+"compare": 2-4 objects {{"aspect","before","now"}} contrasting before and now.
+"numbers": 0-4 objects {{"value","label"}} for the key figures stated in the article (value short, e.g. "2.4x").
+"customer_impact": 1-2 sentences.
+"commercial": 2-3 sentences of SE analysis: what it helps sell (refresh, licence tier, attach, services, cross-sell, competitive angle).
+"buyers": who to talk to (roles/teams).
+"talk": 3-4 talking points; start with a discovery question.
+"objection": a likely pushback and how to answer it, or "".
+"pitch": a 30-second spoken pitch in plain English (3 sentences max).
+"next": what happens next with any date, or "".
+"next_date": "YYYY-MM" for that milestone, or "".
+Rules: only use facts from the article. Explain technical terms briefly in plain English. Write in your own words; do not copy sentences. British English.
+
+Source: {feed}
+Original title: {title}
+Published: {date}
+URL: {url}
+Article text:
+{text}
+"""
+
+
+def claude_brief(item, feed_name, text, api_key, model):
+    body = {"model": model, "max_tokens": 3200, "messages": [{"role": "user", "content": BRIEF_PROMPT.format(
+        areas=", ".join(f'"{a}"' for a in AREA_NAMES), statuses=", ".join(f'"{s}"' for s in STATUSES),
+        feed=feed_name, title=item["raw_title"], date=item["date"], url=item["url"], text=text[:14000])}]}
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
+                                 headers={"x-api-key": api_key, "anthropic-version": "2023-06-01",
+                                          "content-type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        resp = json.loads(r.read())
+    out = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+    m = re.search(r"\{.*\}", out, re.S)
+    if not m:
+        raise ValueError("no JSON in reply")
+    d = json.loads(m.group(0))
+    if d.get("area") not in AREA_NAMES:
+        d["area"] = item["area"]
+    if d.get("status") not in STATUSES:
+        d["status"] = item["status"]
+    if d.get("impact") not in ("High", "Medium", "Low"):
+        d["impact"] = item["impact"]
+    return d
+
+
+RICH_STR = ("area", "product", "title", "summary", "plain", "status", "impact", "problem", "before", "now",
+            "customer_impact", "commercial", "buyers", "objection", "pitch", "next", "next_date")
+
+
+def apply_brief(it, d):
+    for k in RICH_STR:
+        if isinstance(d.get(k), str) and d[k].strip():
+            it[k] = d[k].strip()
+    for k in ("details", "talk"):
+        if isinstance(d.get(k), list):
+            it[k] = [str(x).strip() for x in d[k] if str(x).strip()][:8]
+    if isinstance(d.get("compare"), list):
+        it["compare"] = [{"aspect": str(r.get("aspect", "")), "before": str(r.get("before", "")), "now": str(r.get("now", ""))}
+                         for r in d["compare"] if isinstance(r, dict)][:5]
+    if isinstance(d.get("glossary"), list):
+        it["glossary"] = [{"term": str(r.get("term", "")), "meaning": str(r.get("meaning", ""))}
+                          for r in d["glossary"] if isinstance(r, dict) and r.get("term")][:8]
+    if isinstance(d.get("numbers"), list):
+        it["numbers"] = [{"value": str(r.get("value", "")), "label": str(r.get("label", ""))}
+                         for r in d["numbers"] if isinstance(r, dict) and r.get("value")][:4]
+    it["origin"] = "auto+ai"
+
+
+# ---------- outputs ----------
+
+def write_rss(items):
+    esc = lambda s: html.escape(s or "", quote=True)  # noqa: E731
+    entries = []
+    for it in items[:60]:
+        pub = parse_date(it.get("added") or it["date"]) or now_utc()
+        desc = f"[{it.get('area')} · {it.get('status')} · {it.get('impact')} impact] {it.get('summary') or it.get('what', '')}"
+        if it.get("plain"):
+            desc += f" In plain English: {it['plain']}"
+        if it.get("pitch"):
+            desc += f" Pitch: {it['pitch']}"
+        link = f"{SITE_URL.rstrip('/')}/#u-{it['id']}" if SITE_URL else it["url"]
+        entries.append(f"<item><title>{esc(it['title'])}</title><link>{esc(link)}</link>"
+                       f"<guid isPermaLink=\"false\">{esc(it['id'])}</guid>"
+                       f"<pubDate>{email.utils.format_datetime(pub)}</pubDate><description>{esc(desc)}</description></item>")
+    RSS_OUT.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+                       f"<title>Cisco Radar · Ali Adnan</title><link>{esc(SITE_URL or 'https://github.com')}</link>"
+                       "<description>New Cisco products, features and advisories, briefed for Solution Engineers.</description>"
+                       + "".join(entries) + "</channel></rss>\n", encoding="utf-8")
+
+
+def notify_webex(new_items, url):
+    high = [i for i in new_items if i.get("impact") == "High"]
+    if not high:
+        return
+    lines = ["**📡 Cisco Radar: new high-impact Cisco updates**"]
+    for it in high[:8]:
+        link = f"{SITE_URL.rstrip('/')}/#u-{it['id']}" if SITE_URL else it["url"]
+        lines.append(f"- **{it['title']}** ({it['area']} · {it['status']})  \n  {it.get('summary', '')[:300]} [Open briefing]({link})")
+    req = urllib.request.Request(url, data=json.dumps({"markdown": "\n".join(lines)}).encode(),
+                                 headers={"content-type": "application/json"})
+    urllib.request.urlopen(req, timeout=30).read()
+
+
+# ---------- main ----------
+
+def main():
+    feeds = json.loads(FEEDS.read_text())["feeds"]
+    store = json.loads(DATA.read_text()) if DATA.exists() else {"items": []}
+    items = store.get("items", [])
+    seen = {key(i.get("url")) for i in items} | {key(i.get("title")) for i in items} | {key(i.get("raw_title")) for i in items}
+    cutoff = now_utc() - timedelta(days=LOOKBACK_DAYS)
+    api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    model = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5")
+    budget = int(os.environ.get("MAX_AI_ITEMS", "20"))
+    run_at = iso(now_utc())
+    health, new_items = [], []
+
+    for f in feeds:
+        h = {"name": f["name"], "url": f["url"], "ok": False, "entries": 0, "new": 0, "error": ""}
+        try:
+            entries = parse_feed(fetch(f["url"]))
+            h["ok"], h["entries"] = True, len(entries)
+        except Exception as e:  # noqa: BLE001 - one broken feed must never stop the run
+            h["error"] = f"{type(e).__name__}: {e}"[:200]
+            health.append(h)
+            print(f"[skip feed] {f['name']}: {h['error']}", file=sys.stderr)
+            continue
+        for e in entries:
+            pub = e["published"] or now_utc()
+            if pub < cutoff or not allowed(e["url"]):
+                continue
+            if key(e["url"]) in seen or key(e["title"]) in seen:
+                continue
+            text0 = f"{e['title']} {e['summary']}"
+            if any(w in text0.lower() for w in NOISE_WORDS):
+                continue
+            kind = f.get("kind")
+            body = article_text(e["url"])
+            full = f"{text0} {body[:4000]}"
+            if kind == "security":
+                rating = re.search(r"Security Impact Rating:?\s*(Critical|High|Medium|Low|Informational)", body + " " + e["summary"], re.I)
+                rating = rating.group(1).title() if rating else ("Critical" if "critical" in full.lower() else "")
+                if rating not in ("Critical", "High"):
+                    seen.add(key(e["url"]))
+                    continue
+                status, impact, area = "Advisory", "High" if rating == "Critical" else "Medium", "Security"
+            else:
+                status = guess_status(full)
+                impact = "High" if (kind == "news" and any(w in text0.lower() for w in HIGH_WORDS)) else ("Medium" if any(w in e["title"].lower() for w in HIGH_WORDS) else "Low")
+                area = classify_area(full)
+            it = {"id": slug(e["title"], e["url"]), "date": pub.strftime("%Y-%m-%d"), "area": area, "product": "",
+                  "title": e["title"], "summary": first_sentences(e["summary"] or body) or e["title"],
+                  "status": status, "impact": impact, "details": [], "compare": [], "numbers": [], "talk": [],
+                  "source": f["name"], "url": e["url"], "origin": "auto", "added": run_at, "raw_title": e["title"]}
+            if api_key and budget > 0 and (body or e["summary"]):
+                budget -= 1
+                try:
+                    d = claude_brief(it, f["name"], body or e["summary"], api_key, model)
+                    if d.get("relevant") is False:
+                        seen.add(key(e["url"]))
+                        print(f"  - skipped as not SE-relevant: {e['title'][:70]}")
+                        continue
+                    apply_brief(it, d)
+                    if kind == "security":  # advisories always stay advisories
+                        it["status"], it["area"] = "Advisory", "Security"
+                except Exception as ex:  # noqa: BLE001
+                    print(f"[claude] {e['title'][:60]}: {ex}", file=sys.stderr)
+            seen.update({key(e["url"]), key(e["title"])})
+            new_items.append(it)
+            h["new"] += 1
+        health.append(h)
+
+    # If an API key was added later, upgrade recent plain items to full briefings.
+    if api_key:
+        for it in items:
+            if budget <= 0:
+                break
+            if it.get("origin") == "auto" and (now_utc() - (parse_date(it.get("date")) or now_utc())).days <= 14:
+                budget -= 1
+                try:
+                    d = claude_brief(it, it.get("source", ""), article_text(it["url"]) or it.get("summary", ""), api_key, model)
+                    if d.get("relevant") is not False:
+                        apply_brief(it, d)
+                except Exception as ex:  # noqa: BLE001
+                    print(f"[claude upgrade] {it['title'][:60]}: {ex}", file=sys.stderr)
+
+    items = new_items + items
+    items.sort(key=lambda i: (i.get("date", ""), i.get("added", "")), reverse=True)
+    items = items[:MAX_ITEMS]
+    DATA.write_text(json.dumps({"generated": run_at, "items": items}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    STATUS.write_text(json.dumps({"last_run": run_at, "new_items": len(new_items), "ai_briefings": bool(api_key),
+                                  "feeds": health}, indent=1) + "\n", encoding="utf-8")
+    write_rss(items)
+
+    hook = os.environ.get("WEBEX_WEBHOOK_URL", "").strip()
+    if hook and new_items:
+        try:
+            notify_webex(new_items, hook)
+        except Exception as ex:  # noqa: BLE001
+            print(f"[webex] {ex}", file=sys.stderr)
+
+    ok = sum(1 for h in health if h["ok"])
+    print(f"Run {run_at}: {len(new_items)} new; {ok}/{len(health)} feeds healthy; AI briefings {'on' if api_key else 'off'}.")
+    for it in new_items:
+        print(f"  + [{it['impact']}] {it['area']}: {it['title']}")
+
+
+if __name__ == "__main__":
+    main()
