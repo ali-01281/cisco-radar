@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T00:25:01Z",
+ "generated": "2026-12-18T00:29:28Z",
  "items": [
   {
    "id": "webex-ai-agent-ranks-first-for-workflow-reliabilit-f66ac6",
@@ -2547,166 +2547,59 @@
    "pv": 4
   },
   {
-   "id": "houston-methodist-builds-one-cisco-standard-across-8730eb",
-   "date": "2026-12-05",
-   "area": "Collaboration",
-   "product": "Cisco Unified Communications Manager, Cisco Desk Phone 9800 Series, Cisco Wireless Phone 9821, Webex App, RoomOS, Cisco ISE",
-   "title": "Houston Methodist runs 30,000+ Cisco devices on one standard, cutting faults and downtime",
-   "summary": "Houston Methodist standardised phones, meeting rooms and network access on Cisco across more than 30,000 devices. It reports fewer tickets and less downtime, and will add over 1,000 desk phones for a new tower in 2027 without rebuilding its infrastructure.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [
-    "More than 30,000 Cisco devices across the health system",
-    "Cisco Desk Phone 9851 at workstations and Cisco Wireless Phone 9821 handsets for mobile staff",
-    "Centennial Tower (26 floors) to add more than 1,000 Cisco Desk Phone 9851s in 2027, deployed with activation codes",
-    "Contact centre on premise with 740 seats, plus Webex Contact Center seats",
-    "Every device registered in Cisco ISE; unregistered devices on a port cause that port to shut down",
-    "Meeting rooms moving to RoomOS devices running Microsoft Teams Rooms, registered to Cisco Collaboration Control Hub",
-    "Testing Wireless Phone 9821 as a replacement for analogue patient-room phones"
-   ],
-   "compare": [
-    {
-     "aspect": "Phones",
-     "before": "Mix of generations, including older Nortel PBX and Cisco 7900 Series",
-     "now": "Cisco 8800 Series moving to 9800 Series desk and wireless phones"
-    },
-    {
-     "aspect": "Meeting rooms",
-     "before": "Poly and other earlier room systems",
-     "now": "Cisco room devices running RoomOS, replaced as rooms are updated"
-    },
-    {
-     "aspect": "Network access",
-     "before": "Unregistered devices could be plugged into ports",
-     "now": "Devices must be registered in ISE; unregistered ones are shut out"
-    },
-    {
-     "aspect": "Adding phones",
-     "before": "Extra wiring and cross-connects per phone",
-     "now": "Configure in existing UCM and connect to the network"
-    }
-   ],
-   "numbers": [
-    {
-     "value": "30,000+",
-     "label": "Cisco devices across the health system"
-    },
-    {
-     "value": "1,000+",
-     "label": "Desk phones planned for the 26-floor tower"
-    },
-    {
-     "value": "740",
-     "label": "Contact centre seats on premise"
-    },
-    {
-     "value": "15 years",
-     "label": "Hospital ranked No. 1 in Texas by U.S. News"
-    }
-   ],
-   "talk": [
-    "Discovery question: how many phones, meeting rooms and devices do you manage today, and are they all the same make and model?",
-    "Standardising on one vendor can reduce support tickets, troubleshooting time and upgrade effort, as Houston Methodist reports.",
-    "Devices that are not registered in ISE can be shut out of the network automatically, which helps protect open buildings.",
-    "Staff who do not need a desk phone can use the Webex App on a laptop, which avoids buying another device."
-   ],
-   "source": "Webex Blog",
-   "url": "https://blog.webex.com/collaboration/houston-methodist-builds-one-cisco-standard-across-30000-devices-so-clinicians-can-focus-on-patients/",
-   "origin": "auto+ai",
-   "added": "2026-12-18T00:15:12Z",
-   "raw_title": "Houston Methodist Builds One Cisco Standard Across 30,000+ ...",
-   "kind": "blog",
-   "src_ok": true,
-   "plain": "This is a customer story about a large hospital system in Texas that moved all its phones, meeting rooms and network connections onto Cisco products. Using one standard set of equipment makes the whole system easier to look after and keep working. The hospital says it now has fewer problems and less downtime, and it can add new phones for a new building without starting from scratch. It is a useful real-world example for other hospitals and large organisations.",
-   "problem": "Hospitals depend on phones, meeting rooms and networks that work every time, but a mix of old and new systems made support unpredictable. Unregistered personal devices also raised security concerns.",
-   "before": "The hospital ran a mix of phone generations and room systems, including Poly equipment. Adding a phone meant extra wiring and cross-connects, and clinical teams sometimes bought iPhones outside the IT process.",
-   "now": "The hospital has standardised on Cisco desk and wireless phones, Cisco room devices and Cisco network security. New phones are configured in the existing call system and connected to the network, and staff can use the Webex App on a laptop instead of a physical phone.",
-   "customer_impact": "Hospital staff get calls, rooms and connections that work the first time, with fewer disruptions for IT. New buildings can be added without rebuilding the infrastructure.",
-   "commercial": "This is a strong reference story for healthcare collaboration deals. It supports selling desk and wireless phones, Contact Center seats, RoomOS rooms and ISE as one connected package. The Webex App softphone option can help cut endpoint spend.",
-   "buyers": "Healthcare CIOs and IT directors, collaboration or telecom engineering leads, contact centre managers, and clinical operations leaders.",
-   "objection": "Customers may say that changing from a mixed estate is too disruptive. The article notes the existing calling environment stayed in service while the standard was rolled out, and new devices are added to the existing call control.",
-   "pitch": "Houston Methodist, a large Texas hospital system, standardised its phones, meeting rooms and network on Cisco across more than 30,000 devices. It reports fewer support tickets and less downtime, and it can add new phones for a new tower without rebuilding. It shows how one consistent Cisco platform can keep critical communication reliable at scale.",
-   "next": "Centennial Tower is due to open, and its 26 floors will add more than 1,000 Cisco Desk Phone 9851s.",
-   "next_date": "2027-01",
-   "glossary": [
-    {
-     "term": "Cisco Unified Communications Manager (UCM)",
-     "meaning": "Cisco software that runs an organisation's phone system and decides how calls are connected."
-    },
-    {
-     "term": "RoomOS",
-     "meaning": "Cisco's operating software that runs video and meeting room devices."
-    },
-    {
-     "term": "Cisco Identity Services Engine (ISE)",
-     "meaning": "Cisco software that checks which devices are allowed onto a network and blocks the rest."
-    },
-    {
-     "term": "Softphone",
-     "meaning": "A phone that runs as an app on a laptop or phone instead of a physical handset."
-    },
-    {
-     "term": "PBX",
-     "meaning": "An older type of office phone switchboard that connects internal and external calls."
-    },
-    {
-     "term": "Contact Center",
-     "meaning": "A system that handles large numbers of customer calls and routes them to the right staff."
-    },
-    {
-     "term": "Session border controller",
-     "meaning": "A device that manages and secures calls passing between different phone systems."
-    }
-   ],
-   "pv": 3
-  },
-  {
    "id": "clamav-vulnerabilities-affecting-cisco-products-no-a6b1ad",
    "date": "2026-12-04",
    "area": "Security",
-   "product": "Cisco Secure Endpoint Connector (ClamAV scanning engine)",
-   "title": "ClamAV flaws let attackers stall Secure Endpoint scans; patch Connector now, no workaround",
-   "summary": "Cisco has published a High-rated advisory covering ten ClamAV flaws that can make the scanning process crash or hang on crafted files. Fixed Secure Endpoint Connector releases are available for Linux, Mac and Windows, but there is no workaround, so customers must upgrade.",
+   "product": "Secure Endpoint Connector (Windows, Linux, Mac); ClamAV-based products",
+   "title": "ClamAV flaws let attackers crash Secure Endpoint Connector scanning: patch now",
+   "summary": "Cisco has published an advisory covering ten ClamAV vulnerabilities that can stop file scanning on Secure Endpoint Connector software, with a High rating on Windows. Fixed software releases are available for Linux, Mac and Windows, and there are no workarounds, so updating is the only fix.",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "Affected: Secure Endpoint Connector for Windows (High SIR, fixed in 8.6.4), Linux (Medium, fixed in 1.29.3) and Mac (Medium, fixed in 1.27.5).",
-    "Secure Endpoint Private Cloud is not itself affected; the Connector is. Its fix is listed as release TBD, November 2026.",
-    "Ten CVEs, all rated 7.5 CVSS, allowing remote unauthenticated denial of service.",
-    "Issues include crafted URLs, CHM help files, PE, OLE2, UPX, InstallShield and XAR/GZIP files.",
-    "No workarounds; advisory first published 18 November 2026, final version 1.2 on 4 December 2026."
+    "Advisory cisco-sa-clamav-multi-e93M3vdA, first published 18 November 2026, last updated 4 December 2026, version 1.2 (final)",
+    "Ten CVEs, all rated CVSS 7.5 and each allowing denial of service by an unauthenticated remote attacker",
+    "Secure Endpoint Connector for Windows: Security Impact Rating High, fixed in 8.6.4",
+    "Secure Endpoint Connector for Linux: Medium (CVSS 5.3), fixed in 1.29.3",
+    "Secure Endpoint Connector for Mac: Medium (CVSS 5.3), fixed in 1.27.5",
+    "Secure Endpoint Private Cloud is not impacted once remediated; release listed as TBD (Nov 2026)",
+    "No workarounds available for any of the vulnerabilities"
    ],
    "compare": [
     {
-     "aspect": "Severity",
-     "before": "Not applicable: advisory first published 18 November 2026",
-     "now": "High on Windows, Medium on Linux and Mac"
+     "aspect": "Protection status",
+     "before": "Vulnerable connector versions could be crashed by crafted files",
+     "now": "Fixed versions available for all three platforms"
     },
     {
-     "aspect": "Mitigation",
-     "before": "Not applicable",
-     "now": "No workaround; upgrade to fixed Connector releases"
+     "aspect": "Workarounds",
+     "before": "None",
+     "now": "None; updating is the only fix"
+    },
+    {
+     "aspect": "Severity",
+     "before": "Not published",
+     "now": "High on Windows, Medium on Linux and Mac"
     }
    ],
    "numbers": [
     {
      "value": "10",
-     "label": "ClamAV flaws covered by the advisory"
+     "label": "ClamAV vulnerabilities covered"
     },
     {
      "value": "7.5",
-     "label": "Base CVSS score for each flaw"
+     "label": "CVSS base score"
     },
     {
-     "value": "0",
-     "label": "Workarounds available"
+     "value": "1.29.3",
+     "label": "First fixed version, Linux"
     }
    ],
    "talk": [
-    "Discovery question: Which of your endpoints run Secure Endpoint Connector on Windows, and how quickly can you schedule upgrades?",
-    "The Windows Connector is rated High because the scanner runs with elevated privileges there; Linux and Mac are rated Medium.",
-    "There is no workaround, so patching is the only way to close the gap.",
-    "Fixed releases: Connector for Linux 1.29.3, Mac 1.27.5, Windows 8.6.4; Private Cloud is not itself affected."
+    "Do you have Secure Endpoint Connectors deployed on Windows, Linux or Mac, and do you know which versions they run today?",
+    "Windows endpoints are rated High because the scanner runs with elevated privileges, so they should be prioritised.",
+    "The fixed versions are Connector for Linux 1.29.3, Mac 1.27.5 and Windows 8.6.4 or later, and no workaround exists.",
+    "Secure Endpoint Private Cloud itself is not affected; only the Connector software needs updating."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA",
@@ -2714,45 +2607,45 @@
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "ClamAV Vulnerabilities Affecting Cisco Products: November 2026",
    "src_ok": true,
-   "plain": "Cisco has found several weak spots in ClamAV, a free tool that checks files for viruses and is built into some Cisco security software. An outsider can send a specially crafted file that makes the checking process freeze or crash, so the protection stops working for a while. Cisco has released fixed versions for the affected Secure Endpoint Connector programs that run on laptops and servers. There is no temporary fix, so customers need to install the updates to close the gap.",
-   "problem": "Security tools that scan files can be tricked by specially built files into freezing or crashing, leaving endpoints unprotected while the attack continues. Customers rely on continuous scanning, so a stalled scanner is a real gap.",
-   "before": "Before this update, the affected Connector versions were exposed to these crafted-file attacks; the advisory gives no earlier workaround to reduce risk.",
-   "now": "Cisco has released fixed Secure Endpoint Connector versions that address all the listed ClamAV flaws. Customers running the affected Connector versions should upgrade to the first fixed release for their operating system. Because no workaround exists, the upgrade is the only remediation.",
-   "customer_impact": "Endpoints running affected Connector versions can lose scanning protection when a crafted file is processed. Upgrading to the fixed release removes this exposure.</customer_impact>\n<parameter name=\"commercial\">This is a patch-driven conversation that can open a refresh or upgrade discussion for Secure Endpoint customers on older Connector versions. It also supports a review of endpoint software currency and a broader security health check. Lead with the fact that there is no workaround.",
-   "commercial": "This is a reason to check software currency across the endpoint estate, which can open conversations about upgrade services and managed updates. It also strengthens the case for Secure Endpoint as a managed, continuously patched product rather than something customers maintain alone.",
-   "buyers": "Security operations leads, endpoint management and vulnerability management teams, and Windows server administrators.",
-   "objection": "Customer says the flaws only cause denial of service, so it is low priority. Answer: the Windows variant is rated High because the scanner runs with higher privileges, and there is no workaround, so a scheduled upgrade is the right path.",
-   "pitch": "Cisco has published a High-rated advisory for ten flaws in ClamAV, the scanning engine inside Secure Endpoint Connector. Attackers can send crafted files that stall or crash scanning, and there is no workaround. Fixed Connector releases are available now for Windows, Linux and Mac, so we recommend upgrading endpoints promptly.",
-   "next": "Cisco states Secure Endpoint Private Cloud fixes are due in a release planned for November 2026, and the advisory was last updated on 4 December 2026.",
+   "plain": "ClamAV is a free antivirus scanning engine, and Cisco's Secure Endpoint Connector uses it to check files on a computer for malware. Researchers found several flaws in it that let a remote attacker send a specially crafted file that makes the scanner freeze or crash. When the scanner stops, files are no longer being checked, which leaves the device exposed. Cisco has released updated software that fixes these problems, and there is no temporary workaround, so customers need to install the update.",
+   "problem": "Security scanners that check files for malware can be tricked into crashing or freezing by specially crafted files. When that happens, the device stops being protected while attackers continue to send threats. The flaws affect how the scanner reads common file types such as Windows help files, installers and archives.",
+   "before": "Customers ran earlier versions of the connector, which contained these flaws. There was no workaround, so the only protection was to install a newer release once it was available.",
+   "now": "Cisco has released fixed Secure Endpoint Connector versions for Linux, Mac and Windows that resolve all ten flaws. The fixes address each issue separately, and a release that has one flaw may not have the others. Secure Endpoint Private Cloud itself does not need changes, only the connector software on endpoints.",
+   "customer_impact": "Customers running Secure Endpoint Connector on Windows face the highest risk, as a crafted file could stop malware scanning on those machines. Updating to the fixed versions removes the exposure, as no workaround exists.",
+   "commercial": "This is a patch rather than a sales change, but it is a good conversation to have about endpoint management and keeping connectors current. SEs can use it to check customer fleets for outdated connector versions and to position Secure Endpoint's centralised updates. It also reinforces the value of regular maintenance and support services.",
+   "buyers": "Security operations teams, endpoint administrators, IT operations and vulnerability management leads.",
+   "objection": "Our endpoints are not exposed to the internet, so the risk is low. Answer: the flaws are triggered by a crafted file that can arrive through email or web downloads, and with no workaround, patching is the only full fix.",
+   "pitch": "Cisco has released fixes for ten ClamAV flaws that could let an attacker crash the scanning part of Secure Endpoint Connector, which stops files being checked. Windows machines carry the highest rating, so they should be updated first. The fixed versions are available now and there is no workaround, so customers should install them as soon as possible.",
+   "next": "Cisco has already published fixed releases for Linux, Mac and Windows; Secure Endpoint Private Cloud release is listed as to be determined for November 2026.",
    "next_date": "2026-11",
    "glossary": [
     {
      "term": "ClamAV",
-     "meaning": "An open-source engine that scans files for viruses and other malicious content."
+     "meaning": "An open-source antivirus scanning engine that checks files for malware."
     },
     {
      "term": "Secure Endpoint Connector",
-     "meaning": "Cisco's software agent installed on laptops and servers to detect and block threats."
+     "meaning": "Cisco's agent software installed on computers to detect and block threats."
     },
     {
      "term": "Denial of service (DoS)",
-     "meaning": "An attack that overloads or breaks a system so it can no longer do its job."
+     "meaning": "An attack that makes a system stop working or become unavailable to users."
     },
     {
      "term": "CVSS score",
-     "meaning": "A standard 0-10 score showing how serious a security flaw is, with higher meaning more severe."
+     "meaning": "A standard 0 to 10 score showing how severe a security flaw is, with higher meaning more serious."
     },
     {
      "term": "Security Impact Rating (SIR)",
-     "meaning": "Cisco's own severity label, which here depends on how much privilege the scanner runs with."
+     "meaning": "Cisco's own severity label, here rated High on Windows and Medium on Linux and Mac."
     },
     {
      "term": "Workaround",
-     "meaning": "A temporary configuration change that reduces risk until a software fix is installed."
+     "meaning": "A temporary step that reduces risk without installing the fix."
     }
    ],
    "ai_tries": 2,
-   "pv": 3
+   "pv": 4
   },
   {
    "id": "pqc-ota",
@@ -2854,42 +2747,41 @@
    "date": "2026-12-03",
    "area": "Collaboration",
    "product": "Webex Meetings, Webex AI Polling Agent, Notetaker Agent, Control Hub",
-   "title": "Webex adds docked captions, speaker labels and chat controls for more accessible meetings",
-   "summary": "Webex introduces docked captions, live speaker identification in transcripts, and admin controls over GIFs and emojis in meeting chat. Together these make meetings easier to follow for people with different access needs.",
+   "title": "Webex adds docked captions, speaker labels and chat controls for accessible meetings",
+   "summary": "Webex is adding docked captions, live speaker identification in transcripts, and admin controls for GIFs and emojis in meeting chat. Together these make meetings easier to follow for people with different access needs.",
    "status": "Announced",
    "impact": "Medium",
    "details": [
-    "Docked captions stay anchored at the bottom of the meeting window.",
-    "Floating captions remain available and can be moved.",
-    "Caption options include font size, font, background colour, opacity and style.",
-    "Live speaker diarization works in Notetaker and Webex Meetings.",
-    "Notetaker Agent transcribes and summarises in-person and local meetings in real time.",
-    "Organisation-level GIF and emoji controls sit in Control Hub for meeting and webinar chat.",
-    "AI Polling Agent suggests Slido polls or Q&A; hosts can review, edit, dismiss or launch them."
+    "Docked captions anchor at the bottom of the meeting window so no content is covered; floating captions remain available.",
+    "Caption appearance can be personalised: font size, font, background colour, opacity and font style.",
+    "Notetaker and Webex Meetings support live speaker diarization to show who said what.",
+    "Notetaker Agent transcribes and summarises in-person and local meetings in real time, with action items sent to recaps and inboxes.",
+    "AI Polling Agent suggests Slido polls or Q&A from the live transcript; hosts can review, edit, dismiss or launch them.",
+    "Control Hub admins can control whether GIFs and emojis are allowed in meeting and webinar chat."
    ],
    "compare": [
     {
      "aspect": "Caption placement",
-     "before": "Floating box that could cover content",
-     "now": "Docked option keeps captions at the bottom, plus floating still available"
+     "before": "Floating box only, which could cover content",
+     "now": "Docked mode keeps captions at the bottom, or floating if preferred"
     },
     {
      "aspect": "Speaker identification",
-     "before": "Shared-room captions often did not show who spoke",
-     "now": "Live speaker labels in captions and transcripts"
+     "before": "Shared-room captions may not show who spoke",
+     "now": "Live speaker diarization shows who said what"
     },
     {
-     "aspect": "Chat distractions",
-     "before": "No organisation-wide control over GIFs and emojis",
-     "now": "Admins can allow or block them in Control Hub"
+     "aspect": "Chat controls",
+     "before": "No organisation-level limit mentioned",
+     "now": "Control Hub can allow or block GIFs and emojis"
     }
    ],
    "numbers": [],
    "talk": [
-    "Discovery question: How do your staff with hearing, focus or language needs currently follow meetings, especially hybrid ones?",
-    "Docked captions keep text at the bottom of the window so slides and video stay visible.",
-    "Live speaker diarization labels who said what, which makes transcripts useful as a record.",
-    "Admins can control GIFs and emojis in meeting and webinar chat from Control Hub."
+    "Discovery question: How do you currently make sure remote and deaf or hard-of-hearing colleagues can follow and review meetings?",
+    "Docked captions stay fixed at the bottom of the window so they never cover shared content, while floating captions can be moved near the speaker.",
+    "Speaker diarization labels who said what, which helps when several people share one room device.",
+    "Control Hub lets admins switch GIFs and emojis off in meeting and webinar chat to reduce distractions."
    ],
    "source": "Webex Blog",
    "url": "https://blog.webex.com/collaboration/webex-innovations-that-make-collaboration-more-accessible-for-everyone/",
@@ -2898,47 +2790,43 @@
    "raw_title": "Webex Innovations that Make Collaboration more Accessible for ...",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Webex is Cisco's video meeting software. This update makes meetings easier for everyone to follow, especially people who are deaf, have learning differences, or work in noisy places. Captions can now be fixed to the bottom of the screen so they never cover slides, and the names of speakers appear next to what they say. Administrators can also switch off animated pictures and emoji reactions in chat if they distract people.",
-   "problem": "People who rely on captions or written notes often struggle when captions cover content, when speakers in shared rooms are not identified, or when chat distractions break concentration.",
-   "before": "Captions could only float in a movable box, which could cover slides. Transcripts from shared room devices often did not show who was speaking, and hosts had limited control over GIFs and emojis in chat.",
-   "now": "Captions can be docked to the bottom of the window or left floating, and their look can be customised. Notetaker and Webex Meetings now label speakers live, and Control Hub lets admins allow or block GIFs and emojis in meeting and webinar chat. The AI Polling Agent also suggests polls or Q&A from the live transcript, which hosts can edit, dismiss or launch.",
-   "customer_impact": "Users who need captions or written notes can follow meetings more easily. Administrators gain a simple way to set calmer meeting chat for their teams.",
-   "commercial": "Accessibility is a strong reason to keep customers on Webex Suite and to expand Notetaker and AI features. Use it in conversations about inclusive hiring, employee experience and regulatory accessibility goals. Check with the account team which licences include these features before positioning them as upsell.",
-   "buyers": "HR and diversity or accessibility leads, IT collaboration administrators, and Webex Suite product owners.",
-   "objection": "Customers may ask if these features cost extra. The article does not state licensing, so confirm packaging with the account team before promising it.",
-   "pitch": "Webex is making meetings easier for everyone to follow. Captions can now sit at the bottom of the screen, speakers are named in the transcript, and admins can calm down chat with GIF and emoji controls. These are practical accessibility wins that also help busy teams in hybrid rooms.",
-   "next": "The article does not give a release date for these features.",
+   "plain": "Webex is Cisco's video meeting software. This update makes meetings easier for everyone to follow, especially people who are deaf, have attention differences, or work in noisy places. It adds captions that can be pinned to the bottom of the screen, names of who is speaking in written notes, and settings that let organisations turn off animated pictures and reactions in chat. Written summaries of in-person conversations are also now possible.",
+   "problem": "Meetings can be hard to follow for people who are deaf, process information visually, have attention differences, or join in noisy places. Captions often do not show who is speaking, and chat animations can distract.",
+   "before": "Captions were only available in a floating box that could cover content. Captions in shared-room meetings often did not show who was speaking, and organisations had no central way to limit GIFs and emojis in chat.",
+   "now": "Captions can now be docked to the bottom of the window and styled for readability. Speaker diarization labels who said what in Notetaker and Meetings, and Control Hub admins can restrict GIFs and emojis in meeting and webinar chat.",
+   "customer_impact": "Employees who rely on captions or transcripts get clearer, more usable records of meetings. IT admins gain a way to set a calmer chat environment for their teams.",
+   "commercial": "This supports Webex Suite adoption by giving accessibility and inclusion teams concrete features to point to in RFPs and compliance reviews. Notetaker and AI Polling Agent may be tied to AI or premium entitlements, so confirm licensing before positioning them as included.",
+   "buyers": "Accessibility and HR diversity leads, IT collaboration admins (Control Hub), and meeting hosts or executive assistants.",
+   "objection": "Are these features generally available? The article describes them as innovations without confirming dates or licensing, so check current availability and entitlements with product management before committing.",
+   "pitch": "Webex is making meetings easier to follow for everyone, not just people with specific access needs. Captions can now stay docked at the bottom of the screen and be styled for readability, and transcripts show who said what even when several people share one room. IT admins can also control GIFs and emojis in meeting chat from Control Hub.",
+   "next": "Details on rollout are not given in the article; check Webex release notes for availability.",
    "glossary": [
     {
      "term": "Webex",
-     "meaning": "Cisco's suite of video meeting, calling and messaging software."
+     "meaning": "Cisco's cloud software for video meetings, calling and messaging."
     },
     {
-     "term": "Closed captions",
-     "meaning": "On-screen text that shows what is being said in a meeting."
-    },
-    {
-     "term": "Docked captions",
-     "meaning": "Captions locked to the bottom of the meeting window so they never cover content."
+     "term": "Captions",
+     "meaning": "On-screen text that shows what people are saying during a meeting."
     },
     {
      "term": "Speaker diarization",
-     "meaning": "A technique that works out who is speaking so the transcript shows each person's name or label."
+     "meaning": "A technique that works out who is speaking at each point so the transcript shows names or voices in turn."
     },
     {
      "term": "Notetaker Agent",
-     "meaning": "A Webex AI feature that writes a transcript and summary of meetings, including in-person ones."
+     "meaning": "A Webex AI helper that writes up meeting transcripts and summaries automatically."
     },
     {
      "term": "Control Hub",
-     "meaning": "Cisco's online admin portal where organisations manage Webex settings for their users."
+     "meaning": "Cisco's admin portal where IT teams manage Webex settings for their whole organisation."
     },
     {
      "term": "AI Polling Agent",
-     "meaning": "A Webex AI feature that suggests useful live polls or questions based on what is being discussed."
+     "meaning": "A Webex AI helper that suggests live polls or questions during a meeting for the host to approve."
     }
    ],
-   "pv": 3
+   "pv": 4
   },
   {
    "id": "cisco-finesse-server-side-request-forgery-vulnerab-6938b8",
@@ -3640,50 +3528,50 @@
    "date": "2026-11-20",
    "area": "AI & Agentic",
    "product": "Splunk, Lev-3B (open research model)",
-   "title": "Lev-3B open research model scores log anomalies and attack techniques for developers to test",
-   "summary": "Splunk has released Lev-3B, a small open research model that returns probability scores for log anomaly detection and MITRE ATT&CK technique identification. It is for developers to trial on their own logs, not a finished product, and its benchmark results do not establish production outcomes.",
-   "status": "Early access",
+   "title": "Splunk's open Lev-3B research model scores log anomalies and ATT&CK techniques",
+   "summary": "Splunk has released Lev-3B, an open 3-billion-parameter research model that returns probability scores for log anomaly detection and MITRE ATT&CK technique identification. It is for developers to try and validate on their own logs, not a production-ready product.",
+   "status": "Insight",
    "impact": "Low",
    "details": [
-    "Open 3-billion-parameter research model, released on Hugging Face with a paper.",
-    "Observability: suggested to try off the shelf for log anomaly detection.",
-    "Anomaly F1 on BGL 99.36%, Spirit 88.33%, Thunderbird 88.20%; unseen HDFS source 43.32% versus 25.91% for OpenAI Decisions zero-shot.",
-    "Security: 130 MITRE ATT&CK parent techniques per question; 42.13% accuracy on 178 unseen-format records versus 41.6% for OpenAI Decisions five-shot.",
-    "GPT-5.6 Sol five-shot reached 45.5% (known formats) and 56.2% (unseen formats), so it is more accurate on this task.",
-    "Requires Linux x86-64, Python 3.12 and a supported NVIDIA GPU environment, per the model card.",
-    "Probabilities are conditional on the candidate list and are not the chance an event is malicious."
+    "Lev-3B is an open 3-billion-parameter research model, with Apache 2.0 licensed adapter and pointer-head weights.",
+    "Anomaly F1 on HDFS (unseen source): 43.32% vs 25.91% for OpenAI Decisions zero-shot.",
+    "Anomaly F1 on held-out BGL, Spirit and Thunderbird: 99.36%, 88.33% and 88.20%.",
+    "ATT&CK test uses 130 parent techniques; unseen formats accuracy 42.13% vs 41.6% for OpenAI Decisions five-shot.",
+    "GPT-5.6 Sol five-shot reaches 56.2% on unseen formats, more accurate than Lev-3B.",
+    "Code snippets are not run; setup targets Linux x86-64, Python 3.12 and a supported NVIDIA GPU.",
+    "Limitations: results do not cover customer log diversity or production environments."
    ],
    "compare": [
     {
      "aspect": "Log anomaly detection",
-     "before": "Frontier language models or rules judged logs, typically with separate answer generation.",
-     "now": "Lev returns a direct probability score for normal versus anomalous, without a frontier model stage (research only)."
+     "before": "Frontier language models or rule-based checks were typically needed to classify logs.",
+     "now": "Lev-3B scores anomalies directly without a frontier LLM stage, though this is research only."
     },
     {
-     "aspect": "Attack technique identification",
-     "before": "A large language model was the usual choice for mapping logs to MITRE ATT&CK techniques.",
-     "now": "Lev scores candidates, with a suggested hybrid that sends uncertain cases to a larger model; GPT-5.6 Sol remains more accurate in the paper."
+     "aspect": "Security classification",
+     "before": "Analysts or large language models chose attack techniques with no confidence score.",
+     "now": "Lev-3B returns probabilities, enabling a confidence-based hybrid route to a larger model."
     }
    ],
    "numbers": [
     {
-     "value": "99.36%",
-     "label": "Anomaly F1 on BGL held-out test sessions"
+     "value": "43.32%",
+     "label": "Anomaly F1 on unseen HDFS logs"
     },
     {
-     "value": "43.32%",
-     "label": "Anomaly F1 on unseen HDFS source"
+     "value": "99.36%",
+     "label": "Anomaly F1 on BGL held-out logs"
     },
     {
      "value": "130",
-     "label": "MITRE ATT&CK techniques offered per question"
+     "label": "ATT&CK parent techniques per question"
     }
    ],
    "talk": [
-    "Discovery question: How much time does your team spend reviewing logs that turn out to be normal, and how do you prioritise what to look at first?",
-    "Lev-3B is a research release; position it as a way for customer engineering teams to trial anomaly scoring, not as a supported product.",
-    "For observability, the article suggests trying the model off the shelf and checking false alarms and missed anomalies on the customer's own data.",
-    "For security, the suggested approach is a hybrid: use Lev for confident answers and send uncertain cases to a larger language model, with the confidence threshold set locally."
+    "Discovery question: how much time does your team spend manually reviewing logs to find unusual activity?",
+    "Lev-3B is a research release; Splunk asks customers to test it on their own logs and share feedback rather than deploy it operationally.",
+    "For observability, the strongest published result is anomaly detection; for security, Splunk recommends a hybrid where uncertain cases go to a larger language model.",
+    "Probability scores are relative to the candidate list and are not proof that an event is malicious."
    ],
    "source": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/introducing-lev-3b.html",
@@ -3692,43 +3580,43 @@
    "raw_title": "Introducing Lev-3B: Turn Log Evidence into Structured Decisions",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Splunk has shared a small, free AI model that reads computer log messages and says how likely each possible answer is. For example, it can estimate whether a stream of logs looks abnormal, which helps teams decide what to check first. It is a research release for developers to try, so it is not a finished product that customers can buy. Splunk says results must be checked on each customer's own logs before anyone relies on them.",
-   "problem": "Teams receive huge volumes of logs and must decide quickly which entries are unusual or linked to attacks. Large AI models can answer these questions but are costly and slow to run on every log.",
-   "before": "Customers relied on rules, manual review or large language models to judge logs. Those approaches can be expensive or inconsistent, and the research team notes that model choice depends on the question being asked.",
-   "now": "Lev-3B takes log evidence, a question and a list of possible answers, then returns a probability for each answer in a structured format. For anomaly detection it can be used directly; for attack technique identification the article suggests routing only uncertain cases to a larger model. The released model and adapter weights are published under Apache 2.0, and the research team says the base model and data keep their own terms.",
-   "customer_impact": "Customers get no change to their Splunk products today. Teams interested in AI log triage can trial the open model on their own logs and must validate results before any operational use.",
-   "commercial": "This is an exploratory research release with no pricing or licence bundle for Splunk products. It gives SEs a conversation starter about AI-assisted log triage and model choice, but it should not be positioned as a sellable capability yet. Any pitch should focus on running a validated pilot rather than a commitment.",
-   "buyers": "Splunk platform engineers, SOC leads and data science or AI developers at customers exploring open models.",
-   "objection": "Customer: Can we rely on this in production? Answer: No. The article says the benchmark results do not establish production outcomes, and the weaker HDFS result shows customers need their own validation first.",
-   "pitch": "Splunk has released Lev-3B, a small open research AI model that scores how likely log messages are to be unusual, and which attack technique they match. It is available to developers to try on their own logs, and it is not yet a supported product. The suggested next step is a small trial on a customer's own data to see whether it reduces false alarms.",
-   "next": "Developers are invited to test the released model on their own logs and share feedback; no product date is given.",
+   "plain": "Splunk has published a small, free AI model that reads computer log messages and gives a score for how likely something unusual is happening. It can also suggest which known attack pattern a set of log messages might match. The aim is to help teams spot problems and decide what to check first, using a smaller model than the very large AI systems. This is early research, so the results are not yet proven on any customer's own data.",
+   "problem": "Security and operations teams are flooded with logs and need fast, useful decisions about what is unusual and what to investigate first. Large AI models can do this but are costly and slow to run.",
+   "before": "Teams relied on manual review, rules, or large frontier language models to classify logs. Each approach had trade-offs in cost, speed and reliability.",
+   "now": "Lev-3B takes log evidence, a question and a list of possible answers, and returns a probability for each answer. It can score anomalies directly, or be used in a hybrid where confident decisions stay with Lev and uncertain cases go to a larger model.",
+   "customer_impact": "Customers can explore a compact, open model for log anomaly scoring, but should validate it on their own logs before relying on it. Security teams should treat the output as a probability, not a verdict.",
+   "commercial": "This is an open research release with no licence fee or SKU, so it does not directly drive a sale. It can open a conversation about Splunk's AI-driven log analytics and the value of confidence-based triage, but should not be sold as a finished capability.",
+   "buyers": "Splunk SecOps and observability leads, data science or AI platform teams, and security engineering teams that build custom log tools.",
+   "objection": "Is it ready for production? No: Splunk states the benchmarks do not establish production outcomes, so validate on your own logs first.",
+   "pitch": "Splunk has released Lev-3B, a small open AI model that scores log messages for unusual activity and suggests likely attack techniques. It is early research that customers can try on their own data, with the results not yet established for production use. It is a good conversation starter about smarter log triage, but it should not be positioned as a finished product.",
+   "next": "Splunk asks customers and developers to test Lev-3B and share real-world feedback and datasets.",
    "glossary": [
     {
-     "term": "Lev-3B",
-     "meaning": "A small open research AI model with about 3 billion parameters, built to read log messages and score possible answers."
+     "term": "Open research model",
+     "meaning": "An AI model whose design is published so that developers can download, test and adapt it, but which is not yet a finished commercial product."
+    },
+    {
+     "term": "Parameter",
+     "meaning": "An internal setting inside an AI model; a 3-billion-parameter model is small compared with the largest AI systems."
     },
     {
      "term": "Log",
-     "meaning": "A written record that computers produce automatically to show what they are doing, such as errors or events."
+     "meaning": "A automatically written record of events from a computer, server, or application."
     },
     {
      "term": "Anomaly detection",
-     "meaning": "Finding log activity that is unusual or different from normal behaviour."
+     "meaning": "Finding log activity that looks unusual compared with normal behaviour."
     },
     {
-     "term": "MITRE ATT&CK",
-     "meaning": "A publicly available catalogue that names and groups the techniques attackers commonly use."
+     "term": "MITRE ATT&CK technique",
+     "meaning": "A public catalogue of known attacker methods, used by security teams to label what an attacker is doing."
     },
     {
      "term": "F1 score",
-     "meaning": "A single accuracy measure that balances catching real problems with avoiding false alarms; higher is better."
-    },
-    {
-     "term": "Open research model",
-     "meaning": "An AI model whose code and weights are published so anyone can study, test and adapt it."
+     "meaning": "A single accuracy measure that balances catching real problems against raising false alarms; higher is better."
     }
    ],
-   "pv": 3
+   "pv": 4
   },
   {
    "id": "inclusion-is-work-we-keep-doing-3cf016",
@@ -3776,16 +3664,16 @@
    "date": "2026-11-19",
    "area": "Security",
    "product": "Cisco Duo, Cisco Identity Intelligence, Microsoft Entra ID",
-   "title": "Duo extends MFA to access paths Entra ID cannot see or police",
-   "summary": "Cisco Duo sits alongside Microsoft Entra ID to add multi-factor sign-in and device-aware policy to remote, local and selected legacy access paths. Customers gain one dashboard in Cisco Identity Intelligence without replacing their Microsoft identity setup.",
-   "status": "Insight",
+   "title": "Duo extends MFA to access paths Entra ID cannot see, without replacing Microsoft",
+   "summary": "Cisco Duo works alongside Microsoft Entra ID to add multi-factor authentication to remote, local and selected legacy access paths that Entra's Conditional Access does not manage. Security teams get one dashboard in Cisco Identity Intelligence with device-aware policy and no rip-and-replace of existing Microsoft identity services.",
+   "status": "Announced",
    "impact": "Medium",
    "details": [
-    "Cisco Talos Incident Response Report (Q1/2026): 35% of incidents involve MFA weaknesses, including missing or partial MFA.",
-    "Duo augments Entra ID; no rip-and-replace of Microsoft identity services is needed.",
-    "Covers hybrid infrastructure, diverse devices, third-party users and apps not managed by Entra Conditional Access.",
-    "Supports selected remote, local and legacy access paths.",
-    "Central view and control through Cisco Identity Intelligence."
+    "Cisco Duo works with Microsoft Entra ID to extend MFA beyond Entra Conditional Access",
+    "Visibility and control consolidated on one dashboard in Cisco Identity Intelligence",
+    "Supports remote, local and selected legacy access paths",
+    "Applies device-aware policy across varied devices and workforce scenarios",
+    "Talos Incident Response Report (Q1/2026): 35% of incidents involve MFA weaknesses, including missing or partial MFA"
    ],
    "compare": [
     {
@@ -3811,10 +3699,10 @@
     }
    ],
    "talk": [
-    "Which of your remote, server or older application logins currently go around your Microsoft sign-in checks?",
-    "How do you currently prove that MFA covers every access route, and can you show that to an auditor?",
-    "Duo works with Entra ID rather than replacing it, so your existing Microsoft investment stays in place.",
-    "Cisco Identity Intelligence gives you one view of identities across hybrid systems, which helps with compliance evidence."
+    "Discovery question: Which access routes, such as legacy apps, server command lines or virtual desktops, do you know bypass your main Microsoft sign-in check today?",
+    "Cisco Duo sits alongside Entra ID, so you keep your current Microsoft investment rather than replacing it.",
+    "Identity Intelligence gives one dashboard to see identities and MFA coverage across hybrid environments.",
+    "Cyber insurers and regulators increasingly ask for proof of complete MFA coverage, which this helps evidence."
    ],
    "source": "Duo Blog",
    "url": "https://duo.com/blog/protect-entra-id-with-duo",
@@ -3823,47 +3711,43 @@
    "raw_title": "Protecting access that Entra doesn't see",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Many companies use Microsoft's login system to check who people are before they open work systems. Some work routes, such as older tools, server logins and certain remote connections, skip that check, which leaves gaps that attackers can use. Cisco Duo adds an extra identity check to those routes and shows them all on one screen, without the customer having to remove what they already use. The article says this matters more now because AI helps attackers find and exploit these gaps quickly.",
-   "problem": "Attackers increasingly log in with stolen credentials, and MFA is often missing or misconfigured on some access routes. Many Microsoft sign-in systems do not cover every route, such as legacy tools, server logins or some remote services.",
-   "before": "Organisations relied mainly on Microsoft Entra ID and Active Directory for sign-in checks. Access routes that did not pass through Entra policy were hard to see and often had weaker or no MFA.",
-   "now": "Cisco Duo works with Entra ID to add authentication to supported remote, local and selected legacy access paths. Device-aware policy can be applied across different devices and workforce scenarios. All of this is managed from one dashboard in Cisco Identity Intelligence.",
-   "customer_impact": "Security teams can extend MFA to access routes that Microsoft policy misses, and can show regulators and insurers complete coverage. Existing Microsoft investments stay in place.",
-   "commercial": "This is a strong conversation for Duo attach alongside existing Microsoft licences, since it augments rather than replaces Entra. It also supports compliance and cyber insurance requirements, which can justify budget. Position Identity Intelligence as the visibility layer across identities.",
-   "buyers": "Identity and access management leads, security operations managers, CISOs, and compliance or audit teams.",
-   "objection": "We already have Entra Conditional Access, so why add Duo? Answer: Conditional Access only covers paths Entra manages; Duo targets the remote, local and legacy routes that sit outside it, and adds device-aware policy to them.",
-   "pitch": "Attackers now log in with stolen credentials rather than breaking in, and the gaps are often in access routes that skip Microsoft's sign-in checks. Cisco Duo adds multi-factor checks and device-aware policy to those routes, working alongside Entra ID rather than replacing it. Everything can be seen and managed from one Cisco Identity Intelligence dashboard.",
-   "next": "Not specified in the article.",
+   "plain": "Logging in usually means proving who you are, and this article is about making sure that check happens everywhere, not just in the main Microsoft sign-in system. Many companies have side doors, such as older systems, command-line server access and virtual desktops, that skip the main check. Cisco Duo adds a second check to those side doors and shows them all on one screen, so security teams can see and close the gaps. The company keeps its existing Microsoft setup and does not have to replace it.",
+   "problem": "Logins often skip the main MFA check through legacy systems, server command lines, virtual desktops or Linux setups. Attackers exploit misconfigured or missing MFA, and many regulators and insurers now require proof of complete coverage.",
+   "before": "Microsoft Entra Conditional Access only covered the access paths it manages directly. Access routes outside that scope had limited visibility and were often missing MFA or had it only partly enabled.",
+   "now": "Cisco Duo adds authentication to supported remote, local and selected legacy access paths, working with Entra ID rather than replacing it. Identity context from these paths is consolidated on one dashboard in Cisco Identity Intelligence, where security teams can apply device-aware policy.",
+   "customer_impact": "Security teams can close MFA gaps on legacy, server and virtual desktop access without a full identity platform change. This also helps meet compliance and insurance evidence requirements.",
+   "commercial": "This positions Duo as an add-on to a customer's existing Microsoft estate, which is a low-friction attach argument. It supports conversations about Identity Intelligence as a visibility layer and about closing compliance gaps. Competitive angle: customers who feel locked into Entra can extend coverage without ripping it out.",
+   "buyers": "CISO and security operations leads, identity and access management teams, compliance and risk owners, and infrastructure leads running Linux, VDI or legacy systems.",
+   "objection": "We already use Entra Conditional Access, so we are covered. Answer: Entra policy only evaluates the paths it manages; the article notes that VDI, legacy and Linux access can bypass it, so an audit of those paths is the first step.",
+   "pitch": "Most companies trust Microsoft Entra for sign-in, but some access routes never pass through it, like older apps, server logins and virtual desktops. Cisco Duo adds multi-factor checks to those routes and shows them all in one dashboard. It works alongside Microsoft, so nothing has to be ripped out.",
+   "next": "No dated milestone given in the article.",
    "glossary": [
     {
      "term": "Multi-Factor Authentication (MFA)",
-     "meaning": "A login check that asks for two or more kinds of proof, such as a password plus a phone approval or a fingerprint."
+     "meaning": "A login check that needs two or more proofs of identity, such as a password plus a phone approval."
     },
     {
      "term": "Microsoft Entra ID",
-     "meaning": "Microsoft's cloud service that manages user identities and sign-ins for businesses."
-    },
-    {
-     "term": "Active Directory",
-     "meaning": "Microsoft's older on-premises system for managing user accounts and access inside a company network."
+     "meaning": "Microsoft's cloud system that manages user identities and sign-ins for businesses."
     },
     {
      "term": "Cisco Duo",
-     "meaning": "Cisco's identity and access security product that adds MFA and device checks to logins."
-    },
-    {
-     "term": "Cisco Identity Intelligence",
-     "meaning": "Cisco's single dashboard that shows identities and access across an organisation's systems."
+     "meaning": "Cisco's MFA product that adds a second login check to applications and systems."
     },
     {
      "term": "Conditional Access",
-     "meaning": "Microsoft Entra rules that decide whether a sign-in is allowed based on conditions such as device or location."
+     "meaning": "Microsoft Entra rules that decide whether a sign-in is allowed based on conditions like device or location."
     },
     {
-     "term": "Legacy access path",
-     "meaning": "An older way of connecting to a system that may not support modern login checks."
+     "term": "Cisco Identity Intelligence",
+     "meaning": "Cisco's dashboard that gives security teams a single view of user identities and access across systems."
+    },
+    {
+     "term": "VDI (virtual desktop infrastructure)",
+     "meaning": "A setup where staff use desktop computers that run on central servers and are accessed remotely."
     }
    ],
-   "pv": 3
+   "pv": 4
   },
   {
    "id": "the-internet-needs-a-nap-and-you-do-too-d0c7e1",
