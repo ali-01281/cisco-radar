@@ -1,152 +1,307 @@
 {
- "generated": "2026-12-17T23:58:54Z",
+ "generated": "2026-12-18T00:05:51Z",
  "items": [
   {
    "id": "vulnerabilities-in-nginx-affecting-cisco-products-0face1",
    "date": "2026-12-17",
    "area": "Security",
-   "product": "",
-   "title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
-   "summary": "On November 18, 2026, nginx announced the availability of a fix for multiple critical vulnerabilities in nginx that could lead to remote code execution. These vulnerabilities affect nginx releases 1.9.5 through 1.31.8 and is fixed in releases 1.31.9 (mainline) and 1.30.7 (stable).",
+   "product": "Catalyst Center, ISE, Nexus 3000/9000, Identity Services Engine, Secure Network Analytics, Webex and other Cisco products using nginx",
+   "title": "Multiple nginx flaws hit many Cisco products; patches are due through 2027",
+   "summary": "Cisco has published a High-rated advisory on several nginx web server flaws that could allow remote code execution, affecting a long list of Cisco products. There are no workarounds, so customers must install the fixed software releases, which arrive on different dates from December 2026 to mid-2027.",
    "status": "Advisory",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "High",
+   "details": [
+    "Affects nginx releases 1.9.5 through 1.31.8; fixed in 1.31.9 (mainline) and 1.30.7 (stable).",
+    "Cisco rates the advisory High (SIR changed from Critical on 23 Nov 2026).",
+    "No workarounds available; fixes come via product-specific bug IDs.",
+    "Catalyst Center fixes: 3.2.4, 3.3.3, 3.4.1 (TBD). ISE: only 3.5 affected, fix in 3.5 Patch 5 (Dec 2026).",
+    "Nexus 3000/9000 standalone NX-OS fixes from Dec 2026 to Feb 2027 depending on release.",
+    "Secure Network Analytics fix: 7.5.3 ROLLUP202701xx (Jan 2027).",
+    "Intersight fixed in 1.30.7 and 1.31.f (Dec 2026); ThousandEyes cloud remediated.",
+    "Webex Meetings and Webex Calling cloud remediated; no customer action required."
+   ],
+   "compare": [
+    {
+     "aspect": "Exposure",
+     "before": "Customers did not know which Cisco products used the vulnerable nginx component.",
+     "now": "Cisco lists affected, not affected and cloud-remediated products with fixed release dates."
+    },
+    {
+     "aspect": "Fix timing",
+     "before": "No fixes available.",
+     "now": "Fixes range from Nov 2026 to May 2027 depending on the product."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "8.1",
+     "label": "CVSS base score"
+    },
+    {
+     "value": "5",
+     "label": "CVEs listed"
+    },
+    {
+     "value": "1.31.9 / 1.30.7",
+     "label": "Fixed nginx versions"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you know which of your Cisco platforms run nginx, and how quickly can you patch them?",
+    "Nginx flaws could allow remote code execution; Cisco rates this advisory High and says no workarounds exist.",
+    "Affected products include Catalyst Center, ISE 3.5, Nexus 3000/9000 standalone NX-OS, Secure Network Analytics, Intersight, Webex Meetings and several contact centre products.",
+    "Several fixes are not due until January to May 2027, so plan interim risk controls with the customer.",
+    "Cisco says proof-of-concept exploit code exists but it is not aware of malicious use."
+   ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
    "ai_tries": 2,
-   "src_ok": true
+   "src_ok": true,
+   "plain": "nginx is a widely used piece of software that runs the web-facing parts of many systems. Researchers found several serious weaknesses in it that could let an attacker run their own commands on an affected machine. Cisco says several of its products use this software, so it has listed which ones are affected and when fixed versions will ship. Customers have no temporary workaround, so they need to install the updates when they become available.",
+   "problem": "Many Cisco products rely on nginx, so a flaw in nginx can put several products at risk at once. The flaws could allow an attacker to take control of affected systems.",
+   "before": "Customers had no fixes for these nginx flaws until Cisco and nginx published updates. Affected customers needed to check which Cisco products were impacted.",
+   "now": "nginx fixes are available in versions 1.31.9 (mainline) and 1.30.7 (stable), and Cisco is shipping its product fixes on a staged schedule. Some products are not affected, and some have already been fixed in the cloud, so customers need to check the product-specific table.",
+   "customer_impact": "Customers running affected Cisco products, especially Catalyst Center, ISE 3.5, Nexus NX-OS and contact centre tools, need to plan upgrades. Cloud-hosted services are mostly already fixed.",
+   "commercial": "This creates an urgent upgrade conversation and a reason to review software support and maintenance coverage. Customers with current Software Support can download fixed releases, which supports renewal conversations. Expect questions on which hardware can run the new releases.",
+   "buyers": "Network and security operations teams, IT security leads, and whoever owns Catalyst Center, ISE, Nexus and contact centre platforms.",
+   "objection": "Cisco says it is not aware of any malicious use, so why rush? Answer: proof-of-concept exploit code is already public, which lowers the bar for attackers, and no workaround exists, so patching is the only full fix.",
+   "pitch": "Cisco has published a High-rated advisory on serious nginx web server flaws that could let attackers run commands on affected devices. Many Cisco products use nginx, and the advisory lists which ones are affected and when fixes ship. There are no workarounds, so customers should check the list and plan upgrades now.",
+   "next": "Cisco will update the advisory as more products are assessed and fixed release dates are confirmed.",
+   "next_date": "2027-05",
+   "glossary": [
+    {
+     "term": "nginx",
+     "meaning": "A widely used web server software that handles web traffic for many websites and applications."
+    },
+    {
+     "term": "Remote code execution",
+     "meaning": "A flaw that lets an attacker run their own commands on a device they do not control."
+    },
+    {
+     "term": "CVE",
+     "meaning": "A standard reference number given to a publicly known security weakness."
+    },
+    {
+     "term": "Workaround",
+     "meaning": "A temporary configuration change that reduces risk until a proper software fix is installed."
+    },
+    {
+     "term": "Fixed release",
+     "meaning": "A software version that contains the repair for the security weakness."
+    },
+    {
+     "term": "Security advisory",
+     "meaning": "An official Cisco notice describing a security weakness, which products are affected, and how to fix them."
+    }
+   ],
+   "pv": 3
   },
   {
    "id": "cisco-secure-firewall-adaptive-security-appliance-2d6924",
    "date": "2026-12-17",
    "area": "Security",
-   "product": "",
-   "title": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software SSL VPN Vulnerabilities",
-   "summary": "Multiple vulnerabilities in the remote access SSL VPN feature of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to bypass authentication and obtain a valid VPN connection. For more information about these vulnerabilities, see the Details section of this adv…",
+   "product": "Cisco Secure Firewall ASA and FTD (remote access SSL VPN), Cisco Secure Access",
+   "title": "Four SSL VPN flaws let attackers bypass login on ASA and FTD: patch now, no workaround",
+   "summary": "Cisco has released fixes for four vulnerabilities in the remote access SSL VPN feature of ASA and FTD firewalls that could let an unauthenticated attacker get into a VPN session. There are no workarounds, so customers must upgrade to a fixed release, while Cisco Secure Access is already patched in the cloud.</summary>\n<parameter name=\"status\">Advisory",
    "status": "Advisory",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "High",
+   "details": [
+    "CVE-2026-131525 is rated High (CVSS 7.4) and allows login without authentication.",
+    "CVE-2026-131527 (CVSS 6.8) allows hijacking another user's in-progress login.",
+    "CVE-2026-131526 (CVSS 5.3) allows cancelling another user's multifactor login, causing denial of service.",
+    "CVE-2026-131529 (CVSS 5.3) allows hijacking a pending VPN session.",
+    "Affected only if remote access SSL VPN is enabled and a tunnel group uses AAA-only authentication such as LDAP, RADIUS or LOCAL, or certificate with SCEP enrolment enabled.",
+    "Fixed ASA releases include 9.20.4.54, 9.22.3.50 and 9.24.10.3; ASA 9.18 and earlier must migrate.",
+    "FTD fixes include hot fixes 7.4.12-HZ-3 and 7.6.10-ES-1, and 7.4.13 and 7.6.11 in January 2027; 10.1.1 hot fixes are available.",
+    "No workarounds; Cisco PSIRT is not aware of public exploitation."
+   ],
+   "compare": [
+    {
+     "aspect": "Fix availability",
+     "before": "Affected devices had no fix",
+     "now": "Fixed software released for ASA and FTD, with no workaround"
+    },
+    {
+     "aspect": "Cloud service",
+     "before": "Not stated",
+     "now": "Cisco Secure Access already fixed, no user action required"
+    },
+    {
+     "aspect": "Customer action",
+     "before": "Unpatched exposure",
+     "now": "Upgrade to a listed fixed release"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "4",
+     "label": "VPN vulnerabilities in this advisory"
+    },
+    {
+     "value": "7.4",
+     "label": "Highest CVSS score"
+    },
+    {
+     "value": "0",
+     "label": "Workarounds available"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you use remote access VPN on your ASA or FTD firewalls, and which login methods do your tunnel groups use, such as LDAP, RADIUS, or local accounts?",
+    "Affected devices are those with remote access SSL VPN enabled and at least one tunnel group using only AAA-style login (LDAP, RADIUS or LOCAL), so check the configuration with the show running-configuration command.",
+    "There are no workarounds, so the only fix is to upgrade to a fixed release listed in the advisory, such as ASA 9.20.4.54 or 9.22.3.50, or FTD hot fixes where available.",
+    "Customers using certificate or SAML single sign-on without SCEP enrolment are not affected; Cisco Secure Access, CDFW, and cdFMC need no user action."
+   ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software SSL VPN Vulnerabilities",
    "ai_tries": 2,
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Cisco makes firewalls, which are security devices that guard a company's network from outsiders. Some of these firewalls let remote staff connect to the office through a secure VPN, a private tunnel over the internet. Cisco has found four weaknesses that could let an outsider slip into that tunnel without a password or hijack someone else's login. Cisco has released software fixes, but there is no temporary workaround, so affected customers need to install an update. Cisco's cloud service, Secure Access, has already been fixed and needs no action.",
+   "problem": "Attackers could bypass the login process on remote access VPNs, letting them connect without credentials, hijack someone else's login, or disrupt a user's sign-in. These flaws sit at the front door of a company's network for remote workers.",
+   "before": "Customers running affected ASA or FTD releases had no fix available until Cisco released software updates, and no workaround existed to close the flaws.",
+   "now": "Cisco has released fixed software for the affected ASA and FTD releases, including hot fixes for some FTD versions. Customers should move to a listed fixed release, while Cisco Secure Access is already patched in the cloud.",
+   "customer_impact": "Customers with exposed remote access VPNs face possible unauthorised network access and must upgrade to a fixed release now. Customers on Cisco Secure Access need no action.",
+   "commercial": "This creates an urgent services and upgrade conversation, with Cisco Customer Success or TAC support for planning maintenance windows. It also supports a firewall refresh discussion for devices running end-of-support releases such as 9.18 and earlier, which must migrate to a fixed release. Cisco Secure Access customers need no action, which is a useful cloud-based talking point.",
+   "buyers": "Network security teams, firewall administrators, IT security leads, and CISOs responsible for remote access.",
+   "objection": "Customers may say they only use certificate authentication. Answer: confirm every tunnel group, including DefaultRAGroup and DefaultWEBVPNGroup, uses certificate or SAML with SCEP disabled; if any uses AAA only, the device is exposed.",
+   "pitch": "Cisco has disclosed four flaws in the remote access VPN on ASA and FTD firewalls that could let an outsider get into a company's network without a password. There are no temporary workarounds, so customers need to upgrade to the fixed software release listed in the advisory. Our team can help check which devices are exposed and plan the upgrade quickly.",
+   "next": "Customers should upgrade to a fixed release; Cisco Software Checker can confirm which release fixes each advisory. Some FTD fixes are scheduled for January 2027.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "ASA",
+     "meaning": "Cisco's Adaptive Security Appliance, a firewall device that controls what traffic can enter and leave a network."
+    },
+    {
+     "term": "FTD",
+     "meaning": "Cisco Secure Firewall Threat Defense, a newer firewall software that combines firewall and threat-blocking features."
+    },
+    {
+     "term": "SSL VPN",
+     "meaning": "A secure remote access connection that lets staff use a web browser or app to reach company systems over the internet."
+    },
+    {
+     "term": "Authentication bypass",
+     "meaning": "A flaw that lets someone get past the login check without proving who they are."
+    },
+    {
+     "term": "Workaround",
+     "meaning": "A temporary change that reduces risk until a proper software fix is installed."
+    },
+    {
+     "term": "CVSS score",
+     "meaning": "A standard 0 to 10 scale used to rate how serious a security flaw is."
+    }
+   ],
+   "pv": 3
   },
   {
    "id": "building-quantum-resilience-how-cisco-thousandeyes-8ff4ce",
    "date": "2026-12-17",
    "area": "Security",
-   "product": "Cisco ThousandEyes, Cisco Quantum Safe",
+   "product": "ThousandEyes, Cisco Quantum Safe, Enterprise Agent, Meraki MX Enterprise Agent, Cisco Application Hosting Framework (CAF)",
    "title": "ThousandEyes plans post-quantum encryption for agents and platform by June 2027",
-   "summary": "ThousandEyes is adding post-quantum cryptography to how its agents talk to its platform, how customers log in, and how agent software is signed. General availability is targeted for June 2027, with hybrid TLS on platform endpoints starting in January 2027, protecting data against future quantum attacks.",
+   "summary": "ThousandEyes is adding post-quantum cryptography to agent-to-platform links, platform access and agent software signing, with general availability targeted for June 2027. Hybrid TLS on platform endpoints starts in January 2027, so customers can plan their own upgrades now.",
    "status": "Announced",
    "impact": "Medium",
    "details": [
-    "Enterprise Agent support for RHEL 10 has already shipped.",
-    "RHEL 10.1's system OpenSSL library supports hybrid TLS key exchange.",
-    "Cisco Application Hosting Framework (CAF) 5.2 image series added PQC support with its move to Alpine Linux 3.23.",
-    "Hybrid TLS on ThousandEyes platform endpoints is planned to start in January 2027.",
-    "General availability for in-scope ThousandEyes services and agents is targeted for June 2027, shown on the public Cisco Quantum Safe roadmap.",
-    "Virtual Appliance and Ubuntu-based Enterprise Agent packages are planned to move to Ubuntu 26.04 LTS before June 2027.",
-    "For Endpoint Agents, PQC support depends on the cryptographic libraries each platform provides.",
-    "Roadmap items are subject to change and delivery is on a when-and-if-available basis."
+    "Hybrid TLS uses X25519MLKEM768 (RFC 9954 and RFC 10024) in TLS 1.3.",
+    "ML-KEM is used for key establishment and ML-DSA for signing agent packages.",
+    "Platform endpoint hybrid TLS enablement planned for January 2027; eligible agents negotiate it automatically.",
+    "General availability target for in-scope services and agents: June 2027, per the public Cisco Quantum Safe roadmap.",
+    "Enterprise Agent support for RHEL 10 has shipped; RHEL 10.1's system OpenSSL supports hybrid TLS.",
+    "CAF 5.2 image series added PQC support with its move to Alpine Linux 3.23.",
+    "ThousandEyes Virtual Appliance and Ubuntu-based Enterprise Agent packages move to Ubuntu 26.04 LTS before June 2027.",
+    "Endpoint Agent PQC support depends on each platform's cryptographic libraries."
    ],
    "compare": [
     {
-     "aspect": "Key exchange on agent connections",
-     "before": "Classical Diffie-Hellman only, vulnerable to a future quantum computer recording traffic today.",
-     "now": "Hybrid TLS adds ML-KEM alongside the classical method, planned for platform endpoints from January 2027."
+     "aspect": "Key exchange",
+     "before": "Classic Diffie-Hellman only, vulnerable to a future quantum computer",
+     "now": "Hybrid TLS combining X25519 with ML-KEM-768"
     },
     {
      "aspect": "Agent software signing",
-     "before": "Signatures relied on classical methods that future quantum computers could undermine.",
-     "now": "ML-DSA is planned as a post-quantum option to sign and verify agent packages."
+     "before": "Classic signatures",
+     "now": "ML-DSA post-quantum signatures planned"
     },
     {
-     "aspect": "Operating system support",
-     "before": "Customers had no PQC-capable agent base on their platforms.",
-     "now": "RHEL 10 Enterprise Agent support has shipped, and RHEL 10.1 supports hybrid TLS."
+     "aspect": "Timeline",
+     "before": "No published ThousandEyes PQC plan",
+     "now": "Hybrid TLS January 2027; general availability June 2027"
     }
    ],
    "numbers": [
     {
-     "value": "21 hours",
-     "label": "Microsoft's estimate for a quantum computer to break a P-256 key"
+     "value": "June 2027",
+     "label": "General availability target for in-scope ThousandEyes services and agents"
     },
     {
      "value": "January 2027",
      "label": "Planned start of hybrid TLS on ThousandEyes platform endpoints"
     },
     {
-     "value": "June 2027",
-     "label": "General availability target for in-scope ThousandEyes services and agents"
+     "value": "21 hours",
+     "label": "Microsoft's estimate for a quantum computer to break a P-256 key (cited in article)"
     }
    ],
    "talk": [
-    "Which systems hold data that must stay confidential for the next five to ten years?",
-    "Do you know where your TLS connections end today and which key exchange methods they use?",
-    "ThousandEyes is adding hybrid TLS and post-quantum signing to its agents, with general availability targeted for June 2027.",
-    "Start with a pilot on one service, use the inventory to plan, and follow the ThousandEyes changelog for rollout updates."
+    "Discovery question: Which of your monitoring or security connections need to stay confidential for ten years or more?",
+    "ThousandEyes is adding post-quantum protection to agent-to-platform links, platform access and agent software signing.",
+    "Hybrid TLS starts on ThousandEyes platform endpoints in January 2027, and general availability for in-scope services is targeted for June 2027.",
+    "RHEL 10 Enterprise Agents are already shipping, and RHEL 10.1's OpenSSL supports hybrid TLS today."
    ],
    "source": "ThousandEyes Blog",
    "url": "https://www.thousandeyes.com/blog/building-quantum-resilience",
    "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Building Quantum Resilience: How Cisco ThousandEyes is Preparing for a Post-Quantum World",
-   "plain": "Quantum computers are not yet strong enough to break today's locks on internet traffic, but someone could record encrypted data now and try to unlock it later. ThousandEyes is upgrading its locks, and the way it checks its software, so that data stays private and trusted even against future quantum machines. The work is being rolled out in stages, with some parts already available and the main changes due by mid-2027. For customers, this means their monitoring data and software they install from ThousandEyes will be protected against this longer-term threat.",
-   "problem": "Encrypted data that must stay confidential for years could be recorded today and decrypted later by a future quantum computer. Software signatures used to prove that a package is genuine could also be undermined by such machines.",
-   "before": "Connections between ThousandEyes agents and the platform relied on classical key exchange and signatures, which future quantum computers could weaken. Customers had no post-quantum option for these links or for checking agent software.",
-   "now": "ThousandEyes is adding post-quantum support to agent-to-platform communications, to each way customers access the platform, and to how agent software is signed. Hybrid TLS combines a classical key exchange with ML-KEM, so the session stays protected even if one part is later broken. Eligible agents will negotiate hybrid TLS automatically once platform endpoints are enabled.",
-   "customer_impact": "Customers using ThousandEyes agents will get stronger protection for monitoring traffic and agent software as the rollout progresses. Those on RHEL 10 can already deploy Enterprise Agents with the supporting base, while other platforms depend on their own libraries.",
-   "commercial": "This gives SEs a forward-looking security story for regulated or long-retention customers, and a reason to review ThousandEyes agent deployments. It can support conversations on platform refreshes, such as moving to Ubuntu 26.04 LTS or newer RHEL versions, and on the wider Cisco Quantum Safe and Quantum Resilience Framework portfolio.",
-   "buyers": "CISOs and security architects, network and infrastructure leads, and teams responsible for cryptography policy and compliance.",
-   "objection": "Quantum computers that can break encryption do not exist yet, so why act now? Answer: data recorded today can be stored and decrypted later, and standards take a long time to deploy, so starting now reduces that risk.",
-   "pitch": "Quantum computers could one day break today's encryption, and attackers may already be recording traffic to unlock later. ThousandEyes is adding post-quantum protection to its agents and platform, with hybrid TLS planned from January 2027 and general availability targeted for June 2027. Ask your team which data needs to stay private for years, and we can plan a pilot now.",
-   "next": "Hybrid TLS is planned to start on ThousandEyes platform endpoints.",
+   "plain": "Today's internet connections are scrambled so that only the intended people can read them. Future quantum computers could eventually break that scrambling, and attackers may already be storing scrambled traffic to unlock later. Cisco ThousandEyes, which monitors how well networks and internet services perform, is building new locks that resist quantum computers. Customers should start checking which of their connections need upgrading, because the rollout is staged over the next year and a half.",
+   "problem": "Future quantum computers could break the encryption protecting today's connections and software signatures. Attackers can record encrypted traffic now and decrypt it later, so sensitive data is at risk before quantum attacks are practical.",
+   "before": "Agent-to-platform connections and agent software signing relied on classic cryptography, which future quantum computers could weaken. Customers had no ThousandEyes post-quantum option to plan around.",
+   "now": "ThousandEyes is adding hybrid TLS, combining classic and post-quantum key exchange, and post-quantum signatures for agent packages. Enterprise Agents on RHEL 10 already ship, and platform endpoints start enabling hybrid TLS in January 2027.",
+   "customer_impact": "Customers with long-lived sensitive monitoring traffic should inventory TLS connections and plan hybrid TLS pilots. Endpoint agent PQC support depends on each platform's cryptographic libraries.",
+   "commercial": "This gives SEs a forward-looking conversation about security refresh and roadmap alignment with the Cisco Quantum Safe roadmap. It can support ThousandEyes conversations with security and risk teams, especially regulated customers. Avoid overselling dates, since the article includes a disclaimer that timelines may change.",
+   "buyers": "Security architects, network operations leads, and teams responsible for cryptography and compliance.",
+   "objection": "Quantum computers that can break encryption don't exist yet, so why act now? Answer: attackers can record encrypted traffic today and decrypt it later, and standards take years to deploy, so starting the transition now protects data that must stay confidential for years.",
+   "pitch": "Cisco ThousandEyes is preparing its monitoring platform for a future where quantum computers could break today's encryption. Agent connections, platform access and software signing will all gain post-quantum protection, with the main rollout due by June 2027. Customers should start inventorying their long-lived sensitive connections now so they can plan upgrades alongside Cisco.",
+   "next": "ThousandEyes plans to start enabling hybrid TLS on platform endpoints, with general availability for in-scope services and agents targeted for June 2027.",
    "next_date": "2027-01",
    "glossary": [
     {
+     "term": "ThousandEyes",
+     "meaning": "Cisco's network and internet monitoring platform that tests performance using software agents."
+    },
+    {
      "term": "Post-quantum cryptography (PQC)",
-     "meaning": "Newer encryption and signing methods designed to resist attacks from future quantum computers."
+     "meaning": "New encryption and signature methods designed to resist attacks from future quantum computers."
     },
     {
-     "term": "Quantum computer",
-     "meaning": "A very different kind of computer that could, in future, solve certain maths problems fast enough to break today's encryption."
-    },
-    {
-     "term": "Harvest Now, Decrypt Later (HNDL)",
-     "meaning": "An attack where someone stores encrypted traffic today and tries to decrypt it once a powerful quantum computer exists."
-    },
-    {
-     "term": "TLS (Transport Layer Security)",
-     "meaning": "The protocol that encrypts traffic between a browser or agent and a server, such as in HTTPS connections."
+     "term": "Harvest now, decrypt later",
+     "meaning": "An attack where criminals store encrypted traffic today and try to unlock it once quantum computers are powerful enough."
     },
     {
      "term": "Hybrid TLS",
-     "meaning": "A setup that combines a classical key exchange with a post-quantum one, so the connection stays safe if either one is broken."
+     "meaning": "A secure connection method that combines a classic key exchange with a post-quantum one, so both must be broken to expose data."
     },
     {
-     "term": "ML-KEM and ML-DSA",
-     "meaning": "NIST-standardised post-quantum methods: ML-KEM agrees on secret keys, and ML-DSA creates and checks digital signatures."
+     "term": "Enterprise Agent",
+     "meaning": "ThousandEyes software installed inside a customer's network to run tests and report results."
     },
     {
-     "term": "ThousandEyes Enterprise Agent",
-     "meaning": "Software installed inside a customer's network that runs tests and sends monitoring data to the ThousandEyes platform."
+     "term": "Cisco Application Hosting Framework (CAF)",
+     "meaning": "A Cisco platform for running third-party or custom applications on supported devices."
     }
    ],
    "src_ok": true,
-   "ai_tries": 2
+   "ai_tries": 2,
+   "pv": 3
   },
   {
    "id": "network-as-code",
@@ -265,55 +420,137 @@
    "id": "vulnerability-in-oracle-openjdk-java4shell-affecti-249c59",
    "date": "2026-12-16",
    "area": "Security",
-   "product": "",
-   "title": "Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026",
-   "summary": "On November 17, 2026, Oracle announced the availability of fixes for a vulnerability in OpenJDK that could lead to remote code execution identified by CVE-2026-114938. The vulnerability affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 encoded content.",
+   "product": "Multiple Cisco products (Java/OpenJDK affected: Smart PHY, Secure Network Analytics, Secure Workload, Crosswork, Finesse, Unified Intelligence Center and others)",
+   "title": "Java4Shell flaw hits many Cisco products; check affected list and patch dates",
+   "summary": "Cisco has published a High-severity advisory for CVE-2026-114938, a remote code execution flaw in Oracle's OpenJDK Java, affecting a range of Cisco products. Several products are fixed or have patch dates, while others are still TBD, and Cisco says proof-of-concept exploit code exists but no malicious use is known.",
    "status": "Advisory",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "High",
+   "details": [
+    "Advisory cisco-sa-nov2026-java-rce-eCa6ss9z, rated High, version 1.7 final, published 18 November 2026 and updated 16 December 2026.",
+    "Affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 encoded content.",
+    "Only systems with x86-64 CPUs that support AVX-512 VBMI are affected; ARM and Cisco Silicon One are not.",
+    "Not affected: Catalyst Center, Catalyst SD-WAN products, ISE, IOS XE, IOS XR, Nexus Dashboard, NX-OS, ASA, FMC, FTD, UCS Central and UCS Director.",
+    "Fixes with dates: Smart PHY 27.1 (Mar 2027), Secure Workload 4.1 (Feb 2027), Cisco IQ 1.3.2 (Dec 2026), Crosswork Workflow Manager 3.0 (Dec 2026), Smart Software Manager On-Prem 10-202701 (Feb 2027), Finesse and UCCE Cloud Connect 15.0(1)SU3 (Jan 2027), Unified Intelligence Center 15.0(1)SU3 (Jan 2027), Ultra Cloud Core Subscriber Microservices 2027.01.1 (Jan 2027), HyperFlex patch planned (Jan 2027).",
+    "Several products still show release TBD, including Secure Network Analytics (patches planned for 7.6.1, 7.6.0 and 7.5.3), Crosswork Hierarchical Controller and Virtualized Voice Browser.",
+    "Splunk AppDynamics agents and on-premises consoles are covered by SVD-2026-1102.",
+    "Cisco PSIRT is aware of proof-of-concept exploit code but not of malicious use."
+   ],
+   "compare": [
+    {
+     "aspect": "Exposure",
+     "before": "Unknown which Cisco products used the affected Java component.",
+     "now": "Cisco lists affected products, not-affected products and fix dates."
+    },
+    {
+     "aspect": "Interim protection",
+     "before": "No guidance available.",
+     "now": "Workarounds exist for a number of products to disable the vulnerable Java features."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "CVE-2026-114938",
+     "label": "Vulnerability reference number"
+    },
+    {
+     "value": "High",
+     "label": "Cisco severity rating"
+    },
+    {
+     "value": "Jan–Mar 2027",
+     "label": "Range of planned fix dates for many affected products"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you know which of your Cisco management, analytics or voice platforms run on Java, and who owns their patching?",
+    "Several affected products have fixes dated December 2026 to February 2027, so plan upgrade windows now.",
+    "Products such as Secure Network Analytics and Finesse have fixes due in early 2027 or are still TBD, so ask about interim workarounds.",
+    "Catalyst Center, ASA, FTD, ISE, and most core networking platforms are confirmed not affected."
+   ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026",
    "ai_tries": 2,
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Java is a widely used piece of software that many business products rely on to run. A flaw in one version of it could let an attacker take control of a device remotely if the device processes certain encoded data. Cisco has checked its product range and found a number of its products use the affected Java part. Customers need to check which of their devices are on the list, and apply the fix or the recommended temporary workaround where one exists.",
+   "problem": "Java is built into many enterprise products, so a single flaw in it can spread across a vendor's whole range. Customers need to know which of their Cisco devices are exposed and when fixes will arrive. Without that, they cannot plan upgrades or protect systems that cannot be patched yet.",
+   "before": "Customers had no advisory for this flaw. Oracle released its fixes on 17 November 2026, and Cisco then began checking its products.",
+   "now": "Cisco has published an advisory listing which products are affected and when fixes are due. Where a fix is not ready, Cisco lists a workaround that disables the vulnerable Java feature. Cisco says it is not aware of any malicious use yet.",
+   "customer_impact": "Customers running affected Cisco products such as Secure Network Analytics, Finesse or Secure Workload need to check their versions and plan upgrades or apply workarounds. Customers on unaffected platforms like ASA, FTD and ISE can confirm their status from the advisory.",
+   "commercial": "This is a reason to review installed-base versions and suggest upgrade or patch services, especially for contact-centre and analytics customers. It also opens conversations about security lifecycle support. SEs can position the not-affected core platforms as a reassurance during security reviews.",
+   "buyers": "Security operations, IT infrastructure and network operations teams; contact-centre and voice platform owners; product owners for Secure Network Analytics, Secure Workload and Smart Licensing.",
+   "objection": "\"We are not running Java-based products.\" Answer: check the affected list, as several management and analytics tools include the Java component even if customers do not see it directly.",
+   "pitch": "Cisco has published a High-severity advisory for a Java flaw that affects a number of its products, including some analytics, voice and management platforms. Many core networking and firewall platforms are confirmed not affected. Customers should check the advisory now and plan upgrades or apply workarounds where fixes are still pending.",
+   "next": "Fixes are due in stages, with the first in December 2026 and the last in March 2027; release TBD dates may still change.",
+   "next_date": "2027-03",
+   "glossary": [
+    {
+     "term": "OpenJDK",
+     "meaning": "An open-source version of Java, a programming platform that many software products use to run."
+    },
+    {
+     "term": "Remote code execution",
+     "meaning": "A flaw that lets an attacker run their own commands on a device from another location."
+    },
+    {
+     "term": "CVE",
+     "meaning": "A standard public reference number given to a specific security vulnerability."
+    },
+    {
+     "term": "Base64",
+     "meaning": "A common way of encoding data as text so it can be sent between systems."
+    },
+    {
+     "term": "Workaround",
+     "meaning": "A temporary setting change that reduces risk until the official fix is installed."
+    },
+    {
+     "term": "Proof-of-concept exploit",
+     "meaning": "Sample attack code published to show a flaw can be used, which may help attackers."
+    },
+    {
+     "term": "Smart PHY",
+     "meaning": "A Cisco cable-network device product listed as affected, with a fix planned for March 2027."
+    }
+   ],
+   "pv": 3
   },
   {
    "id": "cisco-thousandeyes-mcp-apps-for-interactive-troubl-7a6220",
    "date": "2026-12-16",
    "area": "AI & Agentic",
    "product": "Cisco ThousandEyes AI Assistant, ThousandEyes MCP Server",
-   "title": "ThousandEyes MCP Apps now show network paths and charts inside AI chats",
-   "summary": "Two interactive ThousandEyes apps, Network Segmentation and Line Chart, are now generally available in the ThousandEyes AI Assistant and compatible MCP clients. They let engineers explore latency routes and metric trends visually, then ask the AI follow-up questions about what they see.",
+   "title": "ThousandEyes MCP Apps bring interactive network paths and latency charts into AI chats",
+   "summary": "The first two ThousandEyes MCP Apps, Network Segmentation and Line Chart, are now generally available in the ThousandEyes AI Assistant and compatible MCP clients. They let engineers explore network routes and metric trends with interactive controls inside an AI conversation.",
    "status": "Available now",
    "impact": "Medium",
    "details": [
-    "Two MCP Apps are generally available: Network Segmentation and Line Chart.",
-    "Network Segmentation groups route hops into segments such as your network and its edge, your ISP, internet transit and the provider network.",
-    "Users can view a segment's IP addresses, available hostnames and latency measurements.",
-    "Line Chart shows metric trends over time, with hover values, multi-series comparison and time-range and refresh controls.",
-    "Compatible MCP clients include GitHub Copilot in Visual Studio Code, Claude, OpenAI Codex and Cursor, provided the client supports MCP Apps and the ThousandEyes tool is enabled.",
-    "A 21-second demo of Network Segmentation in the AI Assistant is available."
+    "Two apps generally available: Network Segmentation and Line Chart",
+    "Available in the ThousandEyes AI Assistant and compatible MCP clients",
+    "Compatible clients named include GitHub Copilot in Visual Studio Code, Claude, OpenAI Codex and Cursor",
+    "Client must support MCP Apps and have the ThousandEyes tool enabled",
+    "Network Segmentation groups hops into segments: your network and edge, ISP, internet transit and provider network",
+    "Line Chart offers hover values, series comparison, and time-range and refresh controls",
+    "Example prompts: network segmentation for a Webex test from Seattle over the last week; latency for a test over the last 24 hours",
+    "More MCP Apps are planned; the article makes no dated commitment"
    ],
    "compare": [
     {
      "aspect": "Visuals",
-     "before": "Charts were generated by the language model for each answer.",
-     "now": "ThousandEyes supplies purpose-built, interactive visuals."
+     "before": "Charts generated by the language model for each answer",
+     "now": "Purpose-built ThousandEyes interface with measured data"
     },
     {
-     "aspect": "Time periods",
-     "before": "Users noted timestamps manually and typed them into questions.",
-     "now": "Users select a period on the chart and ask follow-ups about it."
+     "aspect": "Choosing a time period",
+     "before": "Manually reading timestamps off a chart",
+     "now": "Selecting a point or range directly in the app"
     },
     {
-     "aspect": "Route analysis",
-     "before": "Route detail needed the separate Path Visualization tool.",
-     "now": "Network Segmentation shows key route segments directly in the chat."
+     "aspect": "Route investigation",
+     "before": "Text answers and the separate Path Visualization",
+     "now": "Interactive segment view inside the AI conversation, with Path Visualization still available for hop-by-hop work"
     }
    ],
    "numbers": [
@@ -323,57 +560,58 @@
     },
     {
      "value": "21 seconds",
-     "label": "length of the Network Segmentation demo"
+     "label": "Length of the Network Segmentation demo"
     }
    ],
    "talk": [
-    "Discovery question: How long does your team typically take to work out whether a slowdown is in your network, your provider or the application?",
-    "Show how Network Segmentation highlights the segment where latency rises, so the right team or provider can be engaged.",
-    "Explain that Line Chart lets users select a spike and ask the assistant to investigate that exact period.",
-    "Confirm which AI clients and ThousandEyes tool access the customer already uses, since MCP Apps need a compatible client."
+    "Discovery question: when a web app feels slow for remote users, how long does it take your team to tell whether the problem is inside your network or with a provider?",
+    "Network Segmentation groups each route into stages so teams can see which segment adds the delay and who to call.",
+    "Line Chart lets users hover over values and select a time window, then ask the AI to investigate that exact period.",
+    "Both apps work in the ThousandEyes AI Assistant and in compatible clients such as Claude, Cursor, GitHub Copilot in VS Code and OpenAI Codex."
    ],
    "source": "ThousandEyes Blog",
    "url": "https://www.thousandeyes.com/blog/mcp-apps-for-interactive-troubleshooting",
    "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco ThousandEyes MCP Apps for Interactive Troubleshooting",
-   "plain": "ThousandEyes watches how well a company's internet connections and online services perform. Engineers can now ask an AI chat assistant to show a live picture of the route their traffic takes, or a graph of speed over time, right inside the conversation. They can click through the picture themselves instead of relying on the AI to draw a chart from scratch. This helps them find where a slowdown happens faster and with less guesswork.",
-   "problem": "When an application runs slowly, engineers must work out which part of the journey causes the delay. Checking this through text answers or manually copying timestamps from charts is slow and error-prone. Charts produced on the fly by AI can also be hard to trust.",
-   "before": "Users asked the AI assistant questions and received text answers, and any charts were generated by the language model each time. To examine a specific time period, they had to note timestamps by hand and type them into follow-up questions. Detailed route checks required switching to the separate Path Visualization tool.",
-   "now": "The Network Segmentation and Line Chart apps are now generally available in the ThousandEyes AI Assistant and in compatible MCP clients. The assistant brings a purpose-built ThousandEyes view into the chat, and users can hover, select and zoom to inspect the evidence directly. Selecting a time range or point lets the user ask a more precise follow-up question without retyping timestamps.",
-   "customer_impact": "Customers using ThousandEyes with an AI assistant can investigate slowdowns faster without leaving the conversation. Teams can see where delay occurs and which provider to involve, then keep asking questions about the same evidence.",
-   "commercial": "This adds value to existing ThousandEyes subscriptions by making the AI Assistant more useful for daily troubleshooting. It supports conversations about adoption and expansion, particularly with teams already using AI tools like Copilot or Claude. SEs can position it as a faster way to reach root cause, which strengthens the case for wider ThousandEyes coverage.",
-   "buyers": "Network operations teams, NOC leads, SRE and application support teams, and IT leaders who own digital experience monitoring.",
-   "objection": "Our team does not use AI tools for troubleshooting. Answer: The apps also work as direct interactive views for examining the evidence, and the standard path visualisation remains available for hop-by-hop work.",
-   "pitch": "ThousandEyes now lets engineers view network paths and performance charts directly inside their AI assistant. They can click into the route to find where delay happens, then ask follow-up questions about that exact moment. It turns an AI chat into a faster troubleshooting workspace.",
+   "plain": "ThousandEyes watches how well computer networks and internet connections are performing. This update lets people see those network routes and performance graphs as clickable, interactive pictures inside their AI chat tool, instead of only reading text answers. It helps teams find where slowdowns happen and which company or provider to contact. The pictures come from ThousandEyes itself, so the AI is not guessing how the charts should look.",
+   "problem": "Teams troubleshooting slow applications often need to see a route or trend over time, but AI answers have usually come back as plain text or charts the model drew on the fly. This makes it harder to check the evidence behind an answer.",
+   "before": "Users asked the AI for text answers, and any chart was generated by the language model for each reply. Narrowing down a time period meant manually reading timestamps off a chart.",
+   "now": "Two ThousandEyes MCP Apps are now generally available. Network Segmentation shows the stages of a route with a timeline, and Line Chart shows metric trends with hover values and time controls. Selections in the app can be sent back to the AI for follow-up questions.",
+   "customer_impact": "Network and operations teams can check the evidence behind AI troubleshooting answers faster, and can pass the right segment or time window to the right provider team.",
+   "commercial": "This adds value to existing ThousandEyes subscriptions by making the AI Assistant more useful for daily troubleshooting. SEs can use it to show faster root-cause work and stronger AI-assisted operations, especially for customers already using AI clients such as Claude or Copilot.",
+   "buyers": "Network operations (NetOps) leads, SRE and application support teams, and IT service managers who use ThousandEyes.",
+   "objection": "The article does not state licence requirements, so confirm entitlement with the account team before promising access.",
+   "pitch": "ThousandEyes now puts interactive network route and performance charts directly inside AI chat tools. Engineers can click into a path to see which segment adds delay, then chart a time window and ask the AI to explain it. Both apps are generally available today in the ThousandEyes AI Assistant and compatible MCP clients.",
    "glossary": [
     {
      "term": "ThousandEyes",
-     "meaning": "A Cisco service that monitors how well networks and online applications perform from many points around the world."
+     "meaning": "A Cisco product that monitors network and internet performance from many points around the world."
     },
     {
      "term": "AI Assistant",
-     "meaning": "The chat-based helper built into ThousandEyes that answers questions about your monitoring data."
+     "meaning": "The built-in chat helper inside ThousandEyes that answers questions about your monitoring data."
     },
     {
-     "term": "MCP (Model Context Protocol)",
-     "meaning": "A standard way for AI tools to safely connect to other software and data sources."
+     "term": "MCP Apps",
+     "meaning": "Interactive windows, such as charts or diagrams, that appear inside an AI conversation and show live tool results."
     },
     {
-     "term": "MCP App",
-     "meaning": "A ready-made interactive panel, such as a chart or map, that appears inside an AI conversation."
+     "term": "MCP Server",
+     "meaning": "A connector that lets outside AI tools safely reach ThousandEyes data and functions."
     },
     {
      "term": "Latency",
-     "meaning": "The delay between sending data and getting a response, which makes applications feel slow when it rises."
+     "meaning": "The delay between sending data and receiving a response, usually measured in milliseconds."
     },
     {
-     "term": "Network segment",
-     "meaning": "A group of hops along a traffic route, such as your own network, your internet provider or the wider internet."
+     "term": "Network Segmentation",
+     "meaning": "A view that splits a network path into stages, such as your own network, your internet provider and the wider internet."
     }
    ],
    "src_ok": true,
-   "pv": 2
+   "pv": 3,
+   "next": "Cisco plans to build more ThousandEyes MCP Apps; customers can request workflows through their account team. No date given."
   },
   {
    "id": "asa-ftd-vpn-rce",
@@ -849,106 +1087,6 @@
    ]
   },
   {
-   "id": "gone-but-not-dead-revenant-bgp-zombies-4e8452",
-   "date": "2026-12-15",
-   "area": "Networking",
-   "product": "Cisco ThousandEyes (BGP Stuck Route Observatory)",
-   "title": "Cisco ThousandEyes study finds BGP zombie routes can return months after withdrawal",
-   "summary": "ThousandEyes researchers found internet routes that were withdrawn, and seemingly gone, later reappeared with no new announcement from their origin, one of them twice over 8.5 months. The findings show that routing problems can linger far longer than operators expect, and that long-term monitoring is needed to measure them.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [
-    "Study: 'A First Look into Long-lived BGP Zombies', presented at ACM IMC 2025, by Iliana Xygkou, Antonis Chariton, Xenofontas Dimitropoulos and Alberto Dainotti",
-    "One test prefix, 2a0d:3dc1:1851::/48, was announced for 15 minutes on 21 June 2024 and never announced again",
-    "The prefix reappeared on 29 June 2024, vanished in early October 2024, reappeared on 29 November 2024 and was last seen on 11 March 2025",
-    "Some outbreaks lasted 35 to 37 days and first became visible about a month after the last beacon withdrawal",
-    "Public RIPE RIS beacons are re-announced every four hours, so their zombies cannot be followed for more than about two hours",
-    "Public route collector snapshots are taken every eight hours, so start and end times are approximate",
-    "Measured lifetimes are a lower bound, because a zombie can persist in a router no monitor can see",
-    "Cisco ThousandEyes runs a public BGP Stuck Route Observatory and invites operators to report routes that came back"
-   ],
-   "compare": [
-    {
-     "aspect": "Tracking zombie lifetimes",
-     "before": "Researchers inferred lifetimes from short-term public data and assumed a route that vanished was gone.",
-     "now": "Long-term experiments showed a vanished route can return after weeks or months with no new announcement."
-    },
-    {
-     "aspect": "Interpreting gaps",
-     "before": "A route missing from public views was treated as having died.",
-     "now": "Gaps may be blind spots where a router still holds the stale route, out of view."
-    },
-    {
-     "aspect": "Monitoring approach",
-     "before": "One-off measurement campaigns.",
-     "now": "Continuous, long-term observation with rarely re-announced test prefixes, supported by the public BGP Stuck Route Observatory."
-    }
-   ],
-   "numbers": [
-    {
-     "value": "8.5 months",
-     "label": "Lifetime of the longest-lived revenant zombie observed in the experiment"
-    },
-    {
-     "value": "35-37 days",
-     "label": "Duration of some outbreaks that first became visible about a month after the last withdrawal"
-    },
-    {
-     "value": "4 hours",
-     "label": "How often RIPE RIS beacons are re-announced, which limits how long their zombies can be followed"
-    }
-   ],
-   "talk": [
-    "Discovery question: How do you currently find out when a route you withdrew is still being advertised somewhere on the internet?",
-    "Explain that a withdrawn route can stay in some routers and return weeks later, so a quiet internet path does not always mean a clean one.",
-    "Point to the research: a test prefix reappeared twice over 8.5 months with no new announcement, which shows short checks can miss problems.",
-    "Position ThousandEyes as continuous internet visibility, and mention the public BGP Stuck Route Observatory as a way to follow these issues."
-   ],
-   "source": "ThousandEyes Blog",
-   "url": "https://www.thousandeyes.com/blog/gone-but-not-dead-revenant-bgp-zombies",
-   "origin": "auto+ai",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Gone, But Not Dead: Revenant BGP Zombies",
-   "plain": "When a network stops advertising an address on the internet, the rest of the internet should forget that route. Cisco's ThousandEyes team found cases where a route vanished, then came back months later even though the owner never re-announced it. This matters because these 'zombie' routes can send traffic to the wrong place or quietly take up space in routing tables. The research shows the problem lasts longer than most people assume, which is useful for anyone who depends on reliable internet paths.",
-   "problem": "Internet routes that should disappear after being withdrawn can linger in some routers, pointing traffic at addresses that have moved on. Because these leftover routes are hidden inside routers, it is very hard to measure how long they survive. Without that measurement, operators cannot judge how long an address stays unsafe to reuse.",
-   "before": "Researchers mostly studied when zombie routes first appeared, and they could only infer their lifetimes from public route collector data. Routes that vanished from public views were assumed to be dead. Short-term tests could not reveal routes that returned weeks or months later.",
-   "now": "The ThousandEyes team ran long-lived experiments, announcing its own test prefixes and then withdrawing them without further announcements. It tracked one prefix that vanished from public view, reappeared twice and stayed visible for around 8.5 months in total. The team concludes that the gaps were most likely blind spots where a router still held the route, and calls for continuous, long-term observation.",
-   "customer_impact": "Network operators gain a clearer picture of how long routing errors can persist, which helps them judge when address space is safe to reuse. Customers who rely on ThousandEyes for internet visibility can use the public observatory to watch for these issues.",
-   "commercial": "This is research content rather than a product change, so it works best as a conversation starter about internet routing visibility. It can support ThousandEyes conversations with network operations and internet-facing teams, especially where routing reliability matters. Use it to show Cisco's depth in internet measurement rather than to force a sale.",
-   "buyers": "Network operations and NetOps leads, internet or peering engineering teams, and network architects responsible for routing reliability.",
-   "objection": "Our routing is stable and we rarely see route problems. Answer: The research shows these failures are hidden by design, so a quiet dashboard does not prove a route is gone. Continuous monitoring is the only way to see the blind spots.",
-   "pitch": "Cisco ThousandEyes researchers found that some internet routes can disappear from public view and then return months later, even when the owner never re-announced them. These 'zombie' routes can send traffic to the wrong place and are very hard to measure with short checks. Continuous internet visibility from ThousandEyes helps operators see these problems before they become outages.",
-   "glossary": [
-    {
-     "term": "BGP",
-     "meaning": "The Border Gateway Protocol, the system that networks use to tell each other which internet addresses they can reach."
-    },
-    {
-     "term": "Prefix",
-     "meaning": "A block of internet addresses that a network announces as a single unit."
-    },
-    {
-     "term": "BGP zombie",
-     "meaning": "A stale route that stays in some routers after its owner has withdrawn it, so the address still appears reachable."
-    },
-    {
-     "term": "RIPE RIS",
-     "meaning": "A public service run by RIPE that collects routing information from many internet networks so researchers can watch changes."
-    },
-    {
-     "term": "Beacon",
-     "meaning": "A test address that researchers announce and withdraw on a set schedule to see how the internet reacts."
-    },
-    {
-     "term": "ThousandEyes",
-     "meaning": "Cisco's internet and network visibility platform, which monitors how networks and internet paths perform."
-    }
-   ],
-   "src_ok": true,
-   "ai_tries": 1,
-   "pv": 2
-  },
-  {
    "id": "access-manager",
    "date": "2026-12-14",
    "area": "Networking",
@@ -1050,80 +1188,50 @@
    ]
   },
   {
-   "id": "cve-2026-142748-nemesiis-and-cve-2026-145705-iis2b-151c95",
-   "date": "2026-12-10",
-   "area": "Security",
-   "product": "",
-   "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
-   "summary": "Cisco Talos is tracking two of the vulnerabilities that were disclosed and patched by Microsoft on December 8th 2026.",
-   "status": "Insight",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
-   "ai_tries": 2,
-   "src_ok": true
-  },
-  {
    "id": "vulnerabilities-in-node-js-and-brotli-affecting-ci-8882cc",
    "date": "2026-12-09",
    "area": "Security",
-   "product": "Node.js-based and Brotli-affected Cisco products (e.g. Nexus 3000/9000 NX-OS, Secure Workload, Packet Tracer, Duo Authentication Proxy, Elastic Services Controller, Webex Connect-free list)",
-   "title": "Node.js and Brotli flaws hit several Cisco products; fixes ship, no workarounds",
-   "summary": "Cisco has published a High-rated advisory covering four vulnerabilities in Node.js and the Brotli decoder that affect a defined set of Cisco products. Customers should check the affected list and upgrade to the fixed release for each product, as no workarounds exist.",
+   "product": "Node.js-affected Cisco products (Nexus 9000/3000, Secure Endpoint Private Cloud, Duo Auth Proxy, Packet Tracer, Private 5G, others)",
+   "title": "Node.js and Brotli flaws hit many Cisco products; check list and patch dates now",
+   "summary": "Cisco has published a High-rated advisory covering four Node.js and Brotli flaws that could allow remote code execution or traffic interception in several Cisco products. Many products are fixed in releases due between November 2026 and February 2027, and key priority products such as ASA, FTD, ISE and IOS XE are confirmed not affected.",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "Advisory first published 27 October 2026; latest revision 9 December 2026 (version 1.17, final).",
-    "Four vulnerabilities rated High, including a Brotli decoder flaw that could allow remote code execution.",
-    "Base CVSS score 7.4; no workarounds are available for any affected product.",
-    "Node.js fixed releases were announced 21 October 2026 for the 22.x, 24.x and 26.x release lines.",
-    "Not impacted: Catalyst SD-WAN, ISE, IOS XE, IOS XR, ASA, FMC and FTD.",
-    "Nexus 3000 and 9000 standalone NX-OS (Guest Shell) fixed in 10.3.11, 10.4.9, 10.5.7, 10.6.5 and 10.7.1, with dates from December 2026 to February 2027.",
-    "Cisco PSIRT knows proof-of-concept exploit code exists but is not aware of malicious use against any Cisco product."
+    "Four High-rated flaws: CVE-2026-111497 (Brotli decoder, possible remote code execution), CVE-2026-105482 (DNS truncation), CVE-2026-105483 and CVE-2026-106069 (TLS hostname validation bypass).",
+    "Node.js fixes were released 21 October 2026 for the 22.x, 24.x and 26.x release lines.",
+    "No workarounds available; upgrade to fixed releases.",
+    "Examples: Nexus 9000 and 3000 standalone NX-OS Guest Shell fixed in 10.3.11 to 10.7.1 (Dec 2026 to Feb 2027); Packet Tracer 9.2.0 (Dec 2026); Secure Workload 4.1.x (Feb 2027); Duo Authentication Proxy Local Manager 6.8.1 (Nov 2026).",
+    "Not impacted: Catalyst SD-WAN, ISE, IOS XE, IOS XR, ASA, FMC, FTD.",
+    "Proof-of-concept exploit code exists; Cisco PSIRT is not aware of malicious use.",
+    "Brotli investigation expanded on 30 October 2026, so other products may be affected."
    ],
    "compare": [
     {
+     "aspect": "Knowing exposure",
+     "before": "No single list; customers had to work it out from Node.js notes",
+     "now": "Advisory lists affected products, bug IDs and fixed releases"
+    },
+    {
      "aspect": "Remediation",
-     "before": "No known fix path for affected products until a patch was released.",
-     "now": "Fixed releases published per product, with target dates from November 2026 to February 2027."
-    },
-    {
-     "aspect": "Workarounds",
-     "before": "Unknown whether any interim protection existed.",
-     "now": "Cisco states no workarounds are available, so upgrading is the only fix."
-    },
-    {
-     "aspect": "Scope",
-     "before": "Unclear which Cisco products used the affected components.",
-     "now": "Cisco lists affected products, unaffected products and products still under investigation."
+     "before": "Unclear timing for fixes",
+     "now": "Fixed release dates shown per product, from Nov 2026 to Feb 2027"
     }
    ],
    "numbers": [
     {
-     "value": "4",
-     "label": "vulnerabilities rated High in this advisory"
-    },
-    {
      "value": "7.4",
-     "label": "base CVSS score"
+     "label": "CVSS base score"
     },
     {
-     "value": "5",
-     "label": "NX-OS release lines with fixes listed for Nexus Guest Shell"
+     "value": "4",
+     "label": "High-rated flaws addressed"
     }
    ],
    "talk": [
-    "Discovery question: Do you know which of your Cisco products run Nexus or Secure Workload in your environment today?",
-    "Cisco has confirmed which products are affected and published a fixed release for each, so you can plan rather than guess.",
-    "No workarounds exist, so upgrading to the listed fixed version is the only route to close the exposure.",
-    "Several major platforms, including Catalyst SD-WAN, ISE, IOS XE and ASA, are confirmed not impacted."
+    "Do you know which of your Cisco products run Node.js or Brotli-based components, and who owns their patching?",
+    "Four High-rated flaws are involved; the most serious (CVE-2026-111497) could allow remote code execution.",
+    "No workarounds exist, so the fix is a software upgrade on each affected product.",
+    "Priority products such as ASA, FTD, ISE, IOS XE and Catalyst SD-WAN are confirmed not impacted, which narrows the work."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
@@ -1131,74 +1239,79 @@
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026",
    "src_ok": true,
-   "plain": "Cisco has found security weaknesses in a piece of widely used open-source software that its own products rely on. Some of these weaknesses could let an attacker run harmful commands on a device or secretly read network traffic. Cisco has listed which of its products are affected and which fixed versions to install, and it says a few products are not affected at all. The fix is to install the updated software, because there is no temporary workaround.",
-   "problem": "Widely used open-source components inside Cisco products contain flaws that could let attackers run commands remotely or intercept traffic. Because the same components are bundled in many products, the exposure spreads across several Cisco product families.",
-   "before": "Customers relied on the software vendors and Cisco's own products to be free of these flaws. Where a product was affected, there was no interim workaround to block the flaw, so the only protection was to wait for a fixed release.",
-   "now": "Cisco has investigated its product line and published fixed software for the affected products, with release dates ranging from November 2026 to February 2027 for many items. Each affected product has a Cisco bug ID in the Bug Search Tool that lists the exact fixed version. Products not named in the advisory are stated by Cisco to be unaffected.",
-   "customer_impact": "Customers running any listed product should plan an upgrade to the fixed release, with no interim protection available. Customers on unaffected platforms such as Catalyst SD-WAN, ISE, IOS XE and ASA need no action from this advisory.",
-   "commercial": "This is a remediation conversation rather than a sale, but it opens doors to review the full estate and upgrade planning. Use it to offer an assessment of which installed products are affected and to bring up upgrade services or maintenance renewals where customers lack support.",
-   "buyers": "Security operations and vulnerability management leads, data centre network engineers running Nexus switches, and the IT managers who own patching schedules.",
-   "objection": "We are not sure our software versions are in scope. Answer: Check the Vulnerable Products table and each product's bug ID in the Bug Search Tool, which shows the exact fixed release for your version.",
-   "pitch": "Cisco has published a High-rated advisory on flaws in Node.js and Brotli that reach several of our products. Each affected product now has a fixed release, but there is no workaround, so upgrades are the only fix. Let's check your estate against the list and plan the updates together.",
-   "next": "Cisco will continue to update the advisory as more fixed releases are published, with several targets falling between December 2026 and February 2027.",
+   "plain": "Cisco has found that some of its products use a piece of shared software called Node.js, which contains security holes. These holes could let an attacker run harmful commands on a device or quietly read network traffic. Cisco has listed exactly which products are affected and when fixed versions will arrive. Customers should check the list, because many fixes are not yet released.",
+   "problem": "Software used inside some Cisco products contains flaws that could let attackers run commands or intercept traffic. Customers need to know which of their products are exposed and when repairs are available.",
+   "before": "Customers had no published list of affected products for these flaws and needed to find out for themselves, with Node.js security release notes as the only source.",
+   "now": "Cisco has listed affected products, bug IDs and fixed release dates in one advisory. Priority products such as ASA, FTD, ISE and IOS XE are confirmed not impacted, and the advisory states that products not listed are not affected.",
+   "customer_impact": "Customers running affected products such as Nexus 9000 or Secure Endpoint Private Cloud need to plan upgrades, since no workarounds exist. Many fixes arrive between November 2026 and early 2027.",
+   "commercial": "This advisory creates an upgrade and assessment conversation rather than a direct sale, but it gives SEs an opening to review customer estates for affected Nexus, Secure Endpoint and Duo products. Upgrades to fixed releases may pull in refresh or support renewals where hardware or licences are out of date. Confirmed not-impacted priority products make a useful confidence message.",
+   "buyers": "Security operations and vulnerability management teams, network operations leads, and product owners for Nexus, Secure Endpoint and Duo deployments.",
+   "objection": "Our main firewalls are not on the list. Answer: Confirm against the advisory's Status of Priority Products table; ASA, FTD and FMC are listed as not impacted, but check any other products in the estate.",
+   "pitch": "Cisco has published an advisory on four High-rated flaws in Node.js and Brotli that affect a number of Cisco products. There are no workarounds, so customers need to check the affected list and plan upgrades. Priority products like ASA, FTD and ISE are confirmed not affected, so the focus is on the listed products.",
+   "next": "Several fixed releases are due through February 2027, and the advisory was last updated 2026-12-09.",
    "next_date": "2027-02",
    "glossary": [
     {
      "term": "Node.js",
-     "meaning": "A popular open-source software platform that many applications are built on."
+     "meaning": "A widely used software toolkit that many applications are built on, including some Cisco products."
     },
     {
      "term": "Brotli",
      "meaning": "A compression method used to shrink data so it travels faster across networks."
     },
     {
-     "term": "CVE",
-     "meaning": "A standard reference number that identifies a specific publicly known security weakness."
-    },
-    {
      "term": "Remote code execution",
-     "meaning": "An attack where someone outside the device runs their own commands on it."
+     "meaning": "An attack where someone runs their own commands on a device from across the network."
     },
     {
      "term": "TLS certificate validation",
      "meaning": "The check that confirms a secure connection really goes to the server it claims to be."
     },
     {
-     "term": "NX-OS",
-     "meaning": "The operating software that runs Cisco Nexus data centre switches."
+     "term": "CVE",
+     "meaning": "A public reference number given to a specific security flaw so it can be tracked."
+    },
+    {
+     "term": "Fixed release",
+     "meaning": "A software version that contains the repair for a given flaw."
     }
    ],
-   "ai_tries": 2
+   "ai_tries": 2,
+   "pv": 3
   },
   {
    "id": "cisco-secure-email-gateway-code-injection-vulnerab-0fd77d",
    "date": "2026-12-09",
    "area": "Security",
-   "product": "Cisco Secure Email Gateway, Cisco AsyncOS, Anti-Spam engine",
+   "product": "Cisco Secure Email Gateway (AsyncOS, Anti-Spam engine)",
    "title": "Critical Secure Email Gateway flaw is being exploited: update Anti-Spam engine now",
-   "summary": "Cisco has published a critical advisory for a flaw that lets an unauthenticated attacker run commands with full control of Secure Email Gateway appliances by sending a crafted email. Cisco says exploitation is already happening, and the fix is an Anti-Spam engine update (version 3.13.3-118 or later) that needs no restart and no workaround.",
+   "summary": "Cisco has published a critical advisory for a flaw that lets an unauthenticated attacker run commands with root privileges via a crafted email. Exploitation is active, there are no workarounds, and the fix is an Anti-Spam engine update that needs no restart.",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "Affects Cisco Secure Email Gateway, both physical and virtual, regardless of configuration, if the Anti-Spam engine is earlier than 3.13.3-118",
-    "Advisory ID cisco-sa-esa-code-inj-8zUTerfW, published 9 December 2026; Cisco Bug ID CSCwy13840; CVE-2026-131530",
-    "Base CVSS score 6.5, but Cisco rated the advisory Critical because it forms part of a chain that can lead to root access",
-    "No workarounds are available; the software update is the only fix",
-    "Check the version with the antispamstatus command (ironport or multiscan, depending on the engine in use)",
-    "Manual update: antispamupdate ironport force or antispamupdate multiscan force; automatic updates are set under Security Services > Service Updates",
-    "Cisco Secure Email Cloud Gateway customers need take no action; Cisco has already deployed the fix",
-    "Secure Email and Web Manager and Secure Web Appliance are confirmed not affected"
+    "Affects Cisco Secure Email Gateway, physical and virtual, regardless of configuration, if the Anti-Spam engine is earlier than 3.13.3-118.",
+    "CVE-2026-131530; Cisco bug ID CSCwy13840; CVSS base score 6.5, but Cisco rated the advisory Critical because of a possible chain to root.",
+    "No workarounds; the fix is an Anti-Spam engine update applicable to all licensed and supported AsyncOS releases.",
+    "Check version with antispamstatus ironport or antispamstatus multiscan; update with antispamupdate ironport force or multiscan force.",
+    "Cisco Secure Email and Web Manager and Secure Web Appliance are confirmed not affected.",
+    "Cisco PSIRT became aware of active exploitation in December 2026.",
+    "For suspected compromise on virtual devices, record forensic data before deploying a new VM and rebuilding; renew credentials and review SSH keys in clusters."
    ],
    "compare": [
     {
      "aspect": "Fix method",
-     "before": "No workaround, so exposed devices stayed vulnerable until updated",
-     "now": "Anti-Spam engine 3.13.3-118 or later, applied without a reboot or upgrade"
+     "before": "Older Anti-Spam engine versions left the flaw open.",
+     "now": "Engine update to 3.13.3-118 or later, with no restart needed."
     },
     {
-     "aspect": "Action needed",
-     "before": "Customers had to watch for the flaw and check their own versions",
-     "now": "Automatic-update customers are covered automatically; manual-update customers apply the update by command or web menu"
+     "aspect": "Workarounds",
+     "before": "Not applicable as no workaround exists.",
+     "now": "No workarounds; patching is the only fix."
+    },
+    {
+     "aspect": "Cloud customers",
+     "before": "Customers had to track exposure themselves.",
+     "now": "Cisco Secure Email Cloud has the fix already deployed."
     }
    ],
    "numbers": [
@@ -1207,15 +1320,19 @@
      "label": "First fixed Anti-Spam engine version"
     },
     {
+     "value": "Critical",
+     "label": "Cisco severity rating despite CVSS 6.5"
+    },
+    {
      "value": "6.5",
-     "label": "Base CVSS score (Cisco rated the advisory Critical)"
+     "label": "CVSS base score"
     }
    ],
    "talk": [
-    "Discovery question: Which Secure Email Gateway version and Anti-Spam engine are you running today, and are automatic updates switched on?",
-    "Explain that the fix is a quick engine update that needs no reboot, but the version check should be done today.",
-    "If a device is virtual and compromise is suspected, save forensic logs before any upgrade or rebuild, as the advisory warns.",
-    "Clusters need careful handling because the SSH keys shared between members could let an attacker reach other devices."
+    "Discovery question: Which of your email gateways are physical, virtual, or in Secure Email Cloud, and which ones have automatic security updates switched on?",
+    "Check the Anti-Spam engine version now with the antispamstatus command; anything below 3.13.3-118 is vulnerable.",
+    "The fix is an engine update, so no reboot or full upgrade is needed, and automatic updates apply it without action.",
+    "If any device is suspected of compromise, do not upgrade or reboot first; record forensic data and contact TAC."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
@@ -1224,43 +1341,47 @@
    "raw_title": "Cisco Secure Email Gateway Code Injection Vulnerability",
    "src_ok": true,
    "ai_tries": 1,
-   "plain": "Cisco's email security devices, which filter mail before it reaches staff, have a serious weakness. An attacker can send a specially built email that hides harmful instructions, and the device may then run them with full control over the system. Cisco says criminals are already using this flaw. The good news is that the fix is a spam-filter component update that does not need a reboot, so it can be applied quickly.",
-   "problem": "Email gateways sit at the front door of a business network, so a flaw in them can give an attacker a foothold inside the company. This flaw lets a single crafted email take over the device without any login. Cisco has also seen active attacks, so affected customers face real risk now.",
-   "before": "Customers had no safe workaround for this flaw, so they could not rely on settings changes alone to block it. Affected appliances stayed exposed until the Anti-Spam engine was updated. Customers needed to check their version and act quickly.",
-   "now": "Cisco has released a fixed Anti-Spam engine, version 3.13.3-118 and later, which blocks the whole attack chain. The update applies without a software upgrade or a product restart. Customers with automatic updates on receive it without doing anything, while those with automatic updates off must apply it manually.",
-   "customer_impact": "Any customer running an Anti-Spam engine older than 3.13.3-118 should update now, because active exploitation has been seen. Customers who may already have been hit should follow Cisco's compromise checks and contact TAC.",
-   "commercial": "This is an urgent services and support conversation rather than a sales pitch, and it can open a wider security review of the email estate. Since the fix is a no-cost engine update for licensed and supported customers, the SE can offer help with verification, log review and hardening, which can lead to Talos or incident response conversations. It also highlights the value of a supported, up-to-date subscription.",
-   "buyers": "Email and messaging administrators, security operations (SOC) leads, the CISO or security director, and the network or infrastructure manager responsible for the gateway.",
-   "objection": "We already have a firewall in front of the email gateway, so are we protected? Answer: The advisory recommends layered protection such as firewalls and restricted access, but these are not a substitute for the fix. Attackers reach the gateway through email, so only the updated Anti-Spam engine blocks the attack chain.",
-   "pitch": "Cisco has disclosed a critical flaw in Secure Email Gateway that attackers are already using. The fix is an Anti-Spam engine update to version 3.13.3-118 or later, and it needs no restart. Please check your version today and apply the update, or contact us to help with verification.",
-   "next": "Cisco has already contacted customers on Secure Email Cloud where indicators were found; no further date is given in the advisory.",
+   "plain": "Cisco Secure Email Gateway is a security device that filters email before it reaches staff, including spam and harmful messages. A weakness was found that lets an outside attacker hide a malicious instruction inside an email's header, which is the hidden technical information at the top of every message. If the device reads it, the attacker can take full control of the machine. Cisco says this is already being used by attackers, so the fix should be applied quickly. The good news is that the fix is a routine update to one component, and it does not require a full software upgrade or a restart.",
+   "problem": "Email gateways sit on the front line, and an attacker who can send a message can try to take over the device. Because the flaw needs no login, anyone on the internet can attempt it.",
+   "before": "Devices ran Anti-Spam engine versions earlier than 3.13.3-118, which left the email headers parsing logic open to attack.",
+   "now": "Anti-Spam engine versions 3.13.3-118 and later contain the fix. The update is delivered as an engine update, not a full software upgrade, and does not need a restart. Cisco Secure Email Cloud customers need no action as Cisco has already deployed the fix.",
+   "customer_impact": "Any unpatched Secure Email Gateway that is reachable from the internet could be taken over, and the attack is already happening. Customers should check their Anti-Spam version today and confirm automatic updates are on.",
+   "commercial": "This is a urgent retention and services conversation rather than a sale in itself. It opens room for security health checks, incident response support and Secure Email licence reviews, and it highlights the value of Cisco Secure Email Cloud, where Cisco handles the fix. Customers without active support may be less able to get help quickly, which is a useful renewal point.",
+   "buyers": "Email and messaging administrators, network security leads, CISOs and security operations teams.",
+   "objection": "The customer says a reboot window is not available this week. Answer: the Anti-Spam engine update does not require a software upgrade or product restart, so it can be applied during normal operations.",
+   "pitch": "Cisco has issued a critical advisory for Secure Email Gateway, and attackers are already exploiting it through specially crafted emails. The fix is an Anti-Spam engine update that needs no restart, so customers can close the gap quickly. We recommend checking the version today and enabling automatic updates so they stay protected.",
+   "next": "Cisco recommends customers update to Anti-Spam engine version 3.13.3-118 or later now; no date set.",
    "glossary": [
     {
      "term": "Cisco Secure Email Gateway",
-     "meaning": "A Cisco appliance or virtual machine that scans incoming and outgoing email for spam, viruses and other threats."
+     "meaning": "A Cisco appliance or virtual machine that scans and filters incoming and outgoing email."
     },
     {
      "term": "Anti-Spam engine",
-     "meaning": "The software component inside the gateway that checks emails for spam and malicious content."
-    },
-    {
-     "term": "Code injection",
-     "meaning": "A flaw where an attacker slips their own instructions into data that the device then runs as if they were genuine commands."
+     "meaning": "The software component inside the email gateway that detects unwanted or harmful email."
     },
     {
      "term": "Root privileges",
-     "meaning": "The highest level of access on a computer, giving full control over everything on it."
+     "meaning": "The highest level of control over a computer, allowing full changes to its settings and files."
     },
     {
-     "term": "CVSS score",
-     "meaning": "A standard 0 to 10 number that rates how severe a security flaw is, with higher numbers meaning more serious."
+     "term": "SMTP headers",
+     "meaning": "Hidden technical details at the top of an email that describe how the message travelled."
+    },
+    {
+     "term": "CVE",
+     "meaning": "A public reference number that identifies a specific security weakness."
+    },
+    {
+     "term": "Indicators of compromise",
+     "meaning": "Clues in logs or traffic that show a device may have been attacked."
     },
     {
      "term": "TAC",
-     "meaning": "Cisco's Technical Assistance Center, the support team customers contact for help with faults and security incidents."
+     "meaning": "Cisco's Technical Assistance Center, the support team that helps customers with technical problems."
     }
    ],
-   "pv": 2
+   "pv": 3
   },
   {
    "id": "secure-access-aws",
@@ -1439,57 +1560,49 @@
    "id": "clamav-vulnerabilities-affecting-cisco-products-no-a6b1ad",
    "date": "2026-12-04",
    "area": "Security",
-   "product": "Cisco Secure Endpoint Connector (Windows, Linux, Mac); Secure Endpoint Private Cloud",
-   "title": "Ten ClamAV flaws in Secure Endpoint Connector can crash scanning; upgrade now, no workaround",
-   "summary": "Cisco has published a High-rated advisory covering ten vulnerabilities in the ClamAV scanning engine used by the Secure Endpoint Connector, which let a remote attacker crash scanning with crafted files. Fixed releases exist for Windows, Linux and Mac, and Cisco says there are no workarounds, so upgrading is the only full fix.",
+   "product": "Cisco Secure Endpoint Connector (ClamAV scanning engine)",
+   "title": "ClamAV flaws let attackers stall Secure Endpoint scans; patch Connector now, no workaround",
+   "summary": "Cisco has published a High-rated advisory covering ten ClamAV flaws that can make the scanning process crash or hang on crafted files. Fixed Secure Endpoint Connector releases are available for Linux, Mac and Windows, but there is no workaround, so customers must upgrade.",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "Advisory first published 18 November 2026; last updated 4 December 2026 (version 1.2, final).",
-    "Ten CVEs covered, including CVE-2026-76411, CVE-2026-76414 and CVE-2026-76515, with 14 Cisco bug IDs.",
-    "Secure Endpoint Connector for Windows: CVSS 7.5, Security Impact Rating High, fixed in 8.6.4.",
-    "Secure Endpoint Connector for Linux: CVSS 5.3, Security Impact Rating Medium, fixed in 1.29.3.",
-    "Secure Endpoint Connector for Mac: CVSS 5.3, Security Impact Rating Medium, fixed in 1.27.5.",
-    "Secure Endpoint Private Cloud is not itself impacted once remediated; the connector software is what is affected.",
-    "No workarounds available for any of the vulnerabilities.",
-    "Attack is remote and unauthenticated, triggered by a crafted file or URL being scanned."
+    "Affected: Secure Endpoint Connector for Windows (High SIR, fixed in 8.6.4), Linux (Medium, fixed in 1.29.3) and Mac (Medium, fixed in 1.27.5).",
+    "Secure Endpoint Private Cloud is not itself affected; the Connector is. Its fix is listed as release TBD, November 2026.",
+    "Ten CVEs, all rated 7.5 CVSS, allowing remote unauthenticated denial of service.",
+    "Issues include crafted URLs, CHM help files, PE, OLE2, UPX, InstallShield and XAR/GZIP files.",
+    "No workarounds; advisory first published 18 November 2026, final version 1.2 on 4 December 2026."
    ],
    "compare": [
     {
-     "aspect": "Fix availability",
-     "before": "Affected connector versions were exposed to ten scanning-engine flaws.",
-     "now": "Fixed releases are available: Windows 8.6.4, Linux 1.29.3, Mac 1.27.5."
+     "aspect": "Severity",
+     "before": "Not applicable: advisory first published 18 November 2026",
+     "now": "High on Windows, Medium on Linux and Mac"
     },
     {
-     "aspect": "Risk rating",
-     "before": "Not applicable until the advisory was published.",
-     "now": "Windows rated High (CVSS 7.5); Linux and Mac rated Medium (CVSS 5.3)."
-    },
-    {
-     "aspect": "Mitigation options",
-     "before": "No documented workarounds.",
-     "now": "Still no workarounds; upgrading is the fix."
+     "aspect": "Mitigation",
+     "before": "Not applicable",
+     "now": "No workaround; upgrade to fixed Connector releases"
     }
    ],
    "numbers": [
     {
      "value": "10",
-     "label": "CVEs addressed in this advisory"
+     "label": "ClamAV flaws covered by the advisory"
     },
     {
      "value": "7.5",
-     "label": "CVSS score for Windows connector"
+     "label": "Base CVSS score for each flaw"
     },
     {
-     "value": "5.3",
-     "label": "CVSS score for Linux and Mac connectors"
+     "value": "0",
+     "label": "Workarounds available"
     }
    ],
    "talk": [
-    "Discovery question: Which Secure Endpoint Connector versions are running across your Windows, Linux and Mac devices today?",
-    "Point out that Windows is rated High and needs priority patching, while Linux and Mac are rated Medium.",
-    "Explain that there is no workaround, so upgrading to the fixed releases is the only full fix.",
-    "Offer to help map the upgrade path and timing for the affected estate."
+    "Discovery question: Which of your endpoints run Secure Endpoint Connector on Windows, and how quickly can you schedule upgrades?",
+    "The Windows Connector is rated High because the scanner runs with elevated privileges there; Linux and Mac are rated Medium.",
+    "There is no workaround, so patching is the only way to close the gap.",
+    "Fixed releases: Connector for Linux 1.29.3, Mac 1.27.5, Windows 8.6.4; Private Cloud is not itself affected."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA",
@@ -1497,44 +1610,45 @@
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "ClamAV Vulnerabilities Affecting Cisco Products: November 2026",
    "src_ok": true,
-   "plain": "Cisco's security software on customers' computers uses a scanning engine called ClamAV to check files for threats. Researchers found ten weaknesses in that engine that let an outsider send a specially built file which stops the scanner from working. Cisco has released updated software that fixes these weaknesses, and the only full protection is to install it. Customers running the affected software should be told to update, especially Windows machines, where the risk is rated highest.",
-   "problem": "The scanning engine can be made to crash or hang when it opens specially crafted files, URLs or archives. An unauthenticated attacker can trigger this remotely, which stops scanning and leaves the device less protected. Because the attack needs no login, it is easy to start at scale.",
-   "before": "Customers running affected Secure Endpoint Connector versions were exposed to these ten flaws. Cisco states there are no workarounds, so the only way to remove the exposure was to wait for or install a fixed release.",
-   "now": "Cisco has released fixed software for the affected connector platforms, with first fixed releases for Linux, Mac and Windows. The fixes address all ten CVEs in the advisory, and the scanning engine should no longer stop when handling the crafted inputs. Cisco considers any temporary mitigation a stopgap until the upgrade is applied.",
-   "customer_impact": "Customers running Secure Endpoint Connector on Windows face the highest risk and should upgrade to 8.6.4 or later first. Linux and Mac users should move to the listed fixed releases to close the same denial-of-service exposure.",
+   "plain": "Cisco has found several weak spots in ClamAV, a free tool that checks files for viruses and is built into some Cisco security software. An outsider can send a specially crafted file that makes the checking process freeze or crash, so the protection stops working for a while. Cisco has released fixed versions for the affected Secure Endpoint Connector programs that run on laptops and servers. There is no temporary fix, so customers need to install the updates to close the gap.",
+   "problem": "Security tools that scan files can be tricked by specially built files into freezing or crashing, leaving endpoints unprotected while the attack continues. Customers rely on continuous scanning, so a stalled scanner is a real gap.",
+   "before": "Before this update, the affected Connector versions were exposed to these crafted-file attacks; the advisory gives no earlier workaround to reduce risk.",
+   "now": "Cisco has released fixed Secure Endpoint Connector versions that address all the listed ClamAV flaws. Customers running the affected Connector versions should upgrade to the first fixed release for their operating system. Because no workaround exists, the upgrade is the only remediation.",
+   "customer_impact": "Endpoints running affected Connector versions can lose scanning protection when a crafted file is processed. Upgrading to the fixed release removes this exposure.</customer_impact>\n<parameter name=\"commercial\">This is a patch-driven conversation that can open a refresh or upgrade discussion for Secure Endpoint customers on older Connector versions. It also supports a review of endpoint software currency and a broader security health check. Lead with the fact that there is no workaround.",
    "commercial": "This is a reason to check software currency across the endpoint estate, which can open conversations about upgrade services and managed updates. It also strengthens the case for Secure Endpoint as a managed, continuously patched product rather than something customers maintain alone.",
-   "buyers": "Security operations leads, endpoint or desktop management teams, and IT managers responsible for patching Windows and Mac fleets.",
-   "objection": "Q: We have other antivirus, so does this affect us? A: The advisory applies to Cisco Secure Endpoint Connector software that uses ClamAV; confirm which products are deployed before assuming exposure.",
-   "pitch": "Cisco has published a High-rated advisory affecting ten flaws in the scanning engine used by Secure Endpoint Connector. Fixed releases are available for Windows, Linux and Mac, and there is no workaround, so upgrading is the only full fix. Let's check your current versions and plan the updates this week.",
-   "next": "Secure Endpoint Private Cloud fixed release is listed as TBD for November 2026; check Cisco's advisory for the latest status.",
+   "buyers": "Security operations leads, endpoint management and vulnerability management teams, and Windows server administrators.",
+   "objection": "Customer says the flaws only cause denial of service, so it is low priority. Answer: the Windows variant is rated High because the scanner runs with higher privileges, and there is no workaround, so a scheduled upgrade is the right path.",
+   "pitch": "Cisco has published a High-rated advisory for ten flaws in ClamAV, the scanning engine inside Secure Endpoint Connector. Attackers can send crafted files that stall or crash scanning, and there is no workaround. Fixed Connector releases are available now for Windows, Linux and Mac, so we recommend upgrading endpoints promptly.",
+   "next": "Cisco states Secure Endpoint Private Cloud fixes are due in a release planned for November 2026, and the advisory was last updated on 4 December 2026.",
    "next_date": "2026-11",
    "glossary": [
     {
      "term": "ClamAV",
-     "meaning": "A widely used open-source antivirus scanning engine that checks files for malicious content."
+     "meaning": "An open-source engine that scans files for viruses and other malicious content."
     },
     {
      "term": "Secure Endpoint Connector",
-     "meaning": "Cisco's agent software installed on laptops, desktops and servers that scans files and reports threats."
+     "meaning": "Cisco's software agent installed on laptops and servers to detect and block threats."
     },
     {
      "term": "Denial of service (DoS)",
-     "meaning": "An attack that overloads or crashes a system so it can no longer do its job."
-    },
-    {
-     "term": "CVE",
-     "meaning": "A standard public identifier given to each individual security vulnerability so it can be tracked."
+     "meaning": "An attack that overloads or breaks a system so it can no longer do its job."
     },
     {
      "term": "CVSS score",
-     "meaning": "A standard 0-10 score showing how severe a vulnerability is, with higher meaning more serious."
+     "meaning": "A standard 0-10 score showing how serious a security flaw is, with higher meaning more severe."
+    },
+    {
+     "term": "Security Impact Rating (SIR)",
+     "meaning": "Cisco's own severity label, which here depends on how much privilege the scanner runs with."
     },
     {
      "term": "Workaround",
-     "meaning": "A temporary configuration change that reduces risk without installing a software fix."
+     "meaning": "A temporary configuration change that reduces risk until a software fix is installed."
     }
    ],
-   "ai_tries": 2
+   "ai_tries": 2,
+   "pv": 3
   },
   {
    "id": "pqc-ota",
@@ -1630,99 +1744,6 @@
      "meaning": "Post-quantum cryptography: encryption designed to resist future quantum computers."
     }
    ]
-  },
-  {
-   "id": "the-good-chocolate-3630b5",
-   "date": "2026-12-03",
-   "area": "Security",
-   "product": "Talos Intelligence (Snort rules referenced)",
-   "title": "Talos finds AI-assisted attackers scanned 650,000 systems to exploit old flaws",
-   "summary": "Talos analysed an exposed server run by the threat group UAT-10147, showing it used AI language models to write attack scripts quickly. The group targeted known, already-patched flaws in WordPress and ArcGIS, so timely patching remains the key defence.",
-   "status": "Insight",
-   "impact": "Medium",
-   "details": [
-    "Talos analysed over 6,000 files from an exposed UAT-10147 server to reconstruct the group's operations.",
-    "The group mass-scanned more than 650,000 internet-facing systems.",
-    "Targeted n-day vulnerabilities in WordPress and ArcGIS, among others.",
-    "Organisations are advised to patch CyberPanel, PHP-CGI, cPanel, WordPress and ArcGIS flaws targeted in this campaign.",
-    "Defenders should lock down administrative portals and review external attack surfaces for exposed legacy services.",
-    "The full Talos blog contains Snort rule IDs and indicators of compromise."
-   ],
-   "compare": [
-    {
-     "aspect": "How attack code is written",
-     "before": "Written or adapted by hand, which took time.",
-     "now": "Generated and iterated rapidly with large language models."
-    },
-    {
-     "aspect": "Scale of targeting",
-     "before": "Limited by how many targets an attacker could manually work through.",
-     "now": "Reconnaissance data from hundreds of thousands of systems is processed with AI."
-    },
-    {
-     "aspect": "Defender response",
-     "before": "Patch on a normal schedule, relying on the slower pace of attacks.",
-     "now": "Patch known weaknesses quickly, since AI-assisted groups focus on them."
-    }
-   ],
-   "numbers": [
-    {
-     "value": "650,000+",
-     "label": "internet-facing systems mass-scanned by the group"
-    },
-    {
-     "value": "6,000+",
-     "label": "files analysed from the exposed server"
-    }
-   ],
-   "talk": [
-    "Discovery question: How quickly does your team patch known vulnerabilities on internet-facing servers today?",
-    "Talos observed attackers using AI to target known, already-fixed weaknesses, which makes timely patching more urgent.",
-    "Exposed legacy services are easy for automated scanners to find, so reviewing your external attack surface is a practical first step.",
-    "Talos publishes Snort rule IDs and indicators of compromise that teams can use to check for this activity."
-   ],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/the-good-chocolate/",
-   "origin": "auto+ai",
-   "added": "2026-12-17T23:03:50Z",
-   "raw_title": "The Good Chocolate",
-   "src_ok": true,
-   "plain": "Cisco's security research team found a criminal group using AI tools to help break into websites and servers. The group scanned more than 650,000 internet-connected systems, then focused on older weaknesses that many owners had not yet fixed. The lesson for customers is that keeping software up to date still stops a large share of these attacks, and AI makes that gap easier to exploit.",
-   "problem": "Attackers can now use AI to write and adjust attack code far faster than before, letting them scan huge numbers of systems in a short time. Many organisations still leave known, already-fixed weaknesses unpatched on internet-facing services, and automated scanners find these easily.",
-   "before": "Attackers had to write or adapt attack code by hand, which took time and limited how many targets they could try. Defenders could rely on the slower pace of manual attacks to patch systems before they were widely targeted.",
-   "now": "The UAT-10147 group used large language models to rapidly produce and change exploit scripts for known weaknesses. It also used AI to process large amounts of reconnaissance data, so it could target specific systems effectively. Talos found that the broad scanning produced limited results, but the AI-assisted focus on specific known weaknesses proved highly effective at gaining access.",
-   "customer_impact": "Customers running internet-facing WordPress, ArcGIS, cPanel or similar services face a higher risk of compromise if they have not applied the fixes. Security teams should prioritise patching and reviewing exposed legacy services.",
-   "commercial": "This research gives SEs a credible reason to open conversations about threat intelligence, exposure management and patch prioritisation. It supports discussions on Snort-based detection and on tighter control of internet-facing services for customers who run older web platforms.",
-   "buyers": "CISOs, security operations managers, and IT teams responsible for web servers and public-facing applications.",
-   "objection": "This is a threat report, not a product, so why should we act on it? Answer: the report shows the attack method that is most likely to hit your own unpatched services, so it gives a clear priority list for patching and exposure reviews, which your existing Cisco security tools can help you track and enforce.",
-   "pitch": "Cisco's Talos team found a criminal group using AI to scan over 650,000 internet-facing systems and exploit known, unpatched weaknesses. The lesson is that AI makes old vulnerabilities more dangerous, so fast patching and reviewing exposed services now matter more than ever. We can help you check your exposure and act on the Talos guidance.",
-   "glossary": [
-    {
-     "term": "Talos",
-     "meaning": "Cisco's threat intelligence team, which studies cyber attacks and publishes research on them."
-    },
-    {
-     "term": "Large language model (LLM)",
-     "meaning": "An AI system trained on huge amounts of text that can write and rewrite computer code and text."
-    },
-    {
-     "term": "N-day vulnerability",
-     "meaning": "A security weakness that the software maker has already publicly fixed, but which some systems still have because they were not updated."
-    },
-    {
-     "term": "Exploit script",
-     "meaning": "A small piece of code written to take advantage of a security weakness and gain unauthorised access."
-    },
-    {
-     "term": "Indicators of compromise (IOCs)",
-     "meaning": "Clues such as file names or network addresses that show a system has been attacked."
-    },
-    {
-     "term": "WordPress",
-     "meaning": "A popular free software system used to build and run websites."
-    }
-   ],
-   "pv": 2
   },
   {
    "id": "cisco-finesse-server-side-request-forgery-vulnerab-6938b8",
