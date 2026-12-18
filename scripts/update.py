@@ -467,6 +467,30 @@ def merge_story(target, name, url, text, api_key, model, budget):
     return budget - 1
 
 
+def slug_key(url):
+    """The headline part of a page address, e.g. .../cisco-launches-x-with-aws.html -> ciscolaunchesxwithaws."""
+    parts = [p for p in urllib.parse.urlparse(url or "").path.split("/") if p]
+    parts = [p for p in parts if not re.fullmatch(r"(default|index)\.(aspx|html?)", p, re.I)]
+    last = re.sub(r"\.(html?|aspx)$", "", parts[-1], flags=re.I) if parts else ""
+    k = re.sub(r"[^a-z0-9]", "", last.lower())
+    return k if len(k) >= 25 else ""  # short slugs are too generic to trust
+
+
+def same_page_story(items, url, source, date):
+    """Another official Cisco site's page with the same headline address, within 3 days."""
+    k = slug_key(url)
+    if not k:
+        return None
+    for i in items:
+        if i.get("source") == source or i.get("url") == url:
+            continue
+        keys = {slug_key(i.get("url"))} | {slug_key(x.get("url")) for x in i.get("sources", [])}
+        a, b = parse_date(i.get("date")), parse_date(date)
+        if k in keys and a and b and abs((a - b).days) <= 3:
+            return i
+    return None
+
+
 def find_known(items, title, date=None):
     """The existing story the AI says this is the same as. Only within 10 days, so an old story
     can never swallow new news by mistake."""
@@ -559,6 +583,11 @@ def main():
                   "title": e["title"], "summary": first_sentences(e["summary"] or body) or e["title"],
                   "status": status, "impact": impact, "details": [], "compare": [], "numbers": [], "talk": [],
                   "source": f["name"], "url": e["url"], "origin": "auto", "added": run_at, "raw_title": e["title"], "kind": kind, "src_ok": bool(body)}
+            twin = same_page_story(new_items + items, e["url"], f["name"], it["date"])
+            if twin:
+                budget = merge_story(twin, f["name"], e["url"], body or e["summary"], api_key, model, budget)
+                seen.update({key(e["url"]), key(e["title"])})
+                continue
             if api_key and budget > 0 and (body or e["summary"]):
                 budget -= 1
                 try:
@@ -613,6 +642,21 @@ def main():
                 print(f"[link check] {it['url']}: {ex}", file=sys.stderr)
         checked.append(it)
     items = checked
+
+    # Same press release on two official Cisco sites (e.g. Newsroom and Investor News): keep one story.
+    dropped = set()
+    for it in sorted(items, key=lambda x: (x.get("origin") == "curated", -source_rank(x.get("source")))):
+        if id(it) in dropped or it.get("origin") == "curated":
+            continue
+        twin = same_page_story([x for x in items if id(x) not in dropped and x is not it], it["url"], it.get("source"), it.get("date"))
+        if twin:
+            try:
+                txt = article_text(it["url"])
+            except OffCisco:
+                txt = ""
+            budget = merge_story(twin, it.get("source", ""), it["url"], txt or it.get("summary", ""), api_key, model, budget)
+            dropped.add(id(it))
+    items = [x for x in items if id(x) not in dropped]
 
     # Undo any merge of two posts from the same site (they are separate news); rewrite that briefing.
     for it in items:
