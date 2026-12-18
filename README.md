@@ -5,7 +5,7 @@ Cisco Radar is a website that keeps itself up to date with new Cisco products, f
 ## How it stays up to date (no Claude, no laptop needed)
 
 ```
-every 2 hours ─► GitHub robot wakes up
+about every 30 minutes ─► GitHub robot wakes up (GitHub sometimes skips a scheduled run, so it asks often)
               ─► reads Cisco's own RSS feeds (config/feeds.json)
               ─► keeps only links on Cisco-owned sites (cisco.com, meraki, splunk, thousandeyes, talos, webex, duo, isovalent, appdynamics)
               ─► skips duplicates, links that redirect off Cisco, items older than 30 days, investor/event admin, and Medium/Low security advisories
