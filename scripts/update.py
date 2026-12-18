@@ -632,7 +632,7 @@ def main():
             age = (now_utc() - (parse_date(it.get("date")) or now_utc())).days
             if it.get("origin") == "auto+ai" and it.get("pv", 1) < PROMPT_V and it.get("sources"):
                 it.pop("sources")  # merges made under older, looser rules are undone; those posts get re-checked next run
-            todo = ((it.get("origin") == "auto" and it.get("ai_fail", 0) < 2 and age <= 14)
+            todo = ((it.get("origin") == "auto" and it.get("ai_fail", 0) < 2 and age <= 42)
                     or (it.get("origin") == "auto+ai" and it.get("pv", 1) < PROMPT_V and it.get("ai_fail", 0) < 2 and age <= 42))
             if budget > 0 and todo:
                 budget -= 1
