@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T00:46:28Z",
+ "generated": "2026-12-18T00:50:18Z",
  "items": [
   {
    "id": "webex-ai-agent-ranks-first-for-workflow-reliabilit-f66ac6",
@@ -1975,6 +1975,104 @@
      "meaning": "Amazon's online shop for software, where companies can pay using their existing AWS budget."
     }
    ]
+  },
+  {
+   "id": "isovalent-load-balancer-1-20-b6664a",
+   "date": "2026-12-08",
+   "area": "Networking",
+   "product": "Isovalent Load Balancer (ILB) 1.20, Isovalent Enterprise Platform 26.11",
+   "title": "Isovalent Load Balancer 1.20 adds a web application firewall and per-Gateway proxy capacity",
+   "summary": "Isovalent Load Balancer 1.20 lets teams give busy Gateways their own Envoy proxy capacity and restrict access by source address and by login on individual routes. It also adds a web application firewall that can inspect and block common web attacks on supported HTTP and HTTPS proxies before they reach the application.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Per-Gateway mode uses the built-in cilium-deployment class, enabled with enterprise.gatewayAPI.deployment.enabled.",
+    "The example config gives each Gateway four Envoy replicas on nodes labelled workload: ingress.",
+    "Source CIDR rules apply to TCP and UDP via eBPF Service source ranges, and to TLS via Envoy source address checks.",
+    "Basic authentication uses an IsovalentAuthFilter and a Secret holding a .htpasswd credential file; Envoy strips the Authorization header before forwarding.",
+    "WAF is configured on LBService spec.applications.httpProxy or httpsProxy; Monitor mode logs matched rules, Enforce mode blocks them.",
+    "Individual CRS rules can be tuned to exclude a flagged field without disabling the rule.",
+    "The CRS image can be replaced via Helm values enterprise.waf.crs.image.repository and tag.",
+    "TCPRoute and UDPRoute use the shared cilium class in 1.20; changing a listener port updates the Service without restarting existing pods."
+   ],
+   "compare": [
+    {
+     "aspect": "Proxy capacity",
+     "before": "All Gateways shared one Envoy DaemonSet with similar sizing.",
+     "now": "A Gateway can get dedicated Envoy replicas and node placement."
+    },
+    {
+     "aspect": "Route access",
+     "before": "Limited route-level restrictions.",
+     "now": "Source IP range rules on TCP, UDP and TLS routes; Basic login on HTTP route rules."
+    },
+    {
+     "aspect": "Web attack protection",
+     "before": "Not included in the load balancer.",
+     "now": "Built-in WAF with OWASP rules, in Monitor or Enforce mode."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1.20",
+     "label": "Isovalent Load Balancer release"
+    },
+    {
+     "value": "4",
+     "label": "Envoy replicas in the example Gateway config"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you have applications whose traffic spikes sharply, such as sales or launches, and does one spike affect other services?",
+    "Per-Gateway Envoy deployments let a busy Gateway get its own proxy replicas and node placement while other Gateways keep the shared setup.",
+    "Route access controls restrict TCP, UDP and TLS routes to approved IPv4 or IPv6 source ranges, such as application subnets only.",
+    "The new WAF blocks common web attacks like SQL injection and cross-site scripting on supported LBService HTTP/HTTPS proxies, and can run in Monitor mode first to test."
+   ],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/isovalent-load-balancer-120/",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:50:18Z",
+   "raw_title": "Isovalent Load Balancer 1.20",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Isovalent Load Balancer is software that directs internet traffic to the right applications running in a Kubernetes cluster, which is a system for running many small app pieces at once. Version 1.20 lets a team give a busy part of their traffic its own dedicated capacity, so a sale-day surge on one shop page does not slow down everything else. It also lets teams limit who can reach certain parts of an app, such as a preview page, and adds a security filter that checks web requests for common attacks before they reach the app. Together these help businesses keep busy services fast and safer without rebuilding their apps.",
+   "problem": "Busy Kubernetes services, such as a store's checkout during a sale, can overload shared proxy capacity and affect other services. Teams also need to restrict who can reach particular routes, and need protection against web attacks on applications behind the load balancer.",
+   "before": "Gateways shared one Envoy DaemonSet, so teams could not give a single Gateway its own proxy capacity. Route-level restrictions were limited, and web attack inspection was not part of the load balancer.",
+   "now": "A Gateway can now get its own Envoy deployment with its own replicas and node placement, while other Gateways keep the shared setup. TCP, UDP and TLS routes accept IPv4 and IPv6 source range rules, and HTTP route rules can require Basic authentication. The new WAF, using Coraza and the OWASP Core Rule Set, inspects requests on supported LBService HTTP and HTTPS proxies and can run in Monitor or Enforce mode.",
+   "customer_impact": "Platform teams can isolate busy services and restrict sensitive routes without a full rebuild. Teams running supported HTTP or HTTPS services can add a web attack filter and test it in Monitor mode first.",
+   "commercial": "This release supports upsell of Isovalent Enterprise Platform 26.11 and its Enterprise features, since the per-Gateway, access control and WAF capabilities are enterprise configuration options. It is a natural conversation for customers already upgrading Kubernetes networking. The hands-on WAF lab gives a low-friction way to show value before a sale.",
+   "buyers": "Platform engineering and Kubernetes operations teams; application security teams responsible for web protection; cloud architecture leads.",
+   "objection": "Our existing WAF already covers this. Answer: ILB's WAF applies only to supported LBService proxies in the cluster, so check whether your existing WAF already protects those services before adding it; the ILB WAF is most useful for apps already routed through ILB.",
+   "pitch": "Isovalent Load Balancer 1.20 lets platform teams give busy parts of their traffic dedicated capacity, so a sale-day surge stays contained. It also adds source address controls and a login check on individual routes, so only the right people reach sensitive areas. Finally, a built-in web application firewall can block common attacks before they reach the app, and it can be tested in a monitoring mode first.",
+   "next": "The Isovalent Enterprise Platform 26.11 release is the platform context for this update; a hands-on WAF lab is available now in the Isovalent lab catalogue.",
+   "next_date": "2026-12",
+   "glossary": [
+    {
+     "term": "Kubernetes",
+     "meaning": "A system that runs and manages many small software pieces (containers) across a group of servers."
+    },
+    {
+     "term": "Gateway",
+     "meaning": "A front door object that decides how outside traffic is routed into applications inside the cluster."
+    },
+    {
+     "term": "Envoy",
+     "meaning": "A traffic proxy program that receives requests and forwards them on to the right application."
+    },
+    {
+     "term": "Web application firewall (WAF)",
+     "meaning": "A security filter that inspects web requests and blocks ones that look like attacks, such as SQL injection or cross-site scripting."
+    },
+    {
+     "term": "Source CIDR rule",
+     "meaning": "A rule that allows or denies traffic based on the range of network addresses it comes from."
+    },
+    {
+     "term": "Basic authentication",
+     "meaning": "A simple username and password check that must pass before a web page or route will respond."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "isovalent-networking-for-kubernetes-1-20-cf9ce6",
