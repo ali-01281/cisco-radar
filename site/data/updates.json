@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T00:15:12Z",
+ "generated": "2026-12-18T00:18:58Z",
  "items": [
   {
    "id": "webex-ai-agent-ranks-first-for-workflow-reliabilit-f66ac6",
@@ -517,6 +517,111 @@
      "meaning": "Cisco experts paid to help a customer design and set something up."
     }
    ]
+  },
+  {
+   "id": "bringing-tabular-foundation-models-to-splunk-tunin-be2241",
+   "date": "2026-12-16",
+   "area": "AI & Agentic",
+   "product": "Splunk AI Toolkit, Splunk App for Data Science and Deep Learning (DSDL)",
+   "title": "Splunk users can now predict outcomes from a few hundred labelled rows, no tuning",
+   "summary": "Splunk users can run tabular foundation models (TFMs) through DSDL to predict labels from small labelled datasets without per-dataset tuning. The model runs inside the customer's own environment, including on-premises and air-gapped setups, so data never leaves it.</summary>\n<parameter name=\"status\">Insight",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Built on TabPFN-3.5 from Prior Labs using DSDL; not a Splunk-hosted or Splunk-supported model",
+    "DSDL 5.2.5 includes tabpfn in the Golden Image CPU container",
+    "Default and TabPFN-3.5-Fast checkpoints selectable with a single parameter; Fast is about a third of the size and reported up to six times faster",
+    "Test example: 972 of 1,038 sessions (93.6%) correct with Fast; 976 of 1,038 (94.0%) with default",
+    "CPU-only containers limit training to 5,000 rows by default; GPUs accept up to a million",
+    "Open TabPFN-3.5 weights are licensed for testing, evaluation and internal benchmarking only; production use needs a commercial Prior Labs licence",
+    "Splunk AI Toolkit's hosted GPT-OSS and CDTSM models now also run on-premises and air-gapped, with AI tier generally available",
+    "Teams on AWS can use TabPFN-3.5-Plus via an AWS Marketplace SageMaker endpoint; free for non-commercial use"
+   ],
+   "compare": [
+    {
+     "aspect": "Model set-up",
+     "before": "Classic algorithms need per-dataset tuning",
+     "now": "Pretrained model needs no per-dataset training or tuning"
+    },
+    {
+     "aspect": "Data location",
+     "before": "Hosted models were Cloud-only for many options",
+     "now": "Model runs on-premises or air-gapped, data stays in the environment"
+    },
+    {
+     "aspect": "Data needed",
+     "before": "Tuning-heavy methods struggle with scarce labels",
+     "now": "Works from a few hundred to a few thousand labelled rows"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "93.6%",
+     "label": "Accuracy on held-out firewall sessions (Fast model)"
+    },
+    {
+     "value": "94.0%",
+     "label": "Accuracy on held-out firewall sessions (default model)"
+    },
+    {
+     "value": "5,000",
+     "label": "Default training-row limit in CPU-only containers"
+    },
+    {
+     "value": "1 million",
+     "label": "Training rows accepted on a GPU"
+    }
+   ],
+   "talk": [
+    "Discovery question: How much of your analysts' time goes to closing false-positive alerts, and do you have that history recorded?",
+    "Splunk already holds structured event data; a tabular model can learn from your own past dispositions without heavy tuning.",
+    "Predictions can run fully on-premises or air-gapped, so sensitive data does not leave your environment.",
+    "This is a do-it-yourself integration on DSDL, and production use needs a commercial Prior Labs licence."
+   ],
+   "source": "Splunk Blog (splunk.com)",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/bringing-tabular-foundation-models-to-splunk.html",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:18:58Z",
+   "raw_title": "Bringing Tabular Foundation Models to Splunk: Tuning-Free Prediction from Scarce Labels",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Splunk stores large amounts of records about computer activity, such as alerts and network traffic. This article describes a way to teach a computer model to predict an outcome, such as whether an alert is a false alarm, from only a small set of past examples. Normally this takes a lot of set-up work for each new dataset, but this approach needs little or none. The model can run entirely on the customer's own equipment, so sensitive data stays put. This is a do-it-yourself method built by Splunk's team, not a fully supported product feature.",
+   "problem": "Security and business teams often hold only a small number of confirmed past outcomes, such as which alerts were real threats. Classic machine learning needs careful tuning for each dataset, which takes time and expertise that many teams lack.",
+   "before": "Teams had to tune classic machine learning algorithms, such as SVM or Random Forest, separately for each dataset. Hosted AI models were limited for on-premises and air-gapped customers, and custom models needed their own set-up in DSDL.",
+   "now": "A TFM is pretrained on many tables, so it only needs the labelled rows as context at prediction time, with no training on the customer's data. The integration uses ordinary fit and apply searches in DSDL, with no new Splunk app and no separately hosted service. The example uses TabPFN-3.5 from Prior Labs, and a smaller Fast version is available for CPU-only containers.",
+   "customer_impact": "Security and analytics teams can get useful predictions, such as alert triage or fraud flags, from small sets of labelled history while keeping data on their own systems. Production use requires a commercial licence from Prior Labs, which the customer should plan for.",
+   "commercial": "This is a DIY pattern rather than a licensable Splunk SKU, so the commercial angle is conversation starter value for AI Toolkit and DSDL customers. It supports deals around on-premises AI and Splunk Enterprise adoption. SEs should flag the third-party Prior Labs licence cost for production use and avoid positioning it as supported by Cisco.",
+   "buyers": "Security operations managers, SOC analysts leads, Splunk platform administrators, and data science teams using DSDL.",
+   "objection": "Is this supported by Cisco? Answer: No, the article states it is a do-it-yourself integration built on DSDL, not a Splunk-hosted or Splunk-supported model, so treat it as a proof of concept first.",
+   "pitch": "Splunk has shown how to predict outcomes, such as which alerts are false alarms, from only a few hundred labelled examples. The model runs inside your own environment, so your data never leaves your control. It is a useful starting point for proof-of-concept work, but production use needs a commercial licence and is not a supported Cisco product.",
+   "next": "Splunk invites feedback from teams trying alert-triage-style classification on their own data, which will shape future documentation.",
+   "glossary": [
+    {
+     "term": "Splunk",
+     "meaning": "A Cisco-owned software platform that collects and searches machine data such as logs and alerts."
+    },
+    {
+     "term": "Tabular foundation model (TFM)",
+     "meaning": "A pretrained AI model that makes predictions from spreadsheet-style tables without being retrained for each new table."
+    },
+    {
+     "term": "DSDL",
+     "meaning": "The Splunk App for Data Science and Deep Learning, a framework that runs custom machine learning code in containers next to Splunk."
+    },
+    {
+     "term": "AI Toolkit (AITK)",
+     "meaning": "Splunk's built-in set of AI tools, including classic machine learning algorithms and hosted models."
+    },
+    {
+     "term": "Air-gapped",
+     "meaning": "A computer environment that is physically isolated from the internet and other networks."
+    },
+    {
+     "term": "False positive",
+     "meaning": "An alert that turns out to be harmless rather than a real threat."
+    }
+   ],
+   "pv": 3
   },
   {
    "id": "webex-customer-experience-in-2026-ai-people-and-co-7bfaee",
@@ -1291,6 +1396,192 @@
    ]
   },
   {
+   "id": "put-the-agentic-soc-to-work-with-splunk-enterprise-f35fdc",
+   "date": "2026-12-15",
+   "area": "Splunk & Observability",
+   "product": "Splunk Enterprise Security (ES Essentials, ES Premier)",
+   "title": "Splunk ES Essentials gains agentic SOC tools at the same price, now generally available",
+   "summary": "The latest Splunk Enterprise Security release is generally available and adds AI agent investigation, triage and response to the Essentials edition at no extra cost. Essentials customers get 50 agentic investigations a day, while Premier raises that to 200 and adds native UEBA.",
+   "status": "Available now",
+   "impact": "High",
+   "details": [
+    "ES Essentials: agentic investigation and response included at the same price",
+    "Essentials allocation: 50 agentic investigations per day",
+    "ES Premier: 200 agentic investigations per day plus native UEBA",
+    "Premier also includes the Malware Threat Reversing Agent",
+    "Integrated agentic SOAR in both Essentials and Premier, no separate SOAR experience needed",
+    "Release is generally available now; capabilities and eligibility vary by edition and deployment"
+   ],
+   "compare": [
+    {
+     "aspect": "Essentials price and features",
+     "before": "Agentic investigation not part of the entry edition",
+     "now": "Investigation and Triage Agent and Guided Response included at the same price"
+    },
+    {
+     "aspect": "Automated response",
+     "before": "Typically needed a separate SOAR experience",
+     "now": "Integrated agentic SOAR inside ES Essentials and Premier"
+    },
+    {
+     "aspect": "Daily agentic investigations",
+     "before": "Not stated for Essentials",
+     "now": "50 per day on Essentials, 200 per day on Premier"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "50",
+     "label": "Agentic investigations per day on ES Essentials"
+    },
+    {
+     "value": "200",
+     "label": "Agentic investigations per day on ES Premier"
+    },
+    {
+     "value": "12th",
+     "label": "Consecutive year Splunk named a Leader in Gartner SIEM Magic Quadrant (2026)"
+    }
+   ],
+   "talk": [
+    "How many alerts does your team triage each day, and where does that time go?",
+    "Essentials now includes agentic triage and guided response at the same price, so teams can start without a budget change.",
+    "Premier adds 200 daily investigations and native UEBA when you need more capacity and behaviour insight.",
+    "Analysts keep control: guardrails, approvals and audit trails govern what agents can do."
+   ],
+   "source": "Splunk Blog (splunk.com)",
+   "url": "https://www.splunk.com/en_us/blog/security/put-the-agentic-soc-to-work-with-splunk-enterprise-security.html",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:18:58Z",
+   "raw_title": "Put the Agentic SOC to Work with Splunk Enterprise Security",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Splunk Enterprise Security is a tool that helps company security teams spot and deal with cyber threats. This update lets AI helpers take on routine sorting and checking of security alerts, so people can focus on the serious ones. The cheaper, entry-level version now includes these AI helpers at the same price as before. The more advanced version adds more AI capacity and extra behaviour-tracking features.",
+   "problem": "Security teams are being asked to investigate more alerts, faster, often with few staff and a mix of tools that makes it hard to connect evidence. Customers want to control security costs, keep data where they need it, and get more work done without adding headcount.",
+   "before": "Analysts had to gather initial context and coordinate routine response steps by hand. Automated response typically needed a separate SOAR product. Agentic investigation was not included at entry level.",
+   "now": "ES Essentials now includes the Investigation and Triage Agent and Guided Response at the same price. Both Essentials and Premier include integrated agentic SOAR, so response actions run inside ES without a separate product. Agents can invoke those actions, while analysts keep control of policies and high-impact decisions. Premier adds native UEBA, the Malware Threat Reversing Agent and a larger investigation allowance.",
+   "customer_impact": "Customers on Essentials can start using AI-assisted investigation and automated response today without paying more. Premier customers get more investigation capacity and behaviour analytics for larger or more complex SOCs.",
+   "commercial": "This gives SEs an easy way to open conversations with Essentials customers about moving to an agentic SOC at no extra cost. It creates an upgrade path to Premier for teams that need more investigation capacity and native UEBA. It also helps position ES against standalone SOAR products by including integrated response.",
+   "buyers": "SOC managers, security operations leads, CISOs and existing Splunk ES administrators.",
+   "objection": "Agents acting on our data may feel risky. Answer: agents only run permitted tasks under approved policies, analysts approve consequential actions, and every step has an audit trail.",
+   "pitch": "Splunk Enterprise Security is now generally available with agentic investigation and response included in the Essentials edition at the same price. Essentials customers get 50 AI-assisted investigations a day, and Premier raises that to 200 with native behaviour analytics. Analysts stay in control, so teams can reduce routine work without giving up oversight.",
+   "next": "The release is generally available now; edition eligibility and capabilities vary by deployment, so check the product documentation.",
+   "glossary": [
+    {
+     "term": "Agentic SOC",
+     "meaning": "A security operations centre where AI agents do routine investigation and response work under human supervision."
+    },
+    {
+     "term": "SOAR",
+     "meaning": "Security orchestration, automation and response, a way of automatically running standard steps to handle security incidents."
+    },
+    {
+     "term": "UEBA",
+     "meaning": "User and entity behaviour analytics, which flags unusual activity by people or devices compared with their normal pattern."
+    },
+    {
+     "term": "SIEM",
+     "meaning": "Security information and event management, a tool that collects and analyses security logs from across an organisation."
+    },
+    {
+     "term": "Triage",
+     "meaning": "Sorting and prioritising alerts so the most urgent ones get attention first."
+    },
+    {
+     "term": "Guardrails",
+     "meaning": "Rules that limit what an AI agent is allowed to do."
+    }
+   ],
+   "pv": 3
+  },
+  {
+   "id": "post-quantum-can-t-wait-5-moves-to-make-now-with-s-b224f2",
+   "date": "2026-12-14",
+   "area": "Splunk & Observability",
+   "product": "Splunk Enterprise 10.4, Splunk Enterprise Security, Splunk Observability Cloud, Cisco Data Fabric",
+   "title": "Splunk Enterprise 10.4 adds post-quantum encryption for data in transit",
+   "summary": "Splunk Enterprise 10.4 now supports post-quantum cryptography for TLS 1.3 connections, using hybrid key exchange to protect machine data in transit. Splunk tools also help customers map where cryptography is used and prioritise which systems to modernise first.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Splunk Enterprise 10.4 adds post-quantum support for TLS 1.3 connections with hybrid key exchange.",
+    "Splunk Enterprise Security correlates cryptographic exposure with asset ownership, criticality, network patterns and vulnerabilities.",
+    "Splunk Observability Cloud monitors availability, latency and connection failures during cryptographic rollouts.",
+    "Third-party add-ons include CryptView Collector with its CBOM app and the SSL Certificate Monitor Add-on; they cover specific sources only.",
+    "Splunk is aligning its PQC roadmap with NIST post-quantum standards and NSA CNSA 2.0 timelines.",
+    "Cisco Data Fabric brings infrastructure, security and operations views together.",
+    "The article does not give a release date beyond the 10.4 version being available."
+   ],
+   "compare": [
+    {
+     "aspect": "Post-quantum protection for Splunk data in transit",
+     "before": "Not available in Splunk Enterprise for TLS 1.3 connections.",
+     "now": "Supported in Splunk Enterprise 10.4 using hybrid key exchange."
+    },
+    {
+     "aspect": "Finding cryptographic exposure",
+     "before": "Teams built their own inventory and tracking of encryption use.",
+     "now": "Splunk correlates CBOMs, logs and asset context to map exposure and prioritise fixes."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "10.4",
+     "label": "Splunk Enterprise version with PQC support for TLS 1.3"
+    }
+   ],
+   "talk": [
+    "Do you know which of your systems still rely on encryption that quantum computers could eventually break?",
+    "Splunk Enterprise 10.4 adds post-quantum protection for TLS 1.3 connections, so machine data in transit can be safeguarded now.",
+    "Splunk Enterprise Security can combine your existing cryptographic inventory with asset and risk context to set a priority order.",
+    "Splunk Observability Cloud helps confirm that critical services stay healthy while encryption changes roll out."
+   ],
+   "source": "Splunk Blog (splunk.com)",
+   "url": "https://www.splunk.com/en_us/blog/observability/post-quantum-moves-to-make-now.html",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:18:58Z",
+   "raw_title": "Post-Quantum Can’t Wait: 5 Moves to Make Now with Splunk by Cisco",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Computers scramble information so only the right people can read it. Quantum computers, which are still being developed, may one day break the scrambling used today. Splunk Enterprise 10.4 adds new scrambling methods that are designed to resist those future machines, so data sent across the network stays protected. The article also gives customers a step-by-step way to find out where their scrambling is used and which systems to fix first.",
+   "problem": "Customers need to know where encryption is used across their estate and which systems hold long-lived sensitive data that must be protected before quantum computers can break current methods. Encryption is often buried in applications and libraries, which makes mapping it hard. Changing it can also disrupt business services.",
+   "before": "Teams had to build their own view of cryptographic exposure and manually track which systems needed changes. Splunk Enterprise did not offer post-quantum protection for TLS 1.3 connections.",
+   "now": "Splunk Enterprise 10.4 includes post-quantum capabilities for TLS 1.3 connections, using hybrid key exchange. Splunk can also combine CBOM inventories, network and firewall logs, and asset context to show where encryption is used and which systems to prioritise. Observability tools track service health while changes roll out.",
+   "customer_impact": "Customers running Splunk Enterprise 10.4 can protect machine data in transit against future quantum threats. Security and operations teams gain a clearer map of where encryption is used and which systems to modernise first.",
+   "commercial": "This supports conversations about Splunk Enterprise upgrades and Splunk Enterprise Security for risk-based planning. It is a useful entry point for security and compliance buyers who must meet post-quantum timelines. Observability and Data Fabric discussions can follow as the wider estate is mapped.",
+   "buyers": "CISO and security architecture teams, compliance and risk leads, Splunk platform administrators, and infrastructure and operations managers.",
+   "objection": "The customer may say a quantum threat is years away. Answer that the risk is that data captured today could be decrypted later, so long-lived sensitive data needs attention now, and PQC migration is a multi-year effort.",
+   "pitch": "Quantum computers may one day break today's encryption, and data stolen now could be read later. Splunk Enterprise 10.4 adds post-quantum protection for data sent over TLS 1.3 connections. Splunk tools also help you map where encryption is used and decide which systems to fix first.",
+   "next": "Customers should begin mapping cryptographic exposure and prioritising systems; the article describes this as an ongoing effort with no specific next milestone.",
+   "glossary": [
+    {
+     "term": "Post-quantum cryptography (PQC)",
+     "meaning": "Encryption methods designed to stay secure even against future quantum computers."
+    },
+    {
+     "term": "TLS 1.3",
+     "meaning": "The current standard protocol that protects data as it travels between two systems, such as a browser and a server."
+    },
+    {
+     "term": "Hybrid key exchange",
+     "meaning": "A method that combines today's encryption with a post-quantum method so both must be broken to expose data."
+    },
+    {
+     "term": "Crypto-agility",
+     "meaning": "The ability to quickly change encryption methods as standards and threats evolve."
+    },
+    {
+     "term": "CBOM (cryptographic bill of materials)",
+     "meaning": "A list of all the encryption algorithms, libraries and certificates an organisation uses."
+    },
+    {
+     "term": "Machine data",
+     "meaning": "Logs and records produced automatically by computers, networks and applications."
+    }
+   ],
+   "pv": 3
+  },
+  {
    "id": "architect-lasting-customer-relationships-with-dial-ed3f0b",
    "date": "2026-12-14",
    "area": "AI & Agentic",
@@ -1968,86 +2259,292 @@
   {
    "id": "isovalent-networking-for-virtualization-1-20-450d73",
    "date": "2026-12-08",
-   "area": "Security",
-   "product": "",
-   "title": "Isovalent Networking for Virtualization 1.20",
-   "summary": "Isovalent Networking for Virtualization 1.20 keeps connection state through VM live migration and adds Global Private Networks across clusters.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "area": "Networking",
+   "product": "Isovalent Networking for Virtualization 1.20",
+   "title": "Isovalent 1.20 keeps VMs connected during moves and links subnets across clusters",
+   "summary": "Isovalent Networking for Virtualization 1.20 keeps open connections and IP leases intact when a VM moves between nodes in the same cluster. It also lets eligible Private Network subnets be shared across Cluster Mesh clusters, with new status fields that show active subnets and conflicts.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Applies to supported live migrations between nodes within the same cluster",
+    "Global scope set with spec.scope: Global on each ClusterwidePrivateNetwork; default scope is Cluster",
+    "Requires INV with Private Networks enabled and Cluster Mesh between clusters",
+    "Identical same-named subnet definitions resolve as one subnet",
+    "Each cluster still manages its own routing, DHCP, gateways and external handoffs",
+    "New hands-on lab covers Private Networks, Proxmox to KubeVirt migration and VLAN connection",
+    "Follows the Isovalent Enterprise Platform 26.11 availability announcement"
+   ],
+   "compare": [
+    {
+     "aspect": "VM moves between nodes",
+     "before": "Client could lose its connection even with the VM keeping its IP address",
+     "now": "DHCP lease and connection-tracking state transfer during supported same-cluster moves"
+    },
+    {
+     "aspect": "Cross-cluster subnets",
+     "before": "Private Networks were confined to one cluster",
+     "now": "Eligible subnets can be stretched across Cluster Mesh peers with Global scope"
+    },
+    {
+     "aspect": "Troubleshooting",
+     "before": "Subnet conflicts were not shown in the resource",
+     "now": "Status shows active subnets, conflicts with reasons and a Degraded health state"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1.20",
+     "label": "INV release with these changes"
+    },
+    {
+     "value": "26.11",
+     "label": "Enterprise Platform release it follows"
+    }
+   ],
+   "talk": [
+    "Question to ask: How often do you need to take servers offline for maintenance, and what happens to your virtual machines when you do?",
+    "INV 1.20 carries DHCP lease and connection state through supported live moves within one cluster, so existing sessions are less likely to break.",
+    "Global Private Networks let a VM in one cluster reach a subnet in a linked cluster, when routing and policy allow it.",
+    "New status fields show which subnets are active and explain conflicts, so teams can find problems faster."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/isovalent-networking-for-virtualization-120/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-18T00:15:12Z",
    "raw_title": "Isovalent Networking for Virtualization 1.20",
    "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "isovalent-runtime-security-1-20-lower-memory-use-c-f3efee",
-   "date": "2026-12-08",
-   "area": "Security",
-   "product": "",
-   "title": "Isovalent Runtime Security 1.20: Lower memory use, CVE shields, finer policy control, and more!",
-   "summary": "Isovalent Runtime Security 1.20 lowers sensor memory use and gives teams CVE shields, finer policy control, uprobe overrides, and direct Splunk export.",
-   "status": "Early access",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Isovalent Blog",
-   "url": "https://isovalent.com/blog/post/isovalent-runtime-security-1-20/",
-   "origin": "auto",
-   "added": "2026-12-18T00:15:12Z",
-   "raw_title": "Isovalent Runtime Security 1.20: Lower memory use, CVE shields, finer policy control, and more!",
-   "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Virtual machines (computers run inside other computers) often need to be moved between physical servers for maintenance. This update helps a moved machine keep its network address and its open connections, so the application using it is less likely to drop. It also lets machines in one group of linked data centres reach network ranges defined in another. The result is more reliable virtual machine networking on Kubernetes-based platforms.",
+   "problem": "When a server needs maintenance, moving a running virtual machine can break its connections and network address. Teams running virtual machines across several linked clusters also struggle when networks share a name but have different subnet definitions, making it hard to see why traffic fails.",
+   "before": "Moving a virtual machine could leave a client without its connection even though the machine kept its IP address. Across clusters, networks with the same name but different subnet settings caused confusing problems with no clear status.",
+   "now": "INV 1.20 carries DHCP lease and connection-tracking state through supported live migrations within a cluster. Global Private Networks let eligible subnets be shared across Cluster Mesh peers. The Private Network resource now shows scope, a health summary, active subnets and the reasons for any conflict.",
+   "customer_impact": "Customers running VMs on Kubernetes can plan node maintenance with less risk of dropped connections within a cluster. Teams linking clusters can share eligible subnets and see conflicts clearly.",
+   "commercial": "This is a feature update to Isovalent software rather than new hardware, so it helps with renewals and expansion of Isovalent Enterprise. It supports conversations about migrating legacy Proxmox VMs to KubeVirt, which can pull in Isovalent services and workshops. Position it as operational reliability for virtualised workloads on Kubernetes.",
+   "buyers": "Platform engineering teams, Kubernetes and virtualisation administrators, and infrastructure or network architects running multi-cluster estates.",
+   "objection": "Live migration may not keep every connection. The article says state transfer applies to supported moves within one cluster, and a fresh connection exercises the path after the move; check your specific workloads and migration type before promising outcomes.",
+   "pitch": "Isovalent Networking for Virtualization 1.20 helps virtual machines on Kubernetes stay connected when they move between servers for maintenance. It keeps their network address and open connection state through supported moves within a cluster. It also lets eligible network ranges be shared across linked clusters, with clear status fields that explain any conflicts.",
+   "glossary": [
+    {
+     "term": "Isovalent Networking for Virtualization (INV)",
+     "meaning": "Cisco-owned software that connects, secures and monitors virtual machines running on Kubernetes."
+    },
+    {
+     "term": "Kubernetes",
+     "meaning": "Open-source software that runs and manages containerised applications across a group of servers."
+    },
+    {
+     "term": "Live migration",
+     "meaning": "Moving a running virtual machine to another server without shutting it down."
+    },
+    {
+     "term": "Cluster Mesh",
+     "meaning": "A feature that links several Kubernetes clusters so they can share network information."
+    },
+    {
+     "term": "Private Network",
+     "meaning": "An isolated network for virtual machines that can use IP ranges separate from other networks."
+    },
+    {
+     "term": "Subnet",
+     "meaning": "A smaller, defined range of network addresses within a larger network."
+    }
+   ],
+   "pv": 3
   },
   {
    "id": "isovalent-load-balancer-1-20-b6664a",
    "date": "2026-12-08",
-   "area": "Security",
-   "product": "",
-   "title": "Isovalent Load Balancer 1.20",
-   "summary": "Isovalent Load Balancer 1.20 adds a web application firewall, dedicated Envoy deployments per Gateway, and source IP and Basic auth controls on routes.",
-   "status": "Beta",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "area": "Networking",
+   "product": "Isovalent Load Balancer 1.20",
+   "title": "Isovalent Load Balancer 1.20 adds per-Gateway proxies and a web application firewall",
+   "summary": "Isovalent Load Balancer 1.20 lets a busy Gateway get its own Envoy proxy capacity, and adds route-level source access controls. It also adds a web application firewall that can inspect and block web attacks on supported HTTP and HTTPS proxies.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Per-Gateway Envoy deployments use the cilium-deployment class, enabled with enterprise.gatewayAPI.deployment.enabled.",
+    "Example config gives each Gateway four Envoy replicas on nodes labelled workload: ingress.",
+    "Route access controls add IPv4 and IPv6 source CIDR rules to TCP, UDP and TLS routes.",
+    "Basic authentication can be applied to individual HTTP route rules using an IsovalentAuthFilter.",
+    "WAF uses Coraza with the bundled OWASP CRS, covering SQL injection and cross-site scripting.",
+    "WAF runs in Monitor or Enforce mode; per-field rule exclusions are supported.",
+    "CRS ruleset can be replaced via Helm values enterprise.waf.crs.image.repository and tag.",
+    "TCPRoute and UDPRoute use the shared cilium class in 1.20; part of Isovalent Enterprise Platform 26.11."
+   ],
+   "compare": [
+    {
+     "aspect": "Proxy capacity",
+     "before": "All Gateways shared one Envoy DaemonSet",
+     "now": "A Gateway can have its own Envoy replicas and node placement"
+    },
+    {
+     "aspect": "Route access",
+     "before": "Required separate tools or application changes",
+     "now": "Source IP range rules and Basic authentication per route rule"
+    },
+    {
+     "aspect": "Web attack filtering",
+     "before": "Needed separate protection",
+     "now": "Built-in WAF on supported LBService HTTP and HTTPS proxies"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1.20",
+     "label": "Isovalent Load Balancer release"
+    },
+    {
+     "value": "4",
+     "label": "Envoy replicas in the example Gateway config"
+    }
+   ],
+   "talk": [
+    "Where do your customers see traffic spikes, such as sales or launches, and do some services slow down when that happens?",
+    "Dedicated Envoy capacity per Gateway lets a platform team scale one busy service without changing the others.",
+    "Route-level controls restrict database or preview access by network range or password, without extra appliances.",
+    "The WAF in 1.20 blocks common web attacks on supported LBService HTTP and HTTPS proxies, and can run in a monitor-only mode first."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/isovalent-load-balancer-120/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-18T00:15:12Z",
    "raw_title": "Isovalent Load Balancer 1.20",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Isovalent Load Balancer is software that directs visitor traffic to the right parts of an online application running in Kubernetes, which is a system for managing many small running programmes. Version 1.20 lets a team give a busy part of that traffic its own dedicated capacity, so a sale-day rush on one area does not slow the rest. It also lets teams limit which network addresses can connect to a service, and require a username and password on specific web pages. A new firewall can spot and block common web attacks before they reach the application itself.",
+   "problem": "Shared traffic handling in Kubernetes means one busy service can slow others, and open access to sensitive routes is hard to restrict. Web attacks also reach applications unless something checks requests first.",
+   "before": "All Gateways shared one Envoy DaemonSet, so capacity and placement were common to all of them. Restricting access by network range or password, and filtering web attacks, needed separate tools or application changes.",
+   "now": "A Gateway can now get its own Envoy Deployment and replicas, placed on chosen nodes. Route rules can allow or deny source IP ranges, require Basic authentication, and a WAF can inspect HTTP requests on supported LBService proxies.",
+   "customer_impact": "Platform teams can protect busy or sensitive services without redesigning them. WAF support adds a filter for common web attacks on supported proxies.",
+   "commercial": "This helps position Isovalent Enterprise Platform 26.11 as a single place for traffic handling and basic web security in Kubernetes. It is a natural conversation for teams already running ILB who plan upgrades. Discuss the hands-on lab as a low-risk way to prove value.",
+   "buyers": "Platform engineering and Kubernetes operations teams; application security teams for the WAF; network security leads for route access controls.",
+   "objection": "Our application already has its own firewall. The WAF is aimed at supported LBService proxies, so it can add a layer in front of them, and teams can start in Monitor mode to check for false positives before blocking.",
+   "pitch": "Isovalent Load Balancer 1.20 lets platform teams give busy services their own traffic capacity and restrict access to specific routes. It also adds a web application firewall that can block common web attacks before they reach the application. Customers running Kubernetes at scale can use this to tighten security and handle peak demand without rebuilding their setup.",
+   "next": "Hands-on WAF lab is available now; Isovalent specialists can help plan upgrades to 1.20.",
+   "glossary": [
+    {
+     "term": "Isovalent Load Balancer (ILB)",
+     "meaning": "Software that routes incoming network traffic to the right applications running in a Kubernetes cluster."
+    },
+    {
+     "term": "Kubernetes",
+     "meaning": "A system for automatically running, scaling and managing many containerised applications."
+    },
+    {
+     "term": "Gateway",
+     "meaning": "A Kubernetes object that defines an entry point for incoming traffic and how it should be routed."
+    },
+    {
+     "term": "Envoy",
+     "meaning": "A traffic proxy that sits in front of applications and forwards requests to them."
+    },
+    {
+     "term": "Web application firewall (WAF)",
+     "meaning": "A security filter that checks web requests and blocks suspicious ones, such as SQL injection or cross-site scripting attacks."
+    },
+    {
+     "term": "OWASP Core Rule Set (CRS)",
+     "meaning": "A widely used public set of rules that detects common web attacks."
+    },
+    {
+     "term": "Basic authentication",
+     "meaning": "A simple login method where a username and password are checked before a web page is shown."
+    }
+   ],
+   "pv": 3
   },
   {
    "id": "isovalent-enterprise-platform-26-11-brings-waf-and-a808d9",
    "date": "2026-12-08",
-   "area": "Security",
-   "product": "",
-   "title": "Isovalent Enterprise Platform 26.11 Brings WAF and Network Intrusion Detection to Kubernetes",
-   "summary": "Isovalent Enterprise Platform 26.11 brings a WAF to Isovalent Load Balancer and intrusion detection to Kubernetes, plus VM and runtime security updates.",
-   "status": "Beta",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "area": "Networking",
+   "product": "Isovalent Enterprise Platform 26.11 (Isovalent Load Balancer, Isovalent Networking for Kubernetes, Isovalent Networking for Virtualization, Isovalent Runtime Security)",
+   "title": "Isovalent 26.11 adds intrusion detection and OpenShift Azure certification for Kubernetes",
+   "summary": "Isovalent Enterprise Platform 26.11 adds passive intrusion detection to Kubernetes networking and certifies Isovalent on Red Hat OpenShift on Azure. The release also brings a slim Runtime Security deployment and a guided configuration wizard for first-time setups.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "ILB 1.20: WAF for LBService HTTP and HTTPS proxies, using Coraza and the OWASP Core Rule Set, in Monitor or Enforce mode",
+    "INK 1.20: passive intrusion detection with Cisco Secure Threat Services, Snort 3 and Cisco Talos signatures; covers unencrypted selected packets",
+    "INV 1.20: connection state transfer during supported live migration within the same cluster; Global Private Networks across Cluster Mesh clusters",
+    "IRS 1.20: slim deployment cut peak memory from 1,002 MiB to 74 MiB in testing",
+    "OpenShift support includes Red Hat OpenShift 5 and Azure Red Hat OpenShift with hosted control planes",
+    "Isovalent Digital Experience available today to customers with support credentials"
+   ],
+   "compare": [
+    {
+     "aspect": "Web request protection",
+     "before": "Not built into the load balancer",
+     "now": "WAF in Monitor or Enforce mode on ILB HTTP and HTTPS proxies"
+    },
+    {
+     "aspect": "Runtime Security memory",
+     "before": "Peak memory of 1,002 MiB in testing",
+     "now": "74 MiB with the slim deployment"
+    },
+    {
+     "aspect": "VM maintenance",
+     "before": "VM connections could drop when moved to another node",
+     "now": "Connection state transferred during supported live migration"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "74 MiB",
+     "label": "Peak memory with slim Runtime Security deployment (was 1,002 MiB in testing)"
+    },
+    {
+     "value": "56%",
+     "label": "Approximate fall in idle memory with slim deployment"
+    }
+   ],
+   "talk": [
+    "How many of your Kubernetes clusters can you currently see malicious internal traffic in, and who gets alerted?",
+    "The new intrusion detection watches copies of selected traffic, so live applications are not slowed or blocked by it.",
+    "The WAF can run in Monitor mode first to see what it would block, then switch to Enforce mode.",
+    "Red Hat OpenShift on Azure is now certified with Isovalent's Cilium-based networking."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/isovalent-enterprise-platform-2611/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-18T00:15:12Z",
    "raw_title": "Isovalent Enterprise Platform 26.11 Brings WAF and Network Intrusion Detection to Kubernetes",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Isovalent provides networking and security software for Kubernetes, the system that runs many business applications in containers. This release adds a passive alarm system that watches copies of internal network traffic and flags suspicious activity without slowing or blocking it. It also adds a web guard that can stop harmful requests before they reach an application. For customers, it means more security checks inside the cluster and easier setup for teams running Kubernetes and virtual machines side by side.",
+   "problem": "Teams running Kubernetes often lack visibility into threats moving between workloads inside a cluster. Web applications also need protection from common attacks, and getting new Kubernetes and virtual machine setups right takes time.",
+   "before": "Customers had to add separate tools to spot malicious traffic inside clusters, and VMs lost connections during node maintenance moves. Setting up Kubernetes networking required working out settings by trial and error.",
+   "now": "Load balancers can now run a web application firewall that blocks or monitors requests. Networking can copy selected unencrypted traffic to Snort 3 for passive intrusion detection, with alerts showing source and destination workloads. VMs can keep connections during supported live migrations, and a configuration wizard generates recommended Helm settings.",
+   "customer_impact": "x",
+   "commercial": "This release supports upsell of Isovalent Enterprise Platform modules, especially the WAF and intrusion detection, into existing Kubernetes accounts. The Azure OpenShift certification opens conversations with Red Hat and Microsoft joint customers. The Cisco Secure Threat Services link supports a security-led cross-sell.</commercial>\n<parameter name=\"buyers\">Platform engineering and Kubernetes teams, security operations teams, and infrastructure teams running virtual machines on Kubernetes.</buyers>",
+   "objection": "Will passive inspection slow down production traffic? Answer: the original packets continue to their destination; Cilium sends only copies to the detector, and the article does not claim any performance cost.",
+   "pitch": "Isovalent 26.11 adds a web application firewall for load balancers and passive intrusion detection for Kubernetes traffic, so suspicious activity inside clusters can be flagged with workload context. The original traffic keeps flowing while Snort 3 and Cisco Talos signatures inspect copies. It also adds certification on Red Hat OpenShift on Azure, making it easier for customers on that platform to adopt it.",
+   "next": "Upgrade path and customer planning with Isovalent specialists are offered; no further date given.",
+   "glossary": [
+    {
+     "term": "Kubernetes",
+     "meaning": "A system that runs and manages many containerised applications across a group of servers."
+    },
+    {
+     "term": "Web application firewall (WAF)",
+     "meaning": "A security filter that inspects web requests and blocks common attacks before they reach an application."
+    },
+    {
+     "term": "Intrusion detection",
+     "meaning": "Monitoring network traffic to spot and raise alerts on suspicious or malicious activity."
+    },
+    {
+     "term": "Snort 3",
+     "meaning": "An open-source intrusion detection engine that matches traffic against known attack patterns."
+    },
+    {
+     "term": "Cisco Talos signatures",
+     "meaning": "Cisco threat research team's library of attack patterns used to recognise malicious traffic."
+    },
+    {
+     "term": "Live migration",
+     "meaning": "Moving a running virtual machine to another server without shutting it down."
+    }
+   ],
+   "pv": 3
   },
   {
    "id": "gartner-lan",
@@ -2226,27 +2723,6 @@
     }
    ],
    "pv": 3
-  },
-  {
-   "id": "enforcing-post-quantum-safe-crypto-with-shirudo-afeb32",
-   "date": "2026-12-07",
-   "area": "Security",
-   "product": "",
-   "title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
-   "summary": "How do you enfore your post-quantum crypto usage? With Shirudo!",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Isovalent Blog",
-   "url": "https://isovalent.com/blog/post/enforcing-post-quantum-safe-crypto-with-shirudo/",
-   "origin": "auto",
-   "added": "2026-12-18T00:15:12Z",
-   "raw_title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
-   "kind": "blog",
-   "src_ok": true
   },
   {
    "id": "houston-methodist-builds-one-cisco-standard-across-8730eb",
@@ -3336,6 +3812,101 @@
      "meaning": "Digitally stamped so the server can prove the shield really came from a trusted source and wasn't tampered with."
     }
    ]
+  },
+  {
+   "id": "introducing-lev-3b-turn-log-evidence-into-structur-eb55aa",
+   "date": "2026-11-20",
+   "area": "AI & Agentic",
+   "product": "Splunk, Lev-3B (open research model)",
+   "title": "Lev-3B open research model scores log anomalies and attack techniques for developers to test",
+   "summary": "Splunk has released Lev-3B, a small open research model that returns probability scores for log anomaly detection and MITRE ATT&CK technique identification. It is for developers to trial on their own logs, not a finished product, and its benchmark results do not establish production outcomes.",
+   "status": "Early access",
+   "impact": "Low",
+   "details": [
+    "Open 3-billion-parameter research model, released on Hugging Face with a paper.",
+    "Observability: suggested to try off the shelf for log anomaly detection.",
+    "Anomaly F1 on BGL 99.36%, Spirit 88.33%, Thunderbird 88.20%; unseen HDFS source 43.32% versus 25.91% for OpenAI Decisions zero-shot.",
+    "Security: 130 MITRE ATT&CK parent techniques per question; 42.13% accuracy on 178 unseen-format records versus 41.6% for OpenAI Decisions five-shot.",
+    "GPT-5.6 Sol five-shot reached 45.5% (known formats) and 56.2% (unseen formats), so it is more accurate on this task.",
+    "Requires Linux x86-64, Python 3.12 and a supported NVIDIA GPU environment, per the model card.",
+    "Probabilities are conditional on the candidate list and are not the chance an event is malicious."
+   ],
+   "compare": [
+    {
+     "aspect": "Log anomaly detection",
+     "before": "Frontier language models or rules judged logs, typically with separate answer generation.",
+     "now": "Lev returns a direct probability score for normal versus anomalous, without a frontier model stage (research only)."
+    },
+    {
+     "aspect": "Attack technique identification",
+     "before": "A large language model was the usual choice for mapping logs to MITRE ATT&CK techniques.",
+     "now": "Lev scores candidates, with a suggested hybrid that sends uncertain cases to a larger model; GPT-5.6 Sol remains more accurate in the paper."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "99.36%",
+     "label": "Anomaly F1 on BGL held-out test sessions"
+    },
+    {
+     "value": "43.32%",
+     "label": "Anomaly F1 on unseen HDFS source"
+    },
+    {
+     "value": "130",
+     "label": "MITRE ATT&CK techniques offered per question"
+    }
+   ],
+   "talk": [
+    "Discovery question: How much time does your team spend reviewing logs that turn out to be normal, and how do you prioritise what to look at first?",
+    "Lev-3B is a research release; position it as a way for customer engineering teams to trial anomaly scoring, not as a supported product.",
+    "For observability, the article suggests trying the model off the shelf and checking false alarms and missed anomalies on the customer's own data.",
+    "For security, the suggested approach is a hybrid: use Lev for confident answers and send uncertain cases to a larger language model, with the confidence threshold set locally."
+   ],
+   "source": "Splunk Blog (splunk.com)",
+   "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/introducing-lev-3b.html",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:18:58Z",
+   "raw_title": "Introducing Lev-3B: Turn Log Evidence into Structured Decisions",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Splunk has shared a small, free AI model that reads computer log messages and says how likely each possible answer is. For example, it can estimate whether a stream of logs looks abnormal, which helps teams decide what to check first. It is a research release for developers to try, so it is not a finished product that customers can buy. Splunk says results must be checked on each customer's own logs before anyone relies on them.",
+   "problem": "Teams receive huge volumes of logs and must decide quickly which entries are unusual or linked to attacks. Large AI models can answer these questions but are costly and slow to run on every log.",
+   "before": "Customers relied on rules, manual review or large language models to judge logs. Those approaches can be expensive or inconsistent, and the research team notes that model choice depends on the question being asked.",
+   "now": "Lev-3B takes log evidence, a question and a list of possible answers, then returns a probability for each answer in a structured format. For anomaly detection it can be used directly; for attack technique identification the article suggests routing only uncertain cases to a larger model. The released model and adapter weights are published under Apache 2.0, and the research team says the base model and data keep their own terms.",
+   "customer_impact": "Customers get no change to their Splunk products today. Teams interested in AI log triage can trial the open model on their own logs and must validate results before any operational use.",
+   "commercial": "This is an exploratory research release with no pricing or licence bundle for Splunk products. It gives SEs a conversation starter about AI-assisted log triage and model choice, but it should not be positioned as a sellable capability yet. Any pitch should focus on running a validated pilot rather than a commitment.",
+   "buyers": "Splunk platform engineers, SOC leads and data science or AI developers at customers exploring open models.",
+   "objection": "Customer: Can we rely on this in production? Answer: No. The article says the benchmark results do not establish production outcomes, and the weaker HDFS result shows customers need their own validation first.",
+   "pitch": "Splunk has released Lev-3B, a small open research AI model that scores how likely log messages are to be unusual, and which attack technique they match. It is available to developers to try on their own logs, and it is not yet a supported product. The suggested next step is a small trial on a customer's own data to see whether it reduces false alarms.",
+   "next": "Developers are invited to test the released model on their own logs and share feedback; no product date is given.",
+   "glossary": [
+    {
+     "term": "Lev-3B",
+     "meaning": "A small open research AI model with about 3 billion parameters, built to read log messages and score possible answers."
+    },
+    {
+     "term": "Log",
+     "meaning": "A written record that computers produce automatically to show what they are doing, such as errors or events."
+    },
+    {
+     "term": "Anomaly detection",
+     "meaning": "Finding log activity that is unusual or different from normal behaviour."
+    },
+    {
+     "term": "MITRE ATT&CK",
+     "meaning": "A publicly available catalogue that names and groups the techniques attackers commonly use."
+    },
+    {
+     "term": "F1 score",
+     "meaning": "A single accuracy measure that balances catching real problems with avoiding false alarms; higher is better."
+    },
+    {
+     "term": "Open research model",
+     "meaning": "An AI model whose code and weights are published so anyone can study, test and adapt it."
+    }
+   ],
+   "pv": 3
   },
   {
    "id": "inclusion-is-work-we-keep-doing-3cf016",
