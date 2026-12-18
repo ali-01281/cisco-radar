@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T00:50:18Z",
+ "generated": "2026-12-18T00:54:05Z",
  "items": [
   {
    "id": "webex-ai-agent-ranks-first-for-workflow-reliabilit-f66ac6",
@@ -2834,263 +2834,382 @@
    "id": "cisco-finesse-server-side-request-forgery-vulnerab-6938b8",
    "date": "2026-12-03",
    "area": "Security",
-   "product": "",
-   "title": "Cisco Finesse Server-Side Request Forgery Vulnerability",
-   "summary": "A vulnerability in the web-based management interface of Cisco Finesse could allow an unauthenticated, remote attacker to conduct server-side request forgery (SSRF) attacks through an affected device. This vulnerability is due to improper input validation for specific HTTP requests.",
+   "product": "Cisco Finesse, Packaged CCE, Unified CCE, Unified CCX",
+   "title": "Finesse SSRF flaw (CVE-2026-20362) lets unauthenticated attackers reach internal services: patch now",
+   "summary": "Cisco has published a High-severity advisory for a server-side request forgery flaw in Cisco Finesse, which can also affect Packaged CCE, Unified CCE and Unified CCX. Fixes are available in Finesse 12.6(2) ES09 and 15.0(1) SU2 ES1, and Unified CCX 15.0(1) SU1, with no workarounds.",
    "status": "Advisory",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "High",
+   "details": [
+    "Severity: High; CVSS base score 7.2; CVE-2026-20362; Cisco bug ID CSCwv36526.",
+    "Affects Cisco Finesse regardless of device configuration, plus Packaged CCE, Unified CCE and Unified CCX.",
+    "Finesse fixes: 12.6(2) ES09 and 15.0(1) SU2 ES1; releases 12.5 and earlier must migrate.",
+    "Unified CCX fix: 15.0(1) SU1.",
+    "Packaged CCE and Unified CCE customers must upgrade the Finesse component.",
+    "No workarounds; Cisco PSIRT knows of a public announcement but no malicious use.",
+    "Found by Horizon3 researchers Noah King and Brandon Peterson.",
+    "Advisory version 1.2 published 3 December 2026; first published 7 October 2026."
+   ],
+   "compare": [
+    {
+     "aspect": "Workaround",
+     "before": "None available",
+     "now": "Still none; upgrading is the only fix"
+    },
+    {
+     "aspect": "Fixed release",
+     "before": "Versions 12.5 and earlier are unfixed",
+     "now": "Fixes for 12.6 and 15.0 trains, plus Unified CCX 15.0"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "7.2",
+     "label": "CVSS base score (High)"
+    },
+    {
+     "value": "CVE-2026-20362",
+     "label": "Vulnerability identifier"
+    }
+   ],
+   "talk": [
+    "Discovery question: Which contact centre platforms and Finesse versions are you running today, and when were they last patched?",
+    "The flaw is unauthenticated, so no login is needed to attempt it; that makes timing of the upgrade important.",
+    "Fixes exist for 12.6 (12.6(2) ES09), 15.0 (15.0(1) SU2 ES1) and Unified CCX 15.0 (15.0(1) SU1); releases 12.5 and earlier must migrate.",
+    "Cisco says there is a public announcement about the flaw but no known malicious use yet.",
+    "Unified Intelligence Center is confirmed not affected."
+   ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco Finesse Server-Side Request Forgery Vulnerability",
    "src_ok": true,
-   "ai_tries": 2
-  },
-  {
-   "id": "an-ai-super-agent-for-90-000-employees-cisco-s-doi-fc615e",
-   "date": "2026-12-02",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "An AI super-agent for 90,000 employees? Cisco’s doing it.",
-   "summary": "With MyAgent, Cisco takes a leap forward in AI adoption — empowering its global workforce with a proactive, secure agentic assistant for all. More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/an-ai-super-agent-for-90-000-employees-cisco-doing-it.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "An AI super-agent for 90,000 employees? Cisco’s doing it.",
-   "src_ok": true
-  },
-  {
-   "id": "cisco-agrees-with-f-a-a-s-conclusion-on-groundstop-96c8cc",
-   "date": "2026-12-02",
-   "area": "Partners & Company",
-   "product": "",
-   "title": "Cisco agrees with F.A.A.'s conclusion on groundstop",
-   "summary": "The problem was caused by “an operational setup issue” and could not “be resolved through a software modification.”  More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/cisco-agrees-with-f-a-a-conclusion-on-groundstop.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco agrees with F.A.A.'s conclusion on groundstop"
-  },
-  {
-   "id": "the-changing-economics-of-agentic-ai-4edd05",
-   "date": "2026-12-02",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "The changing economics of agentic AI",
-   "summary": "As AI agents move from pilots to production, enterprises must rethink where workloads run and how infrastructure decisions impact the economics of AI at scale.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Data Center",
-   "url": "https://blogs.cisco.com/datacenter/the-changing-economics-of-agentic-ai/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The changing economics of agentic AI",
-   "src_ok": true
+   "ai_tries": 2,
+   "plain": "Cisco Finesse is a software screen that call centre agents use to handle customer calls and see customer details. Researchers found a weakness that lets an outsider, with no login, send a specially built request to the system and trick it into fetching information from services behind it. This could reveal some sensitive details held for connected services. Cisco has released software updates that close the gap, and there is no simple switch-off workaround, so customers need to install the update.",
+   "problem": "Contact centre software that is reachable over a network can be tricked into exposing sensitive information held for connected services. Attackers do not need a login to try this.",
+   "before": "Finesse versions 12.5 and earlier, and Unified CCX versions before the fixed release, were exposed with no workaround available.",
+   "now": "Fixed releases are 12.6(2) ES09, 15.0(1) SU2 ES1 for Finesse and 15.0(1) SU1 for Unified CCX; Packaged and Unified CCE customers must upgrade the Finesse component.",
+   "customer_impact": "Contact centres running affected Finesse or CCX/CCE versions should schedule upgrades promptly, as there is no workaround and public details exist. Sensitive service information could be exposed to an outsider.",
+   "commercial": "A security-driven upgrade is a good reason to review Finesse and CCE/CCX maintenance contracts and move legacy 12.5-or-earlier estates to supported releases. It also opens a conversation about Unified Intelligence Center, which Cisco confirms is not affected. Services teams can offer upgrade planning for contact centres.</commercial>\n<parameter name=\"buyers\">Contact centre operations managers, unified communications and contact centre admins, and security teams responsible for patch management.",
+   "objection": "We are not exposed to the internet, so this does not matter. Answer: the advisory says the flaw can be reached through the device's web management interface, so internal network exposure should be checked, and the upgrade is the only full fix.",
+   "pitch": "Cisco has issued a high-severity advisory for Finesse, the agent desktop used in contact centres. An outsider without a login could trick it into revealing some sensitive information from connected services. Fixed software is available now for the affected versions, and there is no workaround, so customers should schedule the upgrade promptly.",
+   "next": "Customers should upgrade to the fixed release for their train; no date beyond the advisory's last update (3 December 2026) is given.",
+   "next_date": "2026-12",
+   "glossary": [
+    {
+     "term": "Cisco Finesse",
+     "meaning": "Cisco's agent desktop software that contact centre staff use to handle calls and customer records."
+    },
+    {
+     "term": "Server-side request forgery (SSRF)",
+     "meaning": "A flaw where an attacker tricks a server into making requests to other systems that the attacker could not reach directly."
+    },
+    {
+     "term": "CVE-2026-20362",
+     "meaning": "The standard public identifier for this specific vulnerability."
+    },
+    {
+     "term": "Packaged CCE / Unified CCE / Unified CCX",
+     "meaning": "Cisco contact centre platforms that bundle Finesse and are also affected."
+    },
+    {
+     "term": "Workaround",
+     "meaning": "A temporary measure that reduces risk without installing the fix."
+    },
+    {
+     "term": "ES (engineering special)",
+     "meaning": "A targeted software patch released between full versions to fix specific issues."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "modernizing-applications-on-openshift-with-isovale-d4e88a",
    "date": "2026-12-01",
-   "area": "Security",
-   "product": "",
-   "title": "Modernizing Applications on OpenShift with Isovalent Enterprise Platform",
-   "summary": "Connect and secure OpenShift apps and VMs with Isovalent Enterprise Platform.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "area": "Networking",
+   "product": "Isovalent Enterprise Platform, Isovalent Networking for Kubernetes (INK), Isovalent Networking for Virtualization (INV), Hubble, Isovalent Packet Capture, Isovalent Policy Analyzer",
+   "title": "Isovalent Enterprise Platform brings identity-based access, visibility and VM networking to Red Hat OpenShift",
+   "summary": "Cisco's Isovalent platform now lists support for Red Hat OpenShift, covering application access rules, traffic visibility, packet capture and private networks for virtual machines. It also describes Isovalent Networking for Virtualization 1.20, which keeps VM connections alive during live moves within a cluster.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Isovalent Enterprise Platform spans Kubernetes networking, VM networking, runtime security and load balancing.",
+    "INK supports label-based policy that keeps working when pods are replaced with new IP addresses.",
+    "INK's DNS Proxy HA runs DNS proxies separately from Cilium agents, to help during agent upgrades and restarts.",
+    "Hubble Timescape provides traffic history for investigations.",
+    "Isovalent Packet Capture selects pods by label and bounds captures by filters, duration or size, producing PCAPng files.",
+    "Policy Analyzer CLI offers policy analysis, optimisation suggestions and reachability simulation.",
+    "INV private networks are routed Layer 3 networks; overlapping address ranges are allowed between isolated tenants.",
+    "Isovalent is a certified Kubernetes networking choice for Red Hat OpenShift Container Platform; first available 3rd Party CNI for ARO HCP general availability."
+   ],
+   "compare": [
+    {
+     "aspect": "Access control",
+     "before": "Allowing a connection to a service port",
+     "now": "Rules combining caller identity with HTTP method and path"
+    },
+    {
+     "aspect": "VM moves",
+     "before": "VMs could keep their IP but lose active connections during a move",
+     "now": "INV 1.20 transfers DHCP lease and connection state during supported live migrations within a cluster"
+    },
+    {
+     "aspect": "Troubleshooting",
+     "before": "Separate tools and manual correlation",
+     "now": "Hubble flow context plus Packet Capture for packet-level detail"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1.20",
+     "label": "Isovalent Networking for Virtualization version with live-migration state transfer"
+    },
+    {
+     "value": "24/7",
+     "label": "Support options available alongside Isovalent expertise"
+    }
+   ],
+   "talk": [
+    "Discovery question: how do your teams currently check which applications can reach a database or internal API before a release?",
+    "Isovalent can limit access to specific actions, such as allowing a read request to an order service while blocking an admin request on the same port.",
+    "Hubble shows which workloads communicated and whether policy allowed or denied the traffic, which speeds up investigating failed connections.",
+    "For VM migrations to OpenShift, Isovalent Networking for Virtualization 1.20 can keep established sessions alive during supported live moves within a cluster."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/modernizing-applications-on-openshift-with-isovalent-enterprise-platform/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-18T00:15:12Z",
    "raw_title": "Modernizing Applications on OpenShift with Isovalent Enterprise Platform",
    "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "the-times-they-are-a-changing-a-look-at-evolving-t-0e7ca4",
-   "date": "2026-12-01",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
-   "summary": "Third-party security product testing matters now more than ever. As capabilities develop and exploitation windows shrink, Talos proposes a future model for continuous independent assurance.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/",
-   "origin": "auto",
-   "added": "2026-12-17T23:03:50Z",
-   "raw_title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
-   "src_ok": true
-  },
-  {
-   "id": "from-racked-to-ready-engineering-ai-factories-that-8e621a",
-   "date": "2026-12-01",
-   "area": "Data Center",
-   "product": "",
-   "title": "From racked to ready: Engineering AI factories that prove their performance",
-   "summary": "See how Cisco Validated Infrastructure Services checks AI factory deployments against qualified designs and documents performance for production readiness.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Data Center",
-   "url": "https://blogs.cisco.com/datacenter/from-racked-to-ready-engineering-ai-factories-that-prove-their-performance/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "From racked to ready: Engineering AI factories that prove their performance",
-   "src_ok": true
-  },
-  {
-   "id": "bringing-enterprise-ai-to-private-data-with-cisco-42aade",
-   "date": "2026-12-01",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Bringing enterprise AI to private data with Cisco and H2O.ai",
-   "summary": "Cisco and H2O.ai are partnering to help organizations build AI applications around enterprise data with Cisco Secure AI Factory with NVIDIA, simplifying deployments and accelerating time to value.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Data Center",
-   "url": "https://blogs.cisco.com/datacenter/bringing-enterprise-ai-to-private-data-with-cisco-and-h2o-ai/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Bringing enterprise AI to private data with Cisco and H2O.ai",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Companies that run their applications on Red Hat OpenShift, a popular platform for managing software in containers, need their applications to reach the right services and stay safe. Cisco's Isovalent product set helps with this by controlling which applications can talk to which services, and by showing what traffic actually happened. It can also connect virtual machines, which are computer systems run inside software, to the same platform. The article says Isovalent is now a certified networking option for OpenShift, and that a virtual machine can keep its connections alive when it moves to another server.",
+   "problem": "Moving applications to OpenShift can break connections to databases and services, and a loose access rule can expose admin functions. Teams often lack a clear view of which services applications really contact when something fails.",
+   "before": "Allowing a connection to a service port alone did not separate business requests from administrative ones on the same service. Investigating a blocked connection meant piecing together network evidence from several places.",
+   "now": "Isovalent rules can be written against application labels and HTTP methods and paths, so an approved read is allowed while an admin route is denied. Hubble shows source, destination and policy verdicts, and Packet Capture gives packet-level evidence. For VMs, Isovalent Networking for Virtualization 1.20 transfers DHCP lease and connection-tracking state during supported live migrations within a cluster.",
+   "customer_impact": "OpenShift teams can tighten access to shared services without blocking the business requests applications need. Platform teams get clearer evidence when a connection fails.",
+   "commercial": "This supports selling Isovalent Enterprise Platform as the networking and security layer for OpenShift, including VM workloads. It also gives an attach route into FlashStack and Adaptive Solutions designs that already include Isovalent. Cisco Nexus handoffs connect the platform to existing data-centre networks.",
+   "buyers": "Platform engineering teams running OpenShift, network and security architects, and virtualisation or infrastructure leads planning VM migrations.",
+   "objection": "Red Hat already offers networking for OpenShift, so why add Isovalent? Answer: Isovalent is positioned as a certified networking choice for OpenShift with identity-aware policy, HTTP-level control and deep visibility, and it fits with Cisco data-centre designs. Confirm the exact fit against the customer's OpenShift deployment model, as the article notes capability depends on deployment.",
+   "pitch": "Isovalent Enterprise Platform gives OpenShift teams one way to control which applications can reach each other, and to see the traffic that actually flows. It can allow only approved requests to a shared service and block administrative ones on the same port. It also brings virtual machines onto the same network design, with Cisco and Red Hat backing the setup.",
+   "next": "Isovalent offers a live demo and Q&A with its experts; no specific release date is given in the article.",
+   "glossary": [
+    {
+     "term": "Red Hat OpenShift",
+     "meaning": "A software platform from Red Hat for running and managing applications in containers."
+    },
+    {
+     "term": "Isovalent Enterprise Platform",
+     "meaning": "Cisco's networking and security software for container and cloud applications, built on the open-source Cilium project."
+    },
+    {
+     "term": "Virtual machine (VM)",
+     "meaning": "A computer system that runs inside software on a physical server."
+    },
+    {
+     "term": "Hubble",
+     "meaning": "A tool that shows which applications are communicating and whether network policy allowed or blocked the traffic."
+    },
+    {
+     "term": "Label-based policy",
+     "meaning": "An access rule that identifies applications by tags they carry, so it still works when they restart with new addresses."
+    },
+    {
+     "term": "BGP",
+     "meaning": "A standard way for network devices to share routing information with each other."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "vulnerability-in-php-affecting-cisco-products-nove-630724",
    "date": "2026-12-01",
    "area": "Security",
-   "product": "",
-   "title": "Vulnerability in PHP Affecting Cisco Products: November 2026",
-   "summary": "On November 19, 2026, the PHP Foundation announced the availability of security fixes that address a critical vulnerability that could lead to remote code execution. This vulnerability is identified by CVE-2026-126714.",
+   "product": "Expressway Series, Expressway Select Series, Duo Access Gateway, URWB / Unified Industrial Wireless Software",
+   "title": "Critical PHP flaw (phpAfterShell) hits Expressway, Duo Access Gateway and industrial wireless",
+   "summary": "Cisco has published a critical advisory for a PHP remote code execution flaw, CVE-2026-126714, affecting four Cisco product lines. Fixes are due for Expressway in December 2026 and for industrial wireless in December 2026 and March 2027, while Duo Access Gateway is affected with no fixed date listed.",
    "status": "Advisory",
    "impact": "High",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "details": [
+    "CVE-2026-126714, classed as critical, could lead to remote code execution.",
+    "Affected: Expressway Series and Expressway Select Series (fix X15.5.23, Dec 2026).",
+    "Affected: Ultra-Reliable Wireless Backhaul and Unified Industrial Wireless Software (26.2.1b, Dec 2026; 27.1.1, Mar 2027).",
+    "Affected: Duo Access Gateway 3.3.0, with no fixed release date listed.",
+    "No workarounds are available according to the advisory.",
+    "Catalyst Center, SD-WAN, ISE, IOS XE, IOS XR, Nexus, ASA, FMC, FTD, UCS Central and UCS Director are listed as not affected.",
+    "Cisco PSIRT says it is not aware of public announcements or malicious use. Advisory published 23 November 2026 and finalised 1 December 2026."
+   ],
+   "compare": [
+    {
+     "aspect": "Exposure",
+     "before": "PHP flaw disclosed by PHP Foundation on 19 November 2026.",
+     "now": "Cisco has mapped which of its products include the affected component."
+    },
+    {
+     "aspect": "Fix availability",
+     "before": "Customers had no vendor-specific fix dates.",
+     "now": "Expressway fix dates are published, with industrial wireless and Duo still to confirm."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "CVE-2026-126714",
+     "label": "Vulnerability identifier"
+    },
+    {
+     "value": "X15.5.23",
+     "label": "Expressway fixed release (Dec 2026)"
+    },
+    {
+     "value": "27.1.1",
+     "label": "Industrial wireless fixed release (Mar 2027)"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you run Expressway or Duo Access Gateway in your environment, and who owns their patching?",
+    "Expressway fixed releases (X15.5.23) are due in December 2026, so plan the upgrade window now.",
+    "Industrial wireless (URWB) fixes are 26.2.1b in December 2026 and 27.1.1 in March 2027, so a staged plan may be needed.",
+    "Duo Access Gateway is listed as affected in version 3.3.0 with no fixed date in the advisory, so ask Cisco TAC or the account team for the timeline."
+   ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Vulnerability in PHP Affecting Cisco Products: November 2026",
-   "src_ok": true
-  },
-  {
-   "id": "25-days-of-discovery-advent-comes-to-isovalent-uni-76a039",
-   "date": "2026-11-30",
-   "area": "Security",
-   "product": "",
-   "title": "25 Days of Discovery: Advent Comes to Isovalent Universe",
-   "summary": "Celebrate the holidays with 25 days of discovery in Isovalent Universe. Unwrap a new gift each day, featuring labs, books, webinars, and more to explore Cilium, eBPF, and Tetragon.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Isovalent Blog",
-   "url": "https://isovalent.com/blog/post/advent-2026/",
-   "origin": "auto",
-   "added": "2026-12-18T00:15:12Z",
-   "raw_title": "25 Days of Discovery: Advent Comes to Isovalent Universe",
-   "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "A popular programming language used to build web software, called PHP, has a serious flaw that could let an outsider take control of a computer running it. Cisco has checked its products and found four product families that use the affected part. Most of Cisco's other major products were checked and are not affected. Customers running the listed products should plan their updates now, because some fixes are not yet available.",
+   "problem": "A flaw in PHP lets an outside attacker run commands on a device, which could give them control of systems that depend on it. Cisco products that bundle PHP must be checked and patched to stay safe.",
+   "before": "Customers had no vendor-specific information until the advisory was published. They needed to check each product and wait for fixed releases.",
+   "now": "Cisco has listed the affected products and versions and given fixed release dates where known. Expressway and industrial wireless have dates, and Duo Access Gateway is affected with no date yet. Customers should apply the fixed releases as soon as they are available.",
+   "customer_impact": "Customers running Expressway, Expressway Select, Duo Access Gateway 3.3.0 or the affected industrial wireless software must plan upgrades, as a remote attack could take control of these systems. No workarounds exist, so patching is the only fix.",
+   "commercial": "This is an upgrade driver for Expressway and industrial wireless customers, and it can open conversations about service contracts that include software upgrade rights. Duo customers may need a clear answer on timing before they accept a plan. Use the advisory to start a conversation about exposure across the wider estate.",
+   "buyers": "Network security teams, IT operations, unified communications administrators, industrial wireless engineers and Duo administrators.",
+   "objection": "We don't use PHP, so we're not exposed. Answer: the risk is in the Cisco product that bundles the affected PHP component, not in the customer's own code. Check the product list and version against the advisory rather than assuming safety.",
+   "pitch": "Cisco has published a critical advisory for a serious flaw in PHP, a common web language, that affects Expressway, Duo Access Gateway and some industrial wireless products. Cisco has fixes for Expressway due in December 2026 and for wireless in December 2026 and March 2027, and Duo's fix date is not yet listed. We recommend checking your versions against the advisory and planning upgrades now.",
+   "next": "Expressway fixes are due in December 2026, industrial wireless fixes in December 2026 and March 2027; Duo Access Gateway has no date listed.",
+   "next_date": "2026-12",
+   "glossary": [
+    {
+     "term": "PHP",
+     "meaning": "A widely used programming language for building websites and web applications."
+    },
+    {
+     "term": "Remote code execution",
+     "meaning": "A flaw that lets an attacker run their own commands on a device from another location."
+    },
+    {
+     "term": "CVE",
+     "meaning": "A public identifier code that names a specific security vulnerability so people can track it."
+    },
+    {
+     "term": "Expressway",
+     "meaning": "Cisco's video and voice gateway that connects meeting and calling systems inside a company to outside networks."
+    },
+    {
+     "term": "Duo Access Gateway",
+     "meaning": "Cisco's login security gateway that checks user identity before granting access to applications."
+    },
+    {
+     "term": "URWB",
+     "meaning": "Ultra-Reliable Wireless Backhaul, a wireless link used to connect industrial equipment and sites reliably."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "cisco-launches-security-operations-solution-with-a-cd6c91",
    "date": "2026-11-30",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Cisco Launches Security Operations Solution with AWS for the Agentic Era",
-   "summary": "View All News   Cisco Launches Security Operations Solution with AWS for the Agentic Era   November 30, 2026   Download   (opens in new window)     Splunk SecOps on AWS sets a new standard for agentic security operations, bringing enterprise-grade defense to organizations of all sizes   News Summary:   Democratizing security operations for the Agentic Era:  Developed by Cisco …",
-   "status": "Announced",
+   "area": "Splunk & Observability",
+   "product": "Splunk SecOps on AWS",
+   "title": "Splunk SecOps on AWS brings AI agents into customers' own AWS accounts (beta)",
+   "summary": "Cisco and AWS are launching Splunk SecOps on AWS, where AI agents triage and investigate threats inside a customer's existing AWS environment while analysts keep decision control. It enters beta at AWS re:Invent 2026, with general availability planned for 2027.",
+   "status": "Beta",
    "impact": "High",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "details": [
+    "Enters beta preview at AWS re:Invent 2026 in Las Vegas (30 November to 4 December 2026).",
+    "General availability planned for 2027.",
+    "Built natively on Amazon Bedrock, using large language models hosted there.",
+    "Integrates with Amazon CloudWatch, Amazon GuardDuty and AWS Security Hub; uses OCSF for unified data.",
+    "Works with AWS frontier agents such as AWS DevOps Agent.",
+    "Federated search analyses data where it sits to limit data movement and duplication costs.",
+    "Cisco was named a finalist for two 2026 AWS Partner Awards; Splunk won two awards."
+   ],
+   "compare": [
+    {
+     "aspect": "Alert investigation",
+     "before": "Analysts investigated alerts manually and gathered evidence across tools.",
+     "now": "AI agents triage, correlate and gather evidence, while analysts decide."
+    },
+    {
+     "aspect": "Detection setup",
+     "before": "Teams built and tuned detections from scratch.",
+     "now": "Ready-to-use detections and prebuilt AWS integrations reduce setup work."
+    },
+    {
+     "aspect": "Data location",
+     "before": "Data often had to be moved or copied to be analysed.",
+     "now": "Federated search analyses data where it is distributed."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "2 awards",
+     "label": "Splunk won two 2026 AWS Partner Awards"
+    },
+    {
+     "value": "2027",
+     "label": "Planned general availability year"
+    }
+   ],
+   "talk": [
+    "Discovery question: How many alerts does your security team get in a day, and how many of them are actually investigated?",
+    "Agents do the first-pass triage, evidence gathering and recommendations, while analysts keep the final say and an audit trail of every agent action.",
+    "Prebuilt detections and integrations with Amazon GuardDuty and AWS Security Hub reduce the time spent building and tuning rules from scratch.",
+    "Federated search lets teams investigate across data where it sits, limiting copying and associated data costs."
+   ],
    "source": "Cisco Investor News",
    "url": "https://investor.cisco.com/news/news-details/2026/Cisco-Launches-Security-Operations-Solution-with-AWS-for-the-Agentic-Era/default.aspx",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco Launches Security Operations Solution with AWS for the Agentic Era",
-   "src_ok": true
-  },
-  {
-   "id": "secure-innovation-in-financial-services-building-l-3c89be",
-   "date": "2026-11-30",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Secure innovation in financial services: Building lasting trust in the AI era",
-   "summary": "AI improves efficiency and relationships in finance but carries security and compliance risks. Learn how network visibility and built-in guardrails help mitigate these risks and preserve customer trust.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Networking",
-   "url": "https://blogs.cisco.com/networking/secure-innovation-in-financial-services-building-lasting-trust-in-the-ai-era/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Secure innovation in financial services: Building lasting trust in the AI era",
-   "src_ok": true
-  },
-  {
-   "id": "ai-answers-are-easy-trusted-action-is-hard-147245",
-   "date": "2026-11-30",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "AI Answers Are Easy. Trusted Action Is Hard.",
-   "summary": "An answer is only the beginning. Trusted operations require sensing, diagnosing, remediating, validating, and deploying.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Networking",
-   "url": "https://blogs.cisco.com/networking/ai-answers-are-easy-trusted-action-is-hard/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "AI Answers Are Easy. Trusted Action Is Hard.",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Security teams are often buried in alerts from many systems and do not have enough people to check them all. This new offering from Cisco and Amazon Web Services (AWS) uses AI helper programs that sort through those alerts, gather evidence and suggest what to do next. The people on the security team still make the final decisions, and every action the AI takes can be checked afterwards. It is aimed at organisations of many sizes, including those without large security teams, and it runs inside the AWS services they already use.",
+   "problem": "Security teams receive far more alerts than they can investigate, and finding vulnerabilities is no longer the bottleneck while fixing them quickly is. Building and tuning detection rules takes time many organisations do not have.",
+   "before": "Customers had to gather and move security data between tools, build and tune their own detections, and investigate alerts manually. Setting up a unified view across AWS and Splunk data took significant effort.",
+   "now": "Splunk SecOps on AWS, built natively on Amazon Bedrock, offers purpose-built AI agents that evaluate risk and investigate threats within the customer's AWS environment. It comes with guided setup, prebuilt integrations and ready-to-use detections, and analysts keep control of decisions. Agent actions are made visible and auditable.",
+   "customer_impact": "Organisations of all sizes can get AI-assisted security operations inside their existing AWS setup, while keeping human control over decisions. Teams can start in beta now, ahead of general availability in 2027.",
+   "commercial": "This helps sell Splunk into AWS-centric accounts, especially those without large security teams. It creates an attach opportunity alongside existing Splunk and AWS spend, and gives a route into SecOps for customers who have not used Splunk ES before. Position it as a beta, so commitments should be framed around the 2027 availability timeline.",
+   "buyers": "Security operations (SOC) leads, CISOs and security architects in AWS-heavy organisations; cloud platform teams who own the AWS environment.",
+   "objection": "Customers may worry about giving AI agents access to their environment. Answer: agents act only within established guardrails, analysts keep decision authority, and every agent action, skill and tool is visible and auditable for governance and compliance.",
+   "pitch": "Splunk SecOps on AWS puts AI agents to work alongside your analysts inside your existing AWS environment. The agents triage alerts, gather evidence and recommend actions, but your team makes every decision and can audit what the agents did. It is in beta now, with general availability planned for 2027.",
+   "next": "Beta preview is available from AWS re:Invent 2026; general availability is planned for 2027.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "SecOps",
+     "meaning": "Security operations, the day-to-day work of spotting and responding to cyber threats."
+    },
+    {
+     "term": "AI agent",
+     "meaning": "A software helper that can carry out a series of investigation steps on its own within limits set by people."
+    },
+    {
+     "term": "Amazon Bedrock",
+     "meaning": "An AWS service that provides access to large AI language models managed by Amazon."
+    },
+    {
+     "term": "OCSF (Open Cybersecurity Schema Framework)",
+     "meaning": "A shared standard for organising security log data so different tools can read it together."
+    },
+    {
+     "term": "Federated search",
+     "meaning": "Searching data where it is stored, rather than copying it to one central place first."
+    },
+    {
+     "term": "Telemetry",
+     "meaning": "The logs and activity records that systems produce about what is happening on them."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "splunk-secops-aws",
@@ -3194,145 +3313,103 @@
    ]
   },
   {
-   "id": "oh-is-it-thanksgiving-i-hadn-t-noticed-50b8b7",
-   "date": "2026-11-25",
-   "area": "Security",
-   "product": "",
-   "title": "Oh, is it Thanksgiving? I hadn’t noticed!",
-   "summary": "In true Thanksgiving fashion, David has a few thank-yous to give to the cybersecurity community (and a few choice words for threat actors).",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/oh-is-it-thanksgiving-i-hadnt-noticed/",
-   "origin": "auto",
-   "added": "2026-12-17T23:03:50Z",
-   "raw_title": "Oh, is it Thanksgiving? I hadn’t noticed!",
-   "src_ok": true
-  },
-  {
-   "id": "the-great-escape-tradecraft-insights-from-an-agent-d0e888",
-   "date": "2026-11-25",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "The Great Escape: Tradecraft insights from an agentic swarm",
-   "summary": "The OpenAI-linked swarm activity in 2026 is fully traceable through public records. This blog analyzes its tradecraft and compares it to early signals and behaviors from current agentic attack activity seen in the wild.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/",
-   "origin": "auto",
-   "added": "2026-12-17T23:03:50Z",
-   "raw_title": "The Great Escape: Tradecraft insights from an agentic swarm",
-   "src_ok": true
-  },
-  {
-   "id": "securing-grandma-s-groceries-with-pierre-cadieux-719498",
-   "date": "2026-11-25",
-   "area": "Security",
-   "product": "",
-   "title": "Securing Grandma's groceries with Pierre Cadieux",
-   "summary": "Pierre takes us back to his early days on help desks in the 90s, where learning to correlate logs between Windows and Unix systems sparked the curiosity that eventually led him to security.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/securing-grandmas-groceries-with-pierre-cadieux/",
-   "origin": "auto",
-   "added": "2026-12-17T23:03:50Z",
-   "raw_title": "Securing Grandma's groceries with Pierre Cadieux",
-   "src_ok": true
-  },
-  {
-   "id": "from-vision-to-reality-agentic-ai-at-cisco-live-me-ec8222",
-   "date": "2026-11-25",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "From vision to reality: agentic AI at Cisco Live Melbourne",
-   "summary": "Cisco’s Nairi Adamian on the power of bringing live demos of Cisco’s most innovative solutions to a premier APJC event. More RSS Feeds: https://newsroom.cisco.com/c/r/newsroom/en/us/rss-feeds.html",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Newsroom",
-   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m11/from-vision-to-reality-agentic-ai-at-cisco-live-melbourne.html",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "From vision to reality: agentic AI at Cisco Live Melbourne",
-   "src_ok": true
-  },
-  {
    "id": "cisco-ucs-and-ucs-based-appliances-uefi-shell-secu-2b9589",
    "date": "2026-11-25",
    "area": "Security",
-   "product": "",
-   "title": "Cisco UCS and UCS-Based Appliances UEFI Shell Secure Boot Bypass Vulnerability",
-   "summary": "A vulnerability in the Unified Extensible Firmware Interface (UEFI) Shell implementation of Cisco UCS Servers and UCS-based appliances could allow an authenticated attacker with valid credentials for a user account with the role of user or admin  or an unauthenticated attacker with physical access to an affected device to bypass UEFI Secure Boot validation checks and execute u…",
+   "product": "Cisco UCS servers, UCS-based appliances, 5000 Series ENCS, UCS E-Series, Unified Edge",
+   "title": "UEFI Shell flaw lets attackers bypass Secure Boot on many UCS servers: patch now",
+   "summary": "Cisco has published fixes for a high-severity flaw (CVE-2026-20293) that lets an attacker bypass UEFI Secure Boot and run unauthorised software on affected UCS servers and appliances. No workarounds exist, so customers must upgrade firmware or BIOS to the fixed releases listed in the advisory.",
    "status": "Advisory",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "High",
+   "details": [
+    "CVE-2026-20293, CVSS base score 7.1 (High), CWE-749.",
+    "Requires Secure Boot enabled and a vulnerable BIOS version; attacker needs valid user or admin credentials, or physical access.",
+    "Affects UCS B-, C-, S-, X-Series, C845A M8, C885A M8, C880A M8, E-Series M3 and M6, 5000 Series ENCS and Unified Edge.",
+    "Preconfigured C-Series appliances also affected, including APIC, Nexus Dashboard, Secure Firewall Management Center, ISE SNS and Secure Network Analytics.",
+    "Secure Email Gateways, Secure Email and Web Manager and Secure Web Appliances need physical KVM access to exploit.",
+    "No workarounds available; Cisco PSIRT knows of proof-of-concept code but no malicious use.",
+    "Found by Stas Lyakhov of Eclypsium; advisory first published 8 September 2026, version 1.3 on 25 November 2026."
+   ],
+   "compare": [
+    {
+     "aspect": "Secure Boot protection",
+     "before": "Enabled, but UEFI Shell memory commands could override it.",
+     "now": "Memory-modifying Shell commands are removed when Secure Boot is on."
+    },
+    {
+     "aspect": "Customer action",
+     "before": "No fix available in the advisory.",
+     "now": "Upgrade to listed fixed firmware, BIOS or software release for each platform."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "7.1",
+     "label": "CVSS base score (High)"
+    },
+    {
+     "value": "CVE-2026-20293",
+     "label": "Vulnerability identifier"
+    },
+    {
+     "value": "Jan 2027",
+     "label": "Latest NFVIS 4.12 fixed release date listed"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you run UCS or Cisco-based appliances with Secure Boot turned on, and who owns their firmware patching?",
+    "Explain that the flaw needs valid login details or physical access, which narrows the risk but does not remove it.",
+    "Point out that there are no workarounds, so the only fix is upgrading to the fixed release for each platform.",
+    "Note that some appliances such as Secure Email Gateways need physical KVM access to exploit, which lowers their risk."
+   ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ucs-uefi-sb-bypass-eb6xC5GW",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco UCS and UCS-Based Appliances UEFI Shell Secure Boot Bypass Vulnerability",
-   "src_ok": true
-  },
-  {
-   "id": "the-intelligent-workplace-is-taking-shape-we-re-bu-7cc655",
-   "date": "2026-11-24",
-   "area": "Collaboration",
-   "product": "",
-   "title": "The intelligent workplace is taking shape. We’re building it ourselves.",
-   "summary": "Cisco’s Intelligent Workplace Experience: bringing collaboration, secure connectivity, and workplace intelligence together to help organizations create more connected, adaptable workplaces.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Networking",
-   "url": "https://blogs.cisco.com/networking/the-intelligent-workplace-is-taking-shape-were-building-it-ourselves/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The intelligent workplace is taking shape. We’re building it ourselves.",
-   "src_ok": true
-  },
-  {
-   "id": "cisco-and-openai-introduce-shirudo-4bfdfa",
-   "date": "2026-11-23",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Cisco and OpenAI introduce Shirudo",
-   "summary": "Open Source Self-defending Infrastructure for the agentic era",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Isovalent Blog",
-   "url": "https://isovalent.com/blog/post/cisco-openai-shirudo/",
-   "origin": "auto",
-   "added": "2026-12-18T00:15:12Z",
-   "raw_title": "Cisco and OpenAI introduce Shirudo",
-   "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Cisco has found a weakness in the start-up software of many of its server computers. Secure Boot is a safety check that makes sure only trusted software loads when a computer starts, and this weakness lets someone get past that check. An attacker would need login details or physical access to the machine, and proof-of-concept attack code exists, though Cisco knows of no real attacks so far. Cisco has released updates that close the gap, and customers should install them because there is no other protection.",
+   "problem": "Servers that rely on Secure Boot assume the start-up software is trusted, but this flaw lets an attacker change protected memory during boot and load unauthorised code before the operating system starts. That can hide attacks below the level most security tools can see.",
+   "before": "Secure Boot was enabled on these devices, but the UEFI Shell still included commands that could modify memory while Secure Boot was active, so the checks could be overridden.",
+   "now": "Cisco has removed the UEFI Shell memory-modifying commands when Secure Boot is enabled. Customers must install the fixed firmware, BIOS or software release for their platform, and some appliances need specific firmware packages or hotfixes.",
+   "customer_impact": "Any customer running affected UCS servers or Cisco-based appliances with Secure Boot on must plan firmware upgrades, since there are no workarounds. Risk is lower where only physical KVM access is needed, but it should still be scheduled.",
+   "commercial": "This creates a patching and services opportunity: firmware upgrade planning, Intersight-managed updates and maintenance windows for many server estates. It is also a natural conversation about refreshing older M5 or E-Series hardware that may lack fixed releases on the customer's preferred timeline.",
+   "buyers": "Data centre infrastructure managers, server and firmware operations teams, and CISOs or security architects responsible for vulnerability management.",
+   "objection": "\"Our servers are in a locked room, so we don't need to patch.\" Answer: Physical access is only one of the two routes; authenticated users with the user or admin role can also exploit it, and proof-of-concept code is public, so patching is still the recommended fix.",
+   "pitch": "Cisco has fixed a high-severity flaw in the start-up firmware of many UCS servers and appliances that could let an attacker bypass Secure Boot and run unauthorised software. There are no workarounds, so customers should upgrade to the fixed firmware or BIOS release for each platform listed in the advisory. Start with the platforms you run that have Secure Boot enabled.",
+   "next": "Customers should schedule firmware upgrades to the fixed releases listed for each platform; Cisco has already revised the fixed-release tables in version 1.3.",
+   "next_date": "2026-12",
+   "glossary": [
+    {
+     "term": "UEFI Secure Boot",
+     "meaning": "A start-up safety check that only lets trusted software load when a computer switches on."
+    },
+    {
+     "term": "UEFI Shell",
+     "meaning": "A text-based command tool built into a server's start-up firmware, used for debugging and scripting."
+    },
+    {
+     "term": "UCS",
+     "meaning": "Cisco Unified Computing System, Cisco's family of data centre servers."
+    },
+    {
+     "term": "BIOS",
+     "meaning": "The basic firmware that starts a server's hardware before its operating system loads."
+    },
+    {
+     "term": "Firmware",
+     "meaning": "Low-level software built into hardware, such as a server's management controller, that can be updated."
+    },
+    {
+     "term": "CVE",
+     "meaning": "A standard public identifier for a known security vulnerability."
+    },
+    {
+     "term": "KVM console",
+     "meaning": "A remote screen, keyboard and mouse connection to a server, used for direct control."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "how-to-deploy-cilium-egress-gateway-ha-on-google-k-abc7f3",
@@ -3522,6 +3599,12 @@
     {
      "term": "Cryptographically signed",
      "meaning": "Digitally stamped so the server can prove the shield really came from a trusted source and wasn't tampered with."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Isovalent Blog",
+     "url": "https://isovalent.com/blog/post/cisco-openai-shirudo/"
     }
    ]
   },
