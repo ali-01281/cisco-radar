@@ -325,6 +325,10 @@
     if (it.next) body.append(sec('next', "What's next", el('p', null, it.next)));
     const foot = el('div', 'd-foot'), u = safe(it.url);
     if (u) { const a = el('a', 'btn primary', `Read the Cisco source ↗`); a.href = u; a.target = '_blank'; a.rel = 'noopener'; foot.append(a); }
+    (Array.isArray(it.sources) ? it.sources : []).forEach((x) => {
+      const su = safe(x && x.url); if (!su) return;
+      const b = el('a', 'btn', `Also on ${x.name || 'Cisco'} ↗`); b.href = su; b.target = '_blank'; b.rel = 'noopener'; foot.append(b);
+    });
     const st = el('button', 'btn' + (me.stars[it.id] ? ' on' : ''), me.stars[it.id] ? '★ Starred' : '☆ Star'); st.type = 'button'; st.addEventListener('click', () => toggleStar(it.id));
     const rd = el('button', 'btn', 'Mark as unread'); rd.type = 'button'; rd.addEventListener('click', () => { setRead(it.id, false); renderList(); toast('Marked unread'); });
     const ln = el('button', 'btn', 'Copy link'); ln.type = 'button'; ln.addEventListener('click', () => copy(location.href.split('#')[0] + '#u-' + it.id, 'Link copied'));
