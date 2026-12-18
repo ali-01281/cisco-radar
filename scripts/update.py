@@ -139,6 +139,43 @@ def article_text(url, max_chars=14000):
     return strip_tags(m.group(1) if m else raw)[:max_chars]
 
 
+def page_meta(raw):
+    """Title, description and publish date that a Cisco-owned page states about itself."""
+    def m(rx):
+        r = re.search(rx, raw, re.I | re.S)
+        return html.unescape(r.group(1)).strip() if r else ""
+    title = m(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)') or m(r"<title>(.*?)</title>")
+    title = re.sub(r"\s*[|\-–]\s*(Splunk|Cisco|Webex|Duo|Isovalent)\s*$", "", title)
+    desc = m(r'<meta[^>]+(?:property=["\']og:description["\']|name=["\']description["\'])[^>]+content=["\']([^"\']+)')
+    date = (m(r'"datePublished"\s*:\s*"([^"]+)"') or m(r'<meta[^>]+property=["\']article:published_time["\'][^>]+content=["\']([^"\']+)')
+            or m(r'<meta[^>]+name=["\']published["\'][^>]+content=["\']([^"\']+)'))
+    return title, desc, parse_date(date) if date else None
+
+
+def parse_listing(f, skip):
+    """For official Cisco sites with no RSS feed (e.g. splunk.com): read the site's own list page,
+    then take each new article's title and publish date from the article page itself."""
+    raw = fetch(f["url"]).decode("utf-8", "ignore")
+    base = urllib.parse.urlparse(f["url"])
+    links = []
+    for href in re.findall(r'href=["\']([^"\'#?]+)', raw):
+        url = urllib.parse.urljoin(f"{base.scheme}://{base.netloc}", href)
+        if re.search(f["link_re"], url) and not (f.get("exclude_re") and re.search(f["exclude_re"], url)) and url not in links:
+            links.append(url)
+    out = []
+    for url in links[: f.get("max", 20)]:
+        if skip(url):
+            continue
+        try:
+            title, desc, pub = page_meta(fetch(url, timeout=30).decode("utf-8", "ignore"))
+        except Exception as e:  # noqa: BLE001
+            print(f"[page] {url}: {e}", file=sys.stderr)
+            continue
+        if title and pub:  # no stated publish date on the page = not used (we never guess dates)
+            out.append({"title": title, "url": url, "summary": desc, "published": pub})
+    return out
+
+
 def parse_date(s):
     if not s:
         return None
@@ -148,9 +185,9 @@ def parse_date(s):
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except (TypeError, ValueError, IndexError):
         pass
-    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S.%f%z", "%Y-%m-%d"):
+    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S.%f%z", "%Y-%m-%d", "%B %d, %Y"):
         try:
-            dt = datetime.strptime(s.replace("Z", "+0000") if "%z" in fmt else s[:10], fmt)
+            dt = datetime.strptime(s.replace("Z", "+0000") if "%z" in fmt else (s[:10] if fmt == "%Y-%m-%d" else s), fmt)
             return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
         except ValueError:
             continue
@@ -405,7 +442,10 @@ def main():
     for f in feeds:
         h = {"name": f["name"], "url": f["url"], "ok": False, "entries": 0, "new": 0, "error": ""}
         try:
-            entries = parse_feed(fetch(f["url"]))
+            if f.get("type") == "html":
+                entries = parse_listing(f, lambda u: key(u) in seen)
+            else:
+                entries = parse_feed(fetch(f["url"]))
             h["ok"], h["entries"] = True, len(entries)
         except Exception as e:  # noqa: BLE001 - one broken feed must never stop the run
             h["error"] = f"{type(e).__name__}: {e}"[:200]
@@ -415,6 +455,8 @@ def main():
         for e in entries:
             pub = e["published"] or now_utc()
             if pub < cutoff or not allowed(e["url"]):
+                if f.get("type") == "html":
+                    reject(e["url"])  # remember old list-page links so their pages aren't re-read every run
                 continue
             if key(e["url"]) in seen or key(e["title"]) in seen:
                 continue
