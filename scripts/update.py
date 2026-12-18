@@ -292,7 +292,7 @@ Return ONLY one JSON object, no prose, with these keys:
 "pitch": a 30-second spoken pitch in plain English (3 sentences max).
 "next": what happens next with any date, or "".
 "next_date": "YYYY-MM" for that milestone, or "".
-"same_as": if this article covers the same news as an item in the ALREADY COVERED list, copy that item's title exactly; otherwise "".
+"same_as": only if this article is about exactly the same announcement for the same product as an item in the ALREADY COVERED list (e.g. a press release and a blog post about one launch), copy that item's title exactly. Different products, different releases or different advisories are NOT the same, even if announced on the same day or with the same version number. If in any doubt, "".
 Rules: only use facts from the article. Explain technical terms briefly in plain English. Write in your own words; do not copy sentences. British English.
 
 ALREADY COVERED (if this is the same news as one of these, set "same_as"):
@@ -307,7 +307,8 @@ Article text:
 """
 
 
-PROMPT_V = 4   # bump when the instructions change; older robot briefings get rewritten once
+PROMPT_V = 5   # bump when the instructions change; older robot briefings get rewritten once
+ALL = []       # every briefing on the site this run (to stop two sharing a headline)
 KNOWN = []     # titles already on the site in the last 45 days, so the AI can spot duplicates
 
 
@@ -327,12 +328,12 @@ BRIEF_TOOL = {
 }
 
 
-def claude_brief(item, feed_name, text, api_key, model):
+def claude_brief(item, feed_name, text, api_key, model, known=None):
     # The answer comes back through a forced tool call, so it is always valid structured data (no broken JSON).
     body = {"model": model, "max_tokens": 4000, "tools": [BRIEF_TOOL],
             "tool_choice": {"type": "tool", "name": "save_briefing"}, "messages": [{"role": "user", "content": BRIEF_PROMPT.format(
         areas=", ".join(f'"{a}"' for a in AREA_NAMES), statuses=", ".join(f'"{s}"' for s in STATUSES),
-        known="\n".join(f"- {t}" for t in KNOWN[:80] if t != item.get("title")) or "- (none)",
+        known=known if known is not None else ("\n".join(f"- {t}" for t in KNOWN[:80] if t != item.get("title")) or "- (none)"),
         feed=feed_name, title=item.get("raw_title") or item["title"], date=item["date"], url=item["url"], text=text[:14000])}]}
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
                                  headers={"x-api-key": api_key, "anthropic-version": "2023-06-01",
@@ -377,6 +378,9 @@ def apply_brief(it, d):
     if isinstance(d.get("numbers"), list):
         it["numbers"] = [{"value": str(r.get("value", "")), "label": str(r.get("label", ""))}
                          for r in d["numbers"] if isinstance(r, dict) and r.get("value")][:4]
+    others = {(x.get("title") or "").strip().lower() for x in ALL if x is not it and x.get("origin") != "auto"}
+    if it.get("title", "").strip().lower() in others and it.get("raw_title"):
+        it["title"] = it["raw_title"]  # never let two briefings share a headline
     it["origin"] = "auto+ai"
     it["pv"] = PROMPT_V
     KNOWN.insert(0, it.get("title", ""))
@@ -454,7 +458,7 @@ def merge_story(target, name, url, text, api_key, model, budget):
         return budget
     try:
         d = claude_brief(target, "several official Cisco pages (combine the best facts from all of them)",
-                         "\n\n".join(parts), api_key, model)
+                         "\n\n".join(parts), api_key, model, known="- (none)")
         if d.get("relevant") is not False:
             d.pop("same_as", None)
             apply_brief(target, d)
@@ -487,6 +491,7 @@ def main():
     seen = {key(i.get("url")) for i in items} | {key(i.get("title")) for i in items} | {key(i.get("raw_title")) for i in items}
     seen |= {key(x.get("url")) for i in items for x in i.get("sources", [])}
     rejected = json.loads(REJECTED.read_text()) if REJECTED.exists() else {}
+    ALL[:] = items
     KNOWN[:] = [i.get("title", "") for i in items
                 if i.get("origin") != "auto" and (now_utc() - (parse_date(i.get("date")) or now_utc())).days <= 45]
     seen |= set(rejected)
@@ -575,6 +580,7 @@ def main():
                     print(f"[claude] {e['title'][:60]}: {ex}", file=sys.stderr)
             seen.update({key(e["url"]), key(e["title"])})
             new_items.append(it)
+            ALL.append(it)
             h["new"] += 1
         health.append(h)
 
@@ -613,6 +619,8 @@ def main():
         keep, merged_away = [], set()
         for it in items:
             age = (now_utc() - (parse_date(it.get("date")) or now_utc())).days
+            if it.get("origin") == "auto+ai" and it.get("pv", 1) < PROMPT_V and it.get("sources"):
+                it.pop("sources")  # merges made under older, looser rules are undone; those posts get re-checked next run
             todo = ((it.get("origin") == "auto" and it.get("ai_fail", 0) < 2 and age <= 14)
                     or (it.get("origin") == "auto+ai" and it.get("pv", 1) < PROMPT_V and it.get("ai_fail", 0) < 2 and age <= 42))
             if budget > 0 and todo:
