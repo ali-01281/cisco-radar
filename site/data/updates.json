@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T00:57:27Z",
+ "generated": "2026-12-18T01:01:12Z",
  "items": [
   {
    "id": "webex-ai-agent-ranks-first-for-workflow-reliabilit-f66ac6",
@@ -3116,102 +3116,6 @@
    "pv": 5
   },
   {
-   "id": "cisco-launches-security-operations-solution-with-a-cd6c91",
-   "date": "2026-11-30",
-   "area": "Splunk & Observability",
-   "product": "Splunk SecOps on AWS",
-   "title": "Splunk SecOps on AWS brings AI agents into customers' own AWS accounts (beta)",
-   "summary": "Cisco and AWS are launching Splunk SecOps on AWS, where AI agents triage and investigate threats inside a customer's existing AWS environment while analysts keep decision control. It enters beta at AWS re:Invent 2026, with general availability planned for 2027.",
-   "status": "Beta",
-   "impact": "High",
-   "details": [
-    "Enters beta preview at AWS re:Invent 2026 in Las Vegas (30 November to 4 December 2026).",
-    "General availability planned for 2027.",
-    "Built natively on Amazon Bedrock, using large language models hosted there.",
-    "Integrates with Amazon CloudWatch, Amazon GuardDuty and AWS Security Hub; uses OCSF for unified data.",
-    "Works with AWS frontier agents such as AWS DevOps Agent.",
-    "Federated search analyses data where it sits to limit data movement and duplication costs.",
-    "Cisco was named a finalist for two 2026 AWS Partner Awards; Splunk won two awards."
-   ],
-   "compare": [
-    {
-     "aspect": "Alert investigation",
-     "before": "Analysts investigated alerts manually and gathered evidence across tools.",
-     "now": "AI agents triage, correlate and gather evidence, while analysts decide."
-    },
-    {
-     "aspect": "Detection setup",
-     "before": "Teams built and tuned detections from scratch.",
-     "now": "Ready-to-use detections and prebuilt AWS integrations reduce setup work."
-    },
-    {
-     "aspect": "Data location",
-     "before": "Data often had to be moved or copied to be analysed.",
-     "now": "Federated search analyses data where it is distributed."
-    }
-   ],
-   "numbers": [
-    {
-     "value": "2 awards",
-     "label": "Splunk won two 2026 AWS Partner Awards"
-    },
-    {
-     "value": "2027",
-     "label": "Planned general availability year"
-    }
-   ],
-   "talk": [
-    "Discovery question: How many alerts does your security team get in a day, and how many of them are actually investigated?",
-    "Agents do the first-pass triage, evidence gathering and recommendations, while analysts keep the final say and an audit trail of every agent action.",
-    "Prebuilt detections and integrations with Amazon GuardDuty and AWS Security Hub reduce the time spent building and tuning rules from scratch.",
-    "Federated search lets teams investigate across data where it sits, limiting copying and associated data costs."
-   ],
-   "source": "Cisco Investor News",
-   "url": "https://investor.cisco.com/news/news-details/2026/Cisco-Launches-Security-Operations-Solution-with-AWS-for-the-Agentic-Era/default.aspx",
-   "origin": "auto+ai",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco Launches Security Operations Solution with AWS for the Agentic Era",
-   "src_ok": true,
-   "plain": "Security teams are often buried in alerts from many systems and do not have enough people to check them all. This new offering from Cisco and Amazon Web Services (AWS) uses AI helper programs that sort through those alerts, gather evidence and suggest what to do next. The people on the security team still make the final decisions, and every action the AI takes can be checked afterwards. It is aimed at organisations of many sizes, including those without large security teams, and it runs inside the AWS services they already use.",
-   "problem": "Security teams receive far more alerts than they can investigate, and finding vulnerabilities is no longer the bottleneck while fixing them quickly is. Building and tuning detection rules takes time many organisations do not have.",
-   "before": "Customers had to gather and move security data between tools, build and tune their own detections, and investigate alerts manually. Setting up a unified view across AWS and Splunk data took significant effort.",
-   "now": "Splunk SecOps on AWS, built natively on Amazon Bedrock, offers purpose-built AI agents that evaluate risk and investigate threats within the customer's AWS environment. It comes with guided setup, prebuilt integrations and ready-to-use detections, and analysts keep control of decisions. Agent actions are made visible and auditable.",
-   "customer_impact": "Organisations of all sizes can get AI-assisted security operations inside their existing AWS setup, while keeping human control over decisions. Teams can start in beta now, ahead of general availability in 2027.",
-   "commercial": "This helps sell Splunk into AWS-centric accounts, especially those without large security teams. It creates an attach opportunity alongside existing Splunk and AWS spend, and gives a route into SecOps for customers who have not used Splunk ES before. Position it as a beta, so commitments should be framed around the 2027 availability timeline.",
-   "buyers": "Security operations (SOC) leads, CISOs and security architects in AWS-heavy organisations; cloud platform teams who own the AWS environment.",
-   "objection": "Customers may worry about giving AI agents access to their environment. Answer: agents act only within established guardrails, analysts keep decision authority, and every agent action, skill and tool is visible and auditable for governance and compliance.",
-   "pitch": "Splunk SecOps on AWS puts AI agents to work alongside your analysts inside your existing AWS environment. The agents triage alerts, gather evidence and recommend actions, but your team makes every decision and can audit what the agents did. It is in beta now, with general availability planned for 2027.",
-   "next": "Beta preview is available from AWS re:Invent 2026; general availability is planned for 2027.",
-   "next_date": "2027-01",
-   "glossary": [
-    {
-     "term": "SecOps",
-     "meaning": "Security operations, the day-to-day work of spotting and responding to cyber threats."
-    },
-    {
-     "term": "AI agent",
-     "meaning": "A software helper that can carry out a series of investigation steps on its own within limits set by people."
-    },
-    {
-     "term": "Amazon Bedrock",
-     "meaning": "An AWS service that provides access to large AI language models managed by Amazon."
-    },
-    {
-     "term": "OCSF (Open Cybersecurity Schema Framework)",
-     "meaning": "A shared standard for organising security log data so different tools can read it together."
-    },
-    {
-     "term": "Federated search",
-     "meaning": "Searching data where it is stored, rather than copying it to one central place first."
-    },
-    {
-     "term": "Telemetry",
-     "meaning": "The logs and activity records that systems produce about what is happening on them."
-    }
-   ],
-   "pv": 5
-  },
-  {
    "id": "splunk-secops-aws",
    "date": "2026-11-30",
    "area": "Splunk & Observability",
@@ -3309,6 +3213,12 @@
     {
      "term": "Beta",
      "meaning": "An early trial version, before general release."
+    }
+   ],
+   "sources": [
+    {
+     "name": "Cisco Investor News",
+     "url": "https://investor.cisco.com/news/news-details/2026/Cisco-Launches-Security-Operations-Solution-with-AWS-for-the-Agentic-Era/default.aspx"
     }
    ]
   },
