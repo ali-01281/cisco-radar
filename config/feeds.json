@@ -70,6 +70,30 @@
       "name": "ThousandEyes Blog",
       "url": "https://www.thousandeyes.com/blog/feed",
       "kind": "blog"
+    },
+    {
+      "name": "Splunk Blog (splunk.com)",
+      "url": "https://www.splunk.com/en_us/blog",
+      "kind": "blog",
+      "type": "html",
+      "link_re": "^https://www\\.splunk\\.com/en_us/blog/[a-z0-9-]+/[a-z0-9-]+\\.html$",
+      "exclude_re": "/blog/(learn|author|tips-and-tricks)/",
+      "max": 20
+    },
+    {
+      "name": "Webex Blog",
+      "url": "https://blog.webex.com/feed/",
+      "kind": "blog"
+    },
+    {
+      "name": "Duo Blog",
+      "url": "https://duo.com/feed",
+      "kind": "blog"
+    },
+    {
+      "name": "Isovalent Blog",
+      "url": "https://isovalent.com/blog/rss.xml",
+      "kind": "blog"
     }
   ]
 }
