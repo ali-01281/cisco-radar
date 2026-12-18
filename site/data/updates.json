@@ -1,6 +1,108 @@
 {
- "generated": "2026-12-18T00:05:51Z",
+ "generated": "2026-12-18T00:15:12Z",
  "items": [
+  {
+   "id": "webex-ai-agent-ranks-first-for-workflow-reliabilit-f66ac6",
+   "date": "2026-12-17",
+   "area": "AI & Agentic",
+   "product": "Webex AI Agent, Webex Contact Center, Webex AI Agent Studio",
+   "title": "Webex AI Agent ranks first in Cekura's voice workflow benchmark, lifting pass rates to 97%",
+   "summary": "Independent testing firm Cekura ranked Webex AI Agent first for repeatable task completion on voice calls, with passed calls rising from 90% to 97% in ten days. The agent also scored highest for voice tone and clarity in a separate live phone-line test.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Task execution benchmark: first of 12 models and platforms for repeatable reliability; passed calls rose from 90% to 97%.",
+    "Medicare call pass rate rose from 50% to 94%; appointment call pass rate rose from 88% to 98%.",
+    "Passed all three runs in 75 of 82 scenarios (91.5%); 98.4% task completion on calls with an expected outcome.",
+    "Tool accuracy score 4.98 out of 5.",
+    "Voice quality benchmark: 93.2 out of 100, fifth of 17 platforms; highest voice tone and clarity at 4.48 out of 5.",
+    "Response quality 99.7 out of 100; median response time 1.92 seconds; stopped speaking in 0.79 seconds on average when interrupted."
+   ],
+   "compare": [
+    {
+     "aspect": "Task pass rate",
+     "before": "90% of calls passed in the benchmark",
+     "now": "97% of calls passed, first place among 12 models and platforms"
+    },
+    {
+     "aspect": "Medicare calls",
+     "before": "50% pass rate",
+     "now": "94% pass rate"
+    },
+    {
+     "aspect": "Appointment calls",
+     "before": "88% pass rate",
+     "now": "98% pass rate"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "97%",
+     "label": "Calls passed in Cekura workflow benchmark (up from 90%)"
+    },
+    {
+     "value": "1st of 12",
+     "label": "Repeatable reliability ranking"
+    },
+    {
+     "value": "4.48/5",
+     "label": "Voice tone and clarity, highest score"
+    },
+    {
+     "value": "0.79 s",
+     "label": "Average time to stop speaking when interrupted"
+    }
+   ],
+   "talk": [
+    "Discovery question: How many of your customer calls today end with the caller having to repeat themselves or call back?",
+    "Webex AI Agent passed 97% of voice test calls in Cekura's independent benchmark, up from 90% in ten days.",
+    "Medicare call pass rates rose from 50% to 94%, and appointment calls from 88% to 98%, built with tools customers can also use.",
+    "The agent stopped speaking in 0.79 seconds on average when a caller interrupted, and scored highest for voice tone and clarity."
+   ],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/customer-experience/webex-ai-agent-ranks-first-for-workflow-reliability-in-cekuras-benchmark/",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Webex AI Agent ranks first for workflow reliability in Cekura’s ...",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Businesses are increasingly letting AI agents answer customer phone calls, so they want proof that the AI actually finishes the job. Cisco's Webex AI Agent was tested by an independent company, Cekura, which checked whether it completed tasks like booking an appointment correctly and consistently. The agent went from fourth to first place in ten days after Cisco's team fixed failures found in replayed calls. It also sounded the clearest and most natural of the platforms tested on live phone lines.",
+   "problem": "Businesses want AI phone agents that understand callers, handle interruptions and complete tasks correctly every time. Without measurement, it is hard to know whether an AI agent will reliably do this with real customers.",
+   "before": "Teams had limited independent evidence on how consistently voice AI agents completed tasks on live calls. Fixing failures relied on manual review of problem calls.",
+   "now": "Cekura tested Webex AI Agent over the phone through Webex Contact Center, with Webex Connect performing the workflow actions on test systems. Cisco's team replayed failed calls, made small targeted fixes and re-checked them against scenarios that already worked. The agent is now first on the task execution benchmark and fifth overall of 17 platforms on voice quality.",
+   "customer_impact": "Contact centre leaders evaluating AI voice agents get independent evidence of task reliability and voice quality. Existing Webex Contact Center customers can use the same build and test tools.",
+   "commercial": "Useful in competitive contact centre and AI agent deals, where customers ask for proof beyond demos. It supports conversations about Webex Contact Center and Webex AI Agent as an attach or upgrade, backed by third-party results. Use it to frame AI agent projects as measurable and improvable, not one-off builds.",
+   "buyers": "Contact centre directors, CX leaders, customer experience and digital transformation heads, and IT leads for voice platforms.",
+   "objection": "Vendor-commissioned or self-reported results may not hold up in production. Answer: the benchmark was run by Cekura, an independent testing partner, using 82 scenarios repeated three times, and customers can build and test with the same tools Cisco used.",
+   "pitch": "Customers want AI phone agents that finish tasks correctly and sound natural. In an independent Cekura benchmark, Webex AI Agent ranked first for reliable task completion on voice, passing 97% of test calls, and scored highest for voice clarity. Customers can use the same tools Cisco used to build and test their own agents.</pitch>\n<parameter name=\"next\">No next milestone is stated in the article.",
+   "glossary": [
+    {
+     "term": "AI agent",
+     "meaning": "A computer program that uses artificial intelligence to hold a conversation and carry out tasks for a user."
+    },
+    {
+     "term": "Webex Contact Center",
+     "meaning": "Cisco's cloud-based service for handling customer calls and messages for businesses."
+    },
+    {
+     "term": "Webex Connect",
+     "meaning": "A Cisco tool that lets systems automatically carry out actions, such as updating a booking, during a conversation."
+    },
+    {
+     "term": "Webex AI Agent Studio",
+     "meaning": "The Cisco toolset customers use to build, test and manage their own AI phone agents."
+    },
+    {
+     "term": "Benchmark",
+     "meaning": "A standard test used to compare how well different products perform the same job."
+    },
+    {
+     "term": "Turn-taking",
+     "meaning": "How smoothly a voice system knows when to speak and when to stop and listen, as in a normal conversation."
+    }
+   ],
+   "pv": 3
+  },
   {
    "id": "vulnerabilities-in-nginx-affecting-cisco-products-0face1",
    "date": "2026-12-17",
@@ -415,6 +517,108 @@
      "meaning": "Cisco experts paid to help a customer design and set something up."
     }
    ]
+  },
+  {
+   "id": "webex-customer-experience-in-2026-ai-people-and-co-7bfaee",
+   "date": "2026-12-16",
+   "area": "Collaboration",
+   "product": "Webex Contact Center, Webex AI Agent, Webex AI Quality Management, Webex AI Workforce Engagement Management, Dialog, AI Agent 360",
+   "title": "Webex adds AI workforce tools and Dialog for longer, joined-up customer journeys",
+   "summary": "Cisco's 2026 year-in-review for Webex Customer Experience lists new AI features: AI Routing, AI Quality Management, a coming Workforce Management module, and the Dialog agentic foundation. It also reports customer results, including a 28% cut in agent wrap-up time at Estes Express Lines.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "AI Routing was introduced at Cisco Live EMEA and uses real-time intent and sentiment to match customers to suitable agents.",
+    "AI Concierge, announced at Cisco Live US, connects conversations with enterprise knowledge, systems and other agents, with persistent memory.",
+    "Webex AI Workforce Engagement Management is a native suite; AI Quality Management is already available and Workforce Management will soon launch.",
+    "Dialog was introduced at WebexOne 2026 as an agentic foundation.",
+    "Integrations with Google Cloud and NVIDIA, plus Agent-to-Agent and MCP connections, were expanded.",
+    "India Contact Center launched with local infrastructure in Mumbai for data residency.",
+    "Webex AI Agent for Cisco CCE 15 brings conversational AI to on-premises contact centres.",
+    "More than 300 CX features were launched across Webex Customer Experience Solutions in 2026."
+   ],
+   "compare": [
+    {
+     "aspect": "Call quality review",
+     "before": "Small sample of calls, about 2% at Estes Express Lines",
+     "now": "AI Quality Management scores interactions across human and AI agents"
+    },
+    {
+     "aspect": "Customer handoffs",
+     "before": "Customers often had to repeat themselves between teams or channels",
+     "now": "Dialog carries context and completed work into the next step"
+    },
+    {
+     "aspect": "Contact centre location",
+     "before": "AI mainly in cloud contact centres",
+     "now": "AI Agent also available for on-premises Cisco CCE 15 environments"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "40%",
+     "label": "Community Health Network appointment calls handled by AI agent"
+    },
+    {
+     "value": "28%",
+     "label": "Reduction in agent wrap-up time at Estes Express Lines"
+    },
+    {
+     "value": "300+",
+     "label": "CX features launched across Webex Customer Experience in 2026"
+    }
+   ],
+   "talk": [
+    "How many customer calls does your team review today, and what share of them is actually scored for quality?",
+    "Where do customers currently have to repeat themselves when a request moves from one team or channel to another?",
+    "AI Quality Management can review interactions across both human and AI agents, giving supervisors a much wider view than sampling.",
+    "Estes Express Lines cut agent wrap-up time by about 28% after adding AI Quality Management and AI Assistant."
+   ],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/customer-experience/webex-customer-experience-in-2026-ai-people-and-connected-context/",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Webex Customer Experience in 2026: AI, people, and connected context",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Webex is Cisco's suite of tools for calling, meetings and customer service. This update is a review of a year of new AI features for the part that handles customer phone and chat support. Companies can now use AI to route customers to the right person, score the quality of calls handled by both people and AI, and plan staffing. Cisco says these tools help customers get the same help without having to repeat themselves when a request moves between teams or channels.",
+   "problem": "Customers often have to repeat themselves when their request moves between channels, teams or systems. Contact centres also review only a small share of calls, so quality problems and staffing gaps stay hidden.",
+   "before": "Supervisors typically reviewed only a small sample of calls, around 2% in one customer's case. Customer conversations restarted when they were passed between AI and people or between teams.",
+   "now": "AI Quality Management scores interactions across human and AI agents, and Workforce Management, coming soon, adds forecasting, scheduling and intraday changes. Dialog carries customer goals and completed work into handoffs and coordinates next steps with people, other agents or business systems.",
+   "customer_impact": "Contact centre customers can use AI to route, review and staff calls, and keep context across handoffs. On-premises customers can add AI agent capabilities without moving to the cloud.",
+   "commercial": "This supports selling Webex AI Agent, AI Quality Management and the coming Workforce Management module as an upgrade for existing contact centre customers. It also gives a route for on-premises CCE customers to add AI without a full platform change. Customer results such as the Estes and New Castle County figures make a strong business case for the attach.",
+   "buyers": "Contact centre directors, customer service operations leads, WFM and quality managers, and IT teams running on-premises CCE environments.",
+   "objection": "\">\"",
+   "pitch": "Cisco has spent 2026 adding AI to Webex Contact Center, from smarter routing to AI that reviews call quality across people and bots. The new Dialog foundation keeps customer context alive across channels and handoffs, so customers stop restarting their story. Customers such as Community Health Network and New Castle County are already reporting fewer calls needing a live agent and shorter waits.",
+   "next": "Webex Workforce Management is due to launch soon, with no specific date given in the article.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "Webex Contact Center",
+     "meaning": "Cisco's cloud system that businesses use to run customer phone, chat and messaging support."
+    },
+    {
+     "term": "AI Agent",
+     "meaning": "A computer assistant that talks to customers and handles requests on its own, passing them to a person when needed."
+    },
+    {
+     "term": "AI Quality Management",
+     "meaning": "A tool that uses AI to review customer conversations and highlight where agents need coaching."
+    },
+    {
+     "term": "Workforce Management",
+     "meaning": "Tools that help managers forecast call volumes and build staff rotas to match demand."
+    },
+    {
+     "term": "Dialog",
+     "meaning": "Cisco's foundation for AI agents that keep track of a customer's goal across many conversations and handoffs."
+    },
+    {
+     "term": "AI Defense",
+     "meaning": "Cisco's security layer that watches AI systems for manipulation and unsafe behaviour."
+    }
+   ],
+   "pv": 3
   },
   {
    "id": "vulnerability-in-oracle-openjdk-java4shell-affecti-249c59",
@@ -1087,6 +1291,77 @@
    ]
   },
   {
+   "id": "architect-lasting-customer-relationships-with-dial-ed3f0b",
+   "date": "2026-12-14",
+   "area": "AI & Agentic",
+   "product": "Webex AI Agent Platform, Dialog, Webex Contact Center, AI Agent Studio, Cisco Cloud Control",
+   "title": "Dialog lets Webex AI agents pick up customer issues after the chat ends",
+   "summary": "Dialog is a new agentic foundation for the Webex AI Agent Platform that keeps customer context and work moving across channels, teams and time. It aims to cut the need for customers to repeat themselves or chase follow-ups.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Dialog is the agentic harness powering the Webex AI Agent Platform.",
+    "Four capabilities: long-horizon agentic execution, Relationship Context, Self Learning and Rapid Onboarding.",
+    "Requests are marked fulfilled only when defined outcomes are verified.",
+    "Supports AI Concierge, AI Receptionist and third-party conversational experiences.",
+    "Runs on Cisco's networking and security infrastructure and is managed through Cisco Cloud Control.",
+    "Dialog is a new capability in Webex Contact Center for early design partners.",
+    "Early design partner GetixHealth expects its eligibility workload to double."
+   ],
+   "compare": [],
+   "numbers": [],
+   "talk": [
+    "Discovery question: how often do your customers have to repeat their issue when they switch channel or team?",
+    "Dialog keeps track of open requests and resumes them when a scheduled step, business event or human decision completes.",
+    "Requests are only marked done once the defined outcome is verified, not just when the chat closes.",
+    "Dialog runs on Cisco's networking and security infrastructure and is managed through Cisco Cloud Control, so governance stays in place."
+   ],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/customer-experience/architect-lasting-customer-relationships-with-dialog-in-the-agentic-era/",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Architect lasting customer relationships with Dialog in the ...",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Dialog is a new software layer that lets Cisco's Webex AI assistants keep track of a customer's problem after a conversation ends. Today, customers often have to explain their issue again, open new tickets and wait in new queues. Dialog lets the AI remember what happened, carry on with the next step when something is ready, and bring in people when needed. The aim is a smoother experience for customers and less manual chasing for staff.",
+   "problem": "Customers often must explain their issue again, open new tickets and wait in new queues because each conversation starts fresh. The next step may depend on a policy, another team or a detail shared days earlier, which puts the coordination burden on the customer.",
+   "before": "Customer experience systems were built around single interactions: a conversation starts, an agent responds, and the session ends. Coordination across teams and systems fell to the customer or to staff.",
+   "now": "Dialog, the agentic harness behind the Webex AI Agent Platform, keeps a persistent view of the customer relationship and continues open work after a session closes. It can wait for a business event, scheduled follow-up or human decision, then resume. Teams build agents in AI Agent Studio using existing policies and knowledge, and can review and approve learned improvements before deployment.",
+   "customer_impact": "Customers get continuity without repeating themselves, and organisations keep governance and control over how AI acts. Staff can focus on complex cases while routine follow-up runs automatically.",
+   "commercial": "Dialog strengthens the case for Webex AI Agent and Webex Contact Center by moving the pitch from answering calls to completing customer journeys. It supports upsell into higher contact centre tiers and AI licensing, and gives a competitive angle around governance via Cisco Cloud Control. Position it with early design partner outcomes, but note it is still being introduced.",
+   "buyers": "Contact centre leaders, customer experience heads, CIOs and CISOs in regulated sectors such as healthcare.",
+   "objection": "Customers may worry about AI replacing staff. Answer with GetixHealth's view: Dialog connects steps and frees staff for complex needs rather than replacing them.",
+   "pitch": "Dialog is a new layer for Webex AI agents that remembers each customer's history and keeps working on open requests after the chat ends. It resumes when a scheduled step, another system or a person completes their part, and only closes a request once the outcome is verified. It runs on Cisco's security infrastructure and is governed through Cisco Cloud Control, so companies get continuity without losing control.",
+   "next": "Cisco describes Dialog as a new capability; no general availability date is given in the article.",
+   "glossary": [
+    {
+     "term": "Agentic AI",
+     "meaning": "AI software that can take actions and follow tasks through to an outcome, not just reply to a message."
+    },
+    {
+     "term": "Harness",
+     "meaning": "The underlying software framework that runs and coordinates AI agents."
+    },
+    {
+     "term": "Webex AI Agent Platform",
+     "meaning": "Cisco's Webex product for building AI assistants that talk with customers."
+    },
+    {
+     "term": "Contact center",
+     "meaning": "A customer service operation that handles calls, chats and messages."
+    },
+    {
+     "term": "Playbook",
+     "meaning": "A stored set of steps or rules that tells an AI agent how to handle a type of task."
+    },
+    {
+     "term": "Cisco Cloud Control",
+     "meaning": "Cisco's cloud-based tool for managing and applying security and governance settings across products."
+    }
+   ],
+   "pv": 3
+  },
+  {
    "id": "access-manager",
    "date": "2026-12-14",
    "area": "Networking",
@@ -1186,6 +1461,103 @@
      "meaning": "Never assume something is safe just because it's inside the network. Check every connection."
     }
    ]
+  },
+  {
+   "id": "php2shell-take-two-mitigating-with-shirudo-6840e8",
+   "date": "2026-12-10",
+   "area": "Security",
+   "product": "Shirudo (open source); Isovalent Tetragon",
+   "title": "Shirudo shields block PHP2Shell attacks on Linux servers without upgrading PHP or rebooting",
+   "summary": "Isovalent shows how a signed Shirudo \"app-sandbox\" package can stop a compromised Apache/PHP server from writing PHP files, running programs or contacting outside servers. The shield loads into the running kernel, so the PHP upgrade and reboot can wait.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Covers CVE-2026-109618 (memory corruption after PHP runs out of memory) and CVE-2026-109619 (stale global state between requests).",
+    "Affects PHP-FPM, Apache with mod_php, php-cgi, FrankenPHP and LiteSpeed; article focuses on Apache with mod_php.",
+    "Package app-sandbox version 1.0.0, distributed through an OCI registry; signing keys stay on the operator machine.",
+    "Program execution restricted with an empty exec list, so Apache cannot launch unlabelled programs such as /bin/sh.",
+    "Network rule allows loopback, private and link-local ranges only.",
+    "Applied without upgrading PHP or rebooting the machine.",
+    "Shirudo is designed so AI agents can help analyse vulnerabilities and draft shields."
+   ],
+   "compare": [
+    {
+     "aspect": "Mitigation approach",
+     "before": "Upgrade PHP across production servers, which takes time",
+     "now": "Load a signed shield now while the upgrade is rolled out"
+    },
+    {
+     "aspect": "Reboot needed",
+     "before": "Typically yes, for a full patch rollout",
+     "now": "No reboot or PHP change required"
+    },
+    {
+     "aspect": "Attacker actions",
+     "before": "Write PHP files, run programs and contact outside servers unchecked",
+     "now": "Those actions are denied by kernel-level rules"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1.0.0",
+     "label": "app-sandbox package version in the walkthrough"
+    },
+    {
+     "value": "2",
+     "label": "PHP critical vulnerabilities covered"
+    }
+   ],
+   "talk": [
+    "Discovery question: How long does it take your team to roll out a PHP or web server patch across production servers?",
+    "A signed shield can block the main post-attack actions (writing PHP files, running programs, calling outside servers) without touching PHP itself.",
+    "No reboot or PHP upgrade is needed, so customers can keep services running while the permanent fix is scheduled.",
+    "Shields are signed, so only authorised operators can load or remove them, and remote attestation can confirm what is running."
+   ],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/php2shell-mitigate-with-shirudo/",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "PHP2Shell, Take Two: Mitigating with Shirudo",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "PHP is a popular programming language used to run websites, and two serious flaws were found in it that let outsiders take control of a web server. The normal fix is to install an updated version, but that takes time across many servers. This article shows a temporary protection called a shield, which blocks the most damaging things an attacker could do once inside, while the update is rolled out. The shield is built and signed so only authorised staff can change it, and it works without restarting the server.",
+   "problem": "PHP flaws CVE-2026-109618 and CVE-2026-109619 let unauthenticated attackers run code on web servers. Rolling out a full PHP update across production systems takes time, leaving servers exposed.",
+   "before": "Teams had to upgrade PHP across production servers, which takes time, or rely on tools such as Tetragon to limit impact. Without a shield, an attacker who gained code execution could write PHP files, run programs and contact external servers unchecked.",
+   "now": "A signed Shirudo app-sandbox package loads eBPF programs into the Linux kernel and attaches them to security hooks. It denies program execution outside the policy, blocks connections outside private and local address ranges, and blocks creating, renaming or writing *.php files, while Apache keeps serving pages and talking to local services.",
+   "customer_impact": "Operators can reduce the risk from PHP2Shell on Apache servers quickly, without downtime, while they schedule the full PHP upgrade. Signed rules limit who can change the protection.",
+   "commercial": "This is a technical insight rather than a product launch, but it supports conversations about runtime security and Isovalent's Tetragon and Shirudo work. SEs can position pre-built, signed shields from trusted registries as a way to cut response time. It may help attach runtime enforcement services to Linux server estates.",
+   "buyers": "Linux and web platform operations teams, security operations (SecOps) leads, and DevSecOps or platform engineering teams running Apache or PHP.",
+   "objection": "Shirudo is open source, so why would a customer need Cisco or Isovalent? Answer: Isovalent offers pre-built, tested and signed shields through trusted registries, so teams do not have to write their own rules, and it complements Tetragon for runtime enforcement.",
+   "pitch": "PHP flaws can let attackers take over web servers, and the full patch takes time to roll out. Isovalent shows how a signed Shirudo shield can stop an attacker from writing backdoor files, running programs or calling outside servers, without a reboot. It buys time while teams patch properly.",
+   "next": "Hands-on Mitigating PHP2Shell with Shirudo lab is available to reproduce the experiment; article is the third-party-style walkthrough from the blog.",
+   "next_date": "2026-12",
+   "glossary": [
+    {
+     "term": "PHP2Shell",
+     "meaning": "The name given to two critical PHP flaws that let attackers run their own commands on a server."
+    },
+    {
+     "term": "Shirudo",
+     "meaning": "An open source Linux security tool that loads protective rules into a running system."
+    },
+    {
+     "term": "eBPF",
+     "meaning": "A Linux technology that runs small, safe programs inside the operating system kernel."
+    },
+    {
+     "term": "Shield (upatch)",
+     "meaning": "A temporary protective rule set that blocks an attack while a permanent fix is being installed."
+    },
+    {
+     "term": "Apache",
+     "meaning": "A widely used web server software that delivers websites to visitors."
+    },
+    {
+     "term": "Remote attestation",
+     "meaning": "A check that proves a machine is running the software and rules it should be."
+    }
+   ],
+   "pv": 3
   },
   {
    "id": "vulnerabilities-in-node-js-and-brotli-affecting-ci-8882cc",
@@ -1484,6 +1856,200 @@
    ]
   },
   {
+   "id": "isovalent-networking-for-kubernetes-1-20-cf9ce6",
+   "date": "2026-12-08",
+   "area": "Networking",
+   "product": "Isovalent Networking for Kubernetes 1.20, Cilium 1.20, Cisco Secure Threat Services, Isovalent Timescape",
+   "title": "Isovalent 1.20 adds upstream health checks, virtual egress IPs and TCP-AO for BGP",
+   "summary": "Isovalent Networking for Kubernetes 1.20 makes Kubernetes egress traffic route around failed upstream paths and adds stronger BGP session authentication. It also brings Snort 3 intrusion detection into the cluster and a cross-cluster flow view in Timescape.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Upstream readiness: add targets such as a firewall to the policy; each gateway reports an UpstreamReady condition.",
+    "Virtual egress IPs: enable with the egw.isovalent.com/virtual-ip annotation and advertise via IsovalentBGPAdvertisement.",
+    "IPv6: add IPv6 prefixes such as ::/0 to destinationCIDRs on dual-stack clusters.",
+    "Intrusion detection: Isovalent IDS uses Snort 3 and Talos rules on copies of selected unencrypted traffic; it alerts but does not block.",
+    "Four profiles: connectivity-ips, balanced-ips, security-ips and max-detect-ips.",
+    "TCP-AO: enabled with the Helm value enterprise.tcpao.enabled=true; supports AES-128-CMAC and HMAC-SHA256 and is FIPS-friendly.",
+    "Netkit: near host-level pod networking performance on nodes whose kernel supports it, from a single setting.",
+    "Timescape: adds federated flow queries across clusters, Wireshark packet capture and RBAC-based self-service views."
+   ],
+   "compare": [
+    {
+     "aspect": "Gateway health",
+     "before": "Checked only the gateway node and Cilium agent",
+     "now": "Also probes upstream destinations before taking traffic"
+    },
+    {
+     "aspect": "Egress IP binding",
+     "before": "Assigned to a gateway network interface",
+     "now": "Virtual IPs not tied to any interface, attracted over BGP"
+    },
+    {
+     "aspect": "BGP session security",
+     "before": "TCP MD5, single weak algorithm, disrupted by key changes",
+     "now": "TCP-AO with stronger algorithms and key rotation without session drop"
+    },
+    {
+     "aspect": "IPv6 egress",
+     "before": "IPv4 only",
+     "now": "Predictable IPv6 source addresses for dual-stack workloads"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1.20",
+     "label": "Isovalent Networking for Kubernetes release, built on Cilium 1.20"
+    },
+    {
+     "value": "4",
+     "label": "Snort 3 Talos rule profiles for intrusion detection"
+    },
+    {
+     "value": "5 sec",
+     "label": "Example probe interval for upstream readiness"
+    }
+   ],
+   "talk": [
+    "Which applications in your clusters depend on source IP allowlists at databases or partner APIs, and how do you handle a gateway whose upstream path fails?",
+    "Upstream readiness stops gateways carrying traffic when a firewall or link beyond them fails, and each gateway reports why it is or is not active.",
+    "TCP-AO replaces MD5 for BGP sessions with stronger algorithms and key rotation that keeps the session up.",
+    "Intrusion detection inspects copies of traffic and alerts with workload names, so it does not sit in the traffic path, but it does not block attacks."
+   ],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/isovalent-networking-for-kubernetes-120/",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Isovalent Networking for Kubernetes 1.20",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Isovalent makes the software that connects Kubernetes applications, which are programs that run in many small pieces, to the rest of a company's network. This update helps a cluster send traffic only through working exit points and lets it check traffic for intrusions without slowing it down. It also lets network teams secure the link between the cluster and their routers with a newer, stronger lock. Together these changes help platform, network and security teams work from the same picture.",
+   "problem": "Kubernetes workloads often need to reach databases and partner services that only trust known source addresses, but a failed link beyond a gateway can silently drop traffic. Security teams also want intrusion checks inside the cluster, and BGP sessions to routers rely on an ageing MD5 method that is unsuitable for some regulated environments.",
+   "before": "Egress Gateway HA only checked whether the gateway node itself was healthy, so traffic could keep flowing through a gateway whose upstream path had failed. Egress IPs were attached to a gateway node's network interface, exposing services on that node. BGP sessions were typically secured with TCP MD5, and IPv6 traffic from dual-stack pods could not leave with a predictable address.",
+   "now": "Gateways now probe chosen destinations from their own egress IP and only carry traffic when they can reach all of them. Egress IPs can be virtual, so they are not bound to any interface and return traffic is attracted over BGP. TCP-AO adds stronger authentication with key rotation that does not drop the session, and Egress Gateway HA now handles IPv6 from dual-stack workloads.",
+   "customer_impact": "Customers running Kubernetes can avoid silent traffic drops through failed gateway paths and secure BGP sessions to regulated standards. Security teams can add in-cluster intrusion detection without placing inspection in the traffic path.",
+   "commercial": "This release supports attach and upsell of Isovalent Networking for Kubernetes into data centre and platform estates, particularly regulated sectors needing FIPS-friendly BGP security. Intrusion detection and Timescape federation give SEs a security and observability story to pair with the networking subscription. Red Hat OpenShift and Azure Red Hat OpenShift support widens the addressable base.",
+   "buyers": "Platform engineering and Kubernetes teams, network architects responsible for data centre fabric and BGP, and security teams running intrusion detection.",
+   "objection": "Intrusion detection only alerts and does not block threats, so it may not satisfy a blocking requirement. Position it as detection and investigation context for security teams, with blocking handled by existing controls.",
+   "pitch": "Isovalent Networking for Kubernetes 1.20 helps clusters send traffic only through exit points that can actually reach their destinations. It also adds stronger BGP session security and in-cluster intrusion detection that names the workloads involved. That gives platform, network and security teams one set of controls to work from.",
+   "next": "Not stated in the article.",
+   "glossary": [
+    {
+     "term": "Kubernetes",
+     "meaning": "Open-source software that runs and manages many containerised applications across a group of servers."
+    },
+    {
+     "term": "Egress Gateway HA",
+     "meaning": "A feature that sends outgoing traffic from chosen applications through several highly available exit points with automatic failover."
+    },
+    {
+     "term": "BGP",
+     "meaning": "The routing protocol that network devices use to tell each other which addresses they can reach."
+    },
+    {
+     "term": "TCP-AO",
+     "meaning": "A newer method for authenticating and protecting the link between two network devices, replacing the older MD5 method."
+    },
+    {
+     "term": "Snort 3",
+     "meaning": "An open-source intrusion detection engine that inspects network traffic for known attack patterns."
+    },
+    {
+     "term": "Talos",
+     "meaning": "Cisco's threat intelligence research team that writes the rules used to spot threats."
+    },
+    {
+     "term": "Timescape",
+     "meaning": "Isovalent's tool for viewing network flows and policies across Kubernetes clusters."
+    }
+   ],
+   "pv": 3
+  },
+  {
+   "id": "isovalent-networking-for-virtualization-1-20-450d73",
+   "date": "2026-12-08",
+   "area": "Security",
+   "product": "",
+   "title": "Isovalent Networking for Virtualization 1.20",
+   "summary": "Isovalent Networking for Virtualization 1.20 keeps connection state through VM live migration and adds Global Private Networks across clusters.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/isovalent-networking-for-virtualization-120/",
+   "origin": "auto",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Isovalent Networking for Virtualization 1.20",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "isovalent-runtime-security-1-20-lower-memory-use-c-f3efee",
+   "date": "2026-12-08",
+   "area": "Security",
+   "product": "",
+   "title": "Isovalent Runtime Security 1.20: Lower memory use, CVE shields, finer policy control, and more!",
+   "summary": "Isovalent Runtime Security 1.20 lowers sensor memory use and gives teams CVE shields, finer policy control, uprobe overrides, and direct Splunk export.",
+   "status": "Early access",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/isovalent-runtime-security-1-20/",
+   "origin": "auto",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Isovalent Runtime Security 1.20: Lower memory use, CVE shields, finer policy control, and more!",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "isovalent-load-balancer-1-20-b6664a",
+   "date": "2026-12-08",
+   "area": "Security",
+   "product": "",
+   "title": "Isovalent Load Balancer 1.20",
+   "summary": "Isovalent Load Balancer 1.20 adds a web application firewall, dedicated Envoy deployments per Gateway, and source IP and Basic auth controls on routes.",
+   "status": "Beta",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/isovalent-load-balancer-120/",
+   "origin": "auto",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Isovalent Load Balancer 1.20",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "isovalent-enterprise-platform-26-11-brings-waf-and-a808d9",
+   "date": "2026-12-08",
+   "area": "Security",
+   "product": "",
+   "title": "Isovalent Enterprise Platform 26.11 Brings WAF and Network Intrusion Detection to Kubernetes",
+   "summary": "Isovalent Enterprise Platform 26.11 brings a WAF to Isovalent Load Balancer and intrusion detection to Kubernetes, plus VM and runtime security updates.",
+   "status": "Beta",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/isovalent-enterprise-platform-2611/",
+   "origin": "auto",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Isovalent Enterprise Platform 26.11 Brings WAF and Network Intrusion Detection to Kubernetes",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "gartner-lan",
    "date": "2026-12-08",
    "area": "Partners & Company",
@@ -1555,6 +2121,246 @@
      "meaning": "Cisco's software for managing and automating Catalyst switches and Wi-Fi."
     }
    ]
+  },
+  {
+   "id": "the-next-frontier-in-meeting-room-audio-deployment-a6b421",
+   "date": "2026-12-07",
+   "area": "Collaboration",
+   "product": "Cisco Ceiling Speaker Pro, Room Kit Pro G2, Cisco Workplace Designer",
+   "title": "Cisco Ceiling Speaker Pro is orderable now, cutting meeting room audio install time",
+   "summary": "Cisco has made the Ceiling Speaker Pro, an IP-based ceiling loudspeaker, available to order now for meeting rooms. It runs over a single network cable and self-calibrates, so installs take minutes rather than multi-day engineering projects.",
+   "status": "Available now",
+   "impact": "High",
+   "details": [
+    "Orderable now through Cisco partners or a Cisco workspace expert",
+    "Supports native Microsoft Teams Rooms, Zoom Rooms, Cisco Rooms; Google Meet in public beta",
+    "Single PoE+ Ethernet cable for audio, control and power",
+    "No external DSP box required",
+    "Self-calibration sets gain and delay in minutes",
+    "Shares mount options with Ceiling Microphone Pro",
+    "Can be extended with Room Kit Pro G2 and a PoE switch",
+    "Claims: rollout up to 5x faster; TCO up to 50% lower; customers report up to 75% lower volume of room service tickets"
+   ],
+   "compare": [
+    {
+     "aspect": "Installation",
+     "before": "Multi-day engineering project with site visits",
+     "now": "Installs like an access point; self-calibrates in minutes"
+    },
+    {
+     "aspect": "Cabling and power",
+     "before": "Amplifier rack, speaker wire and power drops",
+     "now": "One PoE+ Ethernet cable"
+    },
+    {
+     "aspect": "IT visibility",
+     "before": "Audio in a separate AV sublayer with its own tools",
+     "now": "Managed and observed in a single control plane"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "5x",
+     "label": "Faster rollout (Cisco claim)"
+    },
+    {
+     "value": "50%",
+     "label": "Maximum lower total cost of ownership (Cisco claim)"
+    },
+    {
+     "value": "75%",
+     "label": "Lower meeting room service ticket volume reported by customers"
+    }
+   ],
+   "talk": [
+    "Discovery question: how many large meeting rooms do you have where audio is hard to get right, and how long does each install take today?",
+    "The speaker runs over one PoE+ Ethernet cable for audio, control and power, so there is no amplifier rack or separate speaker wire.",
+    "Setup uses self-calibration, so installs can take minutes instead of hours; Cisco says rollout can be up to 5x faster.",
+    "Cisco says total cost of ownership can fall by up to 50% versus multi-vendor designs, depending on the room; customers reported up to 75% fewer audio-related service tickets."
+   ],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/workspaces/next-frontier-meeting-room-audio-deployments-cisco-ceiling-speaker-pro/",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "The Next Frontier in Meeting Room Audio Deployments: Cisco ...",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Cisco has launched a new ceiling speaker for meeting rooms that you can buy now. It is designed to carry sound over the same network cable that powers it, instead of the bundle of separate amplifiers and wires used before. Setting it up is meant to take minutes, not days, and the device can tune itself. This means businesses can get clear sound in large rooms with less cost and less work for their IT and audio teams.",
+   "problem": "Large meeting rooms need good sound, but traditional audio is expensive, hard to set up and invisible to IT. Installs often mix several vendors and need specialist tuning on site.",
+   "before": "Audio meant a separate AV project with multi-vendor parts, manual tuning of each unit, external signal processing boxes and firmware upgrades for every audio unit. Setup could take multi-day site visits.",
+   "now": "The Ceiling Speaker Pro is an IP-based ceiling loudspeaker that runs over one PoE+ Ethernet cable for audio, control and power. Signal processing is built into the speaker and the Cisco video device, and the speaker self-calibrates its gain and delay. It can be managed and observed by IT within the same control plane as other Cisco room devices.",
+   "customer_impact": "Businesses can deploy ceiling audio in large rooms faster and with less specialist work. IT teams gain visibility and control of audio devices alongside the rest of the room.",
+   "commercial": "This is a new hardware line that can be sold as part of room refreshes and large-room AV projects. It pairs with Room Kit Pro G2 and PoE switches, which creates attach opportunities for networking and video. The total-cost-of-ownership story gives a clear argument against multi-vendor AV designs.",
+   "buyers": "IT and AV teams, AV integrators, facilities managers and workplace planners responsible for meeting rooms.",
+   "objection": "Customers already have a multi-vendor audio setup that works. Answer: the new speaker can be added to a Cisco room system over the network, and Cisco claims lower total cost and less on-site tuning when refreshing rooms. Confirm which rooms are due for refresh before pitching.",
+   "pitch": "Cisco's new Ceiling Speaker Pro is a ceiling speaker that connects over a single network cable, so there is no separate amplifier rack or tuning project. It calibrates itself and installs much like a Wi-Fi access point, which Cisco says can make rollout up to five times faster. It is orderable now through partners and is managed by IT alongside the rest of the room.",
+   "next": "Ceiling Speaker Pro is orderable now; planning is available via the Cisco Workplace Designer room tool. Google Meet support is in public beta.",
+   "glossary": [
+    {
+     "term": "IP-based",
+     "meaning": "Connects to a computer network using the same internet-style addressing as other network devices."
+    },
+    {
+     "term": "Ceiling loudspeaker",
+     "meaning": "A speaker mounted in the ceiling to play sound across a room."
+    },
+    {
+     "term": "PoE+ Ethernet cable",
+     "meaning": "A standard network cable that carries both data and electrical power to a device."
+    },
+    {
+     "term": "DSP (digital signal processing)",
+     "meaning": "Electronics or software that shapes and adjusts audio sound before it is played."
+    },
+    {
+     "term": "AVoIP",
+     "meaning": "Audio and video sent over an IP network instead of traditional separate cables."
+    },
+    {
+     "term": "TCO (total cost of ownership)",
+     "meaning": "The full cost of buying, installing, running and maintaining something over its life."
+    },
+    {
+     "term": "Room Kit Pro G2",
+     "meaning": "A Cisco video system for large meeting rooms that can be paired with the speaker to extend coverage."
+    }
+   ],
+   "pv": 3
+  },
+  {
+   "id": "enforcing-post-quantum-safe-crypto-with-shirudo-afeb32",
+   "date": "2026-12-07",
+   "area": "Security",
+   "product": "",
+   "title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
+   "summary": "How do you enfore your post-quantum crypto usage? With Shirudo!",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/enforcing-post-quantum-safe-crypto-with-shirudo/",
+   "origin": "auto",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "houston-methodist-builds-one-cisco-standard-across-8730eb",
+   "date": "2026-12-05",
+   "area": "Collaboration",
+   "product": "Cisco Unified Communications Manager, Cisco Desk Phone 9800 Series, Cisco Wireless Phone 9821, Webex App, RoomOS, Cisco ISE",
+   "title": "Houston Methodist runs 30,000+ Cisco devices on one standard, cutting faults and downtime",
+   "summary": "Houston Methodist standardised phones, meeting rooms and network access on Cisco across more than 30,000 devices. It reports fewer tickets and less downtime, and will add over 1,000 desk phones for a new tower in 2027 without rebuilding its infrastructure.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "More than 30,000 Cisco devices across the health system",
+    "Cisco Desk Phone 9851 at workstations and Cisco Wireless Phone 9821 handsets for mobile staff",
+    "Centennial Tower (26 floors) to add more than 1,000 Cisco Desk Phone 9851s in 2027, deployed with activation codes",
+    "Contact centre on premise with 740 seats, plus Webex Contact Center seats",
+    "Every device registered in Cisco ISE; unregistered devices on a port cause that port to shut down",
+    "Meeting rooms moving to RoomOS devices running Microsoft Teams Rooms, registered to Cisco Collaboration Control Hub",
+    "Testing Wireless Phone 9821 as a replacement for analogue patient-room phones"
+   ],
+   "compare": [
+    {
+     "aspect": "Phones",
+     "before": "Mix of generations, including older Nortel PBX and Cisco 7900 Series",
+     "now": "Cisco 8800 Series moving to 9800 Series desk and wireless phones"
+    },
+    {
+     "aspect": "Meeting rooms",
+     "before": "Poly and other earlier room systems",
+     "now": "Cisco room devices running RoomOS, replaced as rooms are updated"
+    },
+    {
+     "aspect": "Network access",
+     "before": "Unregistered devices could be plugged into ports",
+     "now": "Devices must be registered in ISE; unregistered ones are shut out"
+    },
+    {
+     "aspect": "Adding phones",
+     "before": "Extra wiring and cross-connects per phone",
+     "now": "Configure in existing UCM and connect to the network"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "30,000+",
+     "label": "Cisco devices across the health system"
+    },
+    {
+     "value": "1,000+",
+     "label": "Desk phones planned for the 26-floor tower"
+    },
+    {
+     "value": "740",
+     "label": "Contact centre seats on premise"
+    },
+    {
+     "value": "15 years",
+     "label": "Hospital ranked No. 1 in Texas by U.S. News"
+    }
+   ],
+   "talk": [
+    "Discovery question: how many phones, meeting rooms and devices do you manage today, and are they all the same make and model?",
+    "Standardising on one vendor can reduce support tickets, troubleshooting time and upgrade effort, as Houston Methodist reports.",
+    "Devices that are not registered in ISE can be shut out of the network automatically, which helps protect open buildings.",
+    "Staff who do not need a desk phone can use the Webex App on a laptop, which avoids buying another device."
+   ],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/collaboration/houston-methodist-builds-one-cisco-standard-across-30000-devices-so-clinicians-can-focus-on-patients/",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Houston Methodist Builds One Cisco Standard Across 30,000+ ...",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This is a customer story about a large hospital system in Texas that moved all its phones, meeting rooms and network connections onto Cisco products. Using one standard set of equipment makes the whole system easier to look after and keep working. The hospital says it now has fewer problems and less downtime, and it can add new phones for a new building without starting from scratch. It is a useful real-world example for other hospitals and large organisations.",
+   "problem": "Hospitals depend on phones, meeting rooms and networks that work every time, but a mix of old and new systems made support unpredictable. Unregistered personal devices also raised security concerns.",
+   "before": "The hospital ran a mix of phone generations and room systems, including Poly equipment. Adding a phone meant extra wiring and cross-connects, and clinical teams sometimes bought iPhones outside the IT process.",
+   "now": "The hospital has standardised on Cisco desk and wireless phones, Cisco room devices and Cisco network security. New phones are configured in the existing call system and connected to the network, and staff can use the Webex App on a laptop instead of a physical phone.",
+   "customer_impact": "Hospital staff get calls, rooms and connections that work the first time, with fewer disruptions for IT. New buildings can be added without rebuilding the infrastructure.",
+   "commercial": "This is a strong reference story for healthcare collaboration deals. It supports selling desk and wireless phones, Contact Center seats, RoomOS rooms and ISE as one connected package. The Webex App softphone option can help cut endpoint spend.",
+   "buyers": "Healthcare CIOs and IT directors, collaboration or telecom engineering leads, contact centre managers, and clinical operations leaders.",
+   "objection": "Customers may say that changing from a mixed estate is too disruptive. The article notes the existing calling environment stayed in service while the standard was rolled out, and new devices are added to the existing call control.",
+   "pitch": "Houston Methodist, a large Texas hospital system, standardised its phones, meeting rooms and network on Cisco across more than 30,000 devices. It reports fewer support tickets and less downtime, and it can add new phones for a new tower without rebuilding. It shows how one consistent Cisco platform can keep critical communication reliable at scale.",
+   "next": "Centennial Tower is due to open, and its 26 floors will add more than 1,000 Cisco Desk Phone 9851s.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "Cisco Unified Communications Manager (UCM)",
+     "meaning": "Cisco software that runs an organisation's phone system and decides how calls are connected."
+    },
+    {
+     "term": "RoomOS",
+     "meaning": "Cisco's operating software that runs video and meeting room devices."
+    },
+    {
+     "term": "Cisco Identity Services Engine (ISE)",
+     "meaning": "Cisco software that checks which devices are allowed onto a network and blocks the rest."
+    },
+    {
+     "term": "Softphone",
+     "meaning": "A phone that runs as an app on a laptop or phone instead of a physical handset."
+    },
+    {
+     "term": "PBX",
+     "meaning": "An older type of office phone switchboard that connects internal and external calls."
+    },
+    {
+     "term": "Contact Center",
+     "meaning": "A system that handles large numbers of customer calls and routes them to the right staff."
+    },
+    {
+     "term": "Session border controller",
+     "meaning": "A device that manages and secures calls passing between different phone systems."
+    }
+   ],
+   "pv": 3
   },
   {
    "id": "clamav-vulnerabilities-affecting-cisco-products-no-a6b1ad",
@@ -1746,6 +2552,97 @@
    ]
   },
   {
+   "id": "webex-innovations-that-make-collaboration-more-acc-7fed2f",
+   "date": "2026-12-03",
+   "area": "Collaboration",
+   "product": "Webex Meetings, Webex AI Polling Agent, Notetaker Agent, Control Hub",
+   "title": "Webex adds docked captions, speaker labels and chat controls for more accessible meetings",
+   "summary": "Webex introduces docked captions, live speaker identification in transcripts, and admin controls over GIFs and emojis in meeting chat. Together these make meetings easier to follow for people with different access needs.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Docked captions stay anchored at the bottom of the meeting window.",
+    "Floating captions remain available and can be moved.",
+    "Caption options include font size, font, background colour, opacity and style.",
+    "Live speaker diarization works in Notetaker and Webex Meetings.",
+    "Notetaker Agent transcribes and summarises in-person and local meetings in real time.",
+    "Organisation-level GIF and emoji controls sit in Control Hub for meeting and webinar chat.",
+    "AI Polling Agent suggests Slido polls or Q&A; hosts can review, edit, dismiss or launch them."
+   ],
+   "compare": [
+    {
+     "aspect": "Caption placement",
+     "before": "Floating box that could cover content",
+     "now": "Docked option keeps captions at the bottom, plus floating still available"
+    },
+    {
+     "aspect": "Speaker identification",
+     "before": "Shared-room captions often did not show who spoke",
+     "now": "Live speaker labels in captions and transcripts"
+    },
+    {
+     "aspect": "Chat distractions",
+     "before": "No organisation-wide control over GIFs and emojis",
+     "now": "Admins can allow or block them in Control Hub"
+    }
+   ],
+   "numbers": [],
+   "talk": [
+    "Discovery question: How do your staff with hearing, focus or language needs currently follow meetings, especially hybrid ones?",
+    "Docked captions keep text at the bottom of the window so slides and video stay visible.",
+    "Live speaker diarization labels who said what, which makes transcripts useful as a record.",
+    "Admins can control GIFs and emojis in meeting and webinar chat from Control Hub."
+   ],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/collaboration/webex-innovations-that-make-collaboration-more-accessible-for-everyone/",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Webex Innovations that Make Collaboration more Accessible for ...",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Webex is Cisco's video meeting software. This update makes meetings easier for everyone to follow, especially people who are deaf, have learning differences, or work in noisy places. Captions can now be fixed to the bottom of the screen so they never cover slides, and the names of speakers appear next to what they say. Administrators can also switch off animated pictures and emoji reactions in chat if they distract people.",
+   "problem": "People who rely on captions or written notes often struggle when captions cover content, when speakers in shared rooms are not identified, or when chat distractions break concentration.",
+   "before": "Captions could only float in a movable box, which could cover slides. Transcripts from shared room devices often did not show who was speaking, and hosts had limited control over GIFs and emojis in chat.",
+   "now": "Captions can be docked to the bottom of the window or left floating, and their look can be customised. Notetaker and Webex Meetings now label speakers live, and Control Hub lets admins allow or block GIFs and emojis in meeting and webinar chat. The AI Polling Agent also suggests polls or Q&A from the live transcript, which hosts can edit, dismiss or launch.",
+   "customer_impact": "Users who need captions or written notes can follow meetings more easily. Administrators gain a simple way to set calmer meeting chat for their teams.",
+   "commercial": "Accessibility is a strong reason to keep customers on Webex Suite and to expand Notetaker and AI features. Use it in conversations about inclusive hiring, employee experience and regulatory accessibility goals. Check with the account team which licences include these features before positioning them as upsell.",
+   "buyers": "HR and diversity or accessibility leads, IT collaboration administrators, and Webex Suite product owners.",
+   "objection": "Customers may ask if these features cost extra. The article does not state licensing, so confirm packaging with the account team before promising it.",
+   "pitch": "Webex is making meetings easier for everyone to follow. Captions can now sit at the bottom of the screen, speakers are named in the transcript, and admins can calm down chat with GIF and emoji controls. These are practical accessibility wins that also help busy teams in hybrid rooms.",
+   "next": "The article does not give a release date for these features.",
+   "glossary": [
+    {
+     "term": "Webex",
+     "meaning": "Cisco's suite of video meeting, calling and messaging software."
+    },
+    {
+     "term": "Closed captions",
+     "meaning": "On-screen text that shows what is being said in a meeting."
+    },
+    {
+     "term": "Docked captions",
+     "meaning": "Captions locked to the bottom of the meeting window so they never cover content."
+    },
+    {
+     "term": "Speaker diarization",
+     "meaning": "A technique that works out who is speaking so the transcript shows each person's name or label."
+    },
+    {
+     "term": "Notetaker Agent",
+     "meaning": "A Webex AI feature that writes a transcript and summary of meetings, including in-person ones."
+    },
+    {
+     "term": "Control Hub",
+     "meaning": "Cisco's online admin portal where organisations manage Webex settings for their users."
+    },
+    {
+     "term": "AI Polling Agent",
+     "meaning": "A Webex AI feature that suggests useful live polls or questions based on what is being discussed."
+    }
+   ],
+   "pv": 3
+  },
+  {
    "id": "cisco-finesse-server-side-request-forgery-vulnerab-6938b8",
    "date": "2026-12-03",
    "area": "Security",
@@ -1826,6 +2723,27 @@
    "src_ok": true
   },
   {
+   "id": "modernizing-applications-on-openshift-with-isovale-d4e88a",
+   "date": "2026-12-01",
+   "area": "Security",
+   "product": "",
+   "title": "Modernizing Applications on OpenShift with Isovalent Enterprise Platform",
+   "summary": "Connect and secure OpenShift apps and VMs with Isovalent Enterprise Platform.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/modernizing-applications-on-openshift-with-isovalent-enterprise-platform/",
+   "origin": "auto",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Modernizing Applications on OpenShift with Isovalent Enterprise Platform",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "the-times-they-are-a-changing-a-look-at-evolving-t-0e7ca4",
    "date": "2026-12-01",
    "area": "AI & Agentic",
@@ -1903,6 +2821,27 @@
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Vulnerability in PHP Affecting Cisco Products: November 2026",
+   "src_ok": true
+  },
+  {
+   "id": "25-days-of-discovery-advent-comes-to-isovalent-uni-76a039",
+   "date": "2026-11-30",
+   "area": "Security",
+   "product": "",
+   "title": "25 Days of Discovery: Advent Comes to Isovalent Universe",
+   "summary": "Celebrate the holidays with 25 days of discovery in Isovalent Universe. Unwrap a new gift each day, featuring labs, books, webinars, and more to explore Cilium, eBPF, and Tetragon.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/advent-2026/",
+   "origin": "auto",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "25 Days of Discovery: Advent Comes to Isovalent Universe",
+   "kind": "blog",
    "src_ok": true
   },
   {
@@ -2187,6 +3126,48 @@
    "src_ok": true
   },
   {
+   "id": "cisco-and-openai-introduce-shirudo-4bfdfa",
+   "date": "2026-11-23",
+   "area": "AI & Agentic",
+   "product": "",
+   "title": "Cisco and OpenAI introduce Shirudo",
+   "summary": "Open Source Self-defending Infrastructure for the agentic era",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/cisco-openai-shirudo/",
+   "origin": "auto",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Cisco and OpenAI introduce Shirudo",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "how-to-deploy-cilium-egress-gateway-ha-on-google-k-abc7f3",
+   "date": "2026-11-23",
+   "area": "AI & Agentic",
+   "product": "",
+   "title": "How to Deploy Cilium Egress Gateway HA on Google Kubernetes Engine (GKE)",
+   "summary": "This blog goes through building a highly available Egress Gateway on a regional GKE cluster.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/how-to-deploy-cilium-egress-gateway-ha-on-google-kubernetes-engine-gke/",
+   "origin": "auto",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "How to Deploy Cilium Egress Gateway HA on Google Kubernetes Engine (GKE)",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "expanding-the-defender-s-window-with-self-defendin-c30be6",
    "date": "2026-11-23",
    "area": "Splunk & Observability",
@@ -2357,6 +3338,27 @@
    ]
   },
   {
+   "id": "inclusion-is-work-we-keep-doing-3cf016",
+   "date": "2026-11-20",
+   "area": "Security",
+   "product": "",
+   "title": "Inclusion Is Work We Keep Doing",
+   "summary": "At a Bee Aware panel, three Isonauts share what inclusion really means to them. They spoke candidly on psychological safety, parenting, neurodiversity, and allyship.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/inclusion-is-work-we-keep-doing/",
+   "origin": "auto",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Inclusion Is Work We Keep Doing",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "secure-networking-the-new-default-for-partner-grow-04268c",
    "date": "2026-11-20",
    "area": "Security",
@@ -2377,6 +3379,100 @@
    "src_ok": true
   },
   {
+   "id": "protecting-access-that-entra-doesn-t-see-a81983",
+   "date": "2026-11-19",
+   "area": "Security",
+   "product": "Cisco Duo, Cisco Identity Intelligence, Microsoft Entra ID",
+   "title": "Duo extends MFA to access paths Entra ID cannot see or police",
+   "summary": "Cisco Duo sits alongside Microsoft Entra ID to add multi-factor sign-in and device-aware policy to remote, local and selected legacy access paths. Customers gain one dashboard in Cisco Identity Intelligence without replacing their Microsoft identity setup.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Cisco Talos Incident Response Report (Q1/2026): 35% of incidents involve MFA weaknesses, including missing or partial MFA.",
+    "Duo augments Entra ID; no rip-and-replace of Microsoft identity services is needed.",
+    "Covers hybrid infrastructure, diverse devices, third-party users and apps not managed by Entra Conditional Access.",
+    "Supports selected remote, local and legacy access paths.",
+    "Central view and control through Cisco Identity Intelligence."
+   ],
+   "compare": [
+    {
+     "aspect": "Coverage",
+     "before": "Mainly routes that pass through Entra policy",
+     "now": "Adds remote, local and selected legacy paths outside Entra Conditional Access"
+    },
+    {
+     "aspect": "Management",
+     "before": "Visibility split across systems",
+     "now": "One dashboard in Cisco Identity Intelligence"
+    },
+    {
+     "aspect": "Microsoft setup",
+     "before": "Relied on Entra and Active Directory alone",
+     "now": "Keeps Entra and Active Directory and adds Duo on top"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "35%",
+     "label": "of incidents involve MFA weaknesses (Talos Q1/2026)"
+    }
+   ],
+   "talk": [
+    "Which of your remote, server or older application logins currently go around your Microsoft sign-in checks?",
+    "How do you currently prove that MFA covers every access route, and can you show that to an auditor?",
+    "Duo works with Entra ID rather than replacing it, so your existing Microsoft investment stays in place.",
+    "Cisco Identity Intelligence gives you one view of identities across hybrid systems, which helps with compliance evidence."
+   ],
+   "source": "Duo Blog",
+   "url": "https://duo.com/blog/protect-entra-id-with-duo",
+   "origin": "auto+ai",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Protecting access that Entra doesn't see",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Many companies use Microsoft's login system to check who people are before they open work systems. Some work routes, such as older tools, server logins and certain remote connections, skip that check, which leaves gaps that attackers can use. Cisco Duo adds an extra identity check to those routes and shows them all on one screen, without the customer having to remove what they already use. The article says this matters more now because AI helps attackers find and exploit these gaps quickly.",
+   "problem": "Attackers increasingly log in with stolen credentials, and MFA is often missing or misconfigured on some access routes. Many Microsoft sign-in systems do not cover every route, such as legacy tools, server logins or some remote services.",
+   "before": "Organisations relied mainly on Microsoft Entra ID and Active Directory for sign-in checks. Access routes that did not pass through Entra policy were hard to see and often had weaker or no MFA.",
+   "now": "Cisco Duo works with Entra ID to add authentication to supported remote, local and selected legacy access paths. Device-aware policy can be applied across different devices and workforce scenarios. All of this is managed from one dashboard in Cisco Identity Intelligence.",
+   "customer_impact": "Security teams can extend MFA to access routes that Microsoft policy misses, and can show regulators and insurers complete coverage. Existing Microsoft investments stay in place.",
+   "commercial": "This is a strong conversation for Duo attach alongside existing Microsoft licences, since it augments rather than replaces Entra. It also supports compliance and cyber insurance requirements, which can justify budget. Position Identity Intelligence as the visibility layer across identities.",
+   "buyers": "Identity and access management leads, security operations managers, CISOs, and compliance or audit teams.",
+   "objection": "We already have Entra Conditional Access, so why add Duo? Answer: Conditional Access only covers paths Entra manages; Duo targets the remote, local and legacy routes that sit outside it, and adds device-aware policy to them.",
+   "pitch": "Attackers now log in with stolen credentials rather than breaking in, and the gaps are often in access routes that skip Microsoft's sign-in checks. Cisco Duo adds multi-factor checks and device-aware policy to those routes, working alongside Entra ID rather than replacing it. Everything can be seen and managed from one Cisco Identity Intelligence dashboard.",
+   "next": "Not specified in the article.",
+   "glossary": [
+    {
+     "term": "Multi-Factor Authentication (MFA)",
+     "meaning": "A login check that asks for two or more kinds of proof, such as a password plus a phone approval or a fingerprint."
+    },
+    {
+     "term": "Microsoft Entra ID",
+     "meaning": "Microsoft's cloud service that manages user identities and sign-ins for businesses."
+    },
+    {
+     "term": "Active Directory",
+     "meaning": "Microsoft's older on-premises system for managing user accounts and access inside a company network."
+    },
+    {
+     "term": "Cisco Duo",
+     "meaning": "Cisco's identity and access security product that adds MFA and device checks to logins."
+    },
+    {
+     "term": "Cisco Identity Intelligence",
+     "meaning": "Cisco's single dashboard that shows identities and access across an organisation's systems."
+    },
+    {
+     "term": "Conditional Access",
+     "meaning": "Microsoft Entra rules that decide whether a sign-in is allowed based on conditions such as device or location."
+    },
+    {
+     "term": "Legacy access path",
+     "meaning": "An older way of connecting to a system that may not support modern login checks."
+    }
+   ],
+   "pv": 3
+  },
+  {
    "id": "the-internet-needs-a-nap-and-you-do-too-d0c7e1",
    "date": "2026-11-19",
    "area": "Security",
@@ -2394,6 +3490,27 @@
    "origin": "auto",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "The internet needs a nap (and you do, too)",
+   "src_ok": true
+  },
+  {
+   "id": "isovalent-networking-for-kubernetes-certified-for-820fda",
+   "date": "2026-11-18",
+   "area": "Partners & Company",
+   "product": "",
+   "title": "Isovalent Networking for Kubernetes Certified for Microsoft Azure Red Hat OpenShift",
+   "summary": "Isovalent is the first supported third-party CNI for ARO hosted control planes.",
+   "status": "Available now",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/isovalent-microsoft-azure-red-hat-openshift/",
+   "origin": "auto",
+   "added": "2026-12-18T00:15:12Z",
+   "raw_title": "Isovalent Networking for Kubernetes Certified for Microsoft Azure Red Hat OpenShift",
+   "kind": "blog",
    "src_ok": true
   },
   {
