@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T00:54:05Z",
+ "generated": "2026-12-18T00:57:27Z",
  "items": [
   {
    "id": "webex-ai-agent-ranks-first-for-workflow-reliabilit-f66ac6",
@@ -3414,103 +3414,198 @@
   {
    "id": "how-to-deploy-cilium-egress-gateway-ha-on-google-k-abc7f3",
    "date": "2026-11-23",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "How to Deploy Cilium Egress Gateway HA on Google Kubernetes Engine (GKE)",
-   "summary": "This blog goes through building a highly available Egress Gateway on a regional GKE cluster.",
+   "area": "Networking",
+   "product": "Isovalent Networking for Kubernetes (Cilium Egress Gateway HA), Google Kubernetes Engine",
+   "title": "Egress Gateway HA gives GKE workloads predictable source IPs that survive node replacement",
+   "summary": "This how-to shows how to build a highly available Egress Gateway on a regional GKE cluster, so traffic leaving the cluster carries a fixed set of known IP addresses. It explains how to assign those egress IPs with GCE alias ranges and install Isovalent Networking for Kubernetes, so legacy firewall rules keep working when nodes are replaced.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Regional GKE cluster in us-central1 with default-pool for workloads and egress-gw pool for gateways, one node per zone each.",
+    "Cluster must be created without GKE Dataplane V2; Isovalent replaces the GKE CNI.",
+    "Gateway nodes labelled io.cilium/egress-gateway=true; example egress IPs 10.70.15.10, .11 and .12.",
+    "Helm chart version 1.19.7+3 with EgressGatewayHA feature gate and healthcheckTimeout of 1s (probes every 500ms).",
+    "Operator pinned to default-pool so health checks are not lost if a gateway node fails.",
+    "Requires kubeProxyReplacement and BPF masquerading to be enabled.",
+    "If no active gateway remains, matching traffic is dropped rather than leaking from a random node IP."
+   ],
+   "compare": [
+    {
+     "aspect": "Source IP of outbound traffic",
+     "before": "Changes to whichever node the Pod runs on, and after node replacement.",
+     "now": "A small set of fixed gateway IPs chosen by policy."
+    },
+    {
+     "aspect": "Firewall maintenance",
+     "before": "On-premises allowlists updated after each node pool roll.",
+     "now": "Allowlists only need the stable gateway IPs."
+    },
+    {
+     "aspect": "Gateway failure",
+     "before": "No gateway concept; traffic simply followed the node.",
+     "now": "Failed gateways are removed from the pool and new connections move to healthy ones."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "3",
+     "label": "Gateway nodes, one per zone, with fixed egress IPs"
+    },
+    {
+     "value": "500ms",
+     "label": "Gateway health probe interval with 1s timeout"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you have legacy systems or partner APIs that filter traffic by source IP, and how often do you update those allowlists after cluster upgrades?",
+    "Egress Gateway lets specific workloads leave the cluster through fixed gateway nodes with predictable IPs, so allowlists stay stable.",
+    "Gateway HA provides automatic failover for new connections and connection draining during maintenance.",
+    "Setup on GKE needs a cluster without Dataplane V2 and a GCE alias IP on each gateway node, which the guide walks through step by step."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/how-to-deploy-cilium-egress-gateway-ha-on-google-kubernetes-engine-gke/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-18T00:15:12Z",
    "raw_title": "How to Deploy Cilium Egress Gateway HA on Google Kubernetes Engine (GKE)",
    "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "expanding-the-defender-s-window-with-self-defendin-c30be6",
-   "date": "2026-11-23",
-   "area": "Splunk & Observability",
-   "product": "",
-   "title": "Expanding the Defender’s Window with Self-defending Infrastructure",
-   "summary": "Announcing Shirudo, an open-source project we are co-developing to enable systems to defend themselves and extend the defender’s window.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: News",
-   "url": "https://blogs.cisco.com/news/expanding-the-defenders-window-with-self-defending-infrastructure/",
-   "origin": "auto",
-   "added": "2026-12-17T23:03:50Z",
-   "raw_title": "Expanding the Defender’s Window with Self-defending Infrastructure",
-   "src_ok": true
-  },
-  {
-   "id": "cisco-and-openai-launch-shirudo-a-new-project-to-s-a0b0fb",
-   "date": "2026-11-23",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Cisco and OpenAI Launch Shirudo, A New Project to Safeguard Agentic AI",
-   "summary": "View All News   Cisco and OpenAI Launch Shirudo, A New Project to Safeguard Agentic AI   November 23, 2026   Download   (opens in new window)   An industry-first open source project, Shirudo, helps systems defend themselves at machine speed  News Summary   Defenders can start protecting systems before a permanent patch is in place. Cisco and OpenAI are making that possible thr…",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Investor News",
-   "url": "https://investor.cisco.com/news/news-details/2026/Cisco-and-OpenAI-Launch-Shirudo-A-New-Project-to-Safeguard-Agentic-AI/default.aspx",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Cisco and OpenAI Launch Shirudo, A New Project to Safeguard Agentic AI",
-   "src_ok": true
-  },
-  {
-   "id": "expanding-the-reach-of-scientific-discovery-throug-e858c6",
-   "date": "2026-11-23",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Expanding the Reach of Scientific Discovery Through Shared AI Infrastructure",
-   "summary": "The National Research Platform is expanding access to advanced computing, helping researchers tackle challenges from Alzheimer's disease to astrophysics.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Data Center",
-   "url": "https://blogs.cisco.com/datacenter/expanding-the-reach-of-scientific-discovery-through-shared-ai-infrastructure/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Expanding the Reach of Scientific Discovery Through Shared AI Infrastructure",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Applications running in a Kubernetes cluster often talk to older systems that only accept traffic from specific addresses. On Google Cloud, the address a cluster's traffic appears to come from changes whenever a server in the cluster is replaced, which forces staff to keep updating those older systems' allowlists. This guide shows how to pin a small set of fixed addresses to dedicated gateway servers, so all outgoing traffic leaves from them. If one gateway fails, traffic moves to the others, which keeps the connection to the older systems reliable.",
+   "problem": "Workloads on GKE that call systems outside the cluster often get a different source IP whenever nodes are replaced, which breaks firewall rules that only allow fixed addresses.",
+   "before": "Traffic left the cluster using whichever node IP the Pod happened to run on, so teams had to update on-premises firewall rules after each node upgrade or repair.",
+   "now": "Selected Pods send traffic through dedicated gateway nodes that use fixed egress IPs, with automatic failover for new connections. The gateway node IPs are configured using GCE alias IP ranges and an init container that adds them to the network interface before the Cilium agent starts.",
+   "customer_impact": "Customers can keep strict source-IP firewall rules on legacy systems while running on GKE, without re-editing those rules after every node change. Existing connections through a failed gateway must be re-established.",
+   "commercial": "This supports sales of Isovalent Networking for Kubernetes into GKE estates where firewall-dependent legacy or partner integrations block cloud adoption. The EgressGatewayHA feature is an enterprise feature gate, so it is a natural upsell alongside the platform. Position it as removing operational toil for platform and network teams.",
+   "buyers": "Platform engineering and Kubernetes operations teams running GKE; network and security teams who own on-premises firewall rules.",
+   "objection": "Isn't this a lot of setup for a firewall problem? Answer: the setup is a one-off build of a small gateway node pool and policy, and it removes the recurring need to edit on-premises firewall rules every time a node pool rolls.",
+   "pitch": "Many customers have older systems that only accept traffic from fixed addresses, and cloud clusters keep changing their addresses. Isovalent Networking for Kubernetes can route selected outgoing traffic through a small set of gateway servers with fixed IPs. If a gateway fails, traffic moves to another one, so firewall rules stay stable and outages are reduced.",
+   "next": "The post notes that rebooting gateway nodes shows what failover looks like, which is covered later in the original guide.",
+   "glossary": [
+    {
+     "term": "Kubernetes",
+     "meaning": "Software that runs and manages many containerised applications across a group of servers."
+    },
+    {
+     "term": "Egress Gateway",
+     "meaning": "A feature that sends selected outgoing traffic through designated gateway servers so it always uses known addresses."
+    },
+    {
+     "term": "GKE (Google Kubernetes Engine)",
+     "meaning": "Google Cloud's managed service for running Kubernetes clusters."
+    },
+    {
+     "term": "GCE alias IP range",
+     "meaning": "An extra internal address assigned to a Google Cloud virtual machine so the cloud network routes that address to it."
+    },
+    {
+     "term": "SNAT",
+     "meaning": "Replacing the source address of outgoing network packets with a chosen address."
+    },
+    {
+     "term": "Allowlist",
+     "meaning": "A list of addresses a system is set to accept traffic from, blocking everything else."
+    },
+    {
+     "term": "Failover",
+     "meaning": "Automatically switching to a backup component when the main one stops working."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "cisco-expressway-series-remote-code-execution-vuln-6c4713",
    "date": "2026-11-23",
    "area": "Security",
-   "product": "",
-   "title": "Cisco Expressway Series Remote Code Execution Vulnerability",
-   "summary": "A vulnerability in the database service feature of Cisco Expressway Series could allow an unauthenticated, remote attacker with network access to a Cisco Expressway device to execute arbitrary operating system commands as  root . This vulnerability is due to the use of persistent cookies.",
+   "product": "Cisco Expressway-C and Expressway-E (virtual and appliance, when clustered)",
+   "title": "Critical Expressway flaw lets unauthenticated attackers run root commands: upgrade to X15.5.20",
+   "summary": "Cisco has published a critical advisory for a remote code execution flaw in Expressway-C and Expressway-E devices that are configured in a cluster. Releases X14 and earlier must migrate, and X15.5.3 and earlier should upgrade to X15.5.20, which is the first fixed release. The flaw was added to CISA's Known Exploited Vulnerabilities list in November 2026, and no workarounds exist.",
    "status": "Advisory",
    "impact": "High",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "details": [
+    "CVE-2026-76466, CWE-798, Cisco bug ID CSCww27732",
+    "CVSS base score 9.8 (Critical)",
+    "Affects Expressway-C and Expressway-E, virtual and appliance, when configured in a cluster",
+    "X14 and earlier: migrate to a fixed release",
+    "X15.5.3 and earlier: upgrade to X15.5.20",
+    "No workarounds available",
+    "Added to CISA KEV in November 2026; Cisco revision 1.1 notes it has no direct evidence of active exploitation",
+    "Reported by Stefan Aleksic of Jane Street"
+   ],
+   "compare": [
+    {
+     "aspect": "Software fix",
+     "before": "Vulnerable releases X15.5.3 and earlier, and X14 and earlier",
+     "now": "Fixed in X15.5.20; X14 and earlier must migrate"
+    },
+    {
+     "aspect": "Mitigation",
+     "before": "No workaround existed",
+     "now": "Still no workaround; upgrade is the only fix"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "9.8",
+     "label": "CVSS base score (critical)"
+    },
+    {
+     "value": "X15.5.20",
+     "label": "First fixed release"
+    },
+    {
+     "value": "Critical",
+     "label": "Advisory severity"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you run Expressway-C or Expressway-E, and are any of them set up in a cluster?",
+    "Affected devices are those in a cluster, so check the configuration first, not just the software version.",
+    "Releases X15.5.3 and earlier should move to X15.5.20; X14 and earlier need migrating to a fixed release.",
+    "The flaw is on the CISA KEV list, so treat the patch as urgent this week rather than at the next maintenance window."
+   ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco Expressway Series Remote Code Execution Vulnerability",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Expressway is a Cisco device that lets video calls and meetings reach people inside and outside a company's network safely. A weakness was found that lets an outsider with network access take full control of the device without logging in. Cisco has released a fixed software version, and there is no temporary workaround, so the update is the only protection. The problem only applies to devices set up in a cluster, which is a group of devices working together.",
+   "problem": "Expressway devices in a cluster can be taken over remotely by an attacker who has network access, without any login.",
+   "before": "Customers ran Expressway releases with persistent cookies and weak client-certificate checks in clustering, which left the database service open to abuse.",
+   "now": "Cisco's fixed release X15.5.20 corrects the flaw, and the same fix appears in the October 2026 Expressway security hardening release. The flaw has a CVSS base score of 9.8, which is the top severity band.",
+   "customer_impact": "Clustered Expressway customers face a critical, remotely exploitable flaw and must upgrade to X15.5.20 or migrate from older releases. Standalone devices outside a cluster are not listed as affected.",
+   "commercial": "This creates an urgent upgrade conversation and may prompt a review of Expressway support contracts, since older releases need migration. It is a good opening to discuss software subscription coverage and a wider health check of collaboration infrastructure. Position the work as risk reduction rather than a sale.",
+   "buyers": "Network security team, collaboration or unified communications administrators, and the IT security lead responsible for patch management.",
+   "objection": "The customer says the device is behind a firewall, so it is safe. Answer: the advisory describes exploitation by an attacker with network access, and the only fix is the software upgrade, so network placement alone is not a substitute for patching.",
+   "pitch": "A critical flaw in Cisco Expressway lets an outsider take control of the device without a password, and it is already on the US government's list of flaws attackers are using. Cisco has released fixed software, X15.5.20, and there is no workaround. Customers running clustered Expressway devices should upgrade now and talk to us about checking their versions.",
+   "next": "No further dates are given in the advisory; the fix is available now.",
+   "next_date": "2026-11",
+   "glossary": [
+    {
+     "term": "Expressway",
+     "meaning": "A Cisco device that lets video and voice calls connect securely across a company's network and to outside users."
+    },
+    {
+     "term": "Remote code execution",
+     "meaning": "A flaw that lets an attacker run their own commands on a device from another location."
+    },
+    {
+     "term": "Cluster",
+     "meaning": "A group of devices set up to work together as one system."
+    },
+    {
+     "term": "CISA KEV",
+     "meaning": "The US government's list of security flaws known to be actively used by attackers, which organisations are expected to fix quickly."
+    },
+    {
+     "term": "Root",
+     "meaning": "The highest-privilege administrator account on a device, with full control over it."
+    },
+    {
+     "term": "Workaround",
+     "meaning": "A temporary change that reduces risk until a proper software fix is installed."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "shirudo",
@@ -3605,6 +3700,10 @@
     {
      "name": "Isovalent Blog",
      "url": "https://isovalent.com/blog/post/cisco-openai-shirudo/"
+    },
+    {
+     "name": "Cisco Investor News",
+     "url": "https://investor.cisco.com/news/news-details/2026/Cisco-and-OpenAI-Launch-Shirudo-A-New-Project-to-Safeguard-Agentic-AI/default.aspx"
     }
    ]
   },
@@ -3714,166 +3813,90 @@
    "pv": 5
   },
   {
-   "id": "inclusion-is-work-we-keep-doing-3cf016",
-   "date": "2026-11-20",
-   "area": "Security",
-   "product": "",
-   "title": "Inclusion Is Work We Keep Doing",
-   "summary": "At a Bee Aware panel, three Isonauts share what inclusion really means to them. They spoke candidly on psychological safety, parenting, neurodiversity, and allyship.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Isovalent Blog",
-   "url": "https://isovalent.com/blog/post/inclusion-is-work-we-keep-doing/",
-   "origin": "auto",
-   "added": "2026-12-18T00:15:12Z",
-   "raw_title": "Inclusion Is Work We Keep Doing",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "secure-networking-the-new-default-for-partner-grow-04268c",
-   "date": "2026-11-20",
-   "area": "Security",
-   "product": "",
-   "title": "Secure Networking: The New Default for Partner Growth",
-   "summary": "Stop letting silos create vulnerabilities. It’s time for Secure Networking.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/secure-networking-the-new-default-for-partner-growth/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "Secure Networking: The New Default for Partner Growth",
-   "src_ok": true
-  },
-  {
-   "id": "the-internet-needs-a-nap-and-you-do-too-d0c7e1",
-   "date": "2026-11-19",
-   "area": "Security",
-   "product": "",
-   "title": "The internet needs a nap (and you do, too)",
-   "summary": "Bill takes a break from the non-stop breaking news to promote prioritizing environmental awareness and team stability over reactive patching.",
-   "status": "Insight",
-   "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/the-internet-needs-a-nap-and-you-do-too/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The internet needs a nap (and you do, too)",
-   "src_ok": true
-  },
-  {
    "id": "isovalent-networking-for-kubernetes-certified-for-820fda",
    "date": "2026-11-18",
-   "area": "Partners & Company",
-   "product": "",
-   "title": "Isovalent Networking for Kubernetes Certified for Microsoft Azure Red Hat OpenShift",
-   "summary": "Isovalent is the first supported third-party CNI for ARO hosted control planes.",
+   "area": "Networking",
+   "product": "Isovalent Networking for Kubernetes (INK), Azure Red Hat OpenShift",
+   "title": "Isovalent Networking for Kubernetes now supported on Azure Red Hat OpenShift",
+   "summary": "Isovalent Networking for Kubernetes (INK) 1.19 and later is now generally available as a supported network plugin for Azure Red Hat OpenShift with hosted control planes. It gives platform teams Cilium-based networking, identity-aware policy and network visibility on Azure.",
    "status": "Available now",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Covers INK 1.19 and later",
+    "Generally available for Azure Red Hat OpenShift with hosted control planes",
+    "Chosen at cluster creation",
+    "Hubble adds Kubernetes workload context and policy verdicts to flow data",
+    "Timescape with persistence retains flow history for later investigation",
+    "Isopolicy lints policy definitions and simulates allowed or denied flows before rollout",
+    "Also listed as certified for Red Hat OpenShift hosted control planes and supported on Red Hat OpenShift on AWS"
+   ],
+   "compare": [
+    {
+     "aspect": "Network plugin on Azure Red Hat OpenShift",
+     "before": "Default platform networking; no supported Cilium-based option",
+     "now": "INK 1.19+ supported as a third-party CNI, chosen at cluster creation"
+    },
+    {
+     "aspect": "Troubleshooting",
+     "before": "Harder to link an application failure to a network decision",
+     "now": "Hubble and Timescape link traffic flows to workloads and policy changes"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1.19",
+     "label": "Earliest INK version covered by the certification"
+    }
+   ],
+   "talk": [
+    "Discovery question: Are you running Red Hat OpenShift on Azure, and how do you currently handle network policy between application teams?",
+    "INK is now a supported network plugin for Azure Red Hat OpenShift with hosted control planes, covering INK 1.19 and later.",
+    "Platform teams can apply the same Cilium-based policy and Hubble visibility practices used on other supported Kubernetes environments.",
+    "Isopolicy lets teams test a policy change and see which flows it would allow or block before rollout."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/isovalent-microsoft-azure-red-hat-openshift/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-18T00:15:12Z",
    "raw_title": "Isovalent Networking for Kubernetes Certified for Microsoft Azure Red Hat OpenShift",
    "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "from-flashlight-to-floodlight-what-six-months-of-f-cbc5ee",
-   "date": "2026-11-18",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "From Flashlight to Floodlight: What Six Months of Frontier AI Has Changed at Cisco",
-   "summary": "Cisco uses frontier AI to scan 6.7B lines of code, resulting in 4,000 security fixes. It's a fundamental shift in how we find, fix, and build.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: News",
-   "url": "https://blogs.cisco.com/news/from-flashlight-to-floodlight-what-six-months-of-frontier-ai-has-changed-at-cisco/",
-   "origin": "auto",
-   "added": "2026-12-17T23:03:50Z",
-   "raw_title": "From Flashlight to Floodlight: What Six Months of Frontier AI Has Changed at Cisco",
-   "src_ok": true
-  },
-  {
-   "id": "the-challenge-of-defending-against-bulletproof-dea-e3a245",
-   "date": "2026-11-18",
-   "area": "Security",
-   "product": "",
-   "title": "The challenge of defending against bulletproof dead drops on public blockchains",
-   "summary": "The evolution of malware command-and-control (C2) infrastructure has shifted away from fragile, centralized servers and hardcoded domains toward resilient, decentralized blockchain networks that eliminate single points of failure.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/the-challenge-of-defending-against-bulletproof-dead-drops-on-public-blockchains/",
-   "origin": "auto",
-   "added": "2026-12-17T23:03:50Z",
-   "raw_title": "The challenge of defending against bulletproof dead drops on public blockchains",
-   "src_ok": true
-  },
-  {
-   "id": "uat-12643-suspected-north-korea-aligned-actor-blen-a3cef9",
-   "date": "2026-11-18",
-   "area": "Security",
-   "product": "",
-   "title": "UAT-12643: Suspected North Korea-aligned actor blends blockchain resilience with targeted infostealing",
-   "summary": "Cisco Talos discovered malicious infrastructure associated with a financially motivated threat group we are tracking as UAT-12643.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/uat-12643-suspected-north-korea-aligned-actor-blends-blockchain-resilience-with-targeted-infostealing/",
-   "origin": "auto",
-   "added": "2026-12-17T23:03:50Z",
-   "raw_title": "UAT-12643: Suspected North Korea-aligned actor blends blockchain resilience with targeted infostealing",
-   "src_ok": true
-  },
-  {
-   "id": "the-power-of-agenticops-how-a-crew-of-4-specialize-5c708e",
-   "date": "2026-11-18",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "The Power of AgenticOps: How a Crew of 4 Specialized AI Agents Can Supercharge Your Managed Services",
-   "summary": "Are routine tasks drowning your NOC? AgenticOps uses a specialized AI team—Scout, Detective, Architect, and Test Pilot—to automate vulnerability management.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/the-power-of-agenticops-how-a-crew-of-4-specialized-ai-agents-can-supercharge-your-managed-services/",
-   "origin": "auto",
-   "added": "2026-12-17T23:00:07Z",
-   "raw_title": "The Power of AgenticOps: How a Crew of 4 Specialized AI Agents Can Supercharge Your Managed Services",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Cloud computing services let companies run their applications on rented computers. This update means that Cisco's networking software can now be officially supported for one such service, Microsoft's Azure Red Hat OpenShift, which is a managed platform for running applications. The software controls how the applications talk to each other and which connections are allowed. Customers on this platform can now use Cisco's option with full vendor support, rather than relying on the default.",
+   "problem": "Teams running applications on Azure Red Hat OpenShift need a network layer that controls and shows application traffic, and that the platform vendors support together. Without a supported option, they have to choose between the default network and unsupported alternatives.",
+   "before": "On Azure Red Hat OpenShift with hosted control planes, customers had to use the platform's own network plugin unless they wanted an alternative they could not get full vendor support for. Cilium-based networking was available on AKS through Azure CNI powered by Cilium, but not as a supported option on this OpenShift service.",
+   "now": "INK 1.19 and later is now generally available as a supported third-party CNI for Azure Red Hat OpenShift with hosted control planes. Teams choose it when they create the cluster and get Cilium-based networking, identity-aware policy and network observability. Hubble adds workload names and allow/deny verdicts to traffic data, and Timescape can keep flow history for investigation.",
+   "customer_impact": "Customers on Azure Red Hat OpenShift with hosted control planes can now run INK as a fully supported network option. Platform teams gain consistent Cilium policy and traffic visibility without waiting for a workaround.",
+   "commercial": "This opens an INK sale to customers standardising on Cilium across clusters, including those on Azure Red Hat OpenShift. It supports a cross-sell from Red Hat and Azure estates into Isovalent subscriptions. The supported-platform list also helps SEs answer questions about hybrid and multi-cloud coverage.</commercial>\n<parameter name=\"buyers\">Platform engineering teams, Kubernetes platform owners, cloud architects on Azure, and security or network policy teams.",
+   "objection": "Azure already offers Cilium through Azure CNI powered by Cilium on AKS. Answer: that covers AKS; this certification is specifically for Azure Red Hat OpenShift, where teams need a supported CNI choice on that platform.",
+   "pitch": "Cisco's Isovalent Networking for Kubernetes is now officially supported on Microsoft's Azure Red Hat OpenShift. It gives platform teams a Cilium-based network with clear rules about which applications can talk to each other, plus visibility into blocked and allowed traffic. Customers running this platform now have a supported Cisco option for their application network.",
+   "next": "No further date is given in the article.",
+   "glossary": [
+    {
+     "term": "Isovalent Networking for Kubernetes (INK)",
+     "meaning": "Cisco's networking software for container platforms, built on the Cilium technology."
+    },
+    {
+     "term": "Azure Red Hat OpenShift",
+     "meaning": "A managed platform on Microsoft Azure, run jointly by Red Hat and Microsoft, for building and running applications in containers."
+    },
+    {
+     "term": "CNI (Container Network Interface)",
+     "meaning": "A plugin that connects application containers to the network and enforces network rules."
+    },
+    {
+     "term": "Hosted control planes",
+     "meaning": "An setup where the platform's management part runs in a separate service account managed by Red Hat, while the application machines run in the customer's own subscription."
+    },
+    {
+     "term": "Cilium",
+     "meaning": "Open-source networking technology that uses the Linux kernel to route traffic and apply security policies."
+    },
+    {
+     "term": "Hubble and Timescape",
+     "meaning": "Visibility tools that show which workloads communicated and whether traffic was allowed or dropped, with Timescape keeping flow history for later review."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "ai-defense-redteam",
