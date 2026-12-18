@@ -269,12 +269,30 @@ Article text:
 """
 
 
-PROMPT_V = 2   # bump when the instructions change; older robot briefings get rewritten once
+PROMPT_V = 3   # bump when the instructions change; older robot briefings get rewritten once
 KNOWN = []     # titles already on the site in the last 45 days, so the AI can spot duplicates
 
 
+_S = {"type": "string"}
+_L = {"type": "array", "items": {"type": "string"}}
+_OBJ = lambda *keys: {"type": "array", "items": {"type": "object", "properties": {k: _S for k in keys}}}  # noqa: E731
+BRIEF_TOOL = {
+    "name": "save_briefing",
+    "description": "Save the SE briefing for this Cisco item.",
+    "input_schema": {"type": "object", "properties": {
+        "relevant": {"type": "boolean"}, "area": _S, "product": _S, "title": _S, "summary": _S, "status": _S,
+        "impact": _S, "plain": _S, "glossary": _OBJ("term", "meaning"), "problem": _S, "before": _S, "now": _S,
+        "details": _L, "compare": _OBJ("aspect", "before", "now"), "numbers": _OBJ("value", "label"),
+        "customer_impact": _S, "commercial": _S, "buyers": _S, "talk": _L, "objection": _S, "pitch": _S,
+        "next": _S, "next_date": _S},
+        "required": ["relevant", "title", "summary", "status", "impact", "plain", "glossary", "talk", "pitch"]},
+}
+
+
 def claude_brief(item, feed_name, text, api_key, model):
-    body = {"model": model, "max_tokens": 3200, "messages": [{"role": "user", "content": BRIEF_PROMPT.format(
+    # The answer comes back through a forced tool call, so it is always valid structured data (no broken JSON).
+    body = {"model": model, "max_tokens": 4000, "tools": [BRIEF_TOOL],
+            "tool_choice": {"type": "tool", "name": "save_briefing"}, "messages": [{"role": "user", "content": BRIEF_PROMPT.format(
         areas=", ".join(f'"{a}"' for a in AREA_NAMES), statuses=", ".join(f'"{s}"' for s in STATUSES),
         known="\n".join(f"- {t}" for t in KNOWN[:80] if t != item.get("title")) or "- (none)",
         feed=feed_name, title=item.get("raw_title") or item["title"], date=item["date"], url=item["url"], text=text[:14000])}]}
@@ -283,11 +301,15 @@ def claude_brief(item, feed_name, text, api_key, model):
                                           "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
         resp = json.loads(r.read())
-    out = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
-    m = re.search(r"\{.*\}", out, re.S)
-    if not m:
-        raise ValueError("no JSON in reply")
-    d = json.loads(m.group(0))
+    d = next((b.get("input") for b in resp.get("content", []) if b.get("type") == "tool_use"), None)
+    if not isinstance(d, dict):
+        out = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+        start = out.find("{")
+        if start < 0:
+            raise ValueError("no briefing in reply")
+        d, _ = json.JSONDecoder().raw_decode(out[start:])
+    if resp.get("stop_reason") == "max_tokens":
+        raise ValueError("briefing was cut off")
     if d.get("area") not in AREA_NAMES:
         d["area"] = item["area"]
     if d.get("status") not in STATUSES:
@@ -439,7 +461,7 @@ def main():
                     if kind == "security":  # advisories always stay advisories
                         it["status"], it["area"] = "Advisory", "Security"
                 except Exception as ex:  # noqa: BLE001
-                    it["ai_tries"] = 1
+                    it["ai_fail"] = 1
                     print(f"[claude] {e['title'][:60]}: {ex}", file=sys.stderr)
             seen.update({key(e["url"]), key(e["title"])})
             new_items.append(it)
@@ -481,8 +503,8 @@ def main():
         keep = []
         for it in items:
             age = (now_utc() - (parse_date(it.get("date")) or now_utc())).days
-            todo = ((it.get("origin") == "auto" and it.get("ai_tries", 0) < 2 and age <= 14)
-                    or (it.get("origin") == "auto+ai" and it.get("pv", 1) < PROMPT_V and it.get("ai_tries", 0) < 2 and age <= 42))
+            todo = ((it.get("origin") == "auto" and it.get("ai_fail", 0) < 2 and age <= 14)
+                    or (it.get("origin") == "auto+ai" and it.get("pv", 1) < PROMPT_V and it.get("ai_fail", 0) < 2 and age <= 42))
             if budget > 0 and todo:
                 budget -= 1
                 try:
@@ -499,7 +521,7 @@ def main():
                     print(f"  - dropped, link leaves Cisco ({oc}): {it['title'][:60]}")
                     continue
                 except Exception as ex:  # noqa: BLE001
-                    it["ai_tries"] = it.get("ai_tries", 0) + 1
+                    it["ai_fail"] = it.get("ai_fail", 0) + 1
                     print(f"[claude upgrade] {it['title'][:60]}: {ex}", file=sys.stderr)
             keep.append(it)
         items = keep
