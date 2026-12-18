@@ -269,7 +269,7 @@ def key(s):
 
 BRIEF_PROMPT = """You write briefings for Cisco Solution Engineers (SEs). Below is one new item from a Cisco-owned source, with the article text.
 Return ONLY one JSON object, no prose, with these keys:
-"relevant": true only if the article is mainly about Cisco's own products, services, security advisories, company moves or research, and an SE or customer should know it (new product, feature, platform support, availability change, pricing/licensing change, important security advisory, partnership, acquisition, certification, a study with hard numbers). false for: event logistics, investor admin, recruiting/culture posts, generic opinion or marketing with nothing new; articles mainly about another vendor's products or patches (e.g. Microsoft Patch Tuesday round-ups); and anything that is the same news as an item in the ALREADY COVERED list below.
+"relevant": true only if the article is mainly about Cisco's own products, services, security advisories, company moves or research, and an SE or customer should know it (new product, feature, platform support, availability change, pricing/licensing change, important security advisory, partnership, acquisition, certification, a study with hard numbers). false for: event logistics, investor admin, recruiting/culture posts, generic opinion or marketing with nothing new; articles mainly about another vendor's products or patches (e.g. Microsoft Patch Tuesday round-ups).
 "area": one of {areas}.
 "product": the Cisco product(s), short.
 "title": a headline that states the article's main change and why it matters, max 14 words, accurate to what the article is mainly about (never headline a side mention) (e.g. "Live Protect now shields Secure Firewalls with no policy push or reboot"). Never a vague blog title.
@@ -292,9 +292,10 @@ Return ONLY one JSON object, no prose, with these keys:
 "pitch": a 30-second spoken pitch in plain English (3 sentences max).
 "next": what happens next with any date, or "".
 "next_date": "YYYY-MM" for that milestone, or "".
+"same_as": if this article covers the same news as an item in the ALREADY COVERED list, copy that item's title exactly; otherwise "".
 Rules: only use facts from the article. Explain technical terms briefly in plain English. Write in your own words; do not copy sentences. British English.
 
-ALREADY COVERED (do not brief the same news again):
+ALREADY COVERED (if this is the same news as one of these, set "same_as"):
 {known}
 
 Source: {feed}
@@ -306,7 +307,7 @@ Article text:
 """
 
 
-PROMPT_V = 3   # bump when the instructions change; older robot briefings get rewritten once
+PROMPT_V = 4   # bump when the instructions change; older robot briefings get rewritten once
 KNOWN = []     # titles already on the site in the last 45 days, so the AI can spot duplicates
 
 
@@ -321,7 +322,7 @@ BRIEF_TOOL = {
         "impact": _S, "plain": _S, "glossary": _OBJ("term", "meaning"), "problem": _S, "before": _S, "now": _S,
         "details": _L, "compare": _OBJ("aspect", "before", "now"), "numbers": _OBJ("value", "label"),
         "customer_impact": _S, "commercial": _S, "buyers": _S, "talk": _L, "objection": _S, "pitch": _S,
-        "next": _S, "next_date": _S},
+        "next": _S, "next_date": _S, "same_as": _S},
         "required": ["relevant", "title", "summary", "status", "impact", "plain", "glossary", "talk", "pitch"]},
 }
 
@@ -416,6 +417,67 @@ def notify_webex(new_items, url):
     urllib.request.urlopen(req, timeout=30).read()
 
 
+# ---------- one briefing per story, built from every Cisco page that covers it ----------
+
+def source_rank(name):
+    n = (name or "").lower()
+    if n.startswith("cisco newsroom"):
+        return 0
+    if n.startswith("cisco blogs") or n.startswith("cisco security advisories"):
+        return 1
+    return 2  # Splunk, Webex, Duo, Isovalent, ThousandEyes, Talos, investor news
+
+
+def merge_story(target, name, url, text, api_key, model, budget):
+    """Same news found on another official Cisco page: list it as a source, keep the main Cisco
+    page (Newsroom/Blogs first) as the main link, and rewrite the briefing from all the pages."""
+    srcs = target.setdefault("sources", [])
+    if url == target.get("url") or any(x.get("url") == url for x in srcs):
+        return budget
+    if target.get("origin") != "curated" and source_rank(name) < source_rank(target.get("source")):
+        srcs.insert(0, {"name": target.get("source", ""), "url": target["url"]})
+        target["source"], target["url"] = name, url
+    else:
+        srcs.append({"name": name, "url": url})
+    print(f"  = merged into '{target.get('title', '')[:60]}' from {name}")
+    if target.get("origin") == "curated" or not api_key or budget <= 0:
+        return budget  # hand-checked briefings keep their text; the new page is listed as a source
+    parts = []
+    for n, u in [(target.get("source", ""), target["url"])] + [(x["name"], x["url"]) for x in srcs]:
+        try:
+            t = text if u == url else article_text(u)
+        except OffCisco:
+            continue
+        if t:
+            parts.append(f"=== {n} ({u}) ===\n{t[:7000]}")
+    if len(parts) < 2:
+        return budget
+    try:
+        d = claude_brief(target, "several official Cisco pages (combine the best facts from all of them)",
+                         "\n\n".join(parts), api_key, model)
+        if d.get("relevant") is not False:
+            d.pop("same_as", None)
+            apply_brief(target, d)
+    except Exception as ex:  # noqa: BLE001
+        print(f"[claude merge] {target.get('title', '')[:60]}: {ex}", file=sys.stderr)
+    return budget - 1
+
+
+def find_known(items, title, date=None):
+    """The existing story the AI says this is the same as. Only within 10 days, so an old story
+    can never swallow new news by mistake."""
+    t = (title or "").strip().lower()
+    if not t:
+        return None
+    for i in items:
+        if (i.get("title") or "").strip().lower() == t:
+            a, b = parse_date(i.get("date")), parse_date(date)
+            if a and b and abs((a - b).days) > 10:
+                return None
+            return i
+    return None
+
+
 # ---------- main ----------
 
 def main():
@@ -423,6 +485,7 @@ def main():
     store = json.loads(DATA.read_text()) if DATA.exists() else {"items": []}
     items = store.get("items", [])
     seen = {key(i.get("url")) for i in items} | {key(i.get("title")) for i in items} | {key(i.get("raw_title")) for i in items}
+    seen |= {key(x.get("url")) for i in items for x in i.get("sources", [])}
     rejected = json.loads(REJECTED.read_text()) if REJECTED.exists() else {}
     KNOWN[:] = [i.get("title", "") for i in items
                 if i.get("origin") != "auto" and (now_utc() - (parse_date(i.get("date")) or now_utc())).days <= 45]
@@ -499,6 +562,11 @@ def main():
                         reject(e["url"])
                         print(f"  - skipped as not SE-relevant: {e['title'][:70]}")
                         continue
+                    target = find_known(new_items + items, d.get("same_as"), it.get("date"))
+                    if target:
+                        budget = merge_story(target, f["name"], e["url"], body or e["summary"], api_key, model, budget)
+                        seen.update({key(e["url"]), key(e["title"])})
+                        continue
                     apply_brief(it, d)
                     if kind == "security":  # advisories always stay advisories
                         it["status"], it["area"] = "Advisory", "Security"
@@ -542,7 +610,7 @@ def main():
 
     # If an API key was added later, upgrade recent plain items to full briefings.
     if api_key:
-        keep = []
+        keep, merged_away = [], set()
         for it in items:
             age = (now_utc() - (parse_date(it.get("date")) or now_utc())).days
             todo = ((it.get("origin") == "auto" and it.get("ai_fail", 0) < 2 and age <= 14)
@@ -555,6 +623,11 @@ def main():
                         reject(it["url"])
                         print(f"  - dropped as not SE-relevant: {it['title'][:70]}")
                         continue
+                    target = find_known([x for x in items if x is not it], d.get("same_as"), it.get("date"))
+                    if target:
+                        budget = merge_story(target, it.get("source", ""), it["url"], article_text(it["url"]), api_key, model, budget)
+                        merged_away.add(id(it))
+                        continue
                     apply_brief(it, d)
                     if it.get("kind") == "security":
                         it["status"], it["area"] = "Advisory", "Security"
@@ -566,7 +639,7 @@ def main():
                     it["ai_fail"] = it.get("ai_fail", 0) + 1
                     print(f"[claude upgrade] {it['title'][:60]}: {ex}", file=sys.stderr)
             keep.append(it)
-        items = keep
+        items = [x for x in keep if id(x) not in merged_away]
 
     items = new_items + items
     items.sort(key=lambda i: (i.get("date", ""), i.get("added", "")), reverse=True)
