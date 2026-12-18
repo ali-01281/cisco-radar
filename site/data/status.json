@@ -1,6 +1,6 @@
 {
- "last_run": "2026-12-18T00:18:58Z",
- "new_items": 4,
+ "last_run": "2026-12-18T00:24:39Z",
+ "new_items": 0,
  "ai_briefings": true,
  "feeds": [
   {
@@ -119,8 +119,8 @@
    "name": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog",
    "ok": true,
-   "entries": 20,
-   "new": 4,
+   "entries": 0,
+   "new": 0,
    "error": ""
   },
   {
