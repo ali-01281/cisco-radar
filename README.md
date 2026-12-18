@@ -7,7 +7,7 @@ Cisco Radar is a website that keeps itself up to date with new Cisco products, f
 ```
 every 2 hours ─► GitHub robot wakes up
               ─► reads Cisco's own RSS feeds (config/feeds.json)
-              ─► keeps only links on Cisco-owned sites (cisco.com, meraki, splunk, thousandeyes, talos, webex, duo, isovalent)
+              ─► keeps only links on Cisco-owned sites (cisco.com, meraki, splunk, thousandeyes, talos, webex, duo, isovalent, appdynamics)
               ─► skips duplicates, links that redirect off Cisco, items older than 30 days, investor/event admin, and Medium/Low security advisories
               ─► opens each new article on Cisco's site and reads it
               ─► Claude writes the full SE briefing (if an API key is set), and drops marketing fluff
@@ -16,7 +16,7 @@ every 2 hours ─► GitHub robot wakes up
 
 The robot is **GitHub Actions**, a free scheduler that GitHub runs on its own servers. It runs whether or not your computer is on. The website is hosted free on **GitHub Pages**. When you open your bookmark you get the newest version. If you leave the tab open, it checks for new data every 10 minutes.
 
-**Sources it watches:** Cisco Newsroom, Cisco Investor News, Cisco Blogs (all, plus the Security, Networking, Data Center, Collaboration, Partner and News channels), Cisco Security Advisories (Critical and High only), Cisco Blogs' Meraki and Splunk sections, and the Talos and ThousandEyes blogs. You can edit the list in `config/feeds.json`. The site's "How this page stays up to date" panel shows which sources worked on the last scan.
+**Sources it watches:** Cisco Newsroom, Cisco Investor News, Cisco Blogs (all, plus the Security, Networking, Data Center, Collaboration, Partner and News channels), Cisco Security Advisories (Critical and High only), Cisco Blogs' Meraki and Splunk sections, the Splunk blog on splunk.com (read from its own page, since it has no feed), and the Webex, Duo, Isovalent, Talos and ThousandEyes blogs. You can edit the list in `config/feeds.json`. The site's "How this page stays up to date" panel shows which sources worked on the last scan.
 
 ## Set it up (about 15 minutes, free)
 
