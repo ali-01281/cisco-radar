@@ -101,7 +101,7 @@
   function renderScan() {
     const run = status && status.last_run;
     const n = items.filter(isNew).length;
-    $('#scan').textContent = (run ? `Last checked ${ago(run)} · checks Cisco every 2 hours` : 'Waiting for the first automatic check') + (prevVisit && n ? ` · ${n} new since your last visit` : '');
+    $('#scan').textContent = (run ? `Last checked ${ago(run)} · checks Cisco about every 30 minutes` : 'Waiting for the first automatic check') + (prevVisit && n ? ` · ${n} new since your last visit` : '');
   }
   const WINDOW = 14; // days that count as "recent" for the biggest-news card
   function bigOnes() {
