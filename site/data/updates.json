@@ -1,6 +1,75 @@
 {
- "generated": "2026-12-18T11:01:26Z",
+ "generated": "2026-12-18T16:41:49Z",
  "items": [
+  {
+   "id": "the-agentic-security-operations-center-is-in-full-f6e4af",
+   "date": "2026-12-18",
+   "area": "AI & Agentic",
+   "product": "Cisco open-source MCP server prober (CIS MCP Server Benchmark)",
+   "title": "Cisco open-sources a tool that tests AI agent MCP servers against the CIS benchmark",
+   "summary": "Cisco has released a free, open-source tool that checks whether MCP servers, the connectors AI agents use to reach tools and data, match the new CIS MCP Server Benchmark. The post explains how to use the prober.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Cisco has open-sourced a tool that tests MCP servers for alignment with the CIS MCP Server Benchmark.",
+    "The article explains how to use the tool.",
+    "Published 18 December 2026 on the Cisco Blogs, about a 7-minute read."
+   ],
+   "compare": [
+    {
+     "aspect": "Checking MCP servers",
+     "before": "Manual review against the CIS guidance",
+     "now": "Automated open-source prober tests against the CIS benchmark"
+    }
+   ],
+   "numbers": [],
+   "talk": [
+    "Discovery question: Which AI agents or automations in your environment connect to internal tools through MCP servers today?",
+    "Explain that the open-source prober checks MCP servers against the CIS benchmark, so teams get a repeatable pass or fail view.",
+    "Position it as a quick first check before deploying or expanding AI agent connections.",
+    "Pair the conversation with Cisco AI security offerings for ongoing protection once gaps are found."
+   ],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/cisco-on-cisco/the-agentic-security-operations-center-is-in-full-force-at-cisco-heres-what-weve-learned",
+   "origin": "auto+ai",
+   "added": "2026-12-18T16:41:49Z",
+   "raw_title": "The agentic security operations center is in full force at Cisco. Here’s what we’ve learned.",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "AI agents are computer helpers that can carry out tasks on their own, and they often connect to other systems through small connectors called MCP servers. If those connectors are set up badly, they can leave a company's systems open to misuse. Cisco has released a free tool that tests these connectors against a new set of recommended security rules. Customers can use it to find weak spots before attackers do.",
+   "problem": "Companies deploying AI agents often connect them to internal tools through MCP servers, and these connectors may not follow recommended security settings. Checking each one by hand is slow and hard to repeat.",
+   "before": "Teams had to review MCP server configurations manually against the CIS guidance, with no standard test tool to show gaps.",
+   "now": "Cisco has released an open-source prober that runs tests on MCP servers and reports how well they align with the CIS MCP Server Benchmark. The post also explains how to run it.",
+   "customer_impact": "Security and AI platform teams can quickly find weak MCP server settings before AI agents go into production. It costs nothing to try and gives a clear standard to measure against.",
+   "commercial": "This is a free tool that builds trust and opens conversations about securing agentic AI. It can lead to discussions on AI Defense and broader security services for ongoing monitoring and remediation.",
+   "buyers": "AI platform leads, application security teams, CISOs and security architects responsible for AI agent deployments.",
+   "objection": "Our team can check this manually. Answer: manual checks are slow and inconsistent; the prober gives a repeatable test against a published standard, and it is open source so it costs nothing to try.",
+   "pitch": "Cisco has released a free, open-source tool that tests the connectors your AI agents use against the new CIS MCP Server Benchmark. It shows where those connectors fall short of recommended security settings, so teams can fix gaps before attackers find them. It is a practical starting point for securing agentic AI.",
+   "next": "The article does not state a further milestone.",
+   "glossary": [
+    {
+     "term": "AI agent",
+     "meaning": "A software assistant that can carry out multi-step tasks on its own, such as looking up data or calling other systems."
+    },
+    {
+     "term": "MCP server",
+     "meaning": "A connector that lets an AI agent safely reach tools, files or data sources."
+    },
+    {
+     "term": "CIS MCP Server Benchmark",
+     "meaning": "A published checklist from the Center for Internet Security describing secure settings for MCP servers."
+    },
+    {
+     "term": "Open-source",
+     "meaning": "Software whose code is publicly available so anyone can use, inspect or change it."
+    },
+    {
+     "term": "Prober",
+     "meaning": "A tool that sends test requests to a system to check how it behaves and whether it meets set rules."
+    }
+   ],
+   "pv": 5
+  },
   {
    "id": "webex-ai-agent-ranks-first-for-workflow-reliabilit-f66ac6",
    "date": "2026-12-17",
