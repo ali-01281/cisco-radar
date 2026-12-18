@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T00:31:28Z",
+ "generated": "2026-12-18T00:41:41Z",
  "items": [
   {
    "id": "webex-ai-agent-ranks-first-for-workflow-reliabilit-f66ac6",
@@ -1980,57 +1980,62 @@
    "id": "isovalent-networking-for-kubernetes-1-20-cf9ce6",
    "date": "2026-12-08",
    "area": "Networking",
-   "product": "Isovalent Networking for Kubernetes 1.20, Cilium 1.20, Isovalent Timescape, Cisco Secure Threat Services",
-   "title": "Isovalent 1.20 adds upstream health checks, Snort 3 intrusion detection and TCP-AO to Kubernetes",
-   "summary": "Isovalent Networking for Kubernetes 1.20 lets egress gateways skip broken upstream paths, adds in-cluster intrusion detection using Snort 3 and Talos rules, and secures BGP sessions with TCP-AO. Each change targets a specific gap between Kubernetes workloads and the wider network and security estate.",
+   "product": "Isovalent Networking for Kubernetes 1.20, Isovalent Load Balancer 1.20, Isovalent Timescape, Cilium 1.20",
+   "title": "Isovalent 1.20 adds safer egress gateways, in-cluster intrusion detection and cross-cluster flow views",
+   "summary": "Isovalent Networking for Kubernetes 1.20 lets clusters check that gateways can actually reach their destinations before sending traffic, and adds Snort 3 intrusion detection with Kubernetes context. It also brings a single cross-cluster view in Timescape and new per-Gateway load balancer controls, WAF support and route access rules in Isovalent Load Balancer 1.20.",
    "status": "Available now",
-   "impact": "Medium",
+   "impact": "High",
    "details": [
-    "Upstream readiness uses targets with intervalSeconds and failureThreshold settings, and each gateway reports an UpstreamReady condition.",
-    "Virtual egress IPs are enabled with the annotation egw.isovalent.com/virtual-ip: \"true\" and advertised through IsovalentBGPAdvertisement.",
-    "IPv6 egress is supported for dual-stack workloads by adding ::/0 to destinationCIDRs.",
-    "Isovalent IDS uses Snort 3 with Cisco Talos rules and four profiles: connectivity-ips, balanced-ips, security-ips and max-detect-ips.",
-    "IDS detects threats but does not block them; rule updates ship separately from the Isovalent release.",
-    "TCP-AO (RFC 5925) supports aes-128-cmac and HMAC-SHA256, is enabled with enterprise.tcpao.enabled=true, and uses an IsovalentTCPAOKeyChain.",
-    "Red Hat OpenShift 5.0 and Microsoft Azure Red Hat OpenShift support are included.",
-    "The release is built on Cilium 1.20."
+    "Egress Gateway HA upstream readiness: targets are added to the policy with intervalSeconds and failureThreshold; each gateway reports an UpstreamReady condition.",
+    "Virtual egress IPs are enabled with the annotation egw.isovalent.com/virtual-ip: \"true\" on the policy.",
+    "Intrusion detection uses Snort 3 with Cisco Talos signatures and adds Kubernetes workload context to alerts.",
+    "BGP sessions can use TCP-AO with key rotation that does not drop the session; AS path prepending is also available.",
+    "netkit provides near host-level pod networking performance on every node whose kernel supports it, from a single setting.",
+    "Timescape adds federation across clusters, self-service namespace visibility via Kubernetes RBAC, packet capture to Wireshark, and policy authoring in VS Code.",
+    "Load Balancer 1.20 adds per-Gateway Envoy deployments via enterprise.gatewayAPI.deployment.enabled and the cilium-deployment class.",
+    "Load Balancer 1.20 adds IPv4 and IPv6 source CIDR rules for TCP, UDP and TLS routes, and Basic authentication on HTTP route rules."
    ],
    "compare": [
     {
-     "aspect": "Egress traffic when a upstream path fails",
-     "before": "Gateway kept receiving traffic and traffic was dropped",
-     "now": "Gateway takes traffic only after it can reach all probed destinations"
+     "aspect": "Gateway failover",
+     "before": "Failed over only when the gateway node or Cilium agent went down.",
+     "now": "Also routes around a gateway whose upstream destinations are unreachable."
     },
     {
      "aspect": "Egress IP assignment",
-     "before": "Assigned to a gateway node's network interface",
-     "now": "Managed by Cilium without interface assignment, advertised over BGP"
+     "before": "Assigned to a network interface on the gateway node.",
+     "now": "Virtual IPs managed by Cilium without an interface, attracted over BGP."
     },
     {
-     "aspect": "Web protection for load balancer apps",
-     "before": "No built-in WAF in ILB",
-     "now": "Coraza WAF with OWASP Core Rule Set in Monitor or Enforce mode"
+     "aspect": "Load balancer proxies",
+     "before": "Shared Envoy DaemonSet for all Gateways.",
+     "now": "Dedicated Envoy deployments per Gateway, alongside shared ones."
+    },
+    {
+     "aspect": "Web protection",
+     "before": "No WAF on LBService proxies in this description.",
+     "now": "WAF with OWASP Core Rule Set in Monitor or Enforce mode."
     }
    ],
    "numbers": [
+    {
+     "value": "1.20",
+     "label": "Release version across Isovalent Networking, Load Balancer and Cilium 1.20 base"
+    },
     {
      "value": "4",
      "label": "Envoy replicas in the example per-Gateway config"
     },
     {
-     "value": "Snort 3",
-     "label": "Intrusion detection engine in Isovalent IDS"
-    },
-    {
-     "value": "1.20",
-     "label": "Release for Networking and Load Balancer"
+     "value": "5 s / 3",
+     "label": "Example probe interval and failure threshold for upstream readiness"
     }
    ],
    "talk": [
-    "Discovery question: Do your Kubernetes applications reach databases or partner systems that only accept known IP addresses?",
-    "Upstream readiness stops egress gateways sending traffic down a path that is broken beyond the gateway itself.",
-    "Intrusion detection inspects a copy of selected traffic and names the Kubernetes workloads in each alert, without blocking traffic.",
-    "TCP-AO replaces the older MD5 method for BGP and supports key rotation without dropping the session."
+    "Where do your Kubernetes workloads need to reach databases or partner systems that only accept known IP addresses?",
+    "Upstream readiness stops traffic going through a gateway whose path to the destination has failed, instead of silently dropping it.",
+    "Intrusion detection now runs inside the cluster and names the Kubernetes workloads behind each alert, so security teams get context.",
+    "Timescape gives one view of flows across clusters, while each cluster keeps its own data."
    ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/isovalent-networking-for-kubernetes-120/",
@@ -2039,48 +2044,54 @@
    "raw_title": "Isovalent Networking for Kubernetes 1.20",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Kubernetes is the system that runs many small applications in containers, and Isovalent is Cisco's networking software for it. This update helps those applications talk safely to the rest of a company's network, such as databases and firewalls. It adds a check so traffic only leaves through a working route, a way to spot suspicious activity inside the cluster, and a stronger lock on the links that exchange routing information. Together these make Kubernetes easier to run alongside the network and security teams.",
-   "problem": "Kubernetes applications often need to reach systems that only trust specific source addresses, and a gateway can look healthy while the path behind it has failed. Security teams also want the same intrusion detection inside clusters that they run at the network edge. Routing sessions between clusters and the network need stronger protection than the ageing MD5 method.",
-   "before": "Egress Gateway HA kept sending traffic through a gateway even if the upstream firewall or link had failed, so traffic was dropped. Egress IPs were attached to a gateway's network interface, exposing services on that node. BGP sessions were usually secured with TCP MD5, which relies on a single weak algorithm and disrupts sessions when keys change.</before>\n<parameter name=\"now\">Gateways now probe chosen upstream targets from their own egress IP and only take traffic when all of them respond. Virtual egress IPs are managed without being attached to any interface, with return traffic attracted over BGP. Cisco Secure Threat Services runs Snort 3 on copies of selected unencrypted traffic, and TCP-AO adds stronger BGP authentication with key rotation.</now>\n<details>[\"Upstream readiness is configured with upstreamReadiness targets in IsovalentEgressGatewayPolicy, with intervalSeconds and failureThreshold settings.\",\"Each gateway reports an UpstreamReady condition showing whether it is taking traffic.\",\"Virtual egress IPs are enabled with the annotation egw.isovalent.com/virtual-ip set to true, and advertised using IsovalentBGPAdvertisement.\",\"Egress Gateway HA now handles IPv6 traffic from dual-stack workloads.\",\"Intrusion detection uses four Talos profiles: connectivity-ips, balanced-ips, security-ips and max-detect-ips. It detects threats but does not block them.\",\"Rule updates ship separately from Isovalent Networking for Kubernetes, so no Cilium upgrade is needed for new threat coverage.\",\"TCP-AO supports AES-128-CMAC and HMAC-SHA256, is enabled with the Helm value enterprise.tcpao.enabled=true, and is FIPS-friendly.\",\"Timescape adds federation, process insight, packet capture to Wireshark, and policy authoring from observed flows.\"]</details>\n<parameter name=\"compare\">[{\"aspect\":\"Gateway failure detection\",\"before\":\"Gateway health checks only covered the gateway node and agent, not the path beyond it.\",\"now\":\"Gateways also probe chosen upstream destinations and only carry traffic when they can reach them.\"},{\"aspect\":\"Egress IP placement\",\"before\":\"Egress IPs were assigned to a network interface on the gateway node.\",\"now\":\"Virtual egress IPs are not tied to any interface and are advertised over BGP.\"},{\"aspect\":\"BGP session security\",\"before\":\"TCP MD5 with a single weak algorithm, and key changes disrupt the session.\",\"now\":\"TCP-AO with stronger algorithms and key rotation that does not drop the session.\"},{\"aspect\":\"In-cluster threat detection\",\"before\":\"Intrusion detection for workloads inside clusters was not covered by this product's features.\",\"now\":\"Snort 3 with Talos rules inspects selected workload traffic and alerts name the pods involved.\"}]</compare>\n<numbers>[{\"value\":\"4\",\"label\":\"Talos inspection profiles available\"},{\"value\":\"IPv6\",\"label\":\"Dual-stack egress now supported\"}]</numbers>\n<customer_impact\">Platform and network teams can keep Kubernetes egress traffic flowing through healthy paths and gain in-cluster intrusion alerts with workload context. Regulated customers gain a FIPS-friendly option for securing BGP sessions.</customer_impact>\n<commercial\">This is a strong conversation opener for customers running Kubernetes in regulated or security-conscious environments, where it can support licence upgrades or attach for Isovalent Networking for Kubernetes and Timescape. Intrusion detection with Cisco Secure Threat Services and Talos rules creates a natural bridge to Cisco security teams. Check whether each customer's licence includes these enterprise features before positioning them.</commercial>\n<buyers\">Platform engineering and Kubernetes platform leads, network engineers who run BGP and data centre fabric, and security operations teams responsible for workload monitoring.</buyers>\n<talk\">[\"Discovery question: Do your Kubernetes applications reach databases or partner APIs that only accept known source IP addresses?\",\"Upstream readiness stops egress gateways sending traffic down a path that is broken beyond the gateway itself.\",\"Intrusion detection inspects copies of selected traffic and names the Kubernetes workloads in alerts, without blocking traffic.\",\"TCP-AO replaces TCP MD5 for BGP sessions and allows key rotation without dropping the session.\"]</talk>\n<objection\">Intrusion detection does not block attacks, so is it useful? Answer: it gives security teams workload-level alerts to investigate, and it sits outside the traffic path so it cannot slow applications down. Blocking would need a separate control.</objection>\n<pitch\">Isovalent Networking for Kubernetes 1.20 makes traffic leaving the cluster more reliable, because gateways only take traffic when they can reach the destination. It adds Snort 3 and Cisco Talos intrusion detection inside the cluster, with alerts that name the workloads involved. It also secures BGP routing sessions with TCP-AO, which suits regulated environments.</pitch>\n<next\"></next>\n<next_date\"></next_date>\n<same_as\"></same_as>",
-   "now": "Upstream readiness makes each gateway probe chosen destinations from its own egress IP, and only take traffic when it can reach all of them. Virtual egress IPs are managed by Cilium without being assigned to any interface, and return traffic is attracted over BGP. Isovalent IDS copies selected unencrypted traffic to Snort 3 after policy allows it, so inspection never sits in the traffic path, and alerts name the source and destination workloads. TCP-AO adds stronger authentication for BGP sessions and allows key rotation without dropping the session.",
-   "customer_impact": "Platform teams can keep outbound traffic flowing through healthy gateways and add intrusion detection and a web firewall without redesigning their clusters. Security teams gain workload-level alerts inside Kubernetes.",
-   "commercial": "This release supports upsell of Isovalent Networking for Kubernetes and Isovalent Load Balancer as enterprise subscriptions beyond open source Cilium. Intrusion detection and WAF features give security buyers a reason to expand into Isovalent. Hands-on labs can help run proofs of concept.</commercial>\n<parameter name=\"buyers\">Platform engineering leads, Kubernetes operations teams, network architects and security operations managers.",
-   "buyers": "Kubernetes platform engineering leads, data centre network teams responsible for BGP peering, and security operations teams.",
-   "objection": "Isn't this just more features on an open source project? Answer: Isovalent Networking for Kubernetes is the supported enterprise layer built on the open source Cilium foundation, with added health checks, intrusion detection and federated visibility.",
-   "pitch": "Isovalent Networking for Kubernetes 1.20 makes Kubernetes traffic leaving the cluster more reliable, because gateways only take traffic when they can actually reach the destination. It also adds Snort 3 and Cisco Talos intrusion detection inside the cluster, with alerts that name the workloads involved. Finally, it secures BGP routing sessions with TCP-AO, which suits regulated environments that need FIPS-compliant protection.",
-   "next": "Isovalent Load Balancer 1.20 and Networking for Kubernetes 1.20 are documented and available now; hands-on labs for Egress Gateway and WAF are offered.",
+   "plain": "Companies running applications in Kubernetes, a system that manages many small software units across many computers, often need those applications to talk to outside systems. This update helps them control which exit point their traffic uses, spot and block attacks, and see network activity across all their clusters from one screen. It also lets busy web services get their own dedicated load balancer capacity and extra web protection. Together these changes make it easier for platform, network and security teams to work from one set of tools.",
+   "problem": "Kubernetes applications often need to reach outside systems that allow traffic only from known addresses, but many workloads share one exit address, so outside firewalls cannot tell teams apart. Gateways can also keep receiving traffic when the path beyond them has failed, and threats inside clusters are hard to see. Busy services also share load balancer capacity with everything else.",
+   "before": "Egress Gateway HA failed over only when a gateway node or its agent went down, so a gateway with a broken upstream link kept receiving traffic and dropped it. Egress IPs were assigned to a network interface on the gateway node, making other services on that node reachable on that address. Load balancers shared one Envoy proxy set and had no built-in web application firewall for LBService proxies, and Timescape flows were not combined across clusters.",
+   "now": "Upstream readiness makes each gateway probe its chosen destinations from its own egress IP and only take traffic when it can reach all of them. Virtual egress IPs are managed by Cilium without being attached to any interface, and return traffic is attracted over BGP. Load balancer 1.20 gives a Gateway its own Envoy deployment, adds source access rules and Basic authentication, and adds a WAF using Coraza and the OWASP Core Rule Set.",
+   "customer_impact": "Platform teams can keep egress traffic flowing around failed upstream paths and give tenants distinct network identities. Security teams gain in-cluster intrusion alerts and web attack blocking for selected services.",
+   "commercial": "This release supports upsell of Isovalent Networking for Kubernetes and Isovalent Load Balancer, with Timescape as a visibility add-on for multi-cluster estates. It is a good attach point for security teams who already buy intrusion detection and WAF capability. Check entitlement and licence tier for Snort 3 IDS, Timescape and WAF before positioning them.",
+   "buyers": "Platform engineering and Kubernetes platform leads, network engineering teams that manage BGP and firewalls, and security operations teams. Application owners for checkout or customer-facing services are useful for the load balancer features.",
+   "objection": "Our perimeter firewall already covers this. Answer: the firewall sees only the node address, so it cannot tell teams apart; per-workload egress IPs and in-cluster alerts fill that gap.",
+   "pitch": "Isovalent 1.20 makes Kubernetes outbound traffic more dependable and easier to control. Gateways only carry traffic when they can actually reach the destination, and intrusion detection now runs inside the cluster with workload-level alerts. Timescape gives one view across clusters, and Load Balancer 1.20 adds dedicated gateway capacity and a web application firewall.",
+   "next": "Features are available now in the 1.20 releases; check the documentation and labs for setup steps.",
    "glossary": [
     {
      "term": "Kubernetes",
-     "meaning": "Software that runs and manages many containerised applications across a group of servers."
-    },
-    {
-     "term": "Isovalent Networking for Kubernetes",
-     "meaning": "Cisco's commercial networking and security product for Kubernetes, built on the open-source Cilium project."
-    },
-    {
-     "term": "Cilium",
-     "meaning": "Open-source networking and security software for Kubernetes clusters."
+     "meaning": "A system that runs and manages many small software units, called containers, across groups of computers."
     },
     {
      "term": "Egress gateway",
-     "meaning": "A node that sends traffic leaving the cluster out with one predictable address."
+     "meaning": "A designated exit point through which traffic leaving a cluster is sent, so outside systems see a known address."
+    },
+    {
+     "term": "Intrusion detection",
+     "meaning": "Software that inspects network traffic and raises alerts when it looks like an attack."
     },
     {
      "term": "Snort 3",
-     "meaning": "An open-source intrusion detection engine that looks for known attack patterns in network traffic."
-    },
-    {
-     "term": "TCP-AO",
-     "meaning": "A newer method for proving that routing messages between two devices are genuine and unaltered."
+     "meaning": "An open-source intrusion detection engine that checks network traffic against known attack patterns."
     },
     {
      "term": "BGP",
-     "meaning": "The protocol routers use to tell each other which network paths lead where."
+     "meaning": "The routing protocol that routers use to tell each other which network addresses they can reach."
+    },
+    {
+     "term": "Timescape",
+     "meaning": "Isovalent's tool for viewing network flows across several Kubernetes clusters in one place."
+    },
+    {
+     "term": "Web application firewall (WAF)",
+     "meaning": "A filter that inspects web requests and blocks common attacks such as SQL injection before they reach the application."
     }
    ],
    "pv": 5,
-   "next_date": "2026-12"
+   "next_date": "2026-12",
+   "sources": [
+    {
+     "name": "Isovalent Blog",
+     "url": "https://isovalent.com/blog/post/isovalent-load-balancer-120/"
+    }
+   ]
   },
   {
    "id": "isovalent-networking-for-virtualization-1-20-450d73",
@@ -3567,96 +3578,6 @@
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Secure Networking: The New Default for Partner Growth",
    "src_ok": true
-  },
-  {
-   "id": "protecting-access-that-entra-doesn-t-see-a81983",
-   "date": "2026-11-19",
-   "area": "Security",
-   "product": "Cisco Duo, Cisco Identity Intelligence, Microsoft Entra ID",
-   "title": "Duo extends MFA to access paths Entra ID cannot see, without replacing Microsoft",
-   "summary": "Cisco Duo works alongside Microsoft Entra ID to add multi-factor authentication to remote, local and selected legacy access paths that Entra's Conditional Access does not manage. Security teams get one dashboard in Cisco Identity Intelligence with device-aware policy and no rip-and-replace of existing Microsoft identity services.",
-   "status": "Announced",
-   "impact": "Medium",
-   "details": [
-    "Cisco Duo works with Microsoft Entra ID to extend MFA beyond Entra Conditional Access",
-    "Visibility and control consolidated on one dashboard in Cisco Identity Intelligence",
-    "Supports remote, local and selected legacy access paths",
-    "Applies device-aware policy across varied devices and workforce scenarios",
-    "Talos Incident Response Report (Q1/2026): 35% of incidents involve MFA weaknesses, including missing or partial MFA"
-   ],
-   "compare": [
-    {
-     "aspect": "Coverage",
-     "before": "Mainly routes that pass through Entra policy",
-     "now": "Adds remote, local and selected legacy paths outside Entra Conditional Access"
-    },
-    {
-     "aspect": "Management",
-     "before": "Visibility split across systems",
-     "now": "One dashboard in Cisco Identity Intelligence"
-    },
-    {
-     "aspect": "Microsoft setup",
-     "before": "Relied on Entra and Active Directory alone",
-     "now": "Keeps Entra and Active Directory and adds Duo on top"
-    }
-   ],
-   "numbers": [
-    {
-     "value": "35%",
-     "label": "of incidents involve MFA weaknesses (Talos Q1/2026)"
-    }
-   ],
-   "talk": [
-    "Discovery question: Which access routes, such as legacy apps, server command lines or virtual desktops, do you know bypass your main Microsoft sign-in check today?",
-    "Cisco Duo sits alongside Entra ID, so you keep your current Microsoft investment rather than replacing it.",
-    "Identity Intelligence gives one dashboard to see identities and MFA coverage across hybrid environments.",
-    "Cyber insurers and regulators increasingly ask for proof of complete MFA coverage, which this helps evidence."
-   ],
-   "source": "Duo Blog",
-   "url": "https://duo.com/blog/protect-entra-id-with-duo",
-   "origin": "auto+ai",
-   "added": "2026-12-18T00:15:12Z",
-   "raw_title": "Protecting access that Entra doesn't see",
-   "kind": "blog",
-   "src_ok": true,
-   "plain": "Logging in usually means proving who you are, and this article is about making sure that check happens everywhere, not just in the main Microsoft sign-in system. Many companies have side doors, such as older systems, command-line server access and virtual desktops, that skip the main check. Cisco Duo adds a second check to those side doors and shows them all on one screen, so security teams can see and close the gaps. The company keeps its existing Microsoft setup and does not have to replace it.",
-   "problem": "Logins often skip the main MFA check through legacy systems, server command lines, virtual desktops or Linux setups. Attackers exploit misconfigured or missing MFA, and many regulators and insurers now require proof of complete coverage.",
-   "before": "Microsoft Entra Conditional Access only covered the access paths it manages directly. Access routes outside that scope had limited visibility and were often missing MFA or had it only partly enabled.",
-   "now": "Cisco Duo adds authentication to supported remote, local and selected legacy access paths, working with Entra ID rather than replacing it. Identity context from these paths is consolidated on one dashboard in Cisco Identity Intelligence, where security teams can apply device-aware policy.",
-   "customer_impact": "Security teams can close MFA gaps on legacy, server and virtual desktop access without a full identity platform change. This also helps meet compliance and insurance evidence requirements.",
-   "commercial": "This positions Duo as an add-on to a customer's existing Microsoft estate, which is a low-friction attach argument. It supports conversations about Identity Intelligence as a visibility layer and about closing compliance gaps. Competitive angle: customers who feel locked into Entra can extend coverage without ripping it out.",
-   "buyers": "CISO and security operations leads, identity and access management teams, compliance and risk owners, and infrastructure leads running Linux, VDI or legacy systems.",
-   "objection": "We already use Entra Conditional Access, so we are covered. Answer: Entra policy only evaluates the paths it manages; the article notes that VDI, legacy and Linux access can bypass it, so an audit of those paths is the first step.",
-   "pitch": "Most companies trust Microsoft Entra for sign-in, but some access routes never pass through it, like older apps, server logins and virtual desktops. Cisco Duo adds multi-factor checks to those routes and shows them all in one dashboard. It works alongside Microsoft, so nothing has to be ripped out.",
-   "next": "No dated milestone given in the article.",
-   "glossary": [
-    {
-     "term": "Multi-Factor Authentication (MFA)",
-     "meaning": "A login check that needs two or more proofs of identity, such as a password plus a phone approval."
-    },
-    {
-     "term": "Microsoft Entra ID",
-     "meaning": "Microsoft's cloud system that manages user identities and sign-ins for businesses."
-    },
-    {
-     "term": "Cisco Duo",
-     "meaning": "Cisco's MFA product that adds a second login check to applications and systems."
-    },
-    {
-     "term": "Conditional Access",
-     "meaning": "Microsoft Entra rules that decide whether a sign-in is allowed based on conditions like device or location."
-    },
-    {
-     "term": "Cisco Identity Intelligence",
-     "meaning": "Cisco's dashboard that gives security teams a single view of user identities and access across systems."
-    },
-    {
-     "term": "VDI (virtual desktop infrastructure)",
-     "meaning": "A setup where staff use desktop computers that run on central servers and are accessed remotely."
-    }
-   ],
-   "pv": 4
   },
   {
    "id": "the-internet-needs-a-nap-and-you-do-too-d0c7e1",
