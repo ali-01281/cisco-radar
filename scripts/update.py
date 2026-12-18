@@ -568,7 +568,7 @@ def main():
                         print(f"  - skipped as not SE-relevant: {e['title'][:70]}")
                         continue
                     target = find_known(new_items + items, d.get("same_as"), it.get("date"))
-                    if target:
+                    if target and target.get("source") != f["name"]:  # two posts on the same site are separate news
                         budget = merge_story(target, f["name"], e["url"], body or e["summary"], api_key, model, budget)
                         seen.update({key(e["url"]), key(e["title"])})
                         continue
@@ -614,6 +614,17 @@ def main():
         checked.append(it)
     items = checked
 
+    # Undo any merge of two posts from the same site (they are separate news); rewrite that briefing.
+    for it in items:
+        srcs = it.get("sources") or []
+        if srcs and any(x.get("name") == it.get("source") for x in srcs):
+            it["sources"] = [x for x in srcs if x.get("name") != it.get("source")]
+            if not it["sources"]:
+                it.pop("sources")
+            if it.get("origin") == "auto+ai":
+                it["pv"] = 0
+            print(f"  - split a same-site merge: {it.get('title', '')[:60]}")
+
     # If an API key was added later, upgrade recent plain items to full briefings.
     if api_key:
         keep, merged_away = [], set()
@@ -632,7 +643,7 @@ def main():
                         print(f"  - dropped as not SE-relevant: {it['title'][:70]}")
                         continue
                     target = find_known([x for x in items if x is not it], d.get("same_as"), it.get("date"))
-                    if target:
+                    if target and target.get("source") != it.get("source"):
                         budget = merge_story(target, it.get("source", ""), it["url"], article_text(it["url"]), api_key, model, budget)
                         merged_away.add(id(it))
                         continue
