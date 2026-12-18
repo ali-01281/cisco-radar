@@ -88,7 +88,7 @@
       // Only show updates with a full briefing (hand-researched, or written by Claude from the Cisco article).
       // Plain feed items wait in the data until the robot has briefed them.
       items = all.filter((i) => i.origin !== 'auto').sort(byNewest);
-      waiting = all.filter((i) => i.origin === 'auto' && ageDays(i.date) <= 42).length;
+      waiting = all.filter((i) => i.origin === 'auto' && ageDays(i.date) <= 42 && (i.ai_fail || 0) < 2).length;
       status = s;
       renderAll(); routeFromHash();
     } catch {
@@ -251,7 +251,9 @@
     const f = (status && status.feeds) || [];
     if (!f.length) { ul.append(el('li', 'tiny', 'Source health appears after the first automatic check.')); return; }
     ul.append(el('li', null, `${f.filter((x) => x.ok).length} of ${f.length} Cisco sources reachable last check`));
-    if (waiting) ul.append(el('li', 'tiny', `${waiting} more Cisco posts found, waiting for a full briefing (needs the AI key in GitHub).`));
+    if (waiting) ul.append(el('li', 'tiny', status && status.ai_briefings
+      ? `${waiting} more Cisco posts queued for a full briefing on the next check.`
+      : `${waiting} more Cisco posts found, waiting for a full briefing (needs the AI key in GitHub).`));
     f.filter((x) => !x.ok).forEach((x) => ul.append(el('li', 'tiny', `Not reachable: ${x.name}`)));
   }
 
