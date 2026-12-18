@@ -2,7 +2,7 @@ name: Update Cisco Radar
 
 on:
   schedule:
-    - cron: "17 */2 * * *"   # every 2 hours (UTC), at :17 past to avoid the busy top of the hour
+    - cron: "7,37 * * * *"   # every 30 min at odd minutes (GitHub often skips scheduled runs, so we ask often)
   workflow_dispatch: {}        # "Run workflow" button for an instant refresh
   push:
     branches: [main]
