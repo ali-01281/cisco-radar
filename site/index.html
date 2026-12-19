@@ -8,7 +8,7 @@
 <meta name="description" content="Ali Adnan's self-updating radar of new Cisco products, features and advisories, written for Solution Engineers.">
 <link rel="alternate" type="application/rss+xml" title="Cisco Radar" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23049fd9'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='white'/%3E%3C/svg%3E">
 </head>
@@ -33,16 +33,28 @@
 <main class="wrap">
   <p class="scan" id="scan"></p>
 
-  <section class="front">
-    <article class="lead" id="lead" aria-label="Latest big news"></article>
-    <section class="justin" aria-labelledby="jiH">
-      <div class="h-row"><h2 id="jiH">Just in</h2><span class="muted">Most recent first</span></div>
-      <ol class="ji" id="justIn"></ol>
-    </section>
+  <section class="toprow">
+    <article class="hero" id="lead" aria-label="Biggest news"></article>
+    <aside class="minirad" aria-labelledby="rdH">
+      <div class="h-row"><h3 id="rdH">Last 6 weeks</h3><span class="muted" id="rdHint">hover a dot</span></div>
+      <svg id="radar" class="radar" viewBox="0 0 320 320" role="img" aria-label="Map of updates in the last 6 weeks by area and age"></svg>
+      <div class="peek" id="peek" aria-live="polite"><p class="tiny">Centre = newest. Bigger dot = bigger news. Tap a dot for a preview.</p></div>
+    </aside>
   </section>
 
-  <div class="body">
-    <section class="all" id="all" aria-labelledby="allH">
+  <section class="week" aria-labelledby="wkH">
+    <div class="h-row"><h2 id="wkH">This week</h2><span class="muted" id="wkCount"></span></div>
+    <ol class="cards" id="justIn"></ol>
+  </section>
+
+  <section class="areas" aria-labelledby="arH">
+    <div class="h-row"><h2 id="arH">By area</h2><span class="muted">last 6 weeks</span></div>
+    <div class="tiles" id="areaTiles"></div>
+  </section>
+
+  <section class="all" id="all" aria-labelledby="allH">
+    <button type="button" class="browse" id="browseBtn" aria-expanded="false"></button>
+    <div class="allbody" id="allBody" hidden>
       <div class="h-row"><h2 id="allH">All updates</h2><span class="muted" id="count"></span></div>
       <div class="chips" id="areaChips" role="toolbar" aria-label="Filter by area"></div>
       <div class="fbar">
@@ -56,14 +68,11 @@
       </div>
       <ul class="rows" id="list"></ul>
       <button class="more" id="more" type="button" hidden>Show more</button>
-    </section>
+    </div>
+  </section>
 
-    <aside class="side">
-      <section class="box">
-        <div class="h-row"><h3>Last 6 weeks</h3><span class="muted">click a dot</span></div>
-        <svg id="radar" class="radar" viewBox="0 0 320 320" role="img" aria-label="Map of updates in the last 6 weeks by area and age"></svg>
-        <p class="tiny">Each slice is an area. Dots nearer the centre are newer, and bigger dots are higher impact.</p>
-      </section>
+  <section class="extras" aria-label="Coming up, watchlist and source status">
+    <div class="side">
       <section class="box">
         <div class="h-row"><h3>Coming up</h3></div>
         <ul class="coming" id="coming"></ul>
@@ -78,8 +87,8 @@
         <p class="tiny">A robot on GitHub checks Cisco's own sites about every 30 minutes, adds anything new and rebuilds this page. Only Cisco-owned sites are used.</p>
         <ul class="health" id="health"></ul>
       </section>
-    </aside>
-  </div>
+    </div>
+  </section>
 
   <footer class="foot">Cisco Radar · built for <b>Ali Adnan</b>, Solution Engineer at Cisco. Facts come from Cisco-owned pages only. Commercial angles and talking points are SE analysis, not official Cisco positions. Personal tool, not an official Cisco site.</footer>
 </main>

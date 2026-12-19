@@ -43,7 +43,17 @@
   const watchHit = (it) => me.watch.length > 0 && me.watch.some((w) => hay(it).includes(w.toLowerCase()));
   const statusCls = (s) => (s === 'Advisory' ? 'adv' : s === 'Available now' ? 'now' : ['Early access', 'Beta', 'Announced'].includes(s) ? 'soon' : '');
   const byNewest = (a, b) => t(b.date) - t(a.date) || t(b.added) - t(a.added) || (IMPACT[b.impact] || 0) - (IMPACT[a.impact] || 0);
-  const firstSentences = (s, n) => (String(s || '').match(/[^.!?]+[.!?]+/g) || [s || '']).slice(0, n).map((x) => x.trim()).join(' ');
+  const sentences = (s) => String(s || '').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"'(‘“])/).filter(Boolean);
+  const firstSentences = (s, n) => sentences(s).slice(0, n).join(' ');
+  // A paragraph that shows its first n sentences, with a "More" link for the rest.
+  function more(text, n = 2, cls) {
+    const all = sentences(text), p = el('p', cls);
+    if (all.length <= n) { p.textContent = text; return p; }
+    const short = all.slice(0, n).join(' '), b = el('button', 'more', 'More'); b.type = 'button';
+    p.append(short + ' ', b);
+    b.addEventListener('click', () => { p.replaceChildren(text); });
+    return p;
+  }
   function toast(m) { const x = $('#toast'); x.textContent = m; x.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { x.hidden = true; }, 2400); }
   async function copy(text, msg) {
     try { await navigator.clipboard.writeText(text); toast(msg || 'Copied'); }
@@ -71,9 +81,9 @@
   }
 
   // theme
-  const th = store.get('theme', null); if (th) document.documentElement.dataset.theme = th;
+  document.documentElement.dataset.theme = store.get('theme', null) || 'dark'; // dark navy by default
   $('#themeBtn').addEventListener('click', () => {
-    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const cur = document.documentElement.dataset.theme || 'dark';
     document.documentElement.dataset.theme = cur === 'dark' ? 'light' : 'dark'; store.set('theme', document.documentElement.dataset.theme);
   });
 
@@ -112,34 +122,55 @@
   function renderLead() {
     const big = bigOnes(), it = big[0] || items[0], box = $('#lead'); box.replaceChildren(); if (!it) return;
     const inWindow = ageDays(it.date) <= WINDOW;
-    const k = el('div', 'kicker'); k.append(inWindow ? `Biggest news · last ${WINDOW} days` : 'Latest big news', el('span', 'sep', `· ${it.area} · ${fmt(it.date)}`));
-    box.append(k, el('h1', null, it.title));
-    if (it.summary) box.append(el('p', 'sum', it.summary));
-    if (it.plain) { const p = el('p', 'plainp'); p.append(el('b', null, 'In plain English: '), firstSentences(it.plain, 2)); box.append(p); }
-    if (it.customer_impact) { const w = el('p', 'why'); w.append(el('b', null, 'Why it matters: '), it.customer_impact); box.append(w); }
+    const k = el('div', 'kicker'); k.append(dot(it.area), inWindow ? 'Biggest news' : 'Latest big news', el('span', 'sep', it.area), when(it.date));
+    const h = el('h1'); const hb = el('button', null, it.title); hb.type = 'button'; hb.addEventListener('click', () => openDrawer(it.id)); h.append(hb);
+    box.append(k, h);
     if (it.numbers.length) { const n = el('div', 'nums'); it.numbers.slice(0, 3).forEach((x) => { const d = el('div', 'num'); d.append(el('b', null, x.value), el('span', null, x.label)); n.append(d); }); box.append(n); }
     const a = el('div', 'acts');
-    const o = el('button', 'btn primary', 'Open full briefing'); o.type = 'button'; o.addEventListener('click', () => openDrawer(it.id)); a.append(o);
-    if (it.pitch) { const p = el('button', 'btn', 'Copy pitch'); p.type = 'button'; p.addEventListener('click', () => copy(it.pitch, 'Pitch copied')); a.append(p); }
-    const u = safe(it.url); if (u) { const s = el('a', 'btn', 'Cisco source ↗'); s.href = u; s.target = '_blank'; s.rel = 'noopener'; a.append(s); }
+    const o = el('button', 'btn primary', 'Open briefing'); o.type = 'button'; o.addEventListener('click', () => openDrawer(it.id)); a.append(o);
+    const u = safe(it.url); if (u) { const s2 = el('a', 'btn', 'Cisco source ↗'); s2.href = u; s2.target = '_blank'; s2.rel = 'noopener'; a.append(s2); }
     box.append(a);
-    const others = big.filter((x) => x !== it && ageDays(x.date) <= WINDOW).sort(byNewest).slice(0, 4);
-    if (others.length) {
-      const wrap = el('div', 'also'); wrap.append(el('div', 'also-h', `Also big in the last ${WINDOW} days`));
-      const ul = el('ul');
-      others.forEach((x) => { const li = el('li'), b = el('button', null, x.title); b.type = 'button'; b.addEventListener('click', () => openDrawer(x.id)); li.append(dot(x.area), b, el('span', 'muted', ` · ${fmtShort(x.date)}`)); ul.append(li); });
-      wrap.append(ul); box.append(wrap);
-    }
+  }
+  function when(date) { const d = Math.floor(ageDays(date)), w = el('span', 'when' + (d < 1 ? ' today' : d < 2 ? ' yday' : ''), relDay(date)); return w; }
+  function card(it) {
+    const li = el('li'), b = el('button', 'card' + (me.reads[it.id] ? ' read' : '')); b.type = 'button';
+    const m = el('div', 'cm'); m.append(dot(it.area), AREA[it.area] ? AREA[it.area].short : it.area);
+    if (it.status === 'Advisory') m.append(el('span', 'badge adv', 'Advisory'));
+    else if (it.impact === 'High') m.append(el('span', 'badge hi', 'Big'));
+    const cd = el('div', 'cd'); cd.append(when(it.date)); b.append(m, el('div', 'ct', it.title), cd);
+    b.addEventListener('click', () => openDrawer(it.id)); li.append(b); return li;
   }
   function renderJustIn() {
     const ol = $('#justIn'); ol.replaceChildren();
-    items.slice(0, 7).forEach((it) => {
-      const li = el('li'), b = el('button'); b.type = 'button';
-      const m = el('div', 'm'); m.append(dot(it.area), `${relDay(it.date)} · ${it.area}${it.impact === 'High' ? ' · High impact' : ''}`);
-      b.append(m, el('div', 't', it.title)); b.addEventListener('click', () => openDrawer(it.id));
-      li.append(b); ol.append(li);
+    const lead = (bigOnes()[0] || {}).id;
+    const wk = items.filter((i) => ageDays(i.date) <= 7 && i.id !== lead);
+    const show = (wk.length >= 3 ? wk : items.filter((i) => i.id !== lead)).slice(0, 6);
+    show.forEach((it) => ol.append(card(it)));
+    $('#wkCount').textContent = wk.length > show.length ? `${show.length} of ${wk.length}` : '';
+  }
+  function renderAreaTiles() {
+    const box = $('#areaTiles'); box.replaceChildren();
+    AREAS.forEach((a) => {
+      const inA = items.filter((i) => i.area === a.name && ageDays(i.date) <= 42); if (!inA.length) return;
+      const wk = inA.filter((i) => ageDays(i.date) <= 7).length, adv = inA.filter((i) => i.status === 'Advisory').length;
+      const b = el('button', 'tile'); b.type = 'button'; b.style.setProperty('--c', a.c);
+      const top = el('div', 'tt'); top.append(el('span', 'tn', a.name), el('b', null, inA.length));
+      const sub = el('div', 'ts'); sub.append(wk ? `${wk} this week` : 'Nothing new this week'); if (adv) sub.append(el('span', 'badge adv', `${adv} advisor${adv > 1 ? 'ies' : 'y'}`));
+      b.append(top, sub); b.addEventListener('click', () => { setArea(a.name); openAll(true); });
+      box.append(b);
     });
   }
+  let allOpen = false;
+  function openAll(scroll) {
+    allOpen = true; $('#allBody').hidden = false; renderBrowse();
+    if (scroll) $('#all').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function renderBrowse() {
+    const n = items.filter((i) => ageDays(i.date) <= 42).length, b = $('#browseBtn');
+    b.hidden = allOpen; b.setAttribute('aria-expanded', String(allOpen));
+    b.textContent = `Browse all ${n} updates from the last 6 weeks`;
+  }
+  $('#browseBtn').addEventListener('click', () => openAll(false));
 
   // ---------- filters + list ----------
   function renderChips() {
@@ -160,7 +191,7 @@
   $$('.tg').forEach((b) => b.addEventListener('click', () => { state[b.dataset.k] = !state[b.dataset.k]; state.shown = PAGE; renderChips(); renderList(); }));
   $('#range').addEventListener('change', (e) => { state.range = Number(e.target.value); state.shown = PAGE; renderChips(); renderList(); });
   $('#status').addEventListener('change', (e) => { state.status = e.target.value; state.shown = PAGE; renderList(); });
-  $('#q').addEventListener('input', (e) => { state.q = e.target.value; state.shown = PAGE; renderList(); if (state.q && window.scrollY < 200) $('#all').scrollIntoView({ behavior: 'smooth' }); });
+  $('#q').addEventListener('input', (e) => { state.q = e.target.value; state.shown = PAGE; if (state.q && !allOpen) openAll(false); renderList(); if (state.q && window.scrollY < 200) $('#all').scrollIntoView({ behavior: 'smooth' }); });
   $('#resetBtn').addEventListener('click', () => {
     Object.assign(state, { area: 'All', range: DEFAULT_RANGE, status: '', q: '', high: false, unread: false, starred: false, watch: false, shown: PAGE });
     $('#q').value = ''; $('#range').value = String(DEFAULT_RANGE); $('#status').value = ''; renderChips(); renderRadar(); renderList();
@@ -190,12 +221,14 @@
     rows.slice(0, state.shown).forEach((it) => {
       const li = el('li', 'row' + (me.reads[it.id] ? ' read' : ''));
       const o = el('button', 'open'); o.type = 'button';
-      o.append(el('div', 'title', it.title)); if (it.summary) o.append(el('div', 's', it.summary));
+      o.append(dot(it.area), el('span', 'title', it.title));
+      if (it.status === 'Advisory') o.append(el('span', 'badge adv', 'Advisory'));
+      else if (it.impact === 'High') o.append(el('span', 'badge hi', 'Big'));
       o.addEventListener('click', () => openDrawer(it.id));
-      const mid = el('div'); mid.append(o, tagsFor(it));
+      const mid = el('div'); mid.append(o);
       const s = el('button', 'star' + (me.stars[it.id] ? ' on' : ''), me.stars[it.id] ? '★' : '☆'); s.type = 'button';
       s.setAttribute('aria-label', me.stars[it.id] ? 'Unstar' : 'Star'); s.addEventListener('click', () => toggleStar(it.id));
-      li.append(el('div', 'date', relDay(it.date)), mid, s); ul.append(li);
+      const dt = el('div', 'date'); dt.append(when(it.date)); li.append(dt, mid, s); ul.append(li);
     });
     $('#more').hidden = rows.length <= state.shown;
   }
@@ -205,6 +238,39 @@
   // ---------- side: radar, coming up, watchlist, health ----------
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, a, text) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; return e; };
+  // Tapping a radar dot shows a small preview of that update under the radar.
+  const CAN_HOVER = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const PEEK_HINT = () => el('p', 'tiny', CAN_HOVER ? 'Centre = newest. Bigger dot = bigger news. Hover a dot to preview, click to open.' : 'Centre = newest. Bigger dot = bigger news. Tap a dot for a preview.');
+  let peekTimer;
+  function hidePeek() { peeking = null; $$('#radar .blip.sel').forEach((y) => y.classList.remove('sel')); const box = $('#peek'); box.classList.remove('on'); box.replaceChildren(PEEK_HINT()); }
+  function hidePeekSoon() { clearTimeout(peekTimer); peekTimer = setTimeout(hidePeek, 450); }
+  let peeking = null;
+  function peek(it) {
+    if (peeking === it.id && $('#peek').classList.contains('on')) return;
+    peeking = it.id;
+    $$('#radar .blip.sel').forEach((x) => x.classList.remove('sel'));
+    const dotEl = $(`#radar .blip[data-id="${CSS.escape(it.id)}"]`); if (dotEl) dotEl.classList.add('sel');
+    const box = $('#peek'); box.replaceChildren();
+    const m = el('div', 'cm'); m.append(dot(it.area), it.area, when(it.date));
+    if (it.status === 'Advisory') m.append(el('span', 'badge adv', 'Advisory'));
+    const t = el('div', 'pt', it.title);
+    const a = el('div', 'pa'), o = el('button', 'btn primary', 'Open briefing'), x = el('button', 'btn', 'Close'); o.type = x.type = 'button';
+    o.addEventListener('click', () => openDrawer(it.id));
+    x.addEventListener('click', hidePeek);
+    a.append(o, x); box.append(m, t, a); box.classList.add('on');
+    const host = box.parentNode.getBoundingClientRect();
+    if (dotEl) {
+      const d = dotEl.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      const cx = d.left + d.width / 2 - host.left, cy = d.top + d.height / 2 - host.top;
+      const left = Math.max(8, Math.min(host.width - w - 8, cx - w / 2));
+      const below = cy + 14 + h <= host.height - 6;
+      box.style.left = left + 'px'; box.style.top = (below ? cy + 14 : Math.max(6, cy - h - 14)) + 'px';
+    }
+  }
+  $('#peek').addEventListener('pointerenter', () => clearTimeout(peekTimer));
+  $('#peek').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hidePeekSoon(); });
+  hidePeek();
+  if (!CAN_HOVER) $('#rdHint').textContent = 'tap a dot';
   function renderRadar() {
     const svg = $('#radar'); svg.replaceChildren();
     const C = 160, R = 120, step = (Math.PI * 2) / AREAS.length, start = -Math.PI / 2;
@@ -221,16 +287,21 @@
       const ang = start + idx * step + step * (0.15 + 0.7 * hash(it.id)), r = toR(ageDays(it.date));
       const b = sv('circle', { class: 'blip' + (state.area !== 'All' && state.area !== it.area ? ' dim' : ''), cx: C + r * Math.cos(ang), cy: C + r * Math.sin(ang), r: it.impact === 'High' ? 6.5 : it.impact === 'Medium' ? 4.8 : 3.6, fill: colorOf(it.area), tabindex: '0', role: 'button', 'aria-label': it.title });
       b.append(sv('title', {}, `${it.title} (${fmtShort(it.date)})`));
-      b.addEventListener('click', () => openDrawer(it.id)); b.addEventListener('keydown', (e) => { if (e.key === 'Enter') openDrawer(it.id); });
+      b.dataset.id = it.id;
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(peekTimer); peek(it); } });
+      b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hidePeekSoon(); });
+      b.addEventListener('focus', () => peek(it));
+      b.addEventListener('click', (e) => { if (e.pointerType === 'touch' || e.pointerType === 'pen') peek(it); else openDrawer(it.id); });
+      b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(it.id); } });
       svg.append(b);
     });
   }
   function renderComing() {
     const ul = $('#coming'); ul.replaceChildren();
     const m = new Date().toISOString().slice(0, 7);
-    const rows = items.filter((i) => /^\d{4}-\d{2}/.test(i.next_date || '') && i.next_date.slice(0, 7) >= m).sort((a, b) => a.next_date.localeCompare(b.next_date)).slice(0, 6);
+    const rows = items.filter((i) => /^\d{4}-\d{2}/.test(i.next_date || '') && i.next_date.slice(0, 7) > m).sort((a, b) => a.next_date.localeCompare(b.next_date)).slice(0, 6);
     if (!rows.length) { ul.append(el('li', 'tiny', 'No dates announced right now.')); return; }
-    rows.forEach((r) => { const li = el('li'), b = el('button'); b.type = 'button'; const txt = el('span'); txt.append(el('b', null, (r.product || '').split(',')[0]), el('br'), el('small', 'muted', r.next.length > 90 ? r.next.slice(0, 88) + '…' : r.next)); b.append(el('span', 'w', r.next_when || fmtMonth(r.next_date)), txt); b.addEventListener('click', () => openDrawer(r.id)); li.append(b); ul.append(li); });
+    rows.forEach((r) => { const li = el('li'), b = el('button'); b.type = 'button'; const txt = el('span', 'ct', r.title); b.append(el('span', 'w', r.next_when || fmtMonth(r.next_date)), txt); b.addEventListener('click', () => openDrawer(r.id)); li.append(b); ul.append(li); });
   }
   function renderWatch() {
     const box = $('#watchChips'); box.replaceChildren();
@@ -258,11 +329,65 @@
   }
 
   // ---------- briefing drawer ----------
-  function sec(id, title, ...kids) { const s = el('section', 'd-sec'); s.id = 'd-' + id; s.append(el('h3', null, title), ...kids); return s; }
   function plainText(it) {
     const L = [it.title, '', it.plain || it.summary, ''];
     if (it.glossary.length) { L.push('Key terms:'); it.glossary.forEach((g) => L.push(`- ${g.term}: ${g.meaning}`)); L.push(''); }
     L.push(`Source: ${it.url}`); return L.join('\n');
+  }
+  function block(title, ...kids) { const s = el('section', 'd-sec'); if (title) s.append(el('h3', null, title)); s.append(...kids.filter(Boolean)); return s; }
+  function paneGlance(it) {
+    const out = [];
+    if (it.summary) out.push(el('p', 'lede', it.summary));
+    if (it.numbers.length) { const g = el('div', 'd-nums'); it.numbers.slice(0, 4).forEach((x) => { const d = el('div', 'd-num'); d.append(el('b', null, x.value), el('span', null, x.label)); g.append(d); }); out.push(g); }
+    if (it.customer_impact) { const f = el('div', 'fact'); f.append(el('small', null, 'Why it matters'), el('span', null, firstSentences(it.customer_impact, 1))); out.push(f); }
+    return out;
+  }
+  function panePlain(it) {
+    const box = el('div', 'plain'); box.append(el('p', null, it.plain));
+    const out = [box];
+    if (it.glossary.length) {
+      const g = el('div', 'terms');
+      it.glossary.forEach((x) => { const d = el('details', 'term'); d.append(el('summary', null, x.term), el('p', null, x.meaning)); g.append(d); });
+      out.push(block('Words explained (tap one)', g));
+    }
+    return out;
+  }
+  function paneChange(it) {
+    const out = [];
+    if (it.problem) out.push(block('The problem', more(it.problem, 2)));
+    if (it.before || it.now) {
+      const bn = el('div', 'bn');
+      if (it.before) { const b = el('div'); b.append(el('small', null, 'Before'), more(it.before, 2)); bn.append(b); }
+      if (it.now) { const n = el('div', 'n'); n.append(el('small', null, 'Now'), more(it.now, 2)); bn.append(n); }
+      out.push(block('Before → now', bn));
+    }
+    if (it.compare.length) {
+      const tb = el('table', 'cmp'), thead = el('thead'), tr = el('tr'); tr.append(el('th', null, 'What'), el('th', null, 'Before'), el('th', null, 'Now')); thead.append(tr); tb.append(thead);
+      const tbody = el('tbody'); it.compare.forEach((r) => { const row = el('tr'); row.append(el('td', null, r.aspect), el('td', null, r.before), el('td', null, r.now)); tbody.append(row); }); tb.append(tbody);
+      const w = el('div', 'cmpw'); w.append(tb); out.push(block('Side by side', w));
+    }
+    if (it.details.length) {
+      const ul = el('ul', 'ticks'), SHOW = 4;
+      it.details.forEach((d, i) => { const li = el('li', null, d); if (i >= SHOW) li.hidden = true; ul.append(li); });
+      const parts = [ul];
+      if (it.details.length > SHOW) { const b = el('button', 'more', `Show all ${it.details.length}`); b.type = 'button'; b.addEventListener('click', () => { ul.querySelectorAll('li').forEach((li) => { li.hidden = false; }); b.remove(); }); parts.push(b); }
+      out.push(block('The details that matter', ...parts));
+    }
+    if (it.next) out.push(block("What's next", more(it.next, 2)));
+    return out;
+  }
+  function paneSell(it) {
+    const out = [];
+    if (it.customer_impact) out.push(block('Impact on customers', more(it.customer_impact, 2)));
+    if (it.commercial) { const m = el('div', 'money'); m.append(more(it.commercial, 2)); out.push(block('Commercial angle', m, el('p', 'note', 'SE analysis to help you position it, not an official Cisco statement.'))); }
+    if (it.buyers) out.push(block('Who to talk to', more(it.buyers, 2)));
+    if (it.objection) { const o = el('div', 'obj'); o.append(more(it.objection, 3)); out.push(block('Questions they might ask', o)); }
+    return out;
+  }
+  function paneTalk(it) {
+    const out = [];
+    if (it.talk.length) { const ol = el('ol', 'talk'); it.talk.forEach((tp) => { const li = el('li', null, tp), b = el('button', null, '⧉'); b.type = 'button'; b.title = 'Copy'; b.setAttribute('aria-label', 'Copy talking point'); b.addEventListener('click', () => copy(tp, 'Talking point copied')); li.append(b); ol.append(li); }); out.push(...ol.childElementCount ? [ol] : []); }
+    return out;
   }
   function renderDrawer(id) {
     const it = items.find((i) => i.id === id); if (!it) return;
@@ -275,69 +400,23 @@
 
     const head = el('header', 'd-head'); head.append(tagsFor(it));
     const h = el('h2', null, it.title); h.id = 'dTitle'; head.append(h);
-    if (it.summary) head.append(el('p', 'sum', it.summary));
     head.append(el('p', 'prod', `${fmt(it.date)}${it.product ? ' · ' + it.product : ''}`));
-    body.append(head);
-    if (it.numbers.length) { const g = el('div', 'd-nums'); it.numbers.forEach((x) => { const d = el('div', 'd-num'); d.append(el('b', null, x.value), el('span', null, x.label)); g.append(d); }); body.append(g); }
 
-    const jumps = [];
-    if (it.plain) {
-      const box = el('div', 'plain'); box.append(el('p', null, it.plain));
-      if (it.glossary.length) {
-        const dl = el('dl', 'gloss');
-        it.glossary.forEach((g) => { const row = el('div'); row.append(el('dt', null, g.term), el('dd', null, g.meaning)); dl.append(row); });
-        box.append(dl);
-      }
-      const a = el('div', 'acts'); const c = el('button', 'btn', 'Copy for an account manager'); c.type = 'button'; c.addEventListener('click', () => copy(plainText(it), 'Plain-English version copied')); a.append(c); box.append(a);
-      body.append(sec('plain', 'In plain English (no technical knowledge needed)', box)); jumps.push(['plain', 'Plain English']);
-    }
-    if (it.problem) { body.append(sec('problem', 'The problem', el('p', null, it.problem))); jumps.push(['problem', 'Problem']); }
-    if (it.before || it.now) {
-      const bn = el('div', 'bn');
-      if (it.before) { const b = el('div'); b.append(el('small', null, 'Before'), el('p', null, it.before)); bn.append(b); }
-      if (it.now) { const n = el('div', 'n'); n.append(el('small', null, 'Now: what actually changed'), el('p', null, it.now)); bn.append(n); }
-      const parts = [bn];
-      if (it.compare.length) {
-        const tb = el('table', 'cmp'), thead = el('thead'), tr = el('tr'); tr.append(el('th', null, 'What'), el('th', null, 'Before'), el('th', null, 'Now')); thead.append(tr); tb.append(thead);
-        const tbody = el('tbody'); it.compare.forEach((r) => { const row = el('tr'); row.append(el('td', null, r.aspect), el('td', null, r.before), el('td', null, r.now)); tbody.append(row); }); tb.append(tbody);
-        const w = el('div', 'cmpw'); w.append(tb); parts.push(w);
-      }
-      body.append(sec('change', 'Before → now', ...parts)); jumps.push(['change', 'Before → now']);
-    }
-    if (it.details.length) { const ul = el('ul'); it.details.forEach((d) => ul.append(el('li', null, d))); body.append(sec('details', 'The details that matter', ul)); jumps.push(['details', 'Details']); }
-    if (it.customer_impact) body.append(sec('impact', 'Impact on customers', el('p', null, it.customer_impact)));
-    if (it.commercial) {
-      const m = el('div', 'money'); m.append(el('p', null, it.commercial));
-      body.append(sec('sell', 'Commercial angle', m, el('p', 'note', 'SE analysis to help you position it, not an official Cisco statement.'))); jumps.push(['sell', 'Selling it']);
-    }
-    if (it.buyers) body.append(sec('buyers', 'Who to talk to', el('p', null, it.buyers)));
-    if (it.talk.length || it.objection) {
-      const parts = [];
-      if (it.talk.length) { const ol = el('ol', 'talk'); it.talk.forEach((tp) => { const li = el('li', null, tp), b = el('button', null, '⧉'); b.type = 'button'; b.title = 'Copy'; b.setAttribute('aria-label', 'Copy talking point'); b.addEventListener('click', () => copy(tp, 'Talking point copied')); li.append(b); ol.append(li); }); parts.push(ol); }
-      if (it.objection) { const o = el('div', 'obj'); o.append(el('b', null, 'If they push back: '), it.objection); parts.push(o); }
-      body.append(sec('talk', 'SE talking points', ...parts)); jumps.push(['talk', 'Talking points']);
-    }
-    if (it.pitch) {
-      const p = el('div', 'pitch'); p.append(el('p', null, it.pitch));
-      const a = el('div', 'acts'), c = el('button', 'btn', 'Copy pitch'), pr = el('button', 'btn', 'Practise: hide it'); c.type = pr.type = 'button';
-      c.addEventListener('click', () => copy(it.pitch, 'Pitch copied'));
-      pr.addEventListener('click', () => { const on = p.classList.toggle('hidden-text'); pr.textContent = on ? 'Reveal' : 'Practise: hide it'; });
-      a.append(c, pr); p.append(a); body.append(sec('pitch', 'Your 30-second pitch', p)); jumps.push(['pitch', 'Pitch']);
-    }
-    if (it.next) body.append(sec('next', "What's next", el('p', null, it.next)));
+    body.append(head);
+    const parts = [['At a glance', paneGlance(it)], ['Plain English', it.plain ? panePlain(it) : []], ['What changed', paneChange(it)], ['Selling it', paneSell(it)], ['Talking points', paneTalk(it)]];
+    parts.forEach(([title, kids]) => { if (!kids.length) return; const sec = el('section', 'part'); sec.append(el('h2', 'part-h', title), ...kids); body.append(sec); });
+
     const foot = el('div', 'd-foot'), u = safe(it.url);
-    if (u) { const a = el('a', 'btn primary', `Read the Cisco source ↗`); a.href = u; a.target = '_blank'; a.rel = 'noopener'; foot.append(a); }
+    if (u) { const a = el('a', 'btn primary', `Cisco source ↗`); a.href = u; a.target = '_blank'; a.rel = 'noopener'; foot.append(a); }
     (Array.isArray(it.sources) ? it.sources : []).forEach((x) => {
       const su = safe(x && x.url); if (!su) return;
       const b = el('a', 'btn', `Also on ${x.name || 'Cisco'} ↗`); b.href = su; b.target = '_blank'; b.rel = 'noopener'; foot.append(b);
     });
     const st = el('button', 'btn' + (me.stars[it.id] ? ' on' : ''), me.stars[it.id] ? '★ Starred' : '☆ Star'); st.type = 'button'; st.addEventListener('click', () => toggleStar(it.id));
-    const rd = el('button', 'btn', 'Mark as unread'); rd.type = 'button'; rd.addEventListener('click', () => { setRead(it.id, false); renderList(); toast('Marked unread'); });
+    const rd = el('button', 'btn', 'Mark unread'); rd.type = 'button'; rd.addEventListener('click', () => { setRead(it.id, false); renderList(); toast('Marked unread'); });
     const ln = el('button', 'btn', 'Copy link'); ln.type = 'button'; ln.addEventListener('click', () => copy(location.href.split('#')[0] + '#u-' + it.id, 'Link copied'));
     foot.append(st, rd, ln); body.append(foot);
-
-    const jb = $('#dJump'); jb.replaceChildren();
-    jumps.forEach(([id, label]) => { const b = el('button', null, label); b.type = 'button'; b.addEventListener('click', () => { const s = document.getElementById('d-' + id); if (s) body.scrollTop = s.offsetTop - 10; }); jb.append(b); });
+    $('#dJump').replaceChildren();
   }
   function openDrawer(id, keep) {
     if (!items.some((i) => i.id === id)) return;
@@ -429,7 +508,7 @@
     });
   });
 
-  function renderAll() { renderScan(); renderLead(); renderJustIn(); renderChips(); renderList(); renderRadar(); renderComing(); renderWatch(); renderHealth(); }
+  function renderAll() { renderScan(); renderLead(); renderJustIn(); renderAreaTiles(); renderBrowse(); renderChips(); renderList(); renderRadar(); renderComing(); renderWatch(); renderHealth(); }
   setInterval(() => { if (document.visibilityState === 'visible' && $('#drawer').hidden && $('#modal').hidden) load(); }, 10 * 60 * 1000);
   load();
 }
