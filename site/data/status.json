@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-24T08:41:14Z",
+ "last_run": "2026-12-24T16:21:07Z",
  "new_items": 0,
  "ai_briefings": true,
  "feeds": [
@@ -126,10 +126,10 @@
   {
    "name": "Webex Blog",
    "url": "https://blog.webex.com/feed/",
-   "ok": true,
-   "entries": 12,
+   "ok": false,
+   "entries": 0,
    "new": 0,
-   "error": ""
+   "error": "HTTPError: HTTP Error 404: Not Found"
   },
   {
    "name": "Duo Blog",
