@@ -136,8 +136,14 @@ def article_text(url, max_chars=14000):
     except Exception as e:  # noqa: BLE001
         print(f"[page] {url}: {e}", file=sys.stderr)
         return ""
-    m = re.search(r"<article[^>]*>(.*?)</article>", raw, re.S | re.I) or re.search(r"<main[^>]*>(.*?)</main>", raw, re.S | re.I)
-    return strip_tags(m.group(1) if m else raw)[:max_chars]
+    # Pages often hold several <article> blocks (e.g. "related post" previews on Cisco Blogs) before the real one,
+    # so take the biggest block: the actual article. Fall back to <main>, then the whole page.
+    # Drop small preview cards first, so they can't sneak into the text the AI reads.
+    raw = re.sub(r"<article[^>]*>.*?</article>", lambda m: m.group(0) if len(strip_tags(m.group(0))) >= 1000 else " ", raw, flags=re.S | re.I)
+    blocks = [strip_tags(b) for b in re.findall(r"<article[^>]*>(.*?)</article>", raw, re.S | re.I)]
+    blocks += [strip_tags(b) for b in re.findall(r"<main[^>]*>(.*?)</main>", raw, re.S | re.I)]
+    best = max(blocks, key=len) if blocks else ""
+    return (best if len(best) >= 400 else strip_tags(raw))[:max_chars]
 
 
 def page_meta(raw):
@@ -308,7 +314,7 @@ Article text:
 """
 
 
-PROMPT_V = 5   # bump when the instructions change; older robot briefings get rewritten once
+PROMPT_V = 6   # bump when the instructions change; older robot briefings get rewritten once
 ALL = []       # every briefing on the site this run (to stop two sharing a headline)
 KNOWN = []     # titles already on the site in the last 45 days, so the AI can spot duplicates
 
@@ -523,6 +529,11 @@ def main():
         old_list = json.loads(REJECTED.read_text()) if REJECTED.exists() else {}
         keep_before = iso(now_utc() - timedelta(days=21))[:10]
         rejected = {k: {"d": v, "why": "earlier", "t": ""} for k, v in old_list.items() if isinstance(v, str) and v < keep_before}
+    if rejected.get("__v", {}).get("why") != "v2":
+        # One-time (31 Dec 2026): the AI was judging Cisco Blogs posts from the wrong part of the page,
+        # so every "not SE news" verdict so far gets a second look with the real article text.
+        rejected = {k: v for k, v in rejected.items() if not (isinstance(v, dict) and v.get("why") == "AI judged it not SE news")}
+        rejected["__v"] = {"d": "9999-12-31", "why": "v2", "t": ""}
     ALL[:] = items
     KNOWN[:] = [i.get("title", "") for i in items
                 if i.get("origin") != "auto" and (now_utc() - (parse_date(i.get("date")) or now_utc())).days <= 45]
