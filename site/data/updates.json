@@ -1,26 +1,205 @@
 {
- "generated": "2026-12-31T04:25:25Z",
+ "generated": "2026-12-31T04:28:58Z",
  "items": [
   {
-   "id": "your-eyes-can-deceive-you-scaling-multi-mcp-assura-59e2cd",
-   "date": "2026-12-18",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
-   "summary": "See how MSPs are mastering AgenticOps. By integrating ThousandEyes and Cisco IQ via MCP, your team can build a self-healing NOC and accelerate root cause identification, proving that success relies on smart integration rather than massive teams.",
+   "id": "cisco-collaboration-devices-2026-frost-radar-d95ff2",
+   "date": "2026-12-22",
+   "area": "Collaboration",
+   "product": "Webex Room Kit Pro G2, Desk Pro G2, Board Pro G3, Ceiling Speaker Pro, RoomOS 27, Cisco Rooms, Workspace Advisor",
+   "title": "Cisco leads Frost Radar 2026 for meeting room devices, third year running",
+   "summary": "Frost & Sullivan placed Cisco highest in both growth and innovation in its 2026 Frost Radar for meeting room video devices, for the third year in a row. The recognition comes alongside new devices, RoomOS 27 features and wider meeting-platform choice on Cisco hardware.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/your-eyes-can-deceive-you-scaling-multi-mcp-assurance-with-thousandeyes-and-cisco-iq/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
+   "impact": "Medium",
+   "details": [
+    "Frost Radar 2026: Cisco placed highest in growth and innovation, third year in a row; report evaluated 15 companies",
+    "New devices: Room Kit Pro G2 (complex AV rooms), Desk Pro G2 (personal and huddle spaces), Board Pro G3 (collaborative whiteboard rooms), Ceiling Speaker Pro (audio-over-IP)",
+    "RoomOS 27: camera and audio intelligence, contextual noise removal, Audio Exclusion Zones",
+    "Notetaker Agent on Cisco Rooms captures key points and action items",
+    "Native Zoom Rooms generally available on supported devices",
+    "Native Google Meet in public beta, general availability expected Q1 2027",
+    "Zero-touch provisioning and Smart Room Assurance with 3D visualisation and camera and microphone calibration",
+    "Cisco Cloud Control, AI Canvas and ThousandEyes agent for tracing media path"
+   ],
+   "compare": [
+    {
+     "aspect": "Meeting platform",
+     "before": "Room tied to one meeting service, with hardware replacement needed to switch",
+     "now": "Cisco devices support Webex, Microsoft Teams Rooms, native Zoom Rooms, and Google Meet in beta"
+    },
+    {
+     "aspect": "Room setup",
+     "before": "Manual configuration and checking room by room",
+     "now": "Pre-staging from Control Hub and 3D validation of camera and microphone set-up"
+    },
+    {
+     "aspect": "Remote participant experience",
+     "before": "Remote attendees often lost track of who was speaking",
+     "now": "RoomOS 27 camera and audio intelligence follows the discussion around the table"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "3rd year",
+     "label": "Cisco placed highest in growth and innovation in Frost Radar"
+    },
+    {
+     "value": "15",
+     "label": "Companies evaluated in the 2026 Frost Radar"
+    }
+   ],
+   "talk": [
+    "Discovery question: how many meeting rooms do you run, and how do you check they work before each meeting?",
+    "Frost & Sullivan ranked Cisco highest for growth and innovation in its 2026 Frost Radar, for the third year running.",
+    "Devices now run native Zoom Rooms, Webex and Microsoft Teams Rooms, so you do not have to replace hardware if your meeting platform changes.",
+    "RoomOS 27 and Workspace Advisor help remote participants follow discussions and spot setup gaps before meetings start."
+   ],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/workspaces/cisco-leads-the-2026-frost-radar-for-meeting-room-video-conferencing-devices/",
+   "origin": "auto+ai",
+   "added": "2026-12-31T04:28:58Z",
+   "raw_title": "Cisco Collaboration Devices | 2026 Frost Radar™",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Cisco makes the screens, cameras and microphones used in meeting rooms. An independent research firm, Frost & Sullivan, has ranked Cisco top for both how fast it is growing and how much it innovates in this area, for the third year running. Cisco also says its newer room devices can now work with several different meeting services, so a company is not locked into one. This matters because a meeting room is an expensive, long-term purchase that should not have to be replaced when a company changes its meeting software.",
+   "problem": "Meeting rooms often have poor remote experiences, with remote participants unable to follow who is speaking. IT teams also struggle to set up and keep many rooms working across different meeting services.",
+   "before": "Customers had to pick one meeting service for their rooms and often replaced hardware to change platforms. Setting up and checking rooms was largely manual, and problems were found only when meetings went wrong.",
+   "now": "Cisco's room devices combine camera and audio intelligence in RoomOS 27 to help remote people follow the conversation. Devices can be pre-staged remotely and checked with 3D room visualisation, and Workspace Advisor flags setup gaps before meetings. Native Zoom Rooms is now generally available on supported devices alongside Webex and Microsoft Teams Rooms.",
+   "customer_impact": "IT and AV teams can set up and manage many rooms more easily, and can change meeting platforms without replacing room hardware. Remote participants should be able to follow meetings more easily.",
+   "commercial": "Frost Radar recognition supports Cisco's position in room devices when competing against rival video hardware vendors. The multi-platform support helps protect room investments and can support refresh deals, as customers can keep devices if they change meeting software. New devices and RoomOS 27 also create upgrade and attach opportunities for Control Hub, Cisco Cloud Control and Workspace Advisor.",
+   "buyers": "Workplace technology leads, AV and IT managers responsible for meeting rooms, and facilities teams planning office refits.",
+   "objection": "Analyst reports are vendor-selected and do not guarantee performance. Answer by pointing to the multi-platform support and remote validation tools, and suggest a room pilot to test them in the customer's own spaces.",
+   "pitch": "Frost & Sullivan has ranked Cisco highest for growth and innovation in meeting room devices for the third year running. Our latest room devices work with several meeting services, so you can change platforms without replacing hardware. RoomOS 27 and remote checking tools help teams keep every room working well.",
+   "next": "Google Meet native support on Cisco devices is expected to reach general availability in Q1 2027.",
+   "next_date": "2027-03",
+   "glossary": [
+    {
+     "term": "Frost Radar",
+     "meaning": "An independent report by the research firm Frost & Sullivan that ranks vendors on growth and innovation."
+    },
+    {
+     "term": "RoomOS 27",
+     "meaning": "The software release that runs Cisco's meeting room devices, bringing camera and audio features together."
+    },
+    {
+     "term": "Audio-over-IP",
+     "meaning": "A way of sending sound over a computer network cable instead of separate audio wiring."
+    },
+    {
+     "term": "Zero-touch provisioning",
+     "meaning": "Setting up a device remotely, in advance, without an engineer configuring it on site."
+    },
+    {
+     "term": "Control Hub",
+     "meaning": "Cisco's cloud admin portal for managing Webex devices and users."
+    },
+    {
+     "term": "Microsoft Device Ecosystem Platform",
+     "meaning": "A Microsoft framework that lets third-party hardware run multiple meeting services on one device."
+    },
+    {
+     "term": "Workspace Advisor",
+     "meaning": "A Cisco tool that builds a digital model of a room and suggests setup improvements."
+    }
+   ],
+   "pv": 5
+  },
+  {
+   "id": "2026-in-review-from-better-meetings-to-a-more-inte-83ef72",
+   "date": "2026-12-22",
+   "area": "Collaboration",
+   "product": "Cisco Room Kit Pro G2, Cisco Desk Pro G2, Cisco Board Pro G3, Cisco Ceiling Speaker Pro, RoomOS 27, Cisco Workspace Designer, Cisco Cloud Control, AI Canvas, Workspace Advisor, Cisco Workspaces MCP, Webex Control Hub",
+   "title": "Cisco's 2026 meeting room year: new devices, RoomOS 27 and multi-platform support",
+   "summary": "Cisco reviews its 2026 collaboration device launches, including RoomOS 27 with audio intelligence and native Zoom Rooms support. It also highlights new workplace design, provisioning and management tools, plus analyst and industry awards.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Cisco Room Kit Pro G2 announced at ISE 2026 with NVIDIA-accelerated AI and AV-over-IP orchestration",
+    "Cisco Desk Pro G2 introduced in February with dual-lens camera",
+    "Cisco Board Pro G3 announced in June with AI Director and zero-touch provisioning",
+    "Cisco Ceiling Speaker Pro now orderable as part of audio-over-IP architecture",
+    "RoomOS 27 generally available now with audio Director Agent features, contextual noise removal and Audio Exclusion Zones",
+    "Native Zoom Rooms generally available on supported Cisco devices with the October RoomOS release",
+    "Native Google Meet in public beta, coming early 2027",
+    "Cisco Workspace Designer in early access, general availability expected early 2027"
+   ],
+   "compare": [
+    {
+     "aspect": "Meeting app support",
+     "before": "Limited native options on Cisco devices",
+     "now": "Native Webex, Teams and Zoom, with Google Meet coming in early 2027"
+    },
+    {
+     "aspect": "Room set-up",
+     "before": "Manual configuration on site",
+     "now": "Zero-touch provisioning and Smart Room Assurance calibration"
+    },
+    {
+     "aspect": "Desk booking",
+     "before": "Not available on standalone Room Navigators",
+     "now": "Booking from the Room Navigator since September"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "2026-2027",
+     "label": "IDC MarketScape Leader period for AI-enabled smart conference room hardware"
+    },
+    {
+     "value": "Early 2027",
+     "label": "Expected timing for Google Meet native and worldwide AI Canvas"
+    }
+   ],
+   "talk": [
+    "Which meeting app do your teams use most, and do you also join calls on Zoom or Google Meet from the same rooms?",
+    "How much time does your IT team spend setting up and troubleshooting meeting rooms each month?",
+    "Cisco devices now run native Zoom Rooms and Microsoft Teams Rooms, so you can keep a single device estate. Would that help you standardise?",
+    "Workspace Advisor can check whether cameras, microphones and displays suit each room. Would your facilities team use that to plan room upgrades?"
+   ],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/workspaces/2026-review-from-better-meetings-to-more-intelligent-workplace-experience/",
+   "origin": "auto+ai",
+   "added": "2026-12-31T04:28:58Z",
+   "raw_title": "2026 in Review: From Better Meetings to a More Intelligent Workplace Experience",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This is a year-end review from Cisco's meeting room team, listing the new devices and software they released in 2026. Meeting rooms are the screens, cameras and microphones people use for video calls. The updates aim to make rooms easier to set up, make meetings work across different meeting apps, and let staff see how their offices are used. Some items are available now, while others are still in testing or due in early 2027.",
+   "problem": "Organisations use several meeting apps, and rooms with multiple vendors are hard to set up, run and keep working. Staff also struggle to find and book space efficiently.",
+   "before": "Customers often had to run separate devices and setups for each meeting app, and configuring rooms usually meant manual work on site. Room planning and usage data were harder to collect.",
+   "now": "Cisco devices now support native Webex, Teams, Zoom and Google Meet experiences, with RoomOS 27 adding audio intelligence. Admins can pre-stage devices and use Workspace Advisor to check room set-up from a digital replica.",
+   "customer_impact": "Customers can run one set of Cisco meeting room devices across several meeting apps and manage them from one place. Set-up and troubleshooting should take less time for IT and AV teams.",
+   "commercial": "This review gives SEs a set of current room products to position in refresh and new-build projects. The multi-platform support helps remove a common objection from customers who use Zoom or Teams. Workspace Designer and Workspace Advisor also open conversations with facilities teams, which can lead to wider workplace services.",
+   "buyers": "Collaboration or AV leads, IT infrastructure managers, facilities and workplace teams, and meeting platform owners.",
+   "objection": "Customers may say they already have a meeting room vendor. Answer that Cisco devices run native Teams, Zoom and Google Meet, so they can be added without replacing the meeting app.",
+   "pitch": "Cisco has released a new range of meeting room devices and a RoomOS 27 update that brings smarter audio and camera features. Rooms now work natively with Webex, Microsoft Teams, Zoom and Google Meet, so customers can keep the apps their people already use. Ask your customer which meeting app they rely on and we can map the right device for each room.",
+   "next": "Native Google Meet on Cisco devices arrives in early 2027, and Cisco Workspace Designer general availability is expected in early 2027.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "RoomOS",
+     "meaning": "Cisco's software that runs its meeting room devices and adds smart features such as camera and audio control."
+    },
+    {
+     "term": "Control Hub",
+     "meaning": "Cisco's cloud admin portal where IT teams manage their meeting devices and workplace settings."
+    },
+    {
+     "term": "Zero-touch provisioning",
+     "meaning": "A way to set up a new device automatically, without an engineer configuring it by hand on site."
+    },
+    {
+     "term": "AV-over-IP",
+     "meaning": "Sending audio and video signals over a standard computer network rather than through dedicated cables."
+    },
+    {
+     "term": "Agentic AI",
+     "meaning": "AI that can take actions on its own to complete a task, rather than only answering questions."
+    },
+    {
+     "term": "MCP",
+     "meaning": "A standard way for AI tools to connect safely to other business software and data sources."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "the-agentic-security-operations-center-is-in-full-f6e4af",
@@ -92,46 +271,96 @@
    "pv": 5
   },
   {
-   "id": "kubernetes-security-best-practices-a20957",
-   "date": "2026-12-17",
-   "area": "Security",
-   "product": "",
-   "title": "Kubernetes Security Best Practices",
-   "summary": "Kubernetes security best practices are a set of strategies and controls designed to protect containerized applications, workloads, and infrastructure from threats. In this blog we'll go over some things to keep in mind when securing Kubernetes.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Isovalent Blog",
-   "url": "https://isovalent.com/blog/post/kubernetes-security-best-practices/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Kubernetes Security Best Practices",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
    "id": "securing-self-hosted-ci-runners-with-shirudo-7beadb",
    "date": "2026-12-17",
-   "area": "Security",
-   "product": "",
-   "title": "Securing Self-Hosted CI Runners With Shirudo",
-   "summary": "Securing self-hosted CI runners with Shirudo to mitigate supply chain risks.",
+   "area": "AI & Agentic",
+   "product": "Shirudo (open source, Cisco Isovalent and OpenAI), ci-sandbox shield",
+   "title": "Shirudo's ci-sandbox shield limits what hacked CI jobs can reach on self-hosted runners",
+   "summary": "Cisco Isovalent and OpenAI's open-source Shirudo can sandbox self-hosted CI runners at the Linux kernel level, restricting network access, secret files and process access. In a demo, a simulated compromised job had all seven malicious steps blocked once the shield was loaded.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Demo uses a self-hosted GitLab runner with a custom executor on a Linux target machine, with a separate operator machine holding signing keys.",
+    "Shield restrictions: connections only to localhost port 3128 and loopback ports 1024-65535; no access to files labelled ci-secrets.",
+    "Four controls: network restrictions, sensitive file protection, job isolation, environment variable protection.",
+    "Rules are defined in a Beefile and sandbox.toml, enforced by eBPF programs.",
+    "Without the shield all seven tested operations succeed; with it, all are denied while the pipeline completes.",
+    "The ci-sandbox shield is an example for learning and is not recommended for production use.",
+    "Context: a 5 December 2026 compromise of HashiCorp CI accounts; HashiCorp reported no evidence of unauthorised signing or compromised releases at time of writing.",
+    "Also mentioned as use cases: post-quantum-safe cryptography enforcement and mitigating PHP2Shell."
+   ],
+   "compare": [
+    {
+     "aspect": "Protection of CI jobs",
+     "before": "Protection mostly relied on CI platform settings, so a compromised job could reach secrets and network destinations.",
+     "now": "Kernel-level rules restrict the job itself, independent of the CI platform and the code it runs."
+    },
+    {
+     "aspect": "Pipeline changes",
+     "before": "Not applicable; no runtime restriction was in place.",
+     "now": "Pipeline YAML is unchanged; the shield is loaded onto the runner."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "7 of 7",
+     "label": "Demo operations blocked by the shield (all succeeded without it)"
+    },
+    {
+     "value": "5 Dec 2026",
+     "label": "Date of the HashiCorp CI compromise referenced"
+    }
+   ],
+   "talk": [
+    "Discovery question: where do your build runners run today, and who can reach the signing keys and publishing tokens from a build job?",
+    "Shirudo applies rules inside the Linux kernel, so the restriction holds even if the CI platform or pipeline code is compromised.",
+    "The demo showed seven harmful actions blocked with no pipeline changes, but the team stresses it is an example, not a production-ready shield.",
+    "Use it alongside existing controls such as protected branches, approvals for fork pull requests and keeping signing keys outside the CI job."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/securing-self-hosted-ci-runners-with-shirudo/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "Securing Self-Hosted CI Runners With Shirudo",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Companies often run the automated machines that build and release their software. If an attacker gets into those build jobs, they can steal the keys used to sign and publish software. This article shows how Shirudo, a free open-source tool, puts a locked box around those build jobs so that even a hacked job cannot reach secret files, send data out or spy on other programs. In a demo, all seven harmful actions succeeded without the protection and were blocked with it. The article itself says this example is for learning and is not recommended for live production systems.",
+   "problem": "Automated build jobs often run with access to secret signing keys and publishing tokens. If one job is compromised, an attacker can misuse those secrets to distribute malicious software that looks trustworthy.",
+   "before": "Before a shield was loaded, a compromised pipeline job could send secrets to an outside address, read secret key files, connect to system services, start programs holding the signing token and inspect or signal other processes. Every one of the seven test steps succeeded.",
+   "now": "Shirudo loads a signed rule set onto a self-hosted runner and enforces it inside the Linux kernel, outside the CI platform. The ci-sandbox shield limits outbound connections, blocks access to labelled secret files, isolates job stages from each other and binds sensitive environment variables to authorised programs. The pipeline itself does not need to change, and the test pipeline still completes successfully.",
+   "customer_impact": "Teams running their own build runners can limit the damage a hijacked build job can do to signing keys and cloud credentials. It is currently a learning tool rather than a supported production product.",
+   "commercial": "This is an open-source, community-stage tool, so there is no direct licence to sell. It is useful for opening conversations about software supply chain security and CI hardening with DevSecOps teams, and can lead to discussions about Isovalent platform and security services. Be clear that the demo shield is not production-ready.",
+   "buyers": "DevSecOps leads, platform engineering teams, CI/CD administrators and security architects responsible for software release pipelines.",
+   "objection": "\"Isn't this just what our CI platform already does?\" Answer: platform settings protect secrets from the outside, but this adds a runtime layer on the machine itself, which the article presents as an extra layer, not a replacement for existing practices.",
+   "pitch": "Shirudo is a free, open-source tool from Cisco Isovalent and OpenAI that puts a locked box around automated build jobs on Linux machines. In a demo, a simulated hacked build job could steal secrets and send data out, but those actions were all blocked once the protection was loaded. It is an example to learn from rather than a production product, but it shows a practical way to limit damage from software supply chain attacks.",
+   "next": "Upcoming webinars with Shirudo's creators and maintainers from Cisco Isovalent and OpenAI were announced, with a hands-on lab available.",
+   "glossary": [
+    {
+     "term": "CI runner",
+     "meaning": "A machine that automatically runs the build and test steps of a software project each time code changes."
+    },
+    {
+     "term": "Shirudo",
+     "meaning": "An open-source Linux security tool, created with OpenAI and Cisco Isovalent, that applies protection rules to a computer."
+    },
+    {
+     "term": "eBPF",
+     "meaning": "A technology that lets small safe programs run inside the Linux operating system kernel to watch or block actions."
+    },
+    {
+     "term": "Shield (ci-sandbox)",
+     "meaning": "A packaged set of Shirudo security rules that restricts what build jobs can do; here, it is an example rather than a production product."
+    },
+    {
+     "term": "Supply chain compromise",
+     "meaning": "An attack that gets into the tools or processes used to build software, so malicious code reaches users through a trusted source."
+    },
+    {
+     "term": "Signing key",
+     "meaning": "A secret digital key used to prove that a piece of software really came from its publisher."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "webex-ai-agent-ranks-first-for-workflow-reliabilit-f66ac6",
@@ -651,48 +880,6 @@
      "meaning": "Cisco experts paid to help a customer design and set something up."
     }
    ]
-  },
-  {
-   "id": "bridging-pr-and-cyber-research-with-blake-thompson-25eedb",
-   "date": "2026-12-16",
-   "area": "Security",
-   "product": "",
-   "title": "Bridging PR and cyber research with Blake Thompson Heuer",
-   "summary": "PR Manager Blake Thompson Heuer explores the essential partnership between cybersecurity researchers and PR professionals, with the shared goal of bringing complex discoveries to a wider audience.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/bridging-pr-and-cyber-research-with-blake-thompson-heuer/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Bridging PR and cyber research with Blake Thompson Heuer",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "5-ways-to-uplevel-identity-compliance-in-2027-25569d",
-   "date": "2026-12-16",
-   "area": "Security",
-   "product": "",
-   "title": "5 ways to uplevel identity compliance in 2027",
-   "summary": "Advancements in AI capabilities over the past year are keeping the compliance community busy as they put guardrails around the breakthrough technology. As 2027 approaches, cybersecurity teams are already expecting change across AI-related laws, cybersecurity standards, and risk-management guidance.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Duo Blog",
-   "url": "https://duo.com/blog/5-ways-to-uplevel-identity-compliance-in-2027",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "5 ways to uplevel identity compliance in 2027",
-   "kind": "blog",
-   "src_ok": true
   },
   {
    "id": "bringing-tabular-foundation-models-to-splunk-tunin-be2241",
@@ -1462,48 +1649,6 @@
    ]
   },
   {
-   "id": "gone-but-not-dead-revenant-bgp-zombies-4e8452",
-   "date": "2026-12-15",
-   "area": "Networking",
-   "product": "",
-   "title": "Gone, But Not Dead: Revenant BGP Zombies",
-   "summary": "We observed a withdrawn BGP route disappear from every RIPE RIS peer and reappear twice over 8.5 months, without another origin announcement. The case shows why a zombie's disappearance from monitors may conceal a route that remains stuck elsewhere.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "ThousandEyes Blog",
-   "url": "https://www.thousandeyes.com/blog/gone-but-not-dead-revenant-bgp-zombies",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Gone, But Not Dead: Revenant BGP Zombies",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "a-virtual-ebee-quest-for-the-winter-holiday-2026-2-d2881a",
-   "date": "2026-12-15",
-   "area": "Security",
-   "product": "",
-   "title": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
-   "summary": "Join our virtual ebee quest and spend the holiday 2026-2027 with education, learning, and maybe even win a price!",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Isovalent Blog",
-   "url": "https://isovalent.com/blog/post/virtual-ebee-quest-winter-2026/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
    "id": "put-the-agentic-soc-to-work-with-splunk-enterprise-f35fdc",
    "date": "2026-12-15",
    "area": "Splunk & Observability",
@@ -1604,46 +1749,99 @@
    "next_date": "2026-12"
   },
   {
-   "id": "recognizing-and-rewarding-the-partner-ecosystem-4c2fbf",
-   "date": "2026-12-14",
-   "area": "Security",
-   "product": "",
-   "title": "Recognizing and Rewarding the Partner Ecosystem",
-   "summary": "Modern technology decisions are rarely made by one partner. Buying is collaborative, and value creation is distributed.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/recognizing-and-rewarding-the-partner-ecosystem/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Recognizing and Rewarding the Partner Ecosystem",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
    "id": "post-quantum-can-t-wait-5-moves-to-make-now-with-s-b224f2",
    "date": "2026-12-14",
-   "area": "Security",
-   "product": "",
-   "title": "Post-Quantum Can’t Wait: 5 Moves to Make Now with Splunk by Cisco",
-   "summary": "Keep moving on post-quantum standards and build crypto-agility.",
+   "area": "Splunk & Observability",
+   "product": "Splunk Enterprise, Splunk Enterprise Security, Splunk Observability Cloud, Cisco Secure Network Analytics, Cisco Data Fabric",
+   "title": "Splunk outlines five steps to start post-quantum crypto migration, citing Enterprise 10.4 support",
+   "summary": "Splunk by Cisco sets out five practical steps for planning the move to post-quantum cryptography, using existing inventories and telemetry. It highlights that Splunk Enterprise 10.4 adds post-quantum support for TLS 1.3 connections with hybrid key exchange.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Splunk Enterprise 10.4 includes post-quantum capabilities for TLS 1.3 connections, with hybrid key exchange.",
+    "Splunk is aligning its PQC roadmap with NIST post-quantum standards and NSA CNSA 2.0 timelines.",
+    "Cisco IQ telemetry can add asset inventory, role and criticality context.",
+    "Splunk can analyse Cisco Secure Network Analytics and firewall logs for key exchange, algorithm and TLS version fields.",
+    "Third-party add-ons include CryptView Collector, CryptView CBOM app and SSL Certificate Monitor Add-on; they cover specific sources only.",
+    "Cisco Data Fabric is positioned to bring infrastructure, security and service health views together."
+   ],
+   "compare": [
+    {
+     "aspect": "Finding cryptography",
+     "before": "Separate inventories and manual checks",
+     "now": "CBOMs and certificate records correlated with live telemetry"
+    },
+    {
+     "aspect": "Prioritising upgrades",
+     "before": "Based on general judgement",
+     "now": "Ranked by data sensitivity, exposure, criticality and vulnerabilities"
+    },
+    {
+     "aspect": "Monitoring changes",
+     "before": "Service health tracked separately from encryption changes",
+     "now": "Service objectives and certificate tests tracked during rollout"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "10.4",
+     "label": "Splunk Enterprise version with post-quantum TLS 1.3 support"
+    },
+    {
+     "value": "5",
+     "label": "recommended first moves for PQC readiness"
+    }
+   ],
+   "talk": [
+    "Do you know where encryption is used across your systems today, and is there an up-to-date inventory?",
+    "Which of your systems hold data that must stay confidential for many years, and should they be upgraded first?",
+    "Splunk Enterprise 10.4 adds post-quantum support for TLS 1.3 connections with hybrid key exchange.",
+    "Splunk can combine certificate records, network logs and asset context to help prioritise migration work."
+   ],
    "source": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog/observability/post-quantum-moves-to-make-now.html",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "Post-Quantum Can’t Wait: 5 Moves to Make Now with Splunk by Cisco",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Quantum computers may one day be able to break the locks that protect today's internet traffic and stored data. This article explains how organisations can start preparing now by finding where their encryption is used and which systems to upgrade first. It also describes how Splunk tools can bring together the information needed to plan and monitor these changes. Splunk Enterprise 10.4 already includes new locks designed to resist future quantum attacks for data sent between systems.",
+   "problem": "Organisations often do not know where cryptography is used across applications, infrastructure and devices. Data captured today could be decrypted later once quantum computers mature, and updating encryption can disrupt services.",
+   "before": "Teams had to rely on separate inventories and manual checks to find cryptography in use. Monitoring of service health during encryption changes was disconnected from security and inventory data.",
+   "now": "Splunk can correlate CBOMs, certificate records and operational telemetry to show documented versus observed encryption. Splunk Enterprise Security adds asset, identity and risk context to rank systems for modernisation. Splunk Observability Cloud tracks service health and certificate tests during rollout.",
+   "customer_impact": "Customers can start mapping cryptographic exposure with tools they may already run. Splunk Enterprise 10.4 customers gain post-quantum protection for machine data in transit.",
+   "commercial": "This is a conversation starter for security and observability refreshes, and for Splunk Enterprise Security and Observability Cloud upsell. It supports attach opportunities with Cisco Secure Network Analytics and Cisco IQ. SEs should position it as a multi-year roadmap rather than a one-off product sale.",
+   "buyers": "CISO and security architects, risk and compliance leads, infrastructure and operations managers, and Splunk platform owners.",
+   "objection": "Customers may say their CBOM is incomplete. Answer that Splunk correlates whatever sources exist, and the article notes completeness depends on available data; the first step is building a baseline from current inventories.",
+   "pitch": "Quantum computers could eventually break today's encryption, so organisations need to start planning now. Splunk by Cisco offers a five-step approach that uses the inventories and telemetry customers already have to show where encryption is used and what to fix first. Splunk Enterprise 10.4 already includes post-quantum protection for data in transit.",
+   "next": "Splunk says it is accelerating its PQC roadmap in line with NIST and NSA CNSA 2.0 timelines; no specific delivery date is given.",
+   "glossary": [
+    {
+     "term": "Post-quantum cryptography (PQC)",
+     "meaning": "Encryption methods designed to stay secure even against future quantum computers."
+    },
+    {
+     "term": "Crypto-agility",
+     "meaning": "The ability to change encryption methods quickly as standards and threats evolve."
+    },
+    {
+     "term": "TLS 1.3",
+     "meaning": "The current standard protocol that secures data sent between web servers and clients."
+    },
+    {
+     "term": "CBOM (cryptographic bill of materials)",
+     "meaning": "A list of all the encryption algorithms, libraries and certificates an organisation uses."
+    },
+    {
+     "term": "Hybrid key exchange",
+     "meaning": "Combining a traditional encryption method with a quantum-resistant one for extra protection."
+    },
+    {
+     "term": "Splunk Enterprise Security",
+     "meaning": "Splunk's security tool that collects and analyses logs to detect and prioritise risks."
+    }
+   ],
+   "pv": 5
   },
   {
    "id": "architect-lasting-customer-relationships-with-dial-ed3f0b",
@@ -1839,132 +2037,6 @@
    ]
   },
   {
-   "id": "this-is-the-way-how-msps-turn-cisco-iq-apis-and-mc-6ebf08",
-   "date": "2026-12-11",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps",
-   "summary": "Move from reactive NOC firefighting to AgenticOps. Learn how to leverage Cisco IQ APIs and the Model Context Protocol to operationalize production workflows across multi-tenant estates—with no custom code required.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/this-is-the-way-how-msps-turn-cisco-iq-apis-and-mcp-into-practical-agenticops/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "microsoft-releases-update-to-address-cve-2026-1055-4426a9",
-   "date": "2026-12-11",
-   "area": "Security",
-   "product": "",
-   "title": "Microsoft Releases Update to Address CVE-2026-105519",
-   "summary": "Cisco Talos is tracking the out-of-band (OOB) disclosure of CVE-2026-105519, affecting Microsoft IIS.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Microsoft Releases Update to Address CVE-2026-105519",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "patching-at-the-speed-of-risk-accelerating-securit-7ee26e",
-   "date": "2026-12-11",
-   "area": "Security",
-   "product": "",
-   "title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
-   "summary": "AI is accelerating cyber threats.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Splunk Blog (splunk.com)",
-   "url": "https://www.splunk.com/en_us/blog/security/accelerating-security-without-disrupting-the-business.html",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "small-business-cybersecurity-5-trends-to-watch-in-0f5719",
-   "date": "2026-12-10",
-   "area": "Security",
-   "product": "",
-   "title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
-   "summary": "AI is turbocharging cybercrime, making phishing and ransomware serious risks for SMBs. Don't face these threats alone.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/small-business-cybersecurity-5-trends-to-watch-in-2027-and-how-to-prepare/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "planning-for-the-holidays-and-your-next-cybersecur-5b9b6a",
-   "date": "2026-12-10",
-   "area": "Security",
-   "product": "",
-   "title": "Planning for the holidays, and your next cybersecurity event",
-   "summary": "Pierre offers tips on staying ahead of new security threats while making sure to acknowledge your team's hard work during this busy season.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/planning-for-the-holidays-and-your-next-cybersecurity-event/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Planning for the holidays, and your next cybersecurity event",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "cve-2026-142748-nemesiis-and-cve-2026-145705-iis2b-151c95",
-   "date": "2026-12-10",
-   "area": "Security",
-   "product": "",
-   "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
-   "summary": "Cisco Talos is tracking two of the vulnerabilities that were disclosed and patched by Microsoft on December 8th 2026.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
    "id": "php2shell-take-two-mitigating-with-shirudo-6840e8",
    "date": "2026-12-10",
    "area": "Security",
@@ -2065,27 +2137,6 @@
     }
    ],
    "pv": 5
-  },
-  {
-   "id": "understanding-quantum-risk-and-the-role-of-pqc-in-1f6d2f",
-   "date": "2026-12-09",
-   "area": "Security",
-   "product": "",
-   "title": "Understanding Quantum Risk and the Role of PQC in the WAN",
-   "summary": "Secure your WAN against quantum threats via awareness, prioritization, and crypto-agility. Cisco provides the tools and hybrid cryptography needed to transition to PQC-safe algorithms without disrupting network availability.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Networking",
-   "url": "https://blogs.cisco.com/networking/understanding-quantum-risk-and-the-role-of-pqc-in-the-wan/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Understanding Quantum Risk and the Role of PQC in the WAN",
-   "kind": "blog",
-   "src_ok": true
   },
   {
    "id": "introducing-ai-smart-search-from-incident-report-t-1c9455",
