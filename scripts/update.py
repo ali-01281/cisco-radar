@@ -331,7 +331,8 @@ BRIEF_TOOL = {
         "details": _L, "compare": _OBJ("aspect", "before", "now"), "numbers": _OBJ("value", "label"),
         "customer_impact": _S, "commercial": _S, "buyers": _S, "talk": _L, "objection": _S, "pitch": _S,
         "next": _S, "next_date": _S, "same_as": _S},
-        "required": ["relevant", "title", "summary", "status", "impact", "plain", "glossary", "talk", "pitch"]},
+        "required": ["relevant", "title", "summary", "status", "impact", "plain", "glossary", "problem", "before", "now",
+                     "details", "customer_impact", "commercial", "buyers", "talk", "objection", "next"]},
 }
 
 
@@ -390,6 +391,7 @@ def apply_brief(it, d):
         it["title"] = it["raw_title"]  # never let two briefings share a headline
     it["origin"] = "auto+ai"
     it["pv"] = PROMPT_V
+    it["full_v"] = 1
     KNOWN.insert(0, it.get("title", ""))
 
 
@@ -696,7 +698,9 @@ def main():
             if it.get("origin") == "auto+ai" and it.get("pv", 1) < PROMPT_V and it.get("sources"):
                 it.pop("sources")  # merges made under older, looser rules are undone; those posts get re-checked next run
             todo = ((it.get("origin") == "auto" and it.get("ai_fail", 0) < 2 and age <= 42)
-                    or (it.get("origin") == "auto+ai" and it.get("pv", 1) < PROMPT_V and it.get("ai_fail", 0) < 2 and age <= 42))
+                    or (it.get("origin") == "auto+ai" and it.get("pv", 1) < PROMPT_V and it.get("ai_fail", 0) < 2 and age <= 42)
+                    or (it.get("origin") == "auto+ai" and not it.get("full_v") and not (it.get("problem") and it.get("now"))
+                        and it.get("ai_fail", 0) < 2 and age <= 42))  # once: fill briefings that came back with sections missing
             if budget > 0 and todo:
                 budget -= 1
                 try:
