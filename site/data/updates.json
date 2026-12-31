@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T04:54:13Z",
+ "generated": "2026-12-31T04:58:55Z",
  "items": [
   {
    "id": "project-quarry-expands-to-detecting-memory-poisoni-5ea688",
@@ -198,44 +198,45 @@
    "date": "2026-12-22",
    "area": "Security",
    "product": "Cisco Secure Firewall (SnortML), Cisco Talos, Splunk, Encrypted Visibility Engine (EVE)",
-   "title": "SnortML blocked new NemesIIS exploit traffic with no retraining or update needed",
-   "summary": "Cisco's existing SnortML machine learning model flagged NemesIIS-related attack activity without any new training or update. Talos also shipped targeted IPS coverage within 24 hours of disclosure, and customers with supported deployments can switch SnortML on today.",
+   "title": "SnortML flagged the NemesIIS exploit with no new training or update needed",
+   "summary": "Cisco's existing machine learning model in Secure Firewall detected NemesIIS-related attack activity without any retraining. Talos also released intrusion prevention coverage within 24 hours of disclosure, and customers can enable SnortML today.",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "NemesIIS was disclosed by Microsoft on December 8 and allows unauthenticated code execution in affected ASP.NET applications.",
-    "SnortML flagged directory traversal sequences and injected ASP.NET code in the exploit request, using a model already deployed for months.",
-    "For many Secure Firewall customers, SnortML is included with the existing threat protection licence.",
-    "Talos released IPS coverage for key NemesIIS techniques within 24 hours, and published payloads, indicators of compromise and remediation guidance.",
-    "TruffleHunter delivered Snort SIDs 65783 and 65784 on January 27, 2026, 77 days before a vendor patch for GeoVision LPC2011/LPC2211 cameras.",
-    "EVE flagged a likely Kazy Trojan command-and-control connection at Cisco Live Amsterdam 2026 without decryption.",
-    "Splunk existing detections cover suspicious child processes spawned by IIS and web servers launching shells."
+    "SnortML is included with existing threat protection licences for many Cisco Secure Firewall customers.",
+    "Supported deployments can enable SnortML today.",
+    "Talos released IPS coverage for key NemesIIS exploit techniques within 24 hours of disclosure.",
+    "Talos also published indicators of compromise and remediation guidance.",
+    "Splunk detections cover suspicious child processes spawned by IIS and web servers spawning shells.",
+    "EVE flagged a likely Kazy Trojan command-and-control connection without decryption at Cisco Live Amsterdam 2026.",
+    "NemesIIS was disclosed by Microsoft on 8 December; exploitation reports followed quickly.",
+    "Separately, TruffleHunter gave 77 days of protection ahead of a vendor patch for GeoVision cameras (SIDs 65783 and 65784, 27 January 2026)."
    ],
    "compare": [
     {
-     "aspect": "Detection of new exploits",
-     "before": "Relied on signatures written for each specific vulnerability, so new exploits needed new rules.",
-     "now": "SnortML recognises attack techniques in previously unseen exploits using a model already deployed."
+     "aspect": "Protection for a new exploit",
+     "before": "Needed a specific rule or a model update before it could be detected",
+     "now": "Existing SnortML model recognised the NemesIIS attack patterns with no new training"
     },
     {
-     "aspect": "Timing of protection",
-     "before": "Protection typically arrived after a vendor patch or public disclosure.",
-     "now": "Talos rules can be deployed before disclosure, and targeted IPS coverage shipped within 24 hours of NemesIIS."
+     "aspect": "Time to Talos coverage",
+     "before": "Typically tied to public disclosure and vendor fixes",
+     "now": "Targeted IPS coverage released within 24 hours of NemesIIS disclosure"
     },
     {
      "aspect": "Encrypted traffic",
-     "before": "Inspecting HTTPS content required decryption.",
-     "now": "EVE uses machine learning on TLS fingerprints and metadata to block malicious connections without decryption."
+     "before": "Blind spot when HTTPS could not be decrypted",
+     "now": "EVE flags suspicious connections using TLS fingerprints and metadata, without decryption"
     }
    ],
    "numbers": [
     {
-     "value": "77 days",
-     "label": "Protection ahead of vendor patch for a GeoVision camera flaw, via TruffleHunter rules"
-    },
-    {
      "value": "24 hours",
      "label": "Time for Cisco to release targeted IPS coverage after NemesIIS disclosure"
+    },
+    {
+     "value": "77 days",
+     "label": "Protection ahead of vendor patch for GeoVision camera flaw via TruffleHunter"
     }
    ],
    "talk": [
@@ -251,40 +252,44 @@
    "raw_title": "From NemesIIS to the Next Threat: Cisco’s Approach to proactive defense",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Attackers found a new way to break into certain web applications, and Cisco's security firewalls spotted the attack using a detection tool that was already installed. Cisco's tool learns the typical shape of attacks, so it can catch new ones without waiting for a specific fix. Customers with the right setup can turn this feature on now, without buying anything new. The aim is to give security teams protection faster while they wait for software patches.",
-   "customer_impact": "Customers with supported Secure Firewall deployments can enable SnortML to detect NemesIIS-related activity without waiting for a patch or new product release. Those without it should review their setup against the published guidance.",
-   "commercial": "This shows value from existing threat protection licences, which helps retain and renew customers. It also gives SEs a way to discuss upgrading to newer Secure Firewall capabilities and attaching Splunk and EVE for deeper coverage. It is a useful competitive story about detecting unknown exploits rather than relying only on signatures.",
-   "buyers": "Security operations leads, firewall and network security administrators, and CISOs responsible for web application exposure.",
-   "objection": "Customers may say a machine learning model is a black box. Answer: SnortML learns the characteristics of attack techniques, and the blog shows the decoded request it flagged; Talos also publishes indicators and remediation guidance so teams can verify.",
-   "pitch": "Cisco's firewalls now catch brand-new web attacks using a machine learning model that was already running, so no new software or training was needed for NemesIIS. Talos shipped targeted protection within a day of disclosure, and many customers already have the licence to turn this on. Ask us to check whether SnortML is enabled on your Secure Firewalls this week.",
-   "next": "Customers with supported deployments can enable SnortML now; the article gives no further release date.",
+   "plain": "Hackers found a way to take control of certain web applications made with Microsoft's software, called NemesIIS. Cisco's firewall equipment used a detection model it had already installed for months, and it spotted the attack without any update. Cisco also shared protection and guidance quickly so customers could check and defend their systems. The main message is that customers can get protection against new attacks using tools they already own.",
+   "customer_impact": "Secure Firewall customers with supported deployments can strengthen defences against NemesIIS by turning on SnortML and reviewing Talos guidance. They can also use Splunk detections to check whether attackers already got in.",
+   "commercial": "This shows value from existing Secure Firewall threat protection licences, which helps retain and expand those customers. It is a useful way to open conversations on EVE and Splunk as add-ons for encrypted traffic visibility and investigation. Competitively, it highlights pre-disclosure research and AI detection that does not need constant updates.",
+   "buyers": "Security operations and SOC leads, firewall and network security administrators, and security architects responsible for threat protection licences.",
+   "objection": "\"We already have IPS, so we don't need anything new.\" Answer: the value here is that SnortML recognises new attack techniques without waiting for updates, and it is often already in the licence. Check it is enabled, then see whether Splunk and EVE fill visibility gaps.",
+   "pitch": "Cisco's firewalls already include a machine learning engine that recognised the NemesIIS attack without any update. Talos released protection within 24 hours, and Splunk detections help confirm whether anyone got in. For encrypted traffic, EVE spots suspicious connections without opening them. Customers can turn these on today using capabilities they may already own.",
+   "next": "Customers with supported deployments can enable SnortML and EVE now. No future date is given in the article.",
    "glossary": [
     {
      "term": "NemesIIS",
-     "meaning": "A critical Microsoft flaw that lets an outsider run their own commands on certain ASP.NET web applications without logging in."
+     "meaning": "A critical flaw in Microsoft's ASP.NET web software that let an outside attacker run their own code without logging in."
     },
     {
      "term": "SnortML",
-     "meaning": "A machine learning engine inside Cisco's intrusion prevention system that recognises attack patterns, including new ones."
-    },
-    {
-     "term": "Intrusion prevention (IPS)",
-     "meaning": "A security feature that inspects network traffic and blocks suspicious or malicious activity."
+     "meaning": "A machine learning engine in Cisco's intrusion prevention system that recognises attack patterns, including new ones."
     },
     {
      "term": "Talos",
-     "meaning": "Cisco's threat intelligence and research team that finds vulnerabilities and builds protections against them."
-    },
-    {
-     "term": "Encrypted Visibility Engine (EVE)",
-     "meaning": "A Cisco Secure Firewall feature that spots malicious encrypted connections by their technical fingerprints, without opening the encrypted content."
+     "meaning": "Cisco's threat intelligence and security research team."
     },
     {
      "term": "Splunk",
-     "meaning": "Cisco's security and data analytics platform that helps teams search logs and detect suspicious behaviour."
+     "meaning": "Cisco's software for searching and analysing security and system data to find problems."
+    },
+    {
+     "term": "Encrypted Visibility Engine (EVE)",
+     "meaning": "A Cisco Secure Firewall feature that spots suspicious encrypted connections by their patterns, without opening the encrypted content."
+    },
+    {
+     "term": "Intrusion prevention",
+     "meaning": "Security technology that inspects network traffic and blocks attacks before they reach their target."
     }
    ],
-   "pv": 6
+   "pv": 6,
+   "problem": "When a new flaw is disclosed, security teams must quickly find exposed systems, spot attacks and deploy protection. Attackers often start exploiting flaws within days, before patches are ready or installed.",
+   "before": "Protection against a new exploit usually depended on writing or waiting for a specific detection rule for that flaw. Customers often had to wait for a product or model update before they could be protected.",
+   "now": "SnortML, which is already deployed, recognised malicious patterns in the NemesIIS exploit, including directory traversal sequences, without new training. Talos released targeted intrusion prevention coverage within 24 hours of disclosure. Splunk detections and EVE add visibility into compromise and encrypted traffic.",
+   "full_v": 1
   },
   {
    "id": "cisco-collaboration-devices-2026-frost-radar-d95ff2",
@@ -476,34 +481,35 @@
    "id": "two-pressures-on-sase-edge-trust-ai-speed-exploits-d3fdfe",
    "date": "2026-12-21",
    "area": "Security",
-   "product": "Cisco Live Protect; Cisco IOS XE routers (IKEv2 hybrid post-quantum key exchange); Cisco Privileged Infrastructure Access",
-   "title": "Cisco pairs runtime shields and hybrid post-quantum keys to keep SASE edge trusted",
-   "summary": "Cisco describes a layered approach to SASE edge trust: Live Protect shields for active vulnerabilities, and hybrid post-quantum key exchange on supported IOS XE routers. Privileged Infrastructure Access is also set to replace shared passwords with recorded, task-scoped sessions.",
+   "product": "Cisco Live Protect, Cisco routers (IOS XE, IKEv2), Privileged Infrastructure Access",
+   "title": "Cisco pairs runtime shields and hybrid post-quantum key exchange to secure SASE edge devices",
+   "summary": "Cisco describes a layered approach to the SASE edge: Live Protect shields that can be applied to running systems during active exposure, and hybrid post-quantum key exchange on supported routers. It also previews Privileged Infrastructure Access, which replaces shared passwords with recorded, task-scoped sessions.",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "Live Protect applies validated runtime shields to selected vulnerabilities on supported platforms, without replacing patches.",
+    "Live Protect shields apply to a running system on selected vulnerabilities and supported platforms, with no reboot.",
     "Shields can run in monitor mode first, then move to enforcement where supported.",
-    "Hybrid key exchange on supported routers running recent IOS XE releases combines ML-KEM with classical Diffie-Hellman.",
-    "Hybrid exchange is configured as optional, falling back to classical exchange when a peer does not support it.",
-    "Privileged Infrastructure Access is described as future: one governed session, identity-bound, task-scoped and recorded.",
-    "Post-quantum roadmap timing is stated as subject to change."
+    "Live Protect is a compensating control and does not replace permanent patches.",
+    "Hybrid post-quantum key exchange: ML-KEM combined with classical Diffie-Hellman, configured as optional.",
+    "Tunnels fall back to classical key exchange when a peer does not support the hybrid method, allowing phased migration.",
+    "Applies to supported Cisco routers on recent IOS XE releases; the article does not list specific models.",
+    "Privileged Infrastructure Access: one governed session per task, identity-verified and recorded; the article gives no launch date."
    ],
    "compare": [
     {
-     "aspect": "Patching exposure",
-     "before": "Teams waited for testing, approvals and maintenance windows, leaving gaps of weeks or months.",
-     "now": "Live Protect shields can reduce exposure on a running system while planned patching continues."
+     "aspect": "Handling an active vulnerability",
+     "before": "Wait for a planned patch and reboot during a maintenance window",
+     "now": "Apply a validated runtime shield to a running system to reduce exposure now, then patch on schedule"
     },
     {
-     "aspect": "VPN key exchange",
-     "before": "Classical key exchange only, vulnerable to future quantum decryption.",
-     "now": "Optional hybrid ML-KEM plus classical exchange on supported IOS XE routers, with fallback."
+     "aspect": "WAN VPN key exchange",
+     "before": "Classical key exchange only",
+     "now": "Hybrid ML-KEM plus classical key exchange on supported routers, falling back when peers do not support it"
     },
     {
-     "aspect": "Infrastructure access",
-     "before": "Shared passwords or standing keys for network teams and AI agents.",
-     "now": "Recorded, identity-bound, task-scoped sessions that end when the work ends."
+     "aspect": "Infrastructure admin access",
+     "before": "Shared passwords or standing keys",
+     "now": "One identity-bound, task-scoped, recorded session for people and AI agents"
     }
    ],
    "numbers": [
@@ -513,10 +519,10 @@
     }
    ],
    "talk": [
-    "Question for discovery: how long does your team typically take from a vulnerability being disclosed to patching edge routers and firewalls?",
-    "Live Protect shields can be run in monitor mode first, then enforced, to lower exposure without a reboot while patches are scheduled.",
-    "Hybrid post-quantum key exchange is set to optional, so tunnels upgrade where both ends support it and fall back where they do not, allowing a phased migration.",
-    "Privileged Infrastructure Access aims to replace shared passwords and standing keys with identity-bound, recorded sessions for people and AI agents."
+    "Discovery: how long does it take your team to patch an edge device from disclosure to reboot?",
+    "Live Protect shields can reduce exposure on selected vulnerabilities on supported platforms while you keep your normal patch schedule.",
+    "Hybrid post-quantum key exchange on supported IOS XE routers lets you migrate WAN tunnels in phases.",
+    "Ask how admins and AI agents currently share passwords or standing keys, and position Privileged Infrastructure Access as the planned answer."
    ],
    "source": "Cisco Blogs: Security",
    "url": "https://blogs.cisco.com/security/ai-speed-exploits-and-the-post-quantum-shift/",
@@ -525,44 +531,48 @@
    "raw_title": "Two Pressures on SASE Edge Trust — AI-Speed Exploits and the Post-Quantum Shift",
    "kind": "blog",
    "src_ok": true,
-   "plain": "This article explains how Cisco is trying to keep the entry points of a company's network safe. Those entry points, such as routers and firewalls at branch offices, are increasingly targeted because attackers can now find and exploit flaws very quickly. Cisco describes three pieces: protective add-ons that can be switched on without restarting equipment, a new way of locking down future-proof encryption for connections between sites, and tighter controls on who, or which AI tool, can log into network equipment. Most of this is described as a direction or roadmap rather than a finished product launch.",
-   "customer_impact": "Customers get a way to reduce edge risk between disclosure and patching, and a phased route to post-quantum VPN protection. Access to network equipment can be tied to named people or agents.",
-   "commercial": "This supports conversations about refreshing edge infrastructure and adding security services such as Live Protect coverage. The post-quantum message can help justify router refresh cycles, since the article notes that infrastructure stays in service for years. Privileged access control is a natural attach for SASE deals.",
-   "buyers": "Network architects, security operations leads, branch and WAN managers, and CISOs responsible for SASE strategy.",
-   "objection": "The post-quantum and privileged access items are described as roadmap or future capabilities; confirm dates and platform support with the product team before committing a customer to them.",
-   "pitch": "Attackers now turn newly disclosed flaws into exploits within minutes, while patching can take weeks. Cisco's Live Protect can apply validated protections to running devices without a reboot, buying time for planned patching. Cisco is also adding post-quantum encryption to supported router VPNs and tightening recorded access for people and AI agents.",
+   "plain": "Many businesses use small network devices at branch offices, factories and shops to connect local work to the cloud and to enforce security rules. Attackers are now using AI to find and exploit weaknesses in these devices within minutes, while normal fixes can take weeks or months. Cisco explains how it is adding protections that can be switched on without a reboot, stronger encryption that resists future quantum computers, and tighter controls over who, or what AI agent, can access the equipment.",
+   "customer_impact": "Customers can reduce exposure to fast-moving exploits between patch windows and start moving WAN connections to quantum-resistant encryption without upgrading every peer at once. Their infrastructure access can also be audited down to the individual person or agent.",
+   "commercial": "This supports conversations about SASE edge refresh and security services, where the infrastructure is judged as well as the cloud features. Post-quantum readiness and privileged access control give SEs a reason to review routers and firewalls now, ahead of the planned transition. Live Protect is a useful talking point for customers whose patch cycles are slow.",
+   "buyers": "Network security architects, WAN and branch networking leads, security operations and vulnerability management teams, and infrastructure or privileged access owners.",
+   "objection": "Shields are not a replacement for patching. Position them as a compensating control that buys time, with permanent fixes still applied on a planned schedule. Be clear that Privileged Infrastructure Access is described as upcoming, with no launch date given in the article.",
+   "pitch": "Attackers now use AI to turn new flaws into working attacks in minutes, while normal patching can take months. Cisco's approach lets teams apply validated protections to running devices without a reboot, and supported routers can add quantum-resistant encryption step by step. Together with tighter, recorded access for people and AI agents, this keeps the edge trustworthy.</pitch>\n<parameter name=\"next\">Cisco points readers to a 30-minute webinar on Production Ready SASE for the Agentic Era and a hands-on SASE workshop. The article gives no dates for Privileged Infrastructure Access.",
    "next": "The article links to related content and a SASE webinar and workshop, with no specific product release date given.",
    "glossary": [
     {
      "term": "SASE",
-     "meaning": "Secure Access Service Edge, a model that combines network and security controls delivered at the edge of a business's network, often from the cloud."
+     "meaning": "Secure Access Service Edge, a model that combines networking and security services delivered from the cloud to wherever users and devices connect."
     },
     {
-     "term": "Live Protect",
-     "meaning": "Cisco's feature that applies validated protective rules, called shields, to a running device to reduce risk before a permanent fix is installed."
+     "term": "Edge",
+     "meaning": "The point where a business's local network meets outside networks, such as a branch office router or firewall."
+    },
+    {
+     "term": "Shield (Live Protect)",
+     "meaning": "A validated runtime protection that blocks attacks on a vulnerability in a running device without waiting for a software upgrade."
     },
     {
      "term": "Post-quantum cryptography",
-     "meaning": "Encryption methods designed to stay secure even against future quantum computers, which could break today's methods."
+     "meaning": "Encryption methods designed to stay safe even when quantum computers can break today's standard codes."
     },
     {
      "term": "ML-KEM",
-     "meaning": "A post-quantum key exchange method standardised by NIST, the US standards body, used to safely agree on encryption keys."
+     "meaning": "A NIST-standardised post-quantum method for securely agreeing on an encryption key."
     },
     {
      "term": "IKEv2",
-     "meaning": "A standard protocol used to set up and manage encrypted VPN tunnels between network devices."
-    },
-    {
-     "term": "IOS XE",
-     "meaning": "The operating software that runs on many Cisco routers and switches."
+     "meaning": "A standard protocol used to set up and maintain encrypted VPN tunnels between devices."
     },
     {
      "term": "Privileged Infrastructure Access",
-     "meaning": "A Cisco service that gives staff and AI agents time-limited, recorded access to network equipment instead of shared passwords."
+     "meaning": "A planned Cisco service that gives admins and AI agents one recorded, time-limited session to manage network equipment instead of shared passwords."
     }
    ],
-   "pv": 6
+   "pv": 6,
+   "problem": "Attackers, helped by AI, can turn a newly disclosed flaw into a working attack within minutes. Patching edge devices often takes weeks or months because of testing, approvals and maintenance windows, and data encrypted today could be decrypted later by quantum computers.",
+   "before": "Teams had to wait for a scheduled maintenance window and a reboot to fix a vulnerability. Connections used classical key exchange only, and administrators often shared passwords or standing keys to manage routers, switches and firewalls.",
+   "now": "For selected vulnerabilities on supported platforms, Live Protect shields can be applied to a running system and first run in monitor mode before enforcement. On supported routers running recent IOS XE releases, IKEv2 can negotiate a hybrid key exchange combining ML-KEM with classical Diffie-Hellman. Privileged Infrastructure Access is planned to replace shared credentials with identity-bound, task-scoped, recorded sessions for people and AI agents.",
+   "full_v": 1
   },
   {
    "id": "beyond-detection-prove-the-recovery-0583f3",
@@ -756,59 +766,57 @@
   {
    "id": "as-human-clicks-expand-to-agent-swarms-how-must-sa-1bbe5c",
    "date": "2026-12-21",
-   "area": "Security",
-   "product": "Cisco SASE (Cisco SD-WAN, Cisco Secure Access, Cisco Cloud Control, ThousandEyes)",
-   "title": "Cisco SASE adds action-level control for AI agents, with agent gateway coming",
-   "summary": "Cisco explains how its SASE architecture must change as AI agents generate bursts of parallel traffic and actions. Cisco says Secure Access will add an agent gateway to evaluate each agent action against policy and insert credentials server-side, though this is planned rather than shipping now.",
+   "area": "Networking",
+   "product": "Cisco SASE (Cisco SD-WAN, Cisco Secure Access, ThousandEyes, Cisco Cloud Control)",
+   "title": "Cisco SASE adds action-level agent control and path-aware WAN for AI agent traffic",
+   "summary": "Cisco explains that AI agents generate bursts of parallel traffic and asks SASE to protect outcomes, not just connections. Cisco says its agent gateway in Secure Access will evaluate each agent action against policy, though the article describes this as upcoming.",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "Agent gateway in Cisco Secure Access will evaluate individual agent actions against policy and insert credentials server-side (planned, not yet shipping).",
-    "Cisco SD-WAN measures loss, latency, jitter and path health and steers critical traffic by policy.",
-    "ThousandEyes visibility inside Cisco Cloud Control AgenticOps helps verify recovery.",
-    "Secure boot, image validation, Cisco Live Protect and post-quantum protection for supported WAN connections are listed as resilience features.",
-    "Cisco research: agent task up to 450% more traffic than manual; AI inference about 70% of that traffic.",
-    "Cisco AI Readiness Index: 24% of organisations can control agent actions with guardrails and live monitoring.",
+    "Cisco research: an agent-executed task generated up to 450% more total traffic than the same task done manually; AI inference was roughly 70% of that traffic.",
+    "Cisco AI Readiness Index: only 24% of organisations say they can control agent actions with proper guardrails and live monitoring.",
+    "Application-aware SD-WAN measures loss, latency and jitter on each transport and keeps critical flows on the healthiest path.",
+    "Agent gateway in Cisco Secure Access is designed to evaluate individual agent actions and insert credentials server-side; described as upcoming.",
+    "Cisco SASE foundation: Cisco SD-WAN plus Cisco Secure Access, with identity and Cisco Cloud Control giving shared context.",
     "IDC placed Cisco in the Leaders category of the 2026 IDC MarketScape for Worldwide SASE.",
-    "Cisco frames three waves: network modernisation, secure access and zero trust, and AI-ready work."
+    "Resilient infrastructure: secure boot, image validation, Cisco Live Protect on supported platforms, and post-quantum protection for supported WAN connections."
    ],
    "compare": [
     {
-     "aspect": "What gets checked",
-     "before": "Whether a user or device can connect to an application",
-     "now": "Whether each individual agent action fits the task, identity and current limits"
-    },
-    {
-     "aspect": "Credentials for agents",
-     "before": "Agents may hold reusable secrets",
-     "now": "Planned agent gateway inserts credentials server-side so agents hold none"
+     "aspect": "What is controlled",
+     "before": "Who connected and the user's session",
+     "now": "Each consequential action an agent takes, checked against task, identity and current limits"
     },
     {
      "aspect": "Traffic pattern",
-     "before": "Paced by how fast a person clicks",
-     "now": "Bursts of parallel agent requests, up to 450% more traffic per task"
+     "before": "One application per human click",
+     "now": "Parallel, repeated agent calls that can multiply traffic"
+    },
+    {
+     "aspect": "Credentials",
+     "before": "Agents would hold reusable secrets",
+     "now": "Agent gateway inserts credentials server-side (upcoming)"
     }
    ],
    "numbers": [
     {
      "value": "450%",
-     "label": "Maximum extra traffic from an agent-executed task versus the same task done manually"
-    },
-    {
-     "value": "70%",
-     "label": "Share of that traffic attributed to AI inference"
+     "label": "More traffic from an agent task versus the same task done manually (Cisco research)"
     },
     {
      "value": "24%",
-     "label": "Organisations able to control agent actions with guardrails and live monitoring"
+     "label": "Organisations able to control agent actions with guardrails and live monitoring (AI Readiness Index)"
+    },
+    {
+     "value": "70%",
+     "label": "Share of agent traffic from AI inference"
     }
    ],
    "talk": [
-    "Discovery question: Are your teams already piloting AI agents, and do you know which systems those agents can change?",
-    "Cisco research found an agent task can generate up to 450 percent more network traffic than the same task done manually, with about 70 percent of that from AI inference.",
-    "Only 24 percent of organisations say they can control agent actions with proper guardrails and live monitoring, according to Cisco's AI Readiness Index.",
-    "Cisco positions SD-WAN and Secure Access as a foundation, with the agent gateway as the planned step to action-level control.",
-    "IDC placed Cisco in the Leaders category of the 2026 IDC MarketScape for Worldwide SASE."
+    "Discovery: which AI agent or automation projects are planned in the next 12 months, and what systems will they touch?",
+    "Agents can multiply WAN traffic several times over, so path quality for critical flows matters.",
+    "Access control says who connected; action control checks each agent request against its task and limits.",
+    "Cisco SASE combines SD-WAN and Secure Access with shared identity context; the agent gateway is upcoming, so plan for it rather than promising it now."
    ],
    "source": "Cisco Blogs: Security",
    "url": "https://blogs.cisco.com/security/as-human-clicks-expand-to-agent-swarms-how-must-sase-transform/",
@@ -817,40 +825,44 @@
    "raw_title": "As Human Clicks Expand to Agent Swarms, How Must SASE Transform?",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Businesses are starting to use AI helpers, called agents, that carry out many linked tasks at once across company systems. This blog argues that the network and security tools protecting a company must now check each individual action an agent takes, not just who logged in. Cisco says its SASE package, which combines secure connections to the internet and cloud apps with network routing across offices, is being extended to do this. The agent gateway feature is described as upcoming, so it is not yet available.",
-   "customer_impact": "Customers planning SASE should check their architecture can keep agent work moving and govern individual actions before deploying autonomous agents. Those already on SD-WAN and Secure Access have a foundation, but the action-level control is not yet available.",
-   "commercial": "This is a positioning piece that helps SEs open conversations about future-proofing SASE for AI agents. It supports selling the SD-WAN and Secure Access bundle as a foundation, with the agent gateway as a roadmap item to avoid overpromising. Be clear with customers that the agent gateway is upcoming.",
-   "buyers": "Network architects, security architects, CISOs, and teams running AI or automation projects.",
-   "objection": "Customers may say agent traffic is not yet significant for them. Answer by asking how many agent pilots they run and pointing to Cisco research showing up to 450% more traffic per agent-executed task.",
+   "plain": "Cisco's SASE is a set of services that connects branch offices and remote staff to the apps they use, and checks that the connection is safe. AI agents are computer helpers that carry out multi-step tasks by contacting many systems at once, which can flood a company's network. Cisco says this calls for two things: keeping the network paths reliable, and checking each individual action an agent takes, not just whether it may connect. The aim is to keep AI work finishing on time and under control. Much of this is a direction and a planned capability rather than a finished product.",
+   "customer_impact": "Customers running AI agents may see more WAN load and need to keep critical agent workflows on reliable paths. They will also need action-level governance before agents can safely change production systems.",
+   "commercial": "This opens a conversation about SD-WAN and Secure Access as the foundation for agentic AI, and about ThousandEyes for visibility. Be careful not to sell the agent gateway as available today; position it as a roadmap item to plan around. Use the 24% readiness figure to open a governance discussion.",
+   "buyers": "Network architects, security architects, CISOs, and teams running AI or automation programmes.",
+   "objection": "\"We already have a SASE platform, so why change it for agents?\" Answer: the article argues most projects start with branch or access priorities; the aim is to verify the architecture can govern agent actions later without a redesign.",
    "pitch": "AI agents turn one request into dozens of parallel actions, which strains networks and can change systems without proper checks. Cisco says SASE must now verify both the connection and each action, and its SD-WAN and Secure Access platform is the base for that. The agent gateway for action-level control is still coming, so plan the architecture now.",
-   "next": "Cisco invites readers to a 30-minute webinar on Production Ready SASE for the Agentic Era and a hands-on SASE workshop. The agent gateway capability is described as upcoming, with no date given.",
+   "next": "Cisco says the agent gateway capability is upcoming; no date is given in the article. Cisco is also promoting a webinar on Production Ready SASE for the Agentic Era.",
    "glossary": [
     {
      "term": "SASE",
-     "meaning": "Secure Access Service Edge, a cloud-delivered package that combines network routing and security for users and branches."
-    },
-    {
-     "term": "AI agent",
-     "meaning": "An AI program that takes a goal and carries out many steps on its own, using other software and systems."
+     "meaning": "Secure Access Service Edge, a cloud-delivered package that combines wide-area networking and security for users and branches."
     },
     {
      "term": "SD-WAN",
-     "meaning": "Software-defined wide area network, which routes traffic between offices and cloud services over the best available link."
+     "meaning": "Software-defined wide-area network, which picks the best internet or private link for each application across company sites."
+    },
+    {
+     "term": "Secure Access",
+     "meaning": "Cisco's cloud security service that controls who and what can reach applications and the internet."
     },
     {
      "term": "Agent gateway",
-     "meaning": "A planned Cisco Secure Access feature that checks each action an agent tries and supplies login secrets so the agent never holds them."
+     "meaning": "A planned Cisco control point that checks each action an AI agent tries to take and supplies its passwords or keys on its behalf."
     },
     {
      "term": "Model Context Protocol (MCP)",
-     "meaning": "A standard way for AI agents to connect to tools and data sources."
+     "meaning": "A standard way for AI agents to connect to tools, data and other applications."
     },
     {
-     "term": "Zero trust",
-     "meaning": "A security approach that checks every request rather than trusting anything inside the network by default."
+     "term": "ThousandEyes",
+     "meaning": "Cisco's monitoring tool that tracks network and application performance across networks a company does not own."
     }
    ],
-   "pv": 6
+   "pv": 6,
+   "problem": "AI agents turn one instruction into many parallel requests across cloud, tools and applications, which can overload WAN links and make tasks stall. Existing access controls only check who connected, not whether each action the agent takes is allowed.",
+   "before": "SASE was built around a person opening an application, so controls focused on the user's session and the pace of human clicks. Access was granted per connection.",
+   "now": "Cisco describes SD-WAN steering critical traffic by measured loss, latency and jitter, and Secure Access gaining an agent gateway that evaluates individual agent actions against policy and inserts credentials server-side. The article presents the gateway as upcoming, and it is not yet available.",
+   "full_v": 1
   },
   {
    "id": "the-agentic-security-operations-center-is-in-full-f6e4af",
@@ -3599,19 +3611,19 @@
    "date": "2026-12-08",
    "area": "Security",
    "product": "Isovalent Runtime Security 1.20",
-   "title": "Isovalent Runtime Security 1.20 cuts agent memory by ~93% and adds finer policy control",
-   "summary": "Isovalent Runtime Security v1.20 adds a slim deployment that cuts peak memory under load from 1,002 MiB to 74 MiB, and sends events straight to Splunk with no sidecar. It also adds finer policy controls and more CVE shields, including for PHP2Shell and copyfail.",
+   "title": "Isovalent Runtime Security 1.20 cuts agent memory use by about 93% under load",
+   "summary": "Isovalent Runtime Security 1.20 adds a slim deployment for enforcement-only use, cutting peak memory under load from 1,002 MiB to 74 MiB. It also adds finer policy controls, more CVE shields (including PHP2Shell and copyfail) and direct export of events to Splunk without a sidecar.</summary>\n<parameter name=\"status\">Available now",
    "status": "Available now",
    "impact": "Medium",
    "details": [
-    "Slim deployment: peak memory under load 74 MiB vs 1,002 MiB for default (~93% lower); idle peak ~56% lower.",
-    "Default sensor uses about 100 MiB idle and about 800 MiB under stress testing.",
-    "Slim image removes layer 3, 4 and 7 networking and Kubernetes support by default.",
-    "matchCmdArgs filters policies on process arguments, also for file integrity monitoring policies.",
-    "nodeSelector loads policies per node, including VMs, and can target a specific kernel build ID.",
+    "Slim deployment for enforcement-only use; under load (10 shields, benchmark running) peak memory falls from 1,002 MiB to 74 MiB, about 93% lower.",
+    "Idle peak memory falls by about 56%.",
+    "Default sensor uses roughly 100 MiB idle and 800 MiB under stress testing.",
+    "Command-line argument filtering (matchCmdArgs) now also applies to file integrity monitoring policies.",
+    "nodeSelector loads policies only on matching nodes or VMs, including by kernel build ID.",
     "gRPC policies persist through sensor restarts.",
-    "Uprobe controls: return-value override, function override, argument override, binary digest, and caller filtering.",
-    "CVE shields include PHP2Shell (CVE-2026-109618 and CVE-2026-109619) and copyfail."
+    "Uprobe controls add return-value, function and argument overrides, binary digest matching and caller filtering.",
+    "New CVE shields include PHP2Shell (CVE-2026-109618 and CVE-2026-109619) and copyfail."
    ],
    "compare": [
     {
@@ -3654,10 +3666,10 @@
     }
    ],
    "talk": [
-    "Discovery question: Do you run security agents on memory-constrained nodes or VMs, and how much spare memory do they have?",
-    "The slim deployment reduced peak memory under load from 1,002 MiB to 74 MiB in Cisco's test, a drop of about 93%.",
-    "Finer policy rules let teams block a command only when it runs with specific arguments, reducing false alarms.",
-    "Events can now go straight to Splunk without an extra collector component, which simplifies the setup."
+    "Discovery: how long does your team typically take to protect systems after a new vulnerability is disclosed?",
+    "Slim deployment cuts peak memory from about 1 GB to 74 MiB under load for enforcement-only nodes.",
+    "CVE shields for PHP2Shell and copyfail let you block attacker actions before patching.",
+    "Events can now go straight to Splunk HEC, removing the need for an extra collector."
    ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/isovalent-runtime-security-1-20/",
@@ -3666,42 +3678,44 @@
    "raw_title": "Isovalent Runtime Security 1.20: Lower memory use, CVE shields, finer policy control, and more!",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Isovalent Runtime Security is software that watches and controls what happens inside a company's servers and containers, and can stop suspicious actions. This new version offers a lighter option that uses far less computer memory, which matters for machines with limited resources. It also lets security teams write more precise rules, such as blocking one command only when it is run with certain arguments. Ready-made protections for newly disclosed flaws, such as PHP2Shell, can now be applied while a official patch is still being prepared.",
-   "before": "The sensor loaded every policy on every node, and full monitoring features used a large amount of memory even when only blocking was needed. Events reaching Splunk went through an OpenTelemetry collector, and policies lost their state after a restart when applied through the gRPC API.",
-   "now": "A slim deployment option removes most monitoring features, leaving only enforcement. Policies can now filter on command-line arguments, load only on chosen nodes or kernel builds, and persist through restarts. Events go directly to a Splunk HEC endpoint, and more CVE shields are available.",
-   "customer_impact": "Teams can run enforcement on machines with limited memory and block known flaws without waiting for patch cycles. Existing policies can also be scoped more precisely to reduce noise.",
-   "commercial": "The slim deployment helps Isovalent Runtime Security reach smaller nodes and VMs that were previously too heavy to run it. Cisco SEs can position it as an enforcement-only layer for blocking known vulnerabilities, which may open doors in edge or constrained environments. Attach opportunities include Splunk, given direct event export and an early-access Splunk app. Licensing details were not stated in the article, so confirm packaging before quoting.",
-   "buyers": "Container platform and Kubernetes teams, security operations and vulnerability management leads, and Splunk administrators.",
-   "objection": "The slim deployment drops visibility, so it may not replace full monitoring. Answer: it is designed for enforcement-focused work such as guardrails or blocking a known flaw; the default deployment stays the right choice for full nodes and VMs where broad visibility is needed.",
+   "plain": "Isovalent Runtime Security is software that watches and controls what happens inside a company's servers and container systems, and it can block bad behaviour. Version 1.20 adds a lighter version of that software for situations where memory is tight. It also adds more ready-made protections for newly disclosed flaws, so teams can block attacks before they have patched. Finer rules let teams target exactly the activity they care about. Together these make the software cheaper to run and quicker to respond to new threats.",
+   "before": "Teams either waited for the patch cycle or wrote their own enforcement rules under pressure. The full sensor used the same footprint on every machine, and events had to be sent to Splunk through an extra collector component.",
+   "now": "A new slim deployment strips out visibility features that enforcement does not need, cutting peak memory use sharply. Policy controls are finer, including filtering on command-line arguments, per-node loading and persistent gRPC policies. New CVE shields cover PHP2Shell and copyfail, and events can go directly to Splunk HEC.",
+   "customer_impact": "Teams can run enforcement on small or memory-limited machines and get protection against new flaws before patches are ready. Splunk users can receive events with less setup.",
+   "commercial": "The slim deployment widens where IRS can be deployed, including on constrained nodes that previously could not carry the full agent. It supports attach and upsell of security policy and shield content, and the Splunk integration strengthens the Splunk-plus-Isovalent story. Position it as a way to add enforcement without buying extra capacity.",
+   "buyers": "Security operations leads, platform or Kubernetes engineering teams, and Splunk administrators.",
+   "objection": "The slim version drops visibility features, so is it still useful for monitoring? Answer: it is designed for enforcement only; the default deployment remains the right choice for full nodes and VMs needing broad visibility.",
    "pitch": "Isovalent Runtime Security 1.20 gives customers a slim option that uses about 93% less memory under load in Cisco's tests. It also lets security teams write sharper rules and send events directly to Splunk. Ready-made shields now cover recent PHP flaws, so teams can reduce risk while waiting for patches.",
-   "next": "Isovalent Splunk App is in early access; the Shirudo deep-dive panel is scheduled as a virtual event.",
+   "next": "The Splunk App is in early access and the panel on Shirudo is a virtual event; no firm general availability date is given in the article.",
    "glossary": [
     {
      "term": "Isovalent Runtime Security (IRS)",
-     "meaning": "Cisco software that monitors and controls activity inside servers, virtual machines and containers in real time."
-    },
-    {
-     "term": "Slim deployment",
-     "meaning": "A lighter version of the sensor that keeps only the blocking features and drops most of the monitoring features to save memory."
+     "meaning": "Cisco software that monitors and can block suspicious activity on servers and container systems as it happens."
     },
     {
      "term": "CVE shield",
-     "meaning": "A ready-made rule that blocks the misuse of a specific published security flaw before the vendor's fix is installed."
+     "meaning": "A ready-made protection policy that blocks the attack method of a known security flaw before the vendor's patch is applied."
     },
     {
      "term": "Kubernetes",
-     "meaning": "Software that runs and manages many containers across a group of computers."
-    },
-    {
-     "term": "PHP2Shell",
-     "meaning": "A pair of recently disclosed flaws in the PHP web language that let attackers run commands on a web server without logging in."
+     "meaning": "Software that runs and manages many containers, which are small packaged application environments."
     },
     {
      "term": "Splunk HEC",
-     "meaning": "Splunk's HTTP Event Collector, an entry point that receives log events sent over the web from other systems."
+     "meaning": "Splunk's HTTP Event Collector, an entry point that receives log events sent over the web."
+    },
+    {
+     "term": "Uprobe",
+     "meaning": "A way of attaching a watch or control to a specific function inside an application program."
+    },
+    {
+     "term": "MiB",
+     "meaning": "Mebibyte, a unit of computer memory; 1,024 MiB is roughly one gibibyte."
     }
    ],
-   "pv": 6
+   "pv": 6,
+   "problem": "Security teams often have to wait weeks or months for a patch after a flaw is disclosed, leaving systems exposed. Full monitoring agents can also use too much memory on small or busy machines.",
+   "full_v": 1
   },
   {
    "id": "isovalent-load-balancer-1-20-b6664a",
@@ -4365,93 +4379,6 @@
     {
      "term": "Security Operations Centre (SOC)",
      "meaning": "A team that monitors an organisation's systems for security threats and responds to them."
-    }
-   ],
-   "pv": 6
-  },
-  {
-   "id": "enforcing-post-quantum-safe-crypto-with-shirudo-afeb32",
-   "date": "2026-12-07",
-   "area": "Security",
-   "product": "Shirudo (open-source, by Cisco and OpenAI); Isovalent (Cisco)",
-   "title": "Shirudo's tls-pqc-kex shield blocks non-quantum-safe TLS on servers with no config change",
-   "summary": "Cisco's open-source Shirudo project, built with OpenAI, can block TLS connections that lack post-quantum key exchange on running Linux servers. The shield works without editing server configuration or upgrading the software, and it is demonstrated on NGINX.",
-   "status": "Insight",
-   "impact": "Medium",
-   "details": [
-    "Open-source project released by Cisco and OpenAI",
-    "The tls-pqc-kex shield blocks TLS 1.2 and TLS 1.3 handshakes without ML-KEM",
-    "Demo validated on Ubuntu 26.04, libssl3 3.5.5, x86-64, against NGINX 1.28.3",
-    "Requires a service restart after the first load of the shield",
-    "Records counts of completed and blocked handshakes per server and key exchange group",
-    "Shield removes key exchanges and adds none; servers without ML-KEM support will fail to connect"
-   ],
-   "compare": [
-    {
-     "aspect": "Blocking weak connections",
-     "before": "Edit each server's configuration file and restart the service",
-     "now": "Load one shield that applies to every virtual host on the server with no configuration change"
-    },
-    {
-     "aspect": "Evidence of protection",
-     "before": "Manual checks of server settings",
-     "now": "Per-server counters and TPM-signed evidence that the shield is loaded"
-    }
-   ],
-   "numbers": [
-    {
-     "value": "1.0.0",
-     "label": "tls-pqc-kex package version in demo"
-    },
-    {
-     "value": "2",
-     "label": "Policy entries in the demo (Apache and NGINX)"
-    }
-   ],
-   "talk": [
-    "Discovery question: How are you tracking which of your public-facing servers still accept non-quantum-safe TLS connections?",
-    "Shirudo's tls-pqc-kex shield blocks TLS 1.2 and any TLS 1.3 handshake without ML-KEM, with no configuration changes.",
-    "Shirudo records counts of accepted and blocked handshakes per server, plus TPM-signed evidence that the shield is loaded.",
-    "The shield removes weaker key exchanges but adds none, so servers without ML-KEM support will fail to connect once it is loaded."
-   ],
-   "source": "Isovalent Blog",
-   "url": "https://isovalent.com/blog/post/enforcing-post-quantum-safe-crypto-with-shirudo/",
-   "origin": "auto+ai",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
-   "kind": "blog",
-   "src_ok": true,
-   "plain": "Secure internet connections rely on codes that future quantum computers could crack, so attackers may be saving today's encrypted traffic to read later. This update is a free open-source tool that stops a server from accepting the older, weaker kind of connection. It works across many web services on a server at once, so teams don't need to edit each server's settings by hand. It is a practical way for large organisations to move towards quantum-safe security quickly.",
-   "customer_impact": "Teams running public web servers can block non-quantum-safe connections across many workloads without editing each configuration. The shield does not add new encryption, so servers must already support ML-KEM.",
-   "commercial": "Shirudo is open source, so it does not directly add licence revenue, but it opens conversations about quantum-safe migration services and Isovalent or security platform deployments. It helps SEs position Cisco as having practical tools for the NSA's call for immediate post-quantum transition. Use it to start discovery on large server fleets that need fast, low-disruption change.",
-   "buyers": "Security architects, infrastructure and platform engineering leads, and compliance or risk teams responsible for public-facing servers.",
-   "objection": "Open-source tools lack vendor support. Answer: Shirudo is a Cisco-backed project with clear documentation, and Cisco can position Isovalent and security services for production support and rollout planning.",
-   "pitch": "Cisco and OpenAI have released Shirudo, a free open-source tool that can block weak, non-quantum-safe encrypted connections on live servers. It works across every web service on a server without editing each configuration file, which matters when large fleets need to change quickly. It shows measurable results, so customers can prove to auditors that the protection is working.",
-   "next": "Cisco and Shirudo's creators are hosting a virtual panel and deep dive on Shirudo, moderated by Liz Rice; registration is open. Date not stated in the article.",
-   "glossary": [
-    {
-     "term": "Post-quantum cryptography (PQC)",
-     "meaning": "Encryption methods designed to stay secure even against future quantum computers."
-    },
-    {
-     "term": "TLS",
-     "meaning": "The security protocol that encrypts web traffic, shown as the padlock in a browser."
-    },
-    {
-     "term": "ML-KEM",
-     "meaning": "A post-quantum key exchange method that helps two computers agree on a secret code."
-    },
-    {
-     "term": "Shirudo",
-     "meaning": "A free, open-source Cisco and OpenAI project that applies small security shields to running servers."
-    },
-    {
-     "term": "Kernel",
-     "meaning": "The core control layer of a computer's operating system that manages all programmes."
-    },
-    {
-     "term": "NGINX",
-     "meaning": "A widely used web server software that delivers websites and applications."
     }
    ],
    "pv": 6
