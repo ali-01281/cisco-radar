@@ -113,16 +113,24 @@
     const n = items.filter(isNew).length;
     $('#scan').textContent = (run ? `Last checked ${ago(run)} · checks Cisco about every 30 minutes` : 'Waiting for the first automatic check') + (prevVisit && n ? ` · ${n} new since your last visit` : '');
   }
-  const WINDOW = 14; // days that count as "recent" for the biggest-news card
+  // Biggest-news card: the most important update from the last 7 days (widening to 14, then 42, only if a week is empty).
+  // Order: product news before advisories, then High > Medium > Low, then real product changes before insight posts, then newest.
+  const LEAD_WINDOWS = [[7, 'Biggest news this week'], [14, 'Biggest news, last 2 weeks'], [42, 'Biggest news, last 6 weeks']];
+  const IMPACT_RANK = { High: 0, Medium: 1, Low: 2 };
+  const PRODUCT = ['Available now', 'Announced', 'Early access', 'Beta'];
+  let leadLabel = 'Biggest news';
   function bigOnes() {
-    const recent = items.filter((i) => i.impact === 'High' && ageDays(i.date) <= WINDOW);
-    const pool = recent.length ? recent : items.filter((i) => i.impact === 'High');
-    return pool.sort((a, b) => (a.status === 'Advisory') - (b.status === 'Advisory') || byNewest(a, b));
+    let pool = [];
+    for (const [days, label] of LEAD_WINDOWS) { pool = items.filter((i) => ageDays(i.date) <= days); leadLabel = label; if (pool.length) break; }
+    if (!pool.length) { pool = items.slice(); leadLabel = 'Latest news'; }
+    return pool.slice().sort((a, b) => (a.status === 'Advisory') - (b.status === 'Advisory')
+      || (IMPACT_RANK[a.impact] ?? 3) - (IMPACT_RANK[b.impact] ?? 3)
+      || (PRODUCT.includes(a.status) ? 0 : 1) - (PRODUCT.includes(b.status) ? 0 : 1)
+      || byNewest(a, b));
   }
   function renderLead() {
     const big = bigOnes(), it = big[0] || items[0], box = $('#lead'); box.replaceChildren(); if (!it) return;
-    const inWindow = ageDays(it.date) <= WINDOW;
-    const k = el('div', 'kicker'); k.append(dot(it.area), inWindow ? 'Biggest news' : 'Latest big news', el('span', 'sep', it.area), when(it.date));
+    const k = el('div', 'kicker'); k.append(dot(it.area), leadLabel, el('span', 'sep', it.area), when(it.date));
     const h = el('h1'); const hb = el('button', null, it.title); hb.type = 'button'; hb.addEventListener('click', () => openDrawer(it.id)); h.append(hb);
     box.append(k, h);
     if (it.numbers.length) { const n = el('div', 'nums'); it.numbers.slice(0, 3).forEach((x) => { const d = el('div', 'num'); d.append(el('b', null, x.value), el('span', null, x.label)); n.append(d); }); box.append(n); }
