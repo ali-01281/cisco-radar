@@ -1,6 +1,6 @@
 {
- "last_run": "2026-12-31T04:28:58Z",
- "new_items": 2,
+ "last_run": "2026-12-31T04:34:52Z",
+ "new_items": 24,
  "ai_briefings": true,
  "feeds": [
   {
@@ -8,7 +8,7 @@
    "url": "https://newsroom.cisco.com/c/services/i/servlets/newsroom/rssfeed.json",
    "ok": true,
    "entries": 20,
-   "new": 0,
+   "new": 1,
    "error": ""
   },
   {
@@ -24,7 +24,7 @@
    "url": "https://blogs.cisco.com/feed",
    "ok": true,
    "entries": 9,
-   "new": 0,
+   "new": 1,
    "error": ""
   },
   {
@@ -32,7 +32,7 @@
    "url": "https://blogs.cisco.com/security/feed",
    "ok": true,
    "entries": 9,
-   "new": 0,
+   "new": 6,
    "error": ""
   },
   {
@@ -40,7 +40,7 @@
    "url": "https://blogs.cisco.com/networking/feed",
    "ok": true,
    "entries": 9,
-   "new": 0,
+   "new": 1,
    "error": ""
   },
   {
@@ -64,7 +64,7 @@
    "url": "https://blogs.cisco.com/partner/feed",
    "ok": true,
    "entries": 9,
-   "new": 0,
+   "new": 4,
    "error": ""
   },
   {
@@ -104,7 +104,7 @@
    "url": "https://blog.talosintelligence.com/rss/",
    "ok": true,
    "entries": 15,
-   "new": 0,
+   "new": 4,
    "error": ""
   },
   {
@@ -112,22 +112,22 @@
    "url": "https://www.thousandeyes.com/blog/feed",
    "ok": true,
    "entries": 5,
-   "new": 0,
+   "new": 1,
    "error": ""
   },
   {
    "name": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog",
    "ok": true,
-   "entries": 0,
-   "new": 0,
+   "entries": 1,
+   "new": 1,
    "error": ""
   },
   {
    "name": "Webex Blog",
    "url": "https://blog.webex.com/",
    "ok": true,
-   "entries": 17,
+   "entries": 2,
    "new": 2,
    "error": ""
   },
@@ -136,7 +136,7 @@
    "url": "https://duo.com/feed",
    "ok": true,
    "entries": 20,
-   "new": 0,
+   "new": 1,
    "error": ""
   },
   {
@@ -144,21 +144,11 @@
    "url": "https://isovalent.com/blog/rss.xml",
    "ok": true,
    "entries": 20,
-   "new": 0,
+   "new": 2,
    "error": ""
   }
  ],
  "skipped": [
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "NoteStradamus: Notes to Predict Closed LLM Behavior"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Project Quarry Expands to Detecting Memory Poisoning in AI Agents"
-  },
   {
    "date": "2026-12-31",
    "why": "not news (careers, events, tutorials or similar)",
@@ -196,83 +186,18 @@
   },
   {
    "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Two Pressures on SASE Edge Trust \u2014 AI-Speed Exploits and the Post-Quantum Shift"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "As Human Clicks Expand to Agent Swarms, How Must SASE Transform?"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Beyond Detection: Prove the Recovery"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "From NemesIIS to the Next Threat: Cisco\u2019s Approach to proactive defense"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Cisco Secure Access Post-Quantum Cryptography (PQC) Readiness"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Cisco\u2019s Open-Source Prober Helps Govern MCP Server Risk for Enterprise AI Readiness"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Objects at Rest Stay at Rest: 5 Security Predictions for 2027"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "AI Agents Don\u2019t Clock Out: Rethinking Credentials for Every Action"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "The Exploitation Gap Is Widening \u2014 What 2027 Likely Holds"
-  },
-  {
-   "date": "2026-12-31",
    "why": "not news (careers, events, tutorials or similar)",
    "title": "Pour one out for our incident response friends"
   },
   {
    "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "AI Just Stress-Tested Post-Quantum Cryptography. Don\u2019t Pause. Accelerate."
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "An AI super-agent for 90,000 employees? Cisco\u2019s doing it."
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "A rising young golf star's journey to the pros"
+   "why": "not news (careers, events, tutorials or similar)",
+   "title": "Webex Customer Experience: 2026 Year in Review"
   },
   {
    "date": "2026-12-31",
    "why": "link leads off Cisco's sites",
    "title": "Cisco acquires startup Crimson Ray"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Cisco agrees with F.A.A.'s conclusion on groundstop"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Cisco is a 2026 Inc. Best in Business"
   },
   {
    "date": "2026-12-31",
@@ -286,16 +211,6 @@
   },
   {
    "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Liz named an Inc. Business Leader"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Stellar talent and a world-class network at the Brooklyn Paramount"
-  },
-  {
-   "date": "2026-12-31",
    "why": "link leads off Cisco's sites",
    "title": "Talking digital resilience, scaling AI, and the power of One Cisco with Oliver Tuszik"
   },
@@ -303,16 +218,6 @@
    "date": "2026-12-31",
    "why": "link leads off Cisco's sites",
    "title": "Talking legacy debt, agentic SOCs, and diversity of thought with Jacqui Guichelaar"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "The Journey from Active Military Service to Cisco"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "The Switch Ep. 2: Optics - Connecting at the Speed of Light"
   },
   {
    "date": "2026-12-31",
@@ -341,13 +246,58 @@
   },
   {
    "date": "2026-12-31",
-   "why": "not news (careers, events, tutorials or similar)",
-   "title": "Webex Customer Experience: 2026 Year in Review"
+   "why": "AI judged it not SE news",
+   "title": "A rising young golf star's journey to the pros"
   },
   {
    "date": "2026-12-31",
    "why": "AI judged it not SE news",
-   "title": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog"
+   "title": "Stellar talent and a world-class network at the Brooklyn Paramount"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Cisco is a 2026 Inc. Best in Business"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Liz named an Inc. Business Leader"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "The Switch Ep. 2: Optics - Connecting at the Speed of Light"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "The Journey from Active Military Service to Cisco"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Cisco agrees with F.A.A.'s conclusion on groundstop"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "An AI super-agent for 90,000 employees? Cisco\u2019s doing it."
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "NoteStradamus: Notes to Predict Closed LLM Behavior"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "The Exploitation Gap Is Widening \u2014 What 2027 Likely Holds"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Objects at Rest Stay at Rest: 5 Security Predictions for 2027"
   }
  ]
 }

@@ -1,6 +1,291 @@
 {
- "generated": "2026-12-31T04:28:58Z",
+ "generated": "2026-12-31T04:34:52Z",
  "items": [
+  {
+   "id": "project-quarry-expands-to-detecting-memory-poisoni-5ea688",
+   "date": "2026-12-23",
+   "area": "AI & Agentic",
+   "product": "Project Quarry (open-source AI agent detection language)",
+   "title": "Project Quarry now flags memory poisoning in AI agents by linking reads to later writes",
+   "summary": "Cisco's open-source Project Quarry can now spot when untrusted content an AI agent read later changes its persistent memory. The new \"declared inputs\" feature lets rules check events that happen outside the chat transcript, such as memory writes and tool calls, so teams can block poisoned writes.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Declared inputs require no new Quarry backend or language syntax; the application supplies the facts.",
+    "Demo rule blocks writes or deletes to protected refund account and refund customer ID fields from the support-ticket importer.",
+    "Timeline rule matches a refund account read from untrusted memory reused in an issue_refund call within 16 timeline entries.",
+    "Mapped to Cisco AI Security and Safety Taxonomy: OB-005 Persistence, AITech-5.1, AISubtech-5.1.1.",
+    "Demo uses a scripted model, so it runs without model credentials; the optional final cell needs a model provider.",
+    "Demo keeps provenance in process; deployed applications should persist it.",
+    "Quarry only detects what the application records; writes bypassing the wrapper would not be caught."
+   ],
+   "compare": [
+    {
+     "aspect": "What the scanner sees",
+     "before": "Only the conversation transcript",
+     "now": "Conversation plus memory events and other external facts via declared inputs"
+    },
+    {
+     "aspect": "Memory writes",
+     "before": "Unseen if they happen outside the transcript",
+     "now": "Recorded as events and checked against rules before being saved"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "50+",
+     "label": "Prompts from 31 companies found by Microsoft's team attempting to plant persistent AI memory recommendations over 60 days"
+    },
+    {
+     "value": "16",
+     "label": "Timeline entries within which the demo rule links a memory read to a refund call"
+    }
+   ],
+   "talk": [
+    "Discovery question: Are your AI agents allowed to write to long-term memory, and do you check content that came from outside the organisation before it is saved?",
+    "Memory makes a single injected instruction persistent across sessions, users and reboots, which a chat-only scanner can miss.",
+    "Project Quarry's declared inputs let rules see memory writes and tool calls alongside the conversation, using a shared timeline.",
+    "In the demo, a guarded refund agent kept a payout on the verified account, while the unguarded run sent it to the account named in an untrusted ticket."
+   ],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/ai/project-quarry-expands-to-detecting-memory-poisoning-in-ai-agents",
+   "origin": "auto+ai",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Project Quarry Expands to Detecting Memory Poisoning in AI Agents",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "AI agents are computer helpers that read documents and remember things for later use. An attacker can hide instructions in a document so the agent saves them to its memory, where they quietly affect future work. Cisco's free, open-source Project Quarry tool can now connect what the agent read with what it later saved, so security teams can spot and stop this. This matters because looking only at the chat itself can miss this kind of hidden change.",
+   "problem": "Agents store information in long-term memory, so instructions hidden in outside content can persist and shape later sessions and other users. Chat-only monitoring cannot see memory writes that happen outside the transcript, so the change is hard to detect.",
+   "before": "Scanners inspected only the conversation, seeing the tool call that fetched a document but not the later memory write. Without a record of that write, rules had no basis to link the two actions.",
+   "now": "Applications can declare external events, such as memory reads and writes, and pass them to Quarry alongside the conversation. A shared timeline lets rules check order, so a write from an untrusted ticket importer can be refused and a memory read can be linked to a later refund call. The application decides whether to alert, pause or block.",
+   "customer_impact": "Teams building AI agents can add checks on memory writes and link untrusted inputs to later actions, reducing the risk of persistent manipulation. Security teams get the context needed to investigate.",
+   "commercial": "This is an open-source tool, so it does not directly sell licences, but it opens conversations about securing agent deployments. SEs can position it alongside Cisco's AI Security and Safety Framework to support wider AI security discussions with customers building agents.",
+   "buyers": "AI platform and engineering teams building agents, AI security and SOC leaders, and security architects responsible for agent governance.",
+   "objection": "Isn't this just a demo? Answer: The article presents it as a walkthrough with simulated results and an open-source repository; production use requires the application to record and persist events.",
+   "pitch": "Our AI agents can remember things, which is useful but also a risk if an attacker plants instructions in a document. Cisco's open-source Project Quarry can now connect what an agent read to what it later saved, and block suspicious memory changes before they take effect. It is a practical way to add this check to agents you are already building.",
+   "next": "The article invites feedback, issues and contributions on the Project Quarry GitHub repository and declared inputs guide.",
+   "glossary": [
+    {
+     "term": "AI agent",
+     "meaning": "A software assistant that can read content, use tools and take actions on its own."
+    },
+    {
+     "term": "Memory poisoning",
+     "meaning": "Planting harmful instructions in an AI agent's saved memory so they influence later sessions."
+    },
+    {
+     "term": "Prompt injection",
+     "meaning": "Hiding instructions inside content an AI reads so it follows them without the user knowing."
+    },
+    {
+     "term": "Declared inputs",
+     "meaning": "A way for a Quarry rule to take in facts from outside the conversation, such as memory events or approvals."
+    },
+    {
+     "term": "Timeline",
+     "meaning": "An ordered record of events, so a rule can tell which action happened before another."
+    },
+    {
+     "term": "LangChain / LangGraph Store",
+     "meaning": "Open-source frameworks for building AI agents and the storage area where their data is kept."
+    },
+    {
+     "term": "Open source",
+     "meaning": "Software whose code is publicly available for anyone to inspect, use and contribute to."
+    }
+   ],
+   "pv": 6
+  },
+  {
+   "id": "cisco-secure-access-post-quantum-cryptography-pqc-b9f037",
+   "date": "2026-12-22",
+   "area": "Security",
+   "product": "Cisco Secure Access",
+   "title": "Secure Access adds PQC visibility today and rolls out quantum-safe protections through 2027",
+   "summary": "Cisco Secure Access already reports post-quantum readiness for top destinations and can be queried through its MCP server. A 2027 roadmap adds post-quantum key exchange in January, tunnel protection and a readiness report in April, and post-quantum certificates in December.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Top Destinations report marks key exchange Safe or Vulnerable for HNDL, based on ML-KEM support.",
+    "Certificate signature marked Safe or Vulnerable for TNFL, based on ML-DSA signing.",
+    "Community MCP Server can be used to build custom PQC readiness reports now; sample prompt provided.",
+    "January 2027 target: hybrid ML-KEM key exchange on both legs when the app and server support it; Events report shows cryptography per connection.",
+    "April 2027 target: PQC protection for Zero Trust Access module in Cisco Secure Client and IPsec tunnels from supported firewalls and SD-WAN devices; built-in PQC readiness report.",
+    "December 2027 target: ML-DSA verification of server certificates and ML-DSA signing of certificates presented to supporting clients.",
+    "Roadmap dates are targets and subject to change."
+   ],
+   "compare": [
+    {
+     "aspect": "Visibility of quantum readiness",
+     "before": "No clear view of which destinations were quantum-vulnerable",
+     "now": "Top Destinations report flags Safe or Vulnerable for key exchange and certificates"
+    },
+    {
+     "aspect": "Client tunnel protection",
+     "before": "Ingress leg relied on classical key exchange for clients without PQC support",
+     "now": "Planned April 2027 post-quantum protection for Secure Client ZTA and IPsec tunnels"
+    },
+    {
+     "aspect": "Certificates",
+     "before": "Classical certificate signatures only",
+     "now": "Planned December 2027 ML-DSA verification and signing"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "2027",
+     "label": "Year of the post-quantum roadmap"
+    },
+    {
+     "value": "3",
+     "label": "Planned roadmap stages (January, April, December)"
+    }
+   ],
+   "talk": [
+    "Which of your critical applications and websites have you already checked for post-quantum readiness?",
+    "Secure Access's Top Destinations report already flags key exchange and certificate signatures as Safe or Vulnerable, so you can see exposure today.",
+    "The January 2027 update adds post-quantum key exchange on the Secure Access-to-destination leg when the server supports it.",
+    "April and December bring protection for clients that cannot yet do post-quantum and post-quantum certificates, all subject to change."
+   ],
+   "source": "Cisco Blogs: Security",
+   "url": "https://blogs.cisco.com/security/cisco-secure-access-post-quantum-cryptography-readiness/",
+   "origin": "auto+ai",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Cisco Secure Access Post-Quantum Cryptography (PQC) Readiness",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Quantum computers are expected to eventually break the locks that protect today's internet traffic, and some attackers are already storing encrypted data to crack later. Cisco Secure Access is a cloud service that controls how staff reach websites and apps, and it now shows customers which destinations are ready for the new, stronger locks. Cisco also plans to switch on these stronger locks itself during 2027, in stages. The dates are targets, and the wider internet has to adopt the new locks too, so customers should check their exposure now.",
+   "problem": "Quantum computers could eventually break today's encryption, and attackers may already be recording encrypted traffic to decrypt later. Organisations also cannot control when every app, device and SaaS provider adopts post-quantum methods.",
+   "before": "Customers had no clear view of which destinations their users reached were quantum-vulnerable. Post-quantum readiness depended on each browser, app and cloud service upgrading on its own schedule.",
+   "now": "Secure Access's Top Destinations report now shows TLS version, key exchange and certificate signature for popular sites, marking each as Safe or Vulnerable. Customers can build custom readiness reports via the Community MCP Server. Planned 2027 features add post-quantum protection to traffic on both legs and to client tunnels.",
+   "customer_impact": "Customers can assess their quantum exposure today and will gain stronger protection on Secure Access during 2027 without rebuilding their network. Clients that are not yet PQC-ready will still be covered by the planned tunnel protection.",
+   "commercial": "This is a conversation starter for assessments and for Secure Access renewals, since the readiness report and roadmap give security teams a reason to stay on the platform. It also supports cross-sell into Secure Client and SD-WAN or firewall IPsec tunnels, which the roadmap covers. Avoid promising dates, as Cisco says they may change.",
+   "buyers": "Security architects, CISOs, network and SASE teams, and owners of Secure Access or Secure Client deployments.",
+   "objection": "The roadmap dates may slip. Answer: Cisco states the dates are targets and subject to change, so the value today is the visibility already available, and the assessment is useful regardless of timing.",
+   "pitch": "Cisco Secure Access already shows which websites and SaaS apps your users reach are ready for quantum-safe encryption. Over 2027 it plans to add stronger encryption to traffic, including for older devices, and to sign certificates with post-quantum methods. Start with the readiness report now so you know where to focus.",
+   "next": "January 2027: post-quantum key exchange for TLS. April 2027: tunnel protection and a built-in PQC readiness report. December 2027: post-quantum certificates.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "Post-quantum cryptography (PQC)",
+     "meaning": "Encryption methods designed to resist attacks from future quantum computers."
+    },
+    {
+     "term": "Secure Access",
+     "meaning": "Cisco's cloud security service that controls how users reach websites, SaaS apps and private resources."
+    },
+    {
+     "term": "ML-KEM",
+     "meaning": "A NIST-approved post-quantum method for agreeing on the keys that encrypt traffic."
+    },
+    {
+     "term": "ML-DSA",
+     "meaning": "A NIST-approved post-quantum method for digital signatures that prove a server's identity."
+    },
+    {
+     "term": "MCP server",
+     "meaning": "A connector that lets AI tools pull data from a product so users can build custom reports."
+    },
+    {
+     "term": "Harvest now, decrypt later (HNDL)",
+     "meaning": "The risk that attackers store encrypted traffic today and decrypt it once quantum computers are strong enough."
+    }
+   ],
+   "pv": 6
+  },
+  {
+   "id": "from-nemesiis-to-the-next-threat-cisco-s-approach-d7ad2a",
+   "date": "2026-12-22",
+   "area": "Security",
+   "product": "Cisco Secure Firewall (SnortML), Cisco Talos, Splunk, Encrypted Visibility Engine (EVE)",
+   "title": "SnortML blocked new NemesIIS exploit traffic with no retraining or update needed",
+   "summary": "Cisco's existing SnortML machine learning model flagged NemesIIS-related attack activity without any new training or update. Talos also shipped targeted IPS coverage within 24 hours of disclosure, and customers with supported deployments can switch SnortML on today.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "NemesIIS was disclosed by Microsoft on December 8 and allows unauthenticated code execution in affected ASP.NET applications.",
+    "SnortML flagged directory traversal sequences and injected ASP.NET code in the exploit request, using a model already deployed for months.",
+    "For many Secure Firewall customers, SnortML is included with the existing threat protection licence.",
+    "Talos released IPS coverage for key NemesIIS techniques within 24 hours, and published payloads, indicators of compromise and remediation guidance.",
+    "TruffleHunter delivered Snort SIDs 65783 and 65784 on January 27, 2026, 77 days before a vendor patch for GeoVision LPC2011/LPC2211 cameras.",
+    "EVE flagged a likely Kazy Trojan command-and-control connection at Cisco Live Amsterdam 2026 without decryption.",
+    "Splunk existing detections cover suspicious child processes spawned by IIS and web servers launching shells."
+   ],
+   "compare": [
+    {
+     "aspect": "Detection of new exploits",
+     "before": "Relied on signatures written for each specific vulnerability, so new exploits needed new rules.",
+     "now": "SnortML recognises attack techniques in previously unseen exploits using a model already deployed."
+    },
+    {
+     "aspect": "Timing of protection",
+     "before": "Protection typically arrived after a vendor patch or public disclosure.",
+     "now": "Talos rules can be deployed before disclosure, and targeted IPS coverage shipped within 24 hours of NemesIIS."
+    },
+    {
+     "aspect": "Encrypted traffic",
+     "before": "Inspecting HTTPS content required decryption.",
+     "now": "EVE uses machine learning on TLS fingerprints and metadata to block malicious connections without decryption."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "77 days",
+     "label": "Protection ahead of vendor patch for a GeoVision camera flaw, via TruffleHunter rules"
+    },
+    {
+     "value": "24 hours",
+     "label": "Time for Cisco to release targeted IPS coverage after NemesIIS disclosure"
+    }
+   ],
+   "talk": [
+    "Discovery question: How quickly can your team currently detect a newly disclosed exploit before a vendor patch is ready?",
+    "SnortML is already part of many Secure Firewall threat protection licences, so customers may be able to enable it without new spend.",
+    "Talos delivered IPS coverage within 24 hours of the NemesIIS disclosure, and earlier TruffleHunter rules gave 77 days of protection ahead of a patch.",
+    "Pair SnortML with EVE for encrypted traffic and Splunk searches to check whether an attacker already got in."
+   ],
+   "source": "Cisco Blogs: Security",
+   "url": "https://blogs.cisco.com/security/ciscos-approach-to-proactive-defense/",
+   "origin": "auto+ai",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "From NemesIIS to the Next Threat: Cisco’s Approach to proactive defense",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Attackers found a new way to break into certain web applications, and Cisco's security firewalls spotted the attack using a detection tool that was already installed. Cisco's tool learns the typical shape of attacks, so it can catch new ones without waiting for a specific fix. Customers with the right setup can turn this feature on now, without buying anything new. The aim is to give security teams protection faster while they wait for software patches.",
+   "customer_impact": "Customers with supported Secure Firewall deployments can enable SnortML to detect NemesIIS-related activity without waiting for a patch or new product release. Those without it should review their setup against the published guidance.",
+   "commercial": "This shows value from existing threat protection licences, which helps retain and renew customers. It also gives SEs a way to discuss upgrading to newer Secure Firewall capabilities and attaching Splunk and EVE for deeper coverage. It is a useful competitive story about detecting unknown exploits rather than relying only on signatures.",
+   "buyers": "Security operations leads, firewall and network security administrators, and CISOs responsible for web application exposure.",
+   "objection": "Customers may say a machine learning model is a black box. Answer: SnortML learns the characteristics of attack techniques, and the blog shows the decoded request it flagged; Talos also publishes indicators and remediation guidance so teams can verify.",
+   "pitch": "Cisco's firewalls now catch brand-new web attacks using a machine learning model that was already running, so no new software or training was needed for NemesIIS. Talos shipped targeted protection within a day of disclosure, and many customers already have the licence to turn this on. Ask us to check whether SnortML is enabled on your Secure Firewalls this week.",
+   "next": "Customers with supported deployments can enable SnortML now; the article gives no further release date.",
+   "glossary": [
+    {
+     "term": "NemesIIS",
+     "meaning": "A critical Microsoft flaw that lets an outsider run their own commands on certain ASP.NET web applications without logging in."
+    },
+    {
+     "term": "SnortML",
+     "meaning": "A machine learning engine inside Cisco's intrusion prevention system that recognises attack patterns, including new ones."
+    },
+    {
+     "term": "Intrusion prevention (IPS)",
+     "meaning": "A security feature that inspects network traffic and blocks suspicious or malicious activity."
+    },
+    {
+     "term": "Talos",
+     "meaning": "Cisco's threat intelligence and research team that finds vulnerabilities and builds protections against them."
+    },
+    {
+     "term": "Encrypted Visibility Engine (EVE)",
+     "meaning": "A Cisco Secure Firewall feature that spots malicious encrypted connections by their technical fingerprints, without opening the encrypted content."
+    },
+    {
+     "term": "Splunk",
+     "meaning": "Cisco's security and data analytics platform that helps teams search logs and detect suspicious behaviour."
+    }
+   ],
+   "pv": 6
+  },
   {
    "id": "cisco-collaboration-devices-2026-frost-radar-d95ff2",
    "date": "2026-12-22",
@@ -202,6 +487,407 @@
    "pv": 5
   },
   {
+   "id": "two-pressures-on-sase-edge-trust-ai-speed-exploits-d3fdfe",
+   "date": "2026-12-21",
+   "area": "Security",
+   "product": "Cisco Live Protect; Cisco IOS XE routers (IKEv2 hybrid post-quantum key exchange); Cisco Privileged Infrastructure Access",
+   "title": "Cisco pairs runtime shields and hybrid post-quantum keys to keep SASE edge trusted",
+   "summary": "Cisco describes a layered approach to SASE edge trust: Live Protect shields for active vulnerabilities, and hybrid post-quantum key exchange on supported IOS XE routers. Privileged Infrastructure Access is also set to replace shared passwords with recorded, task-scoped sessions.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Live Protect applies validated runtime shields to selected vulnerabilities on supported platforms, without replacing patches.",
+    "Shields can run in monitor mode first, then move to enforcement where supported.",
+    "Hybrid key exchange on supported routers running recent IOS XE releases combines ML-KEM with classical Diffie-Hellman.",
+    "Hybrid exchange is configured as optional, falling back to classical exchange when a peer does not support it.",
+    "Privileged Infrastructure Access is described as future: one governed session, identity-bound, task-scoped and recorded.",
+    "Post-quantum roadmap timing is stated as subject to change."
+   ],
+   "compare": [
+    {
+     "aspect": "Patching exposure",
+     "before": "Teams waited for testing, approvals and maintenance windows, leaving gaps of weeks or months.",
+     "now": "Live Protect shields can reduce exposure on a running system while planned patching continues."
+    },
+    {
+     "aspect": "VPN key exchange",
+     "before": "Classical key exchange only, vulnerable to future quantum decryption.",
+     "now": "Optional hybrid ML-KEM plus classical exchange on supported IOS XE routers, with fallback."
+    },
+    {
+     "aspect": "Infrastructure access",
+     "before": "Shared passwords or standing keys for network teams and AI agents.",
+     "now": "Recorded, identity-bound, task-scoped sessions that end when the work ends."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "Months to minutes",
+     "label": "Time from vulnerability disclosure to exploitation, per the article's framing of frontier AI"
+    }
+   ],
+   "talk": [
+    "Question for discovery: how long does your team typically take from a vulnerability being disclosed to patching edge routers and firewalls?",
+    "Live Protect shields can be run in monitor mode first, then enforced, to lower exposure without a reboot while patches are scheduled.",
+    "Hybrid post-quantum key exchange is set to optional, so tunnels upgrade where both ends support it and fall back where they do not, allowing a phased migration.",
+    "Privileged Infrastructure Access aims to replace shared passwords and standing keys with identity-bound, recorded sessions for people and AI agents."
+   ],
+   "source": "Cisco Blogs: Security",
+   "url": "https://blogs.cisco.com/security/ai-speed-exploits-and-the-post-quantum-shift/",
+   "origin": "auto+ai",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Two Pressures on SASE Edge Trust — AI-Speed Exploits and the Post-Quantum Shift",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This article explains how Cisco is trying to keep the entry points of a company's network safe. Those entry points, such as routers and firewalls at branch offices, are increasingly targeted because attackers can now find and exploit flaws very quickly. Cisco describes three pieces: protective add-ons that can be switched on without restarting equipment, a new way of locking down future-proof encryption for connections between sites, and tighter controls on who, or which AI tool, can log into network equipment. Most of this is described as a direction or roadmap rather than a finished product launch.",
+   "customer_impact": "Customers get a way to reduce edge risk between disclosure and patching, and a phased route to post-quantum VPN protection. Access to network equipment can be tied to named people or agents.",
+   "commercial": "This supports conversations about refreshing edge infrastructure and adding security services such as Live Protect coverage. The post-quantum message can help justify router refresh cycles, since the article notes that infrastructure stays in service for years. Privileged access control is a natural attach for SASE deals.",
+   "buyers": "Network architects, security operations leads, branch and WAN managers, and CISOs responsible for SASE strategy.",
+   "objection": "The post-quantum and privileged access items are described as roadmap or future capabilities; confirm dates and platform support with the product team before committing a customer to them.",
+   "pitch": "Attackers now turn newly disclosed flaws into exploits within minutes, while patching can take weeks. Cisco's Live Protect can apply validated protections to running devices without a reboot, buying time for planned patching. Cisco is also adding post-quantum encryption to supported router VPNs and tightening recorded access for people and AI agents.",
+   "next": "The article links to related content and a SASE webinar and workshop, with no specific product release date given.",
+   "glossary": [
+    {
+     "term": "SASE",
+     "meaning": "Secure Access Service Edge, a model that combines network and security controls delivered at the edge of a business's network, often from the cloud."
+    },
+    {
+     "term": "Live Protect",
+     "meaning": "Cisco's feature that applies validated protective rules, called shields, to a running device to reduce risk before a permanent fix is installed."
+    },
+    {
+     "term": "Post-quantum cryptography",
+     "meaning": "Encryption methods designed to stay secure even against future quantum computers, which could break today's methods."
+    },
+    {
+     "term": "ML-KEM",
+     "meaning": "A post-quantum key exchange method standardised by NIST, the US standards body, used to safely agree on encryption keys."
+    },
+    {
+     "term": "IKEv2",
+     "meaning": "A standard protocol used to set up and manage encrypted VPN tunnels between network devices."
+    },
+    {
+     "term": "IOS XE",
+     "meaning": "The operating software that runs on many Cisco routers and switches."
+    },
+    {
+     "term": "Privileged Infrastructure Access",
+     "meaning": "A Cisco service that gives staff and AI agents time-limited, recorded access to network equipment instead of shared passwords."
+    }
+   ],
+   "pv": 6
+  },
+  {
+   "id": "beyond-detection-prove-the-recovery-0583f3",
+   "date": "2026-12-21",
+   "area": "Networking",
+   "product": "Cisco Cloud Control (AgenticOps), Cisco SD-WAN, ThousandEyes, Cisco ISE",
+   "title": "Cisco Cloud Control links SASE evidence to prove business workflows have recovered",
+   "summary": "Cisco describes how Cloud Control combines ThousandEyes, ISE, SD-WAN and site telemetry to find the cause of a degraded path. It then checks that the business workflow, including AI agent tasks, has actually recovered, not just that a link looks healthy.</summary>\n<parameter name=\"status\">Insight",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "SD-WAN measures loss, latency and jitter on each transport and applies application-aware routing against SLA thresholds.",
+    "Critical flows can move to an MPLS or cellular link while less critical traffic stays put.",
+    "Example: one site's primary WAN uplink at full packet loss for hours while another uplink recovered.",
+    "ThousandEyes tests from other locations can confirm whether a provider's network is the cause.",
+    "Human approval remains part of the process for changes that require it.",
+    "Cisco research found AI inference flows are longer-lived and more upstream-heavy than typical web traffic.",
+    "Recovery is verified against the business workflow, not only whether a link turns green."
+   ],
+   "compare": [
+    {
+     "aspect": "Detection",
+     "before": "Tools show a slow application or lossy site, often in separate consoles.",
+     "now": "Signals from several domains are correlated in one Cloud Control investigation."
+    },
+    {
+     "aspect": "Root cause",
+     "before": "Each team proves its own domain is not at fault.",
+     "now": "AgenticOps tests causes across domains and narrows to a specific cause."
+    },
+    {
+     "aspect": "Verification",
+     "before": "Recovery judged by whether the link looks healthy.",
+     "now": "Recovery judged by whether the business workflow, including agent calls, completes within thresholds."
+    }
+   ],
+   "numbers": [],
+   "talk": [
+    "Discovery question: how long does your team typically take to move from seeing a slow site to knowing the cause and confirming the fix?",
+    "Detection alone is common across SASE platforms; the differentiator is finding the cause, making the right change and confirming business recovery.",
+    "Cisco SD-WAN can move critical traffic to a healthier link when a path misses its SLA threshold, while less critical traffic stays put.",
+    "ThousandEyes measures the internet itself, so it can tell a provider or cloud problem apart from one inside the organisation."
+   ],
+   "source": "Cisco Blogs: Security",
+   "url": "https://blogs.cisco.com/security/beyond-detection-prove-the-recovery/",
+   "origin": "auto+ai",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Beyond Detection: Prove the Recovery",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "When a company's internet connection slows down or drops data, a monitoring tool can show that something is wrong, but that alone does not say why or whether the fix worked. Cisco's approach gathers evidence from several tools into one view, finds the likely cause, and then checks that the actual work, such as an AI agent finishing its tasks, is running again. This matters more as AI agents make many network calls at once, because a slow connection can stall them. The post is mainly a viewpoint on how to evaluate these tools rather than a launch of a new product.",
+   "problem": "Monitoring tools can show that an application is slow, but they rarely show the cause or confirm that the fix restored the business process. AI agents make many parallel network calls, so a degraded connection can make them time out together and stall work.",
+   "before": "Each domain (device, access policy, local network, WAN, internet provider, cloud, application) was often watched by a different tool and team, so teams had to work out which domain was responsible themselves. Recovery was often judged by whether a link looked healthy.",
+   "now": "Cisco Cloud Control brings ThousandEyes internet path data, ISE identity and access context, SD-WAN path and policy state and site telemetry into one investigation. AgenticOps tests likely causes across these sources, can recommend or carry out approved changes, and then checks that the business workflow has recovered.",
+   "customer_impact": "Teams can shorten the time from first alert to confirmed recovery, and keep AI-driven work from stalling during network degradation. The article gives no quantified results.",
+   "commercial": "This supports selling Cisco SASE, SD-WAN and ThousandEyes together as one operations story, with Cloud Control as the investigation layer. Use it to position AgenticOps against point tools in competitive evaluations. No pricing or licensing details are given.",
+   "buyers": "Network operations leads, SASE and WAN architects, IT service management teams, and teams deploying AI agents at distributed sites.",
+   "objection": "Most of our SASE vendors already offer good digital experience monitoring. Answer: agreed, detection is not the differentiator; ask each vendor to walk through a real incident from first signal to verified recovery, and compare how independent the evidence is and how recovery is confirmed.",
+   "pitch": "Spotting that a site is slow is easy; knowing why, fixing it and proving the business is back on track is the harder part. Cisco Cloud Control brings network, identity and internet-path evidence into one investigation and can steer critical traffic to a healthier link. It then checks that workflows, including AI agent tasks, have genuinely recovered.",
+   "next": "No specific launch date is given in the article; the post promotes a 30-minute webinar on Production Ready SASE for the Agentic Era and a hands-on SASE workshop.",
+   "next_date": "2026-12",
+   "glossary": [
+    {
+     "term": "SASE",
+     "meaning": "Secure Access Service Edge, a cloud-delivered approach that combines networking and security for users and devices wherever they are."
+    },
+    {
+     "term": "DEM (digital experience monitoring)",
+     "meaning": "Tools that measure how well applications perform for real users, such as whether pages load slowly."
+    },
+    {
+     "term": "SD-WAN",
+     "meaning": "Software-defined wide area network, software that chooses the best connection path across a company's sites and internet links."
+    },
+    {
+     "term": "ThousandEyes",
+     "meaning": "Cisco's tool that tests internet, cloud and application paths from many points to show where problems sit."
+    },
+    {
+     "term": "Cisco Cloud Control",
+     "meaning": "Cisco's cloud management console where network, security and monitoring evidence is brought together for investigation."
+    },
+    {
+     "term": "AgenticOps",
+     "meaning": "Cisco's AI-driven operations capability that tests possible causes of network issues and can recommend or make approved changes."
+    },
+    {
+     "term": "SLA (service level agreement)",
+     "meaning": "A set performance target, such as a maximum acceptable loss or delay, that traffic must meet."
+    }
+   ],
+   "pv": 6
+  },
+  {
+   "id": "ai-agents-don-t-clock-out-rethinking-credentials-f-44c959",
+   "date": "2026-12-21",
+   "area": "AI & Agentic",
+   "product": "Cisco Secure Access (agent gateway), Duo Agentic Identity, Cisco Identity Intelligence",
+   "title": "Cisco's agent gateway inserts credentials server-side so AI agents hold no reusable secrets",
+   "summary": "Cisco is introducing agent gateway functionality in Secure Access so that each AI agent action is checked against policy before a credential is attached. Agents no longer need to store provider API keys, which reduces the damage a compromised or misdirected agent can cause.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Agent gateway functionality is being introduced in Cisco Secure Access, the SSE part of Cisco SASE.",
+    "Integrations between Duo Agentic Identity and Secure Access deliver the capability.",
+    "For model traffic, the only change for the agent is the base URL, which points to the gateway instead of the model provider.",
+    "Credentials are inserted server-side after policy approval, and rotating a key becomes a single change.",
+    "The gateway can permit a fetch from a code repository while blocking a file-creation request in the same repository.",
+    "Cisco AI Readiness Index: only 24% of organisations say they can control agent actions with proper guardrails and live monitoring.",
+    "Cisco Talos documented NIK C2 in October 2026, an AI-enabled command-and-control framework that falls back to the victim's OPENAI_API_KEY.",
+    "Suggested rollout: inventory agents and credentials, separate reads from production writes, observe traffic, then enforce on high-consequence actions."
+   ],
+   "compare": [
+    {
+     "aspect": "Agent credentials",
+     "before": "Reusable tokens or API keys stored in agent configuration, environment variables or memory.",
+     "now": "No reusable secret on the agent; the gateway attaches the credential after policy approval."
+    },
+    {
+     "aspect": "Control point",
+     "before": "URL or destination filtering, which allows a sanctioned domain whatever the request contains.",
+     "now": "Inspects MCP and LLM traffic, tool calls and arguments, and applies tool-level policy."
+    },
+    {
+     "aspect": "Agent identity",
+     "before": "Agents act under a shared token or a human's credentials.",
+     "now": "Each agent has its own identity linked to an accountable owner."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "24%",
+     "label": "Organisations that say they can control agent actions with proper guardrails and live monitoring (Cisco AI Readiness Index)"
+    }
+   ],
+   "talk": [
+    "Discovery: How do your developers and AI tools currently store API keys and tokens for agents?",
+    "Agents often inherit broad, long-lived credentials; the gateway removes the secret from the agent entirely.",
+    "Policy can allow a repository read while blocking a write, because it evaluates the individual tool call.",
+    "Start small: inventory agents, separate read from write actions, observe, then enforce on the riskiest actions."
+   ],
+   "source": "Cisco Blogs: Security",
+   "url": "https://blogs.cisco.com/security/rethinking-credentials-for-every-action/",
+   "origin": "auto+ai",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "AI Agents Don’t Clock Out: Rethinking Credentials for Every Action",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "AI agents are computer programs that carry out tasks on their own, such as fixing a bug or sending requests to other systems. Today they are often given a long-lasting digital key, like a password, that keeps working long after the job is finished and can be stolen. Cisco describes a new approach where each action an agent wants to take is checked first, and the key is added only at the last step by a gatekeeper rather than being stored inside the agent. This means there is no reusable key left on the agent's computer for an attacker to find or misuse.",
+   "problem": "Agents are usually given reusable credentials with broad permissions that stay valid after the task ends. If an agent is tricked or its secrets are exposed, an attacker can use that authority for purposes far beyond the original job.",
+   "before": "Developers typically placed tokens and API keys in an agent's configuration or environment variables. Those credentials were often broader than needed, lasted indefinitely, and could be read from logs, dependencies or the agent's memory.",
+   "now": "Cisco is introducing agent gateway functionality in Secure Access that checks each tool call or model request against policy and inspects it for threats. Only approved requests are forwarded, and the provider's API key is inserted at the gateway, so the agent never holds it. Duo Agentic Identity gives each agent its own identity tied to a human owner, and Cisco Identity Intelligence discovers agents, including unregistered ones.",
+   "customer_impact": "Security teams can see which agents exist, who owns them and what they are allowed to do, without giving agents reusable secrets. Stolen or misused agent keys become far less useful to attackers.",
+   "commercial": "This positions Secure Access and Duo as the control layer for agentic AI, which supports conversations about SASE expansion and identity add-ons. SEs can use the 24% readiness figure to open discussions with security and AI platform owners. Competitive angle: URL-based secure web gateways do not inspect MCP or LLM traffic.",
+   "buyers": "CISO and security architecture teams, identity and access management leads, AI platform and developer productivity leaders.",
+   "objection": "Our agents already work fine with API keys. Answer: the change is a base URL update for model traffic, and it removes keys from every agent, so rotation and revocation become one change rather than many.",
+   "pitch": "AI agents are often handed permanent passwords that outlive their jobs and can be stolen. Cisco is adding a gateway in Secure Access that checks each action an agent takes and adds the credential only at the last step, so no reusable key sits on the agent. This lets customers control what agents do and see who owns each one.",
+   "next": "Cisco is introducing the capability; a live session on Production Ready SASE for the Agentic Era is offered, with timing not specified in the article.",
+   "glossary": [
+    {
+     "term": "AI agent",
+     "meaning": "A software program that uses AI to decide and carry out tasks by itself, such as reading tickets or calling other systems."
+    },
+    {
+     "term": "Credential",
+     "meaning": "A digital key such as a token, password or API key that proves who or what is allowed to access a system."
+    },
+    {
+     "term": "Action-level authorisation",
+     "meaning": "Checking and approving each individual step an agent wants to take, rather than granting broad access once."
+    },
+    {
+     "term": "Agent gateway",
+     "meaning": "A checkpoint that sits between an agent and the systems it uses, approving requests and adding credentials on its behalf."
+    },
+    {
+     "term": "SASE (Secure Access Service Edge)",
+     "meaning": "A cloud-delivered security and networking service that controls how users and devices reach applications and the internet."
+    },
+    {
+     "term": "MCP (Model Context Protocol)",
+     "meaning": "A standard way for AI agents to connect to outside tools and data sources."
+    },
+    {
+     "term": "Prompt injection",
+     "meaning": "A trick where hidden instructions in text persuade an AI agent to do something its owner did not intend."
+    }
+   ],
+   "pv": 6
+  },
+  {
+   "id": "as-human-clicks-expand-to-agent-swarms-how-must-sa-1bbe5c",
+   "date": "2026-12-21",
+   "area": "Security",
+   "product": "Cisco SASE (Cisco SD-WAN, Cisco Secure Access, Cisco Cloud Control, ThousandEyes)",
+   "title": "Cisco SASE adds action-level control for AI agents, with agent gateway coming",
+   "summary": "Cisco explains how its SASE architecture must change as AI agents generate bursts of parallel traffic and actions. Cisco says Secure Access will add an agent gateway to evaluate each agent action against policy and insert credentials server-side, though this is planned rather than shipping now.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Agent gateway in Cisco Secure Access will evaluate individual agent actions against policy and insert credentials server-side (planned, not yet shipping).",
+    "Cisco SD-WAN measures loss, latency, jitter and path health and steers critical traffic by policy.",
+    "ThousandEyes visibility inside Cisco Cloud Control AgenticOps helps verify recovery.",
+    "Secure boot, image validation, Cisco Live Protect and post-quantum protection for supported WAN connections are listed as resilience features.",
+    "Cisco research: agent task up to 450% more traffic than manual; AI inference about 70% of that traffic.",
+    "Cisco AI Readiness Index: 24% of organisations can control agent actions with guardrails and live monitoring.",
+    "IDC placed Cisco in the Leaders category of the 2026 IDC MarketScape for Worldwide SASE.",
+    "Cisco frames three waves: network modernisation, secure access and zero trust, and AI-ready work."
+   ],
+   "compare": [
+    {
+     "aspect": "What gets checked",
+     "before": "Whether a user or device can connect to an application",
+     "now": "Whether each individual agent action fits the task, identity and current limits"
+    },
+    {
+     "aspect": "Credentials for agents",
+     "before": "Agents may hold reusable secrets",
+     "now": "Planned agent gateway inserts credentials server-side so agents hold none"
+    },
+    {
+     "aspect": "Traffic pattern",
+     "before": "Paced by how fast a person clicks",
+     "now": "Bursts of parallel agent requests, up to 450% more traffic per task"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "450%",
+     "label": "Maximum extra traffic from an agent-executed task versus the same task done manually"
+    },
+    {
+     "value": "70%",
+     "label": "Share of that traffic attributed to AI inference"
+    },
+    {
+     "value": "24%",
+     "label": "Organisations able to control agent actions with guardrails and live monitoring"
+    }
+   ],
+   "talk": [
+    "Discovery question: Are your teams already piloting AI agents, and do you know which systems those agents can change?",
+    "Cisco research found an agent task can generate up to 450 percent more network traffic than the same task done manually, with about 70 percent of that from AI inference.",
+    "Only 24 percent of organisations say they can control agent actions with proper guardrails and live monitoring, according to Cisco's AI Readiness Index.",
+    "Cisco positions SD-WAN and Secure Access as a foundation, with the agent gateway as the planned step to action-level control.",
+    "IDC placed Cisco in the Leaders category of the 2026 IDC MarketScape for Worldwide SASE."
+   ],
+   "source": "Cisco Blogs: Security",
+   "url": "https://blogs.cisco.com/security/as-human-clicks-expand-to-agent-swarms-how-must-sase-transform/",
+   "origin": "auto+ai",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "As Human Clicks Expand to Agent Swarms, How Must SASE Transform?",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Businesses are starting to use AI helpers, called agents, that carry out many linked tasks at once across company systems. This blog argues that the network and security tools protecting a company must now check each individual action an agent takes, not just who logged in. Cisco says its SASE package, which combines secure connections to the internet and cloud apps with network routing across offices, is being extended to do this. The agent gateway feature is described as upcoming, so it is not yet available.",
+   "customer_impact": "Customers planning SASE should check their architecture can keep agent work moving and govern individual actions before deploying autonomous agents. Those already on SD-WAN and Secure Access have a foundation, but the action-level control is not yet available.",
+   "commercial": "This is a positioning piece that helps SEs open conversations about future-proofing SASE for AI agents. It supports selling the SD-WAN and Secure Access bundle as a foundation, with the agent gateway as a roadmap item to avoid overpromising. Be clear with customers that the agent gateway is upcoming.",
+   "buyers": "Network architects, security architects, CISOs, and teams running AI or automation projects.",
+   "objection": "Customers may say agent traffic is not yet significant for them. Answer by asking how many agent pilots they run and pointing to Cisco research showing up to 450% more traffic per agent-executed task.",
+   "pitch": "AI agents turn one request into dozens of parallel actions, which strains networks and can change systems without proper checks. Cisco says SASE must now verify both the connection and each action, and its SD-WAN and Secure Access platform is the base for that. The agent gateway for action-level control is still coming, so plan the architecture now.",
+   "next": "Cisco invites readers to a 30-minute webinar on Production Ready SASE for the Agentic Era and a hands-on SASE workshop. The agent gateway capability is described as upcoming, with no date given.",
+   "glossary": [
+    {
+     "term": "SASE",
+     "meaning": "Secure Access Service Edge, a cloud-delivered package that combines network routing and security for users and branches."
+    },
+    {
+     "term": "AI agent",
+     "meaning": "An AI program that takes a goal and carries out many steps on its own, using other software and systems."
+    },
+    {
+     "term": "SD-WAN",
+     "meaning": "Software-defined wide area network, which routes traffic between offices and cloud services over the best available link."
+    },
+    {
+     "term": "Agent gateway",
+     "meaning": "A planned Cisco Secure Access feature that checks each action an agent tries and supplies login secrets so the agent never holds them."
+    },
+    {
+     "term": "Model Context Protocol (MCP)",
+     "meaning": "A standard way for AI agents to connect to tools and data sources."
+    },
+    {
+     "term": "Zero trust",
+     "meaning": "A security approach that checks every request rather than trusting anything inside the network by default."
+    }
+   ],
+   "pv": 6
+  },
+  {
+   "id": "your-eyes-can-deceive-you-scaling-multi-mcp-assura-59e2cd",
+   "date": "2026-12-18",
+   "area": "AI & Agentic",
+   "product": "",
+   "title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
+   "summary": "See how MSPs are mastering AgenticOps. By integrating ThousandEyes and Cisco IQ via MCP, your team can build a self-healing NOC and accelerate root cause identification, proving that success relies on smart integration rather than massive teams.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Partner",
+   "url": "https://blogs.cisco.com/partner/your-eyes-can-deceive-you-scaling-multi-mcp-assurance-with-thousandeyes-and-cisco-iq/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "the-agentic-security-operations-center-is-in-full-f6e4af",
    "date": "2026-12-18",
    "area": "AI & Agentic",
@@ -269,6 +955,27 @@
     }
    ],
    "pv": 5
+  },
+  {
+   "id": "kubernetes-security-best-practices-a20957",
+   "date": "2026-12-17",
+   "area": "Security",
+   "product": "",
+   "title": "Kubernetes Security Best Practices",
+   "summary": "Kubernetes security best practices are a set of strategies and controls designed to protect containerized applications, workloads, and infrastructure from threats. In this blog we'll go over some things to keep in mind when securing Kubernetes.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/kubernetes-security-best-practices/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Kubernetes Security Best Practices",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "securing-self-hosted-ci-runners-with-shirudo-7beadb",
@@ -880,6 +1587,48 @@
      "meaning": "Cisco experts paid to help a customer design and set something up."
     }
    ]
+  },
+  {
+   "id": "bridging-pr-and-cyber-research-with-blake-thompson-25eedb",
+   "date": "2026-12-16",
+   "area": "Security",
+   "product": "",
+   "title": "Bridging PR and cyber research with Blake Thompson Heuer",
+   "summary": "PR Manager Blake Thompson Heuer explores the essential partnership between cybersecurity researchers and PR professionals, with the shared goal of bringing complex discoveries to a wider audience.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/bridging-pr-and-cyber-research-with-blake-thompson-heuer/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Bridging PR and cyber research with Blake Thompson Heuer",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "5-ways-to-uplevel-identity-compliance-in-2027-25569d",
+   "date": "2026-12-16",
+   "area": "Security",
+   "product": "",
+   "title": "5 ways to uplevel identity compliance in 2027",
+   "summary": "Advancements in AI capabilities over the past year are keeping the compliance community busy as they put guardrails around the breakthrough technology. As 2027 approaches, cybersecurity teams are already expecting change across AI-related laws, cybersecurity standards, and risk-management guidance.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Duo Blog",
+   "url": "https://duo.com/blog/5-ways-to-uplevel-identity-compliance-in-2027",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "5 ways to uplevel identity compliance in 2027",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "bringing-tabular-foundation-models-to-splunk-tunin-be2241",
@@ -1649,6 +2398,48 @@
    ]
   },
   {
+   "id": "gone-but-not-dead-revenant-bgp-zombies-4e8452",
+   "date": "2026-12-15",
+   "area": "Networking",
+   "product": "",
+   "title": "Gone, But Not Dead: Revenant BGP Zombies",
+   "summary": "We observed a withdrawn BGP route disappear from every RIPE RIS peer and reappear twice over 8.5 months, without another origin announcement. The case shows why a zombie's disappearance from monitors may conceal a route that remains stuck elsewhere.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "ThousandEyes Blog",
+   "url": "https://www.thousandeyes.com/blog/gone-but-not-dead-revenant-bgp-zombies",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Gone, But Not Dead: Revenant BGP Zombies",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "a-virtual-ebee-quest-for-the-winter-holiday-2026-2-d2881a",
+   "date": "2026-12-15",
+   "area": "Security",
+   "product": "",
+   "title": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
+   "summary": "Join our virtual ebee quest and spend the holiday 2026-2027 with education, learning, and maybe even win a price!",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/virtual-ebee-quest-winter-2026/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "put-the-agentic-soc-to-work-with-splunk-enterprise-f35fdc",
    "date": "2026-12-15",
    "area": "Splunk & Observability",
@@ -1747,6 +2538,27 @@
    ],
    "pv": 5,
    "next_date": "2026-12"
+  },
+  {
+   "id": "recognizing-and-rewarding-the-partner-ecosystem-4c2fbf",
+   "date": "2026-12-14",
+   "area": "Partners & Company",
+   "product": "",
+   "title": "Recognizing and Rewarding the Partner Ecosystem",
+   "summary": "Modern technology decisions are rarely made by one partner. Buying is collaborative, and value creation is distributed.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Partner",
+   "url": "https://blogs.cisco.com/partner/recognizing-and-rewarding-the-partner-ecosystem/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Recognizing and Rewarding the Partner Ecosystem",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "post-quantum-can-t-wait-5-moves-to-make-now-with-s-b224f2",
@@ -2037,6 +2849,132 @@
    ]
   },
   {
+   "id": "this-is-the-way-how-msps-turn-cisco-iq-apis-and-mc-6ebf08",
+   "date": "2026-12-11",
+   "area": "AI & Agentic",
+   "product": "",
+   "title": "This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps",
+   "summary": "Move from reactive NOC firefighting to AgenticOps. Learn how to leverage Cisco IQ APIs and the Model Context Protocol to operationalize production workflows across multi-tenant estates—with no custom code required.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Partner",
+   "url": "https://blogs.cisco.com/partner/this-is-the-way-how-msps-turn-cisco-iq-apis-and-mcp-into-practical-agenticops/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "microsoft-releases-update-to-address-cve-2026-1055-4426a9",
+   "date": "2026-12-11",
+   "area": "Security",
+   "product": "",
+   "title": "Microsoft Releases Update to Address CVE-2026-105519",
+   "summary": "Cisco Talos is tracking the out-of-band (OOB) disclosure of CVE-2026-105519, affecting Microsoft IIS.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Microsoft Releases Update to Address CVE-2026-105519",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "patching-at-the-speed-of-risk-accelerating-securit-7ee26e",
+   "date": "2026-12-11",
+   "area": "Security",
+   "product": "",
+   "title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
+   "summary": "AI is accelerating cyber threats.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Splunk Blog (splunk.com)",
+   "url": "https://www.splunk.com/en_us/blog/security/accelerating-security-without-disrupting-the-business.html",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "small-business-cybersecurity-5-trends-to-watch-in-0f5719",
+   "date": "2026-12-10",
+   "area": "Security",
+   "product": "",
+   "title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
+   "summary": "AI is turbocharging cybercrime, making phishing and ransomware serious risks for SMBs. Don't face these threats alone.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Partner",
+   "url": "https://blogs.cisco.com/partner/small-business-cybersecurity-5-trends-to-watch-in-2027-and-how-to-prepare/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "planning-for-the-holidays-and-your-next-cybersecur-5b9b6a",
+   "date": "2026-12-10",
+   "area": "Security",
+   "product": "",
+   "title": "Planning for the holidays, and your next cybersecurity event",
+   "summary": "Pierre offers tips on staying ahead of new security threats while making sure to acknowledge your team's hard work during this busy season.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/planning-for-the-holidays-and-your-next-cybersecurity-event/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Planning for the holidays, and your next cybersecurity event",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "cve-2026-142748-nemesiis-and-cve-2026-145705-iis2b-151c95",
+   "date": "2026-12-10",
+   "area": "Security",
+   "product": "",
+   "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+   "summary": "Cisco Talos is tracking two of the vulnerabilities that were disclosed and patched by Microsoft on December 8th 2026.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "php2shell-take-two-mitigating-with-shirudo-6840e8",
    "date": "2026-12-10",
    "area": "Security",
@@ -2137,6 +3075,27 @@
     }
    ],
    "pv": 5
+  },
+  {
+   "id": "understanding-quantum-risk-and-the-role-of-pqc-in-1f6d2f",
+   "date": "2026-12-09",
+   "area": "Security",
+   "product": "",
+   "title": "Understanding Quantum Risk and the Role of PQC in the WAN",
+   "summary": "Secure your WAN against quantum threats via awareness, prioritization, and crypto-agility. Cisco provides the tools and hybrid cryptography needed to transition to PQC-safe algorithms without disrupting network availability.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Networking",
+   "url": "https://blogs.cisco.com/networking/understanding-quantum-risk-and-the-role-of-pqc-in-the-wan/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Understanding Quantum Risk and the Role of PQC in the WAN",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "introducing-ai-smart-search-from-incident-report-t-1c9455",
@@ -3235,6 +4194,27 @@
    "src_ok": true
   },
   {
+   "id": "contact-center-ai-and-the-case-for-human-partnersh-01116f",
+   "date": "2026-12-04",
+   "area": "AI & Agentic",
+   "product": "",
+   "title": "Contact center AI and the case for human partnership | Webex Blog",
+   "summary": "Explore how pairing AI’s speed and context with human judgment, empathy, and follow-through can strengthen contact center CX.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/customer-experience/why-the-contact-center-needs-both-humans-and-an-ai-wingman/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "Contact center AI and the case for human partnership | Webex Blog",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "a-force-multiplier-for-the-noc-how-msps-can-unlock-372fb6",
    "date": "2026-12-04",
    "area": "AI & Agentic",
@@ -3473,6 +4453,105 @@
    ]
   },
   {
+   "id": "ai-just-stress-tested-post-quantum-cryptography-do-1b4830",
+   "date": "2026-12-03",
+   "area": "Security",
+   "product": "Cisco IQ Quantum Assessment, Cisco Live Protect, Cisco post-quantum cryptography portfolio",
+   "title": "Cisco urges customers to accelerate post-quantum migration despite Anthropic research",
+   "summary": "Cisco says a theoretical quantum shortcut reported by Anthropic poses no practical threat to NIST post-quantum standards, so migration should continue. Cisco points customers to a cryptographic inventory, the Cisco IQ Quantum Assessment and its quantum-safe product roadmap.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Anthropic published four research papers on a theoretical quantum algorithm targeting ML-KEM and ML-DSA, NIST post-quantum standards.",
+    "Nothing was shown to be compromised; the estimated work needed exceeds 2^1000 quantum operations.",
+    "NSA, CISA and ONCD issued a joint statement on 2 December urging acceleration of post-quantum migration.",
+    "Chrome intends to stop trusting certificate chains relying on ECDSA P-256 certificate authority keys from 15 March 2027.",
+    "Cisco IQ provides CBOM-based visibility into cryptographic assets and associated risk.",
+    "Cisco aims for quantum-safe communications across most core portfolio by mid-2027, aligned with NIST and CNSA 2.0 standards."
+   ],
+   "compare": [
+    {
+     "aspect": "Response to new research",
+     "before": "Reactive concern and questions about whether to pause migration",
+     "now": "Keep migrating, build an inventory first, and prioritise upgrades"
+    },
+    {
+     "aspect": "Planning basis",
+     "before": "Headlines triggered ad hoc responses",
+     "now": "A prioritised list from a cryptographic inventory and Quantum Readiness Assessment"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "2^1000",
+     "label": "Estimated quantum operations needed for the theoretical shortcut"
+    },
+    {
+     "value": "mid-2027",
+     "label": "Target for quantum-safe communications across most core Cisco portfolio"
+    },
+    {
+     "value": "March 15, 2027",
+     "label": "Chrome certificate trust change date for ECDSA P-256 CA keys"
+    }
+   ],
+   "talk": [
+    "Do you currently have a complete inventory of where encryption is used across your devices and certificates?",
+    "The Anthropic research is theoretical; Cisco's view is that the right response is to keep migrating, not pause.",
+    "Cisco IQ gives visibility into cryptographic assets, and the Quantum Readiness Assessment turns that into a prioritised plan for refreshes and upgrades.",
+    "Cisco plans to implement quantum-safe communications across most of its core portfolio by mid-2027."
+   ],
+   "source": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/ai-just-stress-tested-post-quantum-cryptography-don-t-pause-accelerate.html",
+   "origin": "auto+ai",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "AI Just Stress-Tested Post-Quantum Cryptography. Don’t Pause. Accelerate.",
+   "kind": "news",
+   "src_ok": true,
+   "plain": "Researchers at Anthropic, an AI company, published papers describing a possible shortcut for breaking some modern data-scrambling methods used to keep information secret. Cisco says the shortcut would need an impossibly large amount of computing work, so it is not a real danger to today's standards. Cisco's advice is to keep moving to stronger encryption, not to wait. Customers should first list where and how their encryption is used, so they know which equipment needs upgrading.",
+   "problem": "Researchers have raised questions about the long-term strength of today's encryption against future quantum computers. Customers are unsure whether to pause their migration plans or keep going.",
+   "before": "Customers often had no clear picture of which encryption methods their devices and certificates used. Many reacted to each new headline without a prioritised plan.",
+   "now": "Cisco recommends building a cryptographic inventory first, then running a Quantum Readiness Assessment through Cisco IQ. Cisco also commits to quantum-safe communications across most of its core portfolio by mid-2027 and designs new platforms to be quantum-safe from the start.",
+   "customer_impact": "Customers should not pause post-quantum migration, and should build a cryptographic inventory and check certificate chains before the Chrome deadline. Cisco IQ and the Quantum Readiness Assessment can help prioritise hardware refreshes and software upgrades.",
+   "commercial": "This opens conversations on Cisco IQ and the Quantum Readiness Assessment as a paid, practical entry point for quantum exposure work. It supports hardware refresh deals for post-quantum-capable platforms built on a hardware root of trust. SEs can also link it to Cisco Live Protect and segmentation as attach or cross-sell.",
+   "buyers": "Chief information security officers, security architects, network and infrastructure leads, and compliance or risk teams responsible for certificates and encryption.",
+   "objection": "Customer asks whether they should pause post-quantum spending after the Anthropic news. Answer: the researchers showed no attack on any system in use, and NSA, CISA and ONCD joint guidance says to accelerate, not pause.",
+   "pitch": "A new AI research paper suggested a theoretical shortcut against future-proof encryption, but it is not a practical threat today. Cisco and the US government both say customers should keep moving to quantum-safe encryption. Cisco IQ Quantum Assessment is a good place to start, by finding out where your encryption is and what needs upgrading.",
+   "next": "Chrome intends to stop trusting certificate chains relying on ECDSA P-256 certificate authority keys, a deadline customers should check against their inventory.",
+   "next_date": "2027-03",
+   "glossary": [
+    {
+     "term": "Post-quantum cryptography (PQC)",
+     "meaning": "Encryption methods designed to stay safe even against future quantum computers."
+    },
+    {
+     "term": "Quantum computer",
+     "meaning": "A very different type of computer that could, in future, break some of today's encryption."
+    },
+    {
+     "term": "ML-KEM and ML-DSA",
+     "meaning": "NIST-approved post-quantum standards for scrambling keys and signing data, respectively."
+    },
+    {
+     "term": "Cryptographic inventory",
+     "meaning": "A list of every encryption method, key size and protocol an organisation uses, and where."
+    },
+    {
+     "term": "CBOM",
+     "meaning": "Cryptographic Bill of Materials, a record of the encryption assets in a product or system."
+    },
+    {
+     "term": "Crypto agility",
+     "meaning": "The ability to switch to a different encryption method quickly when a weakness is found."
+    },
+    {
+     "term": "Cisco Live Protect",
+     "meaning": "Cisco's protection that shields systems against vulnerabilities without a full update or reboot."
+    }
+   ],
+   "pv": 6
+  },
+  {
    "id": "the-good-chocolate-3630b5",
    "date": "2026-12-03",
    "area": "Security",
@@ -3693,6 +4772,27 @@
     }
    ],
    "pv": 5
+  },
+  {
+   "id": "we-redesigned-cisco-offices-for-an-intelligent-wor-cf2a7a",
+   "date": "2026-12-02",
+   "area": "Collaboration",
+   "product": "",
+   "title": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
+   "summary": "The workplace is evolving and those organizations that get the redesign right will win the next decade of work. Hybrid […]",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/workspaces/we-redesigned-cisco-offices-for-an-intelligent-workplace-experience-here-is-our-blueprint/",
+   "origin": "auto",
+   "added": "2026-12-31T04:34:52Z",
+   "raw_title": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "the-changing-economics-of-agentic-ai-4edd05",

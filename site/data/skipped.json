@@ -1,12 +1,12 @@
 {
+"__v": {
+"d": "9999-12-31",
+"t": "",
+"why": "v2"
+},
 "httpsblogsciscocomainotestradamusnotestopredictclosedllmbehavior": {
 "d": "2026-12-31",
 "t": "NoteStradamus: Notes to Predict Closed LLM Behavior",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomaiprojectquarryexpandstodetectingmemorypoisoninginaiagents": {
-"d": "2026-12-31",
-"t": "Project Quarry Expands to Detecting Memory Poisoning in AI Agents",
 "why": "AI judged it not SE news"
 },
 "httpsblogsciscocomlearning12daysoflearning2026day10": {
@@ -44,94 +44,14 @@
 "t": "Day 9: Trace and Filter Traffic Inside the Linux Kernel with eBPF",
 "why": "not news (careers, events, tutorials or similar)"
 },
-"httpsblogsciscocomnetworkingunderstandingquantumriskandtheroleofpqcinthewan": {
-"d": "2026-12-31",
-"t": "Understanding Quantum Risk and the Role of PQC in the WAN",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocompartnerrecognizingandrewardingthepartnerecosystem": {
-"d": "2026-12-31",
-"t": "Recognizing and Rewarding the Partner Ecosystem",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocompartnersmallbusinesscybersecurity5trendstowatchin2027andhowtoprepare": {
-"d": "2026-12-31",
-"t": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocompartnerthisisthewayhowmspsturnciscoiqapisandmcpintopracticalagenticops": {
-"d": "2026-12-31",
-"t": "This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocompartneryoureyescandeceiveyouscalingmultimcpassurancewiththousandeyesandciscoiq": {
-"d": "2026-12-31",
-"t": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomsecurityaispeedexploitsandthepostquantumshift": {
-"d": "2026-12-31",
-"t": "Two Pressures on SASE Edge Trust \u2014 AI-Speed Exploits and the Post-Quantum Shift",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomsecurityashumanclicksexpandtoagentswarmshowmustsasetransform": {
-"d": "2026-12-31",
-"t": "As Human Clicks Expand to Agent Swarms, How Must SASE Transform?",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomsecuritybeyonddetectionprovetherecovery": {
-"d": "2026-12-31",
-"t": "Beyond Detection: Prove the Recovery",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomsecurityciscosapproachtoproactivedefense": {
-"d": "2026-12-31",
-"t": "From NemesIIS to the Next Threat: Cisco\u2019s Approach to proactive defense",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomsecurityciscosecureaccesspostquantumcryptographyreadiness": {
-"d": "2026-12-31",
-"t": "Cisco Secure Access Post-Quantum Cryptography (PQC) Readiness",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomsecuritydoyouragentsmcpserverspassthenewcisbenchmarktestthemwithouropensourceprober": {
-"d": "2026-12-31",
-"t": "Cisco\u2019s Open-Source Prober Helps Govern MCP Server Risk for Enterprise AI Readiness",
-"why": "AI judged it not SE news"
-},
 "httpsblogsciscocomsecurityobjectsatreststayatrest5securitypredictionsfor2027": {
 "d": "2026-12-31",
 "t": "Objects at Rest Stay at Rest: 5 Security Predictions for 2027",
 "why": "AI judged it not SE news"
 },
-"httpsblogsciscocomsecurityrethinkingcredentialsforeveryaction": {
-"d": "2026-12-31",
-"t": "AI Agents Don\u2019t Clock Out: Rethinking Credentials for Every Action",
-"why": "AI judged it not SE news"
-},
 "httpsblogsciscocomsecuritytheexploitationgapiswidening": {
 "d": "2026-12-31",
 "t": "The Exploitation Gap Is Widening \u2014 What 2027 Likely Holds",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecombridgingprandcyberresearchwithblakethompsonheuer": {
-"d": "2026-12-31",
-"t": "Bridging PR and cyber research with Blake Thompson Heuer",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecomcve2026142748nemesiisexploitation": {
-"d": "2026-12-31",
-"t": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecommicrosoftoobcve2026105519": {
-"d": "2026-12-31",
-"t": "Microsoft Releases Update to Address CVE-2026-105519",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecomplanningfortheholidaysandyournextcybersecurityevent": {
-"d": "2026-12-31",
-"t": "Planning for the holidays, and your next cybersecurity event",
 "why": "AI judged it not SE news"
 },
 "httpsblogtalosintelligencecompouroneoutforourincidentresponsefriends": {
@@ -163,11 +83,6 @@
 "d": "2026-12-31",
 "t": "Webex Customer Experience: 2026 Year in Review",
 "why": "not news (careers, events, tutorials or similar)"
-},
-"httpsblogwebexcomcustomerexperiencewhythecontactcenterneedsbothhumansandanaiwingman": {
-"d": "2026-12-31",
-"t": "Contact center AI and the case for human partnership | Webex Blog",
-"why": "AI judged it not SE news"
 },
 "httpsblogwebexcomengineeringbuildingvoiceaithatcankeepupwithrealconversations": {
 "d": "2026-12-31",
@@ -208,31 +123,6 @@
 "d": "2026-12-31",
 "t": "Cisco\u2019s Latest Collaboration Devices: Room Kit Pro G2, Desk Pro G2 & Wireless Phone 9821",
 "why": "older than 30 days"
-},
-"httpsblogwebexcomworkspacesweredesignedciscoofficesforanintelligentworkplaceexperiencehereisourblueprint": {
-"d": "2026-12-31",
-"t": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
-"why": "AI judged it not SE news"
-},
-"httpsduocomblog5waystouplevelidentitycompliancein2027": {
-"d": "2026-12-31",
-"t": "5 ways to uplevel identity compliance in 2027",
-"why": "AI judged it not SE news"
-},
-"httpsisovalentcomblogpostkubernetessecuritybestpractices": {
-"d": "2026-12-31",
-"t": "Kubernetes Security Best Practices",
-"why": "AI judged it not SE news"
-},
-"httpsisovalentcomblogpostvirtualebeequestwinter2026": {
-"d": "2026-12-31",
-"t": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
-"why": "AI judged it not SE news"
-},
-"httpsnewsroomciscocomcrnewsroomenusay2026m12aijuststresstestedpostquantumcryptographydontpauseacceleratehtml": {
-"d": "2026-12-31",
-"t": "AI Just Stress-Tested Post-Quantum Cryptography. Don\u2019t Pause. Accelerate.",
-"why": "AI judged it not SE news"
 },
 "httpsnewsroomciscocomcrnewsroomenusay2026m12anaisuperagentfor90000employeesciscodoingithtml": {
 "d": "2026-12-31",
@@ -398,15 +288,5 @@
 "d": "2026-12-31",
 "t": "From Vision to Value: New Splunk Platform Innovations Supporting Cisco Data Fabric Are Generally Available",
 "why": "older than 30 days"
-},
-"httpswwwsplunkcomenusblogsecurityacceleratingsecuritywithoutdisruptingthebusinesshtml": {
-"d": "2026-12-31",
-"t": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
-"why": "AI judged it not SE news"
-},
-"httpswwwthousandeyescombloggonebutnotdeadrevenantbgpzombies": {
-"d": "2026-12-31",
-"t": "Gone, But Not Dead: Revenant BGP Zombies",
-"why": "AI judged it not SE news"
 }
 }
