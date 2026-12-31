@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T04:44:08Z",
+ "generated": "2026-12-31T04:48:13Z",
  "items": [
   {
    "id": "project-quarry-expands-to-detecting-memory-poisoni-5ea688",
@@ -3805,61 +3805,61 @@
    "date": "2026-12-08",
    "area": "Networking",
    "product": "Isovalent Networking for Kubernetes 1.20 (built on Cilium 1.20)",
-   "title": "Isovalent 1.20 adds upstream health checks, in-cluster intrusion detection and TCP-AO for BGP",
-   "summary": "Isovalent Networking for Kubernetes 1.20 lets egress gateways check the real path to destinations before taking traffic, and adds Snort 3 intrusion detection inside the cluster. It also brings stronger TCP-AO authentication for BGP sessions and virtual egress IPs, helping platform, network and security teams work together.",
+   "title": "Isovalent 1.20 adds intrusion detection, safer BGP and predictable egress IPs for Kubernetes",
+   "summary": "Isovalent Networking for Kubernetes 1.20 adds in-cluster intrusion detection using Snort 3 and Cisco Talos rules, plus TCP-AO authentication for BGP sessions. It also makes Egress Gateway HA check upstream paths and offers virtual egress IPs and IPv6 support.",
    "status": "Available now",
-   "impact": "Medium",
+   "impact": "High",
    "details": [
-    "Upstream readiness: targets are added to an IsovalentEgressGatewayPolicy, with intervalSeconds and failureThreshold settings; each gateway reports an UpstreamReady condition.",
-    "Virtual egress IPs: enabled with the annotation egw.isovalent.com/virtual-ip set to true, advertised with an IsovalentBGPAdvertisement.",
-    "IPv6: dual-stack workloads can use IPv6 prefixes in the policy for predictable egress addresses.",
-    "Intrusion detection: four profiles, connectivity-ips, balanced-ips, security-ips and max-detect-ips, with a trade-off between inspection depth and throughput.",
-    "IDS detects but does not block; alerts are written as JSON to the inspection pod logs on each node.",
-    "Talos rule updates ship separately, so new threat coverage does not require upgrading Cilium.",
-    "BGP TCP-AO: enabled with Helm value enterprise.tcpao.enabled=true; supports aes-128-cmac and HMAC-SHA256 algorithms.",
-    "Also in 1.20: AS path prepending, netkit pod networking, Timescape cross-cluster flow view, and Red Hat OpenShift 5.0 and Azure Red Hat OpenShift support."
+    "Egress Gateway HA upstream readiness: gateways probe destinations from their own egress IP and only take traffic when all targets are reachable; configurable interval and failure threshold; UpstreamReady condition shown per gateway.",
+    "Virtual egress IPs: enabled with annotation egw.isovalent.com/virtual-ip set to true; IPs are not assigned to any interface and return traffic is attracted over BGP.",
+    "IPv6 egress for dual-stack workloads: IPv6 prefixes can be added to the policy in Egress Gateway HA.",
+    "Isovalent IDS uses Snort 3 on copies of selected unencrypted packets; original traffic is not delayed; IDS detects but does not block.",
+    "Four Talos rule profiles: connectivity-ips, balanced-ips, security-ips and max-detect-ips, with a trade-off between throughput and depth of inspection.",
+    "BGP authentication with TCP-AO (RFC 5925), supporting aes-128-cmac and HMAC-SHA256, with key rotation that does not drop the session; enabled via Helm value enterprise.tcpao.enabled=true.",
+    "AS path prepending added to steer inbound traffic toward a preferred site.",
+    "netkit enabled automatically for near host-level pod networking performance on nodes whose kernel supports it."
    ],
    "compare": [
     {
-     "aspect": "Gateway health checks",
-     "before": "Only checked the gateway node and Cilium agent",
-     "now": "Also probes upstream destinations before taking traffic"
+     "aspect": "Failed upstream path",
+     "before": "Gateway kept receiving traffic and it was dropped",
+     "now": "Gateway is skipped until all upstream targets are reachable"
     },
     {
      "aspect": "Egress IP assignment",
-     "before": "Assigned to a network interface on the gateway node",
-     "now": "Virtual IPs with no interface; return traffic attracted over BGP"
+     "before": "Assigned to a gateway node's network interface",
+     "now": "Virtual IP, not on any interface, advertised over BGP"
     },
     {
-     "aspect": "BGP session security",
-     "before": "TCP MD5, single weak algorithm, no FIPS support",
-     "now": "TCP-AO with stronger algorithms and key rotation without session drop"
+     "aspect": "BGP session protection",
+     "before": "TCP MD5, weak algorithm, key changes disrupt session",
+     "now": "TCP-AO with AES-128-CMAC or HMAC-SHA256, key rotation without dropping session"
     },
     {
-     "aspect": "In-cluster intrusion detection",
-     "before": "Not available within the cluster",
-     "now": "Snort 3 with Talos rules, alerts name source and destination workloads"
+     "aspect": "Intrusion detection",
+     "before": "Not available inside the cluster",
+     "now": "Snort 3 with Talos rules, alerts name Kubernetes workloads"
     }
    ],
    "numbers": [
     {
      "value": "4",
-     "label": "IDS inspection profiles"
+     "label": "Talos rule profiles for IDS"
     },
     {
-     "value": "IPv6",
-     "label": "now supported for Egress Gateway HA"
+     "value": "1.20",
+     "label": "Release version"
     },
     {
-     "value": "5.0",
-     "label": "Red Hat OpenShift version supported"
+     "value": "5",
+     "label": "Seconds default probe interval example"
     }
    ],
    "talk": [
-    "Discovery question: How do your application teams currently get outbound traffic past firewalls that only allow known IP addresses?",
-    "Upstream readiness stops a gateway taking traffic when a firewall or link behind it has failed, instead of silently dropping it.",
-    "Snort 3 intrusion detection inspects copies of selected traffic, so it does not sit in the path and does not block traffic, and alerts name the Kubernetes workloads involved.",
-    "TCP-AO replaces the ageing MD5 method for BGP sessions, supports stronger algorithms, and allows key rotation without dropping the session."
+    "Discovery question: How do your Kubernetes workloads currently reach databases or partner systems that only allow known IP addresses?",
+    "Intrusion detection now inspects traffic inside the cluster with Snort 3 and Cisco Talos rules, and alerts name the Kubernetes workloads involved.",
+    "IDS detects but does not block; traffic still reaches its destination, so it adds visibility without adding a new point of failure in the traffic path.",
+    "TCP-AO replaces MD5 for BGP sessions, supports stronger algorithms, FIPS-friendly operation and key rotation without dropping the session."
    ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/isovalent-networking-for-kubernetes-120/",
@@ -3868,90 +3868,104 @@
    "raw_title": "Isovalent Networking for Kubernetes 1.20",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Kubernetes is the system that runs many small applications in containers across groups of computers. This update helps those applications talk safely to the rest of a company's network, such as databases and firewalls. It can check that the route to a destination really works before sending traffic that way, and it can spot suspicious traffic inside the cluster and tell security staff which applications were involved. It also makes the links between the cluster and the network harder to fake or hijack.",
-   "problem": "Kubernetes applications often reach databases and partner systems that only trust specific IP addresses. Gateways could keep sending traffic through a path that had failed beyond the gateway, and intrusion detection was usually only at the network edge.",
-   "before": "Egress Gateway HA checked only whether the gateway node itself was healthy, so traffic could be dropped if a firewall or link behind it had failed. Egress IPs were assigned to a network interface on the gateway node, exposing services running there. BGP sessions relied on TCP MD5, which uses a single weak algorithm and does not work in FIPS mode.",
-   "now": "Gateways now probe chosen destinations from their own egress IP and only take traffic when they can reach all of them. Virtual egress IPs are managed without being assigned to any interface, with return traffic attracted over BGP. Cisco Secure Threat Services adds Snort 3 and Talos rules to inspect copies of selected traffic, and BGP sessions can use TCP-AO with key rotation.",
-   "customer_impact": "Platform teams can keep outbound traffic reliable during upstream failures and get in-cluster intrusion alerts without upgrading Cilium separately. Network teams gain a more secure BGP option that works in FIPS-mode environments.",
-   "commercial": "This release supports Isovalent Networking for Kubernetes upsell into clusters that already need egress control and BGP peering with the data centre fabric. Cisco Secure Threat Services adds an intrusion detection capability that can sit alongside existing Cisco security tooling. Regulated customers that cannot use MD5 for BGP have a clear reason to refresh.",
-   "buyers": "Platform engineering and Kubernetes teams, network architects who own BGP peering, and security operations teams responsible for workload monitoring.",
-   "objection": "Intrusion detection only alerts and does not block traffic. Answer: that is by design, so inspection never adds risk to live traffic; security teams get the alert and workload context to investigate and respond.",
-   "pitch": "Isovalent Networking for Kubernetes 1.20 helps platform, network and security teams work from one set of controls. Gateways now only carry outbound traffic when the path behind them actually works. Security teams can also run Snort 3 intrusion detection inside the cluster and see which applications raised each alert.",
-   "next": "Features are described as available in this release; no further date is given in the article.",
+   "plain": "Kubernetes is a system that runs many small applications, called workloads, across groups of computers. This release lets those applications be watched for attacks and lets them reach outside systems that only trust specific addresses. It also makes network links between the cluster and the rest of the company more secure and faster. Together these changes help platform, network and security teams work from one set of tools.",
+   "problem": "Kubernetes workloads often need to reach systems that only allow known source IP addresses, but traffic leaving a cluster hides behind node addresses. Security teams also want the same intrusion detection they use at the network edge applied inside the cluster, and BGP routing sessions need stronger protection than the aging MD5 method.",
+   "before": "Egress Gateway HA kept sending traffic through a gateway even when the path beyond it had failed, so traffic was dropped. Egress IPs were attached to network interfaces on gateway nodes, exposing services on those nodes. BGP sessions relied on TCP MD5, which uses a weak algorithm, disrupts session when keys change and is unsupported in FIPS mode.",
+   "now": "Gateways now probe their upstream destinations and only carry traffic when they can reach them all. Egress IPs can be virtual, so they are not tied to any interface, and IPv6 traffic from dual-stack pods can use a predictable egress address. Intrusion detection inspects copies of selected traffic with Snort 3 and Talos rules and raises alerts that name the source and destination workloads, while BGP sessions can use TCP-AO for stronger, rotatable authentication.",
+   "customer_impact": "Platform and security teams can inspect in-cluster traffic and get alerts tied to named workloads, and network teams can secure BGP sessions without disruption. Applications that depend on allowlisted IP addresses can keep working through gateway failures.",
+   "commercial": "This release supports upsell of Isovalent Networking for Kubernetes and Cisco Secure Threat Services, as IDS adds security value on top of the networking platform. It also gives a competitive argument against generic Kubernetes networking, since Talos rules and TCP-AO support are Cisco-specific capabilities. SEs can position it as a tier that combines networking, observability and security for platform teams.",
+   "buyers": "Kubernetes platform engineering teams, network engineering teams responsible for BGP and data centre fabric, and security operations teams.",
+   "objection": "Intrusion detection only alerts and does not block threats, so it may not stop attacks on its own.",
+   "pitch": "Isovalent Networking for Kubernetes 1.20 brings intrusion detection into the cluster, using Snort 3 and Cisco Talos rules, with alerts that name the exact workloads involved. It also secures routing sessions with TCP-AO and makes outbound traffic from applications go only through gateways that can actually reach their destinations. For teams running regulated or large Kubernetes estates, this means fewer blind spots and more predictable connectivity.",
+   "next": "Rule updates from Cisco Talos ship separately from the platform, so new threat coverage does not need a Cilium upgrade.",
    "glossary": [
     {
      "term": "Kubernetes",
-     "meaning": "A system that runs and manages many containerised applications across a group of computers."
+     "meaning": "A system that runs and manages many small applications across a group of computers."
     },
     {
-     "term": "Egress Gateway HA",
-     "meaning": "A feature that sends outbound traffic from chosen applications through one of several gateway nodes, with automatic failover if one fails."
+     "term": "Isovalent Networking for Kubernetes",
+     "meaning": "Cisco's networking and security software for Kubernetes, built on the open-source Cilium project."
+    },
+    {
+     "term": "Intrusion detection (IDS)",
+     "meaning": "A tool that spots suspicious or malicious network traffic and raises an alert without stopping it."
     },
     {
      "term": "Snort 3",
-     "meaning": "An open-source intrusion detection tool that inspects network traffic for known attack patterns."
+     "meaning": "An open-source intrusion detection engine that inspects network traffic against a set of rules."
     },
     {
      "term": "Cisco Talos",
-     "meaning": "Cisco's threat intelligence research team that writes and updates the detection rules."
+     "meaning": "Cisco's threat intelligence research team that writes the detection rules."
     },
     {
      "term": "BGP",
-     "meaning": "Border Gateway Protocol, the routing protocol that tells networks where to send traffic."
+     "meaning": "The protocol routers use to share which network addresses they can reach."
     },
     {
      "term": "TCP-AO",
-     "meaning": "TCP Authentication Option, a modern method for proving that each side of a network session is genuine."
+     "meaning": "A newer method for proving that network session messages are genuine, replacing the older MD5 method."
     },
     {
-     "term": "Cilium",
-     "meaning": "The open-source networking software that Isovalent builds its Kubernetes networking product on."
+     "term": "Egress IP",
+     "meaning": "The fixed outgoing address that traffic from an application shows to the outside world."
     }
    ],
-   "pv": 5,
+   "pv": 6,
    "next_date": "2026-12"
   },
   {
    "id": "isovalent-networking-for-virtualization-1-20-450d73",
    "date": "2026-12-08",
-   "area": "Data Center",
-   "product": "Isovalent Networking for Virtualization (INV) 1.20, Isovalent Enterprise Platform",
-   "title": "Isovalent 1.20 keeps VM connections alive during moves and links clusters",
-   "summary": "Isovalent Networking for Virtualization 1.20 keeps network state when a VM moves between nodes in the same cluster. It also lets eligible Private Network subnets span Cluster Mesh clusters, with new status fields that explain conflicts.",
+   "area": "Networking",
+   "product": "Isovalent Networking for Virtualization (INV) 1.20",
+   "title": "Isovalent 1.20 keeps VMs connected during moves and spans clusters with Global Private Networks",
+   "summary": "INV 1.20 carries DHCP lease and connection-tracking state through supported same-cluster live migrations, so VMs keep their network identity and open connections. It also adds Global Private Networks that let eligible subnets be reached across Cluster Mesh peers, with new status fields showing active subnets and conflicts.",
    "status": "Available now",
    "impact": "Medium",
    "details": [
-    "Part of Isovalent Enterprise Platform 26.11 release, with INV 1.20 adding these capabilities.",
-    "Live migration state transfer works for supported moves between nodes in the same cluster only.",
-    "Global scope is set with spec.scope: Global; the default scope is Cluster.",
-    "Clusters must run INV with Private Networks enabled and connect through Cluster Mesh.",
-    "Workloads attach only to subnets defined in their own cluster; each cluster manages its own routing, DHCP and gateways.",
-    "Traffic between subnets needs forwarding and Isovalent Network Policy to allow it.",
-    "New hands-on lab covers Private Networks, Proxmox to KubeVirt migration and worker VLAN connection."
+    "Live migration state transfer applies to supported moves between nodes in the same cluster only.",
+    "Global Private Networks require INV with Private Networks enabled and connection through Cluster Mesh.",
+    "Default scope is Cluster; Global must be set on each cluster's resource.",
+    "Workloads attach only to subnets defined in their own cluster; each cluster manages its own routing and DHCP, gateways and external handoffs.",
+    "Reachability still depends on forwarding and Isovalent Network Policy allowing the connection.",
+    "New status fields: activeSubnets, subnetConflicts, and a SubnetConflict condition reflected in health (Degraded when a conflict exists).",
+    "New hands-on lab covers Private Networks, migrating a Proxmox VM to KubeVirt, and connecting to a worker VLAN.",
+    "Announced alongside Isovalent Enterprise Platform 26.11."
    ],
    "compare": [
     {
      "aspect": "VM move between nodes",
-     "before": "Connections could drop during a node drain, even with the same IP address.",
+     "before": "Connection could drop during maintenance moves, even with the same IP address.",
      "now": "DHCP lease and connection-tracking state move with the VM within the same cluster."
     },
     {
      "aspect": "Cross-cluster subnets",
-     "before": "Private Network subnets were limited to their own cluster.",
-     "now": "Eligible subnets can be stretched across Cluster Mesh clusters using Global scope."
+     "before": "No Global scope option for Private Networks across clusters.",
+     "now": "Eligible subnets can be stretched across Cluster Mesh peers using Global scope."
     },
     {
-     "aspect": "Troubleshooting conflicts",
+     "aspect": "Troubleshooting",
      "before": "Subnet conflicts were harder to see.",
-     "now": "Status fields show active subnets, conflicts and a Degraded health state with reasons."
+     "now": "Status shows active subnets, clusters involved and the reason for conflicts."
     }
    ],
-   "numbers": [],
+   "numbers": [
+    {
+     "value": "1.20",
+     "label": "INV release version"
+    },
+    {
+     "value": "26.11",
+     "label": "Enterprise Platform release this accompanies"
+    }
+   ],
    "talk": [
-    "Discovery question: Do you run virtual machines on Kubernetes, and how often do you have to drain nodes for maintenance?",
-    "Live migration in INV 1.20 carries DHCP lease and connection-tracking state within a cluster, so open connections can survive a move.",
-    "Global Private Networks let eligible subnets span Cluster Mesh peers, so a VM in one cluster can reach a service on another cluster's subnet.",
-    "New Private Network status fields show active subnets and explain conflicts, so teams can see why a subnet is unreachable."
+    "Which VMs in your environment must stay reachable during node maintenance, and what happens to them today?",
+    "How do you currently connect workloads across clusters, and how do you handle overlapping subnet names?",
+    "Walk through the new live migration state transfer and the Global Private Network example with the customer's architecture.",
+    "Point to the hands-on lab for a low-risk trial of moving a Proxmox VM to KubeVirt."
    ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/isovalent-networking-for-virtualization-120/",
@@ -3960,19 +3974,23 @@
    "raw_title": "Isovalent Networking for Virtualization 1.20",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Companies are increasingly running virtual machines, which are computer systems inside software, on Kubernetes, a system that manages containers across many servers. This update helps those virtual machines keep their network connections when they are moved to another server for maintenance. It also lets a virtual machine in one data centre cluster reach a network in another cluster, and shows clearly when two clusters clash. This matters because it makes running virtual machines alongside modern applications more reliable and easier to manage.",
-   "problem": "Virtual machines on Kubernetes can lose their network connection when their host node is drained for maintenance. Running the same network name across clusters with different subnet definitions also causes confusing failures that are hard to diagnose.",
-   "before": "When a node was drained, a virtual machine could lose its connection even while keeping its IP address. Across clusters, teams had no clear view of why a subnet on a peer was unreachable.",
-   "now": "INV 1.20 transfers DHCP lease and connection-tracking state during a supported live migration within the same cluster. Private Networks can be set to Global scope, letting eligible subnets be reached across Cluster Mesh peers. The Private Network resource now reports active subnets, health and the reasons for any conflicts.",
-   "customer_impact": "Virtual machines can keep their network connections during maintenance moves within a cluster, and eligible networks can span clusters. Operators get clearer status when subnets conflict.",
-   "commercial": "This supports Isovalent Enterprise Platform upgrades and conversations about moving virtual machines onto Kubernetes. The lab and Proxmox migration path give a clear route for customers leaving older virtualisation platforms. Cluster Mesh and Private Network capabilities can support expansion into multi-cluster designs.",
-   "buyers": "Kubernetes platform teams, data centre network architects, and virtualisation or infrastructure leads.",
-   "objection": "Customers may say live migration is already handled by their hypervisor. Answer: INV carries network-level state, such as DHCP and connection tracking, so the network side stays intact during a move; the feature applies to supported moves within one cluster.",
-   "pitch": "Isovalent Networking for Virtualization 1.20 helps virtual machines on Kubernetes stay connected when they move between servers for maintenance. It also lets eligible network ranges span linked clusters, so a VM in one cluster can reach a service in another. New status fields make it clear when subnets conflict, which speeds up troubleshooting.",
+   "plain": "This is an update to the software that connects virtual machines (computers running inside other computers) to each other and to the wider network, when those machines run on Kubernetes, a system for managing groups of applications. When a host computer needs maintenance, its virtual machines can be moved to another host, and this update helps them keep their network address and existing connections during that move. It also lets a virtual machine in one data centre group reach a network range that lives in another group, and shows clearly when two groups clash. This matters because businesses can keep important applications running while they maintain their equipment.",
+   "problem": "When a server needs maintenance, moving a running virtual machine can break its network connection, interrupting the applications it serves. Connecting virtual machines across separate Kubernetes clusters is also difficult when the same network name has different subnet definitions, causing conflicts that are hard to diagnose.",
+   "before": "Before this release, a virtual machine could lose its connection during a move between nodes even if it kept its IP address, because the network state it relied on was not carried across. Connecting subnets across clusters had no clear scoped option, and it was harder to see why a subnet was not working.",
+   "now": "INV 1.20 transfers DHCP lease and connection-tracking state during a supported live migration within one cluster, and peer nodes update their mappings. Setting scope to Global on a ClusterwidePrivateNetwork in each participating cluster lets eligible subnets be reached across Cluster Mesh peers. The Private Network status now lists active subnets, their clusters, and the reason for any conflict, with a health summary.",
+   "customer_impact": "Operators can perform node maintenance with less risk of breaking virtual machine connections. Teams running virtual machines across several clusters can share selected subnets without manual workarounds, and can see quickly why a subnet is not working.",
+   "commercial": "This release strengthens the Isovalent Enterprise offering, which supports upsell conversations about virtualisation networking on Kubernetes. It is a good angle for customers moving VMs from Proxmox or VMware to KubeVirt, where the new lab and migration support can accelerate adoption. Pair the conversation with Enterprise Platform 26.11 and offer specialist planning sessions as a services attach.",
+   "buyers": "Platform engineering and Kubernetes teams, virtualisation administrators, and infrastructure or network architects running VMs on Kubernetes.",
+   "objection": "Customers may say live migration already works in their hypervisor. Answer that this release covers connection and DHCP state inside Kubernetes-based virtualisation, and that the benefit is most visible for connections already open at the time of the move, so test with the lab before relying on it.",
+   "pitch": "Isovalent Networking for Virtualization 1.20 helps virtual machines on Kubernetes keep their network connections when they move between servers for maintenance. It also lets selected network ranges be shared between clusters, with clear status showing any clashes. Ask your team whether they are moving virtual machines to Kubernetes, and we can set up a hands-on lab to test it.",
    "glossary": [
     {
+     "term": "Isovalent Networking for Virtualization (INV)",
+     "meaning": "Cisco-owned software that handles network connectivity, security and monitoring for virtual machines."
+    },
+    {
      "term": "Kubernetes",
-     "meaning": "Open-source software that runs and manages many applications across a group of servers."
+     "meaning": "An open system for running and managing groups of applications across many servers."
     },
     {
      "term": "Live migration",
@@ -3980,75 +3998,75 @@
     },
     {
      "term": "DHCP lease",
-     "meaning": "The temporary network address a device has been given, which it keeps for a set time."
+     "meaning": "The temporary network address a device has been given, which is reserved for it for a set period."
     },
     {
      "term": "Cluster Mesh",
-     "meaning": "A feature that connects several Kubernetes clusters so they can share network information."
+     "meaning": "A feature that lets separate Kubernetes clusters share network and subnet details with each other."
     },
     {
-     "term": "Private Network",
-     "meaning": "An isolated network for virtual machines, separate from other networks on the same platform."
+     "term": "Private Network / subnet",
+     "meaning": "An isolated network range used by a group of workloads, divided into smaller sections called subnets."
     },
     {
-     "term": "Subnet",
-     "meaning": "A smaller section of a larger network with its own range of addresses."
+     "term": "KubeVirt",
+     "meaning": "A tool that runs virtual machines inside Kubernetes."
     }
    ],
-   "pv": 5,
-   "next": "A hands-on lab on Private Networks and VM migration is available now; no specific release date is given for further steps."
+   "pv": 6,
+   "next": "Hands-on lab is available now; no specific future milestone is given in the article."
   },
   {
    "id": "isovalent-enterprise-platform-26-11-brings-waf-and-a808d9",
    "date": "2026-12-08",
    "area": "Networking",
-   "product": "Isovalent Enterprise Platform 26.11 (Isovalent Load Balancer, Isovalent Networking for Kubernetes, Isovalent Networking for Virtualization, Isovalent Runtime Security)",
-   "title": "Isovalent 26.11 adds web firewall and intrusion detection to Kubernetes clusters",
-   "summary": "Isovalent Enterprise Platform 26.11 adds a web application firewall to its load balancer and passive intrusion detection to Kubernetes networking. It also adds VM live-migration connection carry-over, cross-cluster private networks and a slimmer runtime security deployment.",
+   "product": "Isovalent Enterprise Platform 26.11 (Isovalent Load Balancer, Isovalent Networking for Kubernetes, Isovalent Networking for Virtualization, Isovalent Runtime Security, Isovalent Digital Experience)",
+   "title": "Isovalent 26.11 adds a web application firewall and passive intrusion detection for Kubernetes",
+   "summary": "Isovalent Enterprise Platform 26.11 adds web application firewall protection to Isovalent Load Balancer and passive intrusion detection to Isovalent Networking for Kubernetes. It also adds VM connection preservation during live moves, cross-cluster private networks, a slim Runtime Security deployment and a new Red Hat OpenShift and Azure Red Hat OpenShift certification.",
    "status": "Available now",
    "impact": "High",
    "details": [
-    "ILB 1.20: WAF on LBService HTTP and HTTPS application proxies, using Coraza and the bundled OWASP Core Rule Set.",
-    "WAF Enforce mode blocks requests per ruleset; Monitor mode inspects and allows them; matched-rule reporting appears in Envoy access logs.",
-    "Core Rule Set updates can be installed separately from ILB upgrades.",
-    "INK 1.20: passive intrusion detection with Snort 3 and Cisco Talos signatures; Talos feeds can be updated separately from INK upgrades.",
-    "INK 1.20: Egress Gateway reachability checks steer new connections away from unreachable gateways; cluster-wide network policy can be drafted from flows in Timescape.",
-    "INV 1.20: connection transfer during supported same-cluster live migration; Global Private Networks across Cluster Mesh clusters.",
-    "Runtime Security 1.20: slim deployment cut peak memory from 1,002 MiB to 74 MiB in testing; PHP2Shell and copyfail CVE shields.",
-    "Red Hat OpenShift 5 and Azure Red Hat OpenShift with hosted control planes support added; INK certified on Azure Red Hat OpenShift."
+    "WAF on ILB LBService HTTP and HTTPS application proxies, in Enforce (blocking) or Monitor mode",
+    "Matched-rule reporting appears in Envoy access logs; Core Rule Set updates can be installed separately from ILB upgrades",
+    "Passive intrusion detection in INK uses Cisco Secure Threat Services, Snort 3 and Cisco Talos signatures; Talos feeds can be updated separately",
+    "Alerts include source and destination security identities",
+    "INK egress reachability checks steer new connections away from Egress Gateways that cannot reach probe targets",
+    "Timescape 1.20 adds a Beta integration with Isovalent Packet Capture, requiring the same cluster and capture management enabled",
+    "Runtime Security 1.20 slim deployment cut peak memory from 1,002 MiB to 74 MiB in testing",
+    "Runtime Security Splunk App available through early access"
    ],
    "compare": [
     {
-     "aspect": "Web request filtering",
-     "before": "Separate tools needed for web filtering at the cluster edge",
-     "now": "Built-in WAF on ILB proxies with Enforce or Monitor modes"
+     "aspect": "Web request protection on ILB",
+     "before": "Malicious web requests needed separate tools or custom rules.",
+     "now": "Built-in WAF inspects and can block common web attacks on HTTP and HTTPS proxies."
     },
     {
-     "aspect": "Intrusion alerts in clusters",
-     "before": "Limited workload context for suspicious traffic",
-     "now": "Alerts name source and destination workloads via Snort 3 and Talos signatures"
+     "aspect": "Intrusion detection in clusters",
+     "before": "Limited visibility into suspicious traffic between workloads.",
+     "now": "Passive detection with Snort 3 and Talos signatures, with alerts naming the workloads involved."
     },
     {
-     "aspect": "VM maintenance",
-     "before": "VM connections could drop when moved to another node",
-     "now": "Connection state carried through supported same-cluster live migration"
+     "aspect": "Runtime Security memory footprint",
+     "before": "Peak memory of about 1,002 MiB in the default deployment for constrained devices.",
+     "now": "Slim deployment peaks at 74 MiB in testing, trading broad visibility for footprint."
     }
    ],
    "numbers": [
     {
      "value": "1,002 to 74 MiB",
-     "label": "Peak memory in slim Runtime Security deployment (testing)"
+     "label": "Runtime Security slim deployment peak memory in testing"
     },
     {
      "value": "About 56%",
-     "label": "Idle memory reduction in slim deployment"
+     "label": "Reduction in idle memory with the slim deployment"
     }
    ],
    "talk": [
-    "Discovery question: Do your Kubernetes applications have a web firewall in front of them today, and who manages it?",
-    "The load balancer can now run a WAF in Monitor mode first, so teams can test rules without blocking real users.",
-    "Intrusion detection is passive: it copies selected unencrypted traffic and alerts without slowing or changing the original packets.",
-    "VM connections can be kept open during supported live migrations within the same cluster, which reduces disruption during node maintenance."
+    "Discovery: how do you protect web apps running on Kubernetes today from common attacks, and where does that protection sit?",
+    "The ILB WAF can run in Monitor mode first, so teams can test rules before turning on blocking.",
+    "Passive intrusion detection copies selected traffic and does not sit in the path, so original traffic is not slowed or stopped by the inspection.",
+    "VM connections can persist through supported live migrations within the same cluster, which reduces disruption during node maintenance."
    ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/isovalent-enterprise-platform-2611/",
@@ -4057,47 +4075,48 @@
    "raw_title": "Isovalent Enterprise Platform 26.11 Brings WAF and Network Intrusion Detection to Kubernetes",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Isovalent software connects and protects the apps running inside Kubernetes, a system that runs many small application pieces across groups of computers. This release adds a web firewall that can stop harmful requests before they reach a website or app. It also adds a way to spot suspicious traffic inside a cluster and show which parts of the system were involved. Teams running virtual machines alongside these apps can now move a machine between servers with fewer dropped connections.",
-   "problem": "Kubernetes applications are exposed to web attacks at the load balancer, and security teams often cannot see which workloads were involved in suspicious traffic inside a cluster. Teams running VMs on Kubernetes also lose connections during maintenance moves.",
-   "before": "Customers needed separate tools or external devices for web filtering and intrusion alerts inside clusters. VM connections could drop when a node was maintained.",
-   "now": "ILB now includes a WAF built on Coraza and the OWASP Core Rule Set, with Enforce and Monitor modes. INK sends selected copies of unencrypted packets to Snort 3 for passive inspection, and alerts identify source and destination workloads. INV carries DHCP lease and connection state through supported live migrations within a cluster.",
-   "customer_impact": "Platform and security teams can add web attack protection and workload-aware intrusion alerts to Kubernetes without new appliances. Teams running VMs on Kubernetes get fewer dropped connections during node maintenance.",
-   "commercial": "This release gives SEs a reason to discuss Isovalent Enterprise Platform upgrades with Kubernetes platform teams, especially those already on Isovalent. Security-led conversations can position WAF and intrusion detection as add-on capabilities that use Cisco Talos and Cisco Secure Threat Services. Upgrade planning can also be framed around OpenShift and Azure certification support.",
-   "objection": "Isn't a WAF on the load balancer just duplicating what we already run? Answer: it can sit in front of the Kubernetes Gateway applications directly, and teams choose which proxies to protect and whether to block or only monitor.",
-   "pitch": "Isovalent 26.11 adds a web application firewall to its Kubernetes load balancer, so harmful web requests can be blocked before they reach apps. It also adds passive intrusion detection using Snort 3 and Cisco Talos signatures, with alerts that show which workloads were involved. Together, these help platform and security teams protect Kubernetes apps and investigate issues faster.",
-   "next": "Customers can start with the Web Application Firewall and Isovalent Load Balancer lab, and the Isovalent Runtime Security Splunk App is in early access. No further release date is stated in the article.",
+   "plain": "Isovalent builds software that controls how traffic moves between the apps and virtual machines that run inside a company's computing clusters. This update adds a digital bodyguard that can stop harmful web requests before they reach an app. It also adds a silent listener that spots suspicious traffic inside a cluster and tells security staff which apps were involved. Other additions help virtual machines keep their connections during maintenance and let networks in different clusters talk to each other more easily. Together these help teams protect and run their systems with less effort.",
+   "problem": "Teams running web apps on Kubernetes need protection from common web attacks at the load balancer level. They also struggle to spot suspicious traffic inside clusters and to keep virtual machines running smoothly during maintenance.",
+   "before": "Customers had to rely on separate tools or custom setups to block malicious web requests and to detect intrusions inside clusters. Virtual machine connections could drop during node maintenance, and private networks could not easily span multiple clusters.",
+   "now": "ILB now inspects HTTP and HTTPS requests with a WAF built on Coraza and the OWASP Core Rule Set, and can block or just monitor them. INK uses Cilium to copy selected unencrypted packets to a Snort 3 intrusion detector that uses Cisco Talos signatures, while the originals continue unaffected. INV can carry a VM's connection state through a supported live migration, and Global Private Networks extend private networks across Cluster Mesh clusters.",
+   "customer_impact": "Platform and security teams can add web attack blocking at the load balancer and spot suspicious in-cluster traffic without bolting on separate products. VM workloads can be moved for maintenance with fewer dropped connections.",
+   "commercial": "This release gives SEs a reason to talk about upgrades and security add-ons for existing Isovalent customers, particularly those running app platforms on Kubernetes. The Talos-backed intrusion detection is a natural conversation about Cisco security depth in cloud-native environments. Certification on Azure Red Hat OpenShift also opens a route into Microsoft and Red Hat accounts.",
+   "objection": "Customers may ask whether the WAF duplicates an existing web firewall. Answer by asking where their current protection sits, then position the ILB WAF as a load balancer-level control for Kubernetes Gateway traffic that can complement or replace it.",
+   "pitch": "Isovalent Enterprise Platform 26.11 adds a web application firewall to our Kubernetes load balancer, so harmful web requests can be blocked before they reach your apps. It also adds passive intrusion detection that watches traffic inside clusters using Cisco Talos threat rules, and tells your security team which workloads were involved. Available now for customers on the platform, and worth a call if you plan a 26.11 upgrade.",
+   "next": "Isovalent 26.11 is available now; the Runtime Security Splunk App remains in early access and the Timescape and Packet Capture integration is in Beta.",
    "glossary": [
     {
-     "term": "Kubernetes",
-     "meaning": "A system that runs and manages many small application pieces across a group of servers."
+     "term": "Isovalent Enterprise Platform 26.11",
+     "meaning": "Cisco's Isovalent software bundle, version 26.11, released in December 2026."
     },
     {
      "term": "Web application firewall (WAF)",
-     "meaning": "A filter that inspects web requests and blocks common attacks before they reach an application."
+     "meaning": "A security filter that inspects web requests and blocks common attacks before they reach an application."
+    },
+    {
+     "term": "Kubernetes",
+     "meaning": "Open-source software that runs and manages many containerised applications across groups of servers called clusters."
     },
     {
      "term": "Intrusion detection",
-     "meaning": "Watching network traffic for signs of an attack and raising an alert when something looks wrong."
-    },
-    {
-     "term": "Snort 3",
-     "meaning": "An open-source intrusion detection engine that checks traffic against attack rules."
-    },
-    {
-     "term": "Cisco Talos signatures",
-     "meaning": "Attack patterns written by Cisco's Talos research team that security tools use to spot threats."
+     "meaning": "Security monitoring that spots suspicious network activity and raises an alert without stopping it."
     },
     {
      "term": "Live migration",
-     "meaning": "Moving a running virtual machine to another physical server without shutting it down."
+     "meaning": "Moving a running virtual machine to another server without switching it off."
     },
     {
-     "term": "Egress Gateway",
-     "meaning": "A controlled exit point that sends a cluster's outbound traffic out through known addresses."
+     "term": "Snort 3 and Cisco Talos signatures",
+     "meaning": "Snort 3 is an open-source intrusion detection engine, and Cisco Talos signatures are Cisco's threat research rules that tell it what attacks look like."
+    },
+    {
+     "term": "Global Private Networks",
+     "meaning": "A feature that lets a private network stretch across several connected Kubernetes clusters."
     }
    ],
-   "pv": 5,
-   "buyers": "Kubernetes platform engineers, cloud-native security teams, application owners running public-facing services, and virtualisation teams running VMs on Kubernetes."
+   "pv": 6,
+   "buyers": "Platform engineering leads, Kubernetes and cloud infrastructure teams, application security teams, and virtualisation or VM platform owners.",
+   "next_date": "2026-12"
   },
   {
    "id": "gartner-lan",
@@ -4175,84 +4194,286 @@
   {
    "id": "agents-prepared-humans-decided-inside-the-cisco-li-171f35",
    "date": "2026-12-07",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Agents Prepared, Humans Decided: Inside the Cisco Live APJC 2026 Agentic SOC",
-   "summary": "Read how Cisco Cloud Control and Splunk Enterprise Security powered the live Agentic SOC at Cisco Live APJC, to deliver unified TDIR across live event traffic.",
+   "area": "Security",
+   "product": "Cisco Agentic SOC, Cisco Cloud Control, Splunk Enterprise Security, Cisco Talos, Endace, Corelight, Jamf Protect",
+   "title": "Cisco's live Agentic SOC defended Cisco Live APJC with AI agents and human sign-off",
+   "summary": "Cisco ran its full-scale Agentic SOC live for the first time in Asia-Pacific at Cisco Live APJC 2026 in Melbourne, protecting over 8,000 attendees. AI agents assembled verified investigation evidence in seconds while human analysts made the critical response decisions.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Deployed live for the first time in Asia-Pacific at Cisco Live APJC 2026, Melbourne Convention and Exhibition Centre",
+    "Followed field deployments at Black Hat USA 2026 and Splunk .conf26",
+    "Supported more than 8,000 attendees and dozens of partner exhibits",
+    "Components include Cisco Cloud Control, Splunk ES, Splunk Triage Agent, Cisco AI Assistant, Talos, Endace, Corelight and Jamf Protect",
+    "Blog reports 2026 statistics versus 2025, including 3.35 billion logs captured and 74 billion packets captured",
+    "Article is a Cisco blog recap; no pricing or availability dates given"
+   ],
+   "compare": [
+    {
+     "aspect": "Investigation workflow",
+     "before": "Analysts copied indicators by hand between many tools",
+     "now": "AI agents assemble verified evidence packages in seconds for analyst review"
+    },
+    {
+     "aspect": "Tool integration",
+     "before": "Firewall, DNS, SIEM and packet tools sat in separate silos",
+     "now": "Telemetry flows into one Splunk Enterprise Security workbench"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "8,000+",
+     "label": "attendees protected at Cisco Live APJC 2026"
+    },
+    {
+     "value": "3.35 billion",
+     "label": "logs captured by Splunk in 2026, up from 1.26 billion in 2025"
+    },
+    {
+     "value": "74 billion",
+     "label": "packets captured by Endace in 2026, up from 30.2 billion"
+    },
+    {
+     "value": "5,176",
+     "label": "clear-text username and password exposures found, up from 1,525"
+    }
+   ],
+   "talk": [
+    "Discovery question: how long does it take your analysts to gather evidence across firewall, DNS and SIEM tools for a single alert?",
+    "The Melbourne deployment shows AI agents assembling evidence in seconds while people keep control of response.",
+    "Telemetry from Secure Firewalls and Secure Access flows directly into Splunk Enterprise Security, reducing silos.",
+    "Talos threat intelligence is built into the enrichment, so findings are checked against Cisco's own research."
+   ],
    "source": "Cisco Blogs: Splunk",
    "url": "https://blogs.cisco.com/security/clapjc-agentic-soc",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "Agents Prepared, Humans Decided: Inside the Cisco Live APJC 2026 Agentic SOC",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Cisco ran a security control room at a large conference in Melbourne, where computer programs did the first sorting of alerts and people made the final decisions. The system pulled together information from firewalls, network traffic records and security software so that a possible threat could be checked in seconds rather than through many manual steps. During the event the team found sensitive details, such as passwords sent without encryption, and contacted the people involved to protect their privacy. The article shows how this approach works in a real, busy setting rather than only in a demonstration.",
+   "problem": "Security analysts often have to switch between many tools and copy details such as addresses and file fingerprints by hand, which is slow and error-prone. Large, busy environments with thousands of unmanaged devices make it hard to tell harmless testing from real attacks.",
+   "before": "Analysts manually moved between dozens of browser tabs and consoles across firewalls, DNS security, SIEM and packet capture tools to investigate an alert. Investigation time was longer and the tools often worked in separate silos.",
+   "now": "Cisco Cloud Control streams telemetry from Secure Firewalls and Secure Access into Splunk Enterprise Security. Embedded AI agents, including the Splunk Triage Agent and Cisco AI Assistant, correlate findings, enrich them with Talos threat intelligence and build evidence packages in seconds. Human analysts remain in control of critical response actions.",
+   "customer_impact": "Security teams can see how AI-assisted investigation works on real traffic while keeping analysts in charge of response actions. It shows a route to faster triage without handing decisions to automation.",
+   "commercial": "This is a showcase of the combined Cisco and Splunk stack, so it supports conversations about bundling Cisco Cloud Control, Secure Firewall and Secure Access with Splunk Enterprise Security. It also positions Talos, Endace and Corelight as attach opportunities for deeper evidence. Use it as proof of concept for SOC modernisation deals rather than as a new product launch.",
+   "buyers": "SOC managers, security operations leads, CISOs, and network security teams already using Cisco firewalls or Splunk.",
+   "objection": "Customers may say this is just a conference demo. Answer that the article describes a live production SOC defending a venue of more than 8,000 people, and that the approach was first tested at Black Hat USA 2026 and Splunk .conf26.",
+   "pitch": "Cisco ran a full-scale Agentic SOC live at Cisco Live in Melbourne, protecting more than 8,000 attendees. AI agents gathered and checked evidence from firewalls, secure access and network traffic in seconds, while human analysts made the final response decisions. It shows how security teams can investigate faster without giving up control.",
+   "next": "No specific next milestone is stated in the article; the blog points to upcoming events including Black Hat Europe, Cisco Live EMEA, Mobile World Congress, Black Hat Asia and RSAC.",
+   "glossary": [
+    {
+     "term": "Agentic SOC",
+     "meaning": "A security operations centre where AI software agents carry out routine investigation steps while people make the key decisions."
+    },
+    {
+     "term": "SOC (Security Operations Centre)",
+     "meaning": "A team and room that watches a network for attacks and responds to security alerts."
+    },
+    {
+     "term": "Cisco Cloud Control",
+     "meaning": "Cisco's cloud-based management service that sends firewall and secure access activity data onward for analysis."
+    },
+    {
+     "term": "Splunk Enterprise Security",
+     "meaning": "Splunk's security analytics product that collects logs and alerts and helps analysts investigate and respond to threats."
+    },
+    {
+     "term": "Cisco Talos",
+     "meaning": "Cisco's threat intelligence team that tracks known attackers, malware and malicious internet addresses."
+    },
+    {
+     "term": "Packet capture",
+     "meaning": "Recording the actual data travelling across a network so it can be examined later as evidence."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "when-encrypted-traffic-speaks-cisco-corelight-at-c-3f9af8",
    "date": "2026-12-07",
    "area": "Security",
-   "product": "",
-   "title": "When Encrypted Traffic Speaks: Cisco + Corelight at Cisco Live",
-   "summary": "Read how pairing the Cisco Secure Firewall Encrypted Visibility Engine with Corelight Zeek decoded cleartext IoT telemetry at Cisco Live Melbourne.",
+   "product": "Cisco Secure Firewall (Encrypted Visibility Engine), Splunk Enterprise Security, Corelight (Cisco partner sensors)",
+   "title": "Cisco Secure Firewall's EVE and Corelight spot risky traffic that encryption hides",
+   "summary": "Cisco's Encrypted Visibility Engine on Secure Firewall flagged unusual traffic from smart home devices at Cisco Live Melbourne, and Corelight's added logs then exposed unencrypted data. The result shows SOC teams can find risks in encrypted traffic without endpoint software or TLS decryption.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
+   "impact": "Medium",
+   "details": [
+    "EVE identified an HTTP session on an unusual port and differentiated multiple TLS and QUIC sessions by client application.",
+    "Analysts used a Splunk search on Corelight HTTP logs to find similar user agents across several smart home systems.",
+    "Corelight websocket_messages logs decoded WebSocket data that was encoded but not encrypted.",
+    "Decoded data included home geolocation, occupant presence flags and first names.",
+    "Corelight ML and behavioural analysis, Suricata and Zeek are part of the Cisco Event Agentic SOC stack.",
+    "Based on the author's Cisco Live Melbourne 2026 SOC investigation, published 7 December 2026."
+   ],
+   "compare": [
+    {
+     "aspect": "Visibility into encrypted traffic",
+     "before": "Needed TLS decryption or endpoint clients to see the application behind a session.",
+     "now": "EVE identifies the client application from encrypted sessions with no endpoint software or decryption."
+    },
+    {
+     "aspect": "Investigation starting point",
+     "before": "Analysts had to search through large volumes of mostly unreadable traffic.",
+     "now": "A firewall flag gives a lead that analysts can pivot from into detailed Corelight logs."
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "How do you currently investigate threats in traffic you cannot decrypt?",
+    "EVE fingerprints client applications in encrypted HTTP and QUIC sessions without endpoint clients.",
+    "Pairing firewall detections with Splunk and Corelight logs let analysts pivot from one lead to a wider set of devices.",
+    "The article shows unencrypted WebSocket data can still leak private information, so visibility matters."
+   ],
    "source": "Cisco Blogs: Splunk",
    "url": "https://blogs.cisco.com/security/clapjc-agentic-soc-eve-corelight",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "When Encrypted Traffic Speaks: Cisco + Corelight at Cisco Live",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "This is a security investigation write-up from Cisco's own security team at a conference. Most internet traffic is now scrambled so others cannot read it, and that makes it hard to spot problems. Cisco's firewall can still tell which kind of app is sending that scrambled traffic, which gave the team a lead. A second tool, Corelight, then showed that some smart home devices were sending private details, such as home location, in a form anyone could read.",
+   "problem": "Most traffic at a large event is encrypted, so security teams struggle to see what devices are doing. Without that visibility, risky devices can go unnoticed on guest networks.",
+   "before": "Investigating encrypted traffic usually meant decrypting it or installing software on each endpoint, which is hard on guest networks where neither is possible.",
+   "now": "The firewall's EVE feature fingerprints the client process behind HTTP and QUIC sessions, even on unusual ports. Analysts then used Splunk searches on logs, plus Corelight's extra logs, to pivot from one flagged flow to a wider set of devices.",
+   "customer_impact": "Security teams can spot risky devices and apps in encrypted traffic without deploying endpoint agents or decrypting traffic. This helps protect guest and IoT networks that often have little visibility.",
+   "commercial": "This is a useful story for selling Secure Firewall with EVE alongside Splunk, and it creates an angle to discuss Corelight as an add-on for deeper network logs. It supports conversations about IoT and guest network security where customers lack endpoint agents.",
+   "buyers": "Security Operations Centre managers, network security architects, and firewall administrators.",
+   "objection": "Corelight is a third-party product, so is this a Cisco capability? Answer: the article describes Corelight as a partner added to Cisco's SOC stack, with EVE being the Cisco Secure Firewall feature that started the investigation.",
+   "pitch": "Most traffic on networks is now encrypted, which makes threats harder to see. Cisco Secure Firewall's Encrypted Visibility Engine can identify the app behind encrypted sessions without decrypting them. At Cisco Live Melbourne it flagged insecure smart home devices that were leaking private data.",
+   "glossary": [
+    {
+     "term": "Encrypted traffic",
+     "meaning": "Data sent over the internet in a scrambled form so that only the sender and receiver can read it."
+    },
+    {
+     "term": "Encrypted Visibility Engine (EVE)",
+     "meaning": "A Cisco Secure Firewall feature that identifies which app or client is sending encrypted traffic without decrypting it."
+    },
+    {
+     "term": "Corelight",
+     "meaning": "A network security sensor vendor whose tools record detailed logs of network activity, now used alongside Cisco's tools."
+    },
+    {
+     "term": "Zeek and Suricata",
+     "meaning": "Open-source network monitoring and intrusion detection tools that record and inspect network traffic."
+    },
+    {
+     "term": "WebSocket",
+     "meaning": "A web technology that keeps a connection open so data can flow back and forth quickly."
+    },
+    {
+     "term": "Security Operations Centre (SOC)",
+     "meaning": "A team that monitors an organisation's systems for security threats and responds to them."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "enforcing-post-quantum-safe-crypto-with-shirudo-afeb32",
    "date": "2026-12-07",
    "area": "Security",
-   "product": "",
-   "title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
-   "summary": "How do you enfore your post-quantum crypto usage? With Shirudo!",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "product": "Shirudo (open-source, by Cisco and OpenAI); Isovalent (Cisco)",
+   "title": "Shirudo's tls-pqc-kex shield blocks non-quantum-safe TLS on servers with no config change",
+   "summary": "Cisco's open-source Shirudo project, built with OpenAI, can block TLS connections that lack post-quantum key exchange on running Linux servers. The shield works without editing server configuration or upgrading the software, and it is demonstrated on NGINX.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Open-source project released by Cisco and OpenAI",
+    "The tls-pqc-kex shield blocks TLS 1.2 and TLS 1.3 handshakes without ML-KEM",
+    "Demo validated on Ubuntu 26.04, libssl3 3.5.5, x86-64, against NGINX 1.28.3",
+    "Requires a service restart after the first load of the shield",
+    "Records counts of completed and blocked handshakes per server and key exchange group",
+    "Shield removes key exchanges and adds none; servers without ML-KEM support will fail to connect"
+   ],
+   "compare": [
+    {
+     "aspect": "Blocking weak connections",
+     "before": "Edit each server's configuration file and restart the service",
+     "now": "Load one shield that applies to every virtual host on the server with no configuration change"
+    },
+    {
+     "aspect": "Evidence of protection",
+     "before": "Manual checks of server settings",
+     "now": "Per-server counters and TPM-signed evidence that the shield is loaded"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1.0.0",
+     "label": "tls-pqc-kex package version in demo"
+    },
+    {
+     "value": "2",
+     "label": "Policy entries in the demo (Apache and NGINX)"
+    }
+   ],
+   "talk": [
+    "Discovery question: How are you tracking which of your public-facing servers still accept non-quantum-safe TLS connections?",
+    "Shirudo's tls-pqc-kex shield blocks TLS 1.2 and any TLS 1.3 handshake without ML-KEM, with no configuration changes.",
+    "Shirudo records counts of accepted and blocked handshakes per server, plus TPM-signed evidence that the shield is loaded.",
+    "The shield removes weaker key exchanges but adds none, so servers without ML-KEM support will fail to connect once it is loaded."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/enforcing-post-quantum-safe-crypto-with-shirudo/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Secure internet connections rely on codes that future quantum computers could crack, so attackers may be saving today's encrypted traffic to read later. This update is a free open-source tool that stops a server from accepting the older, weaker kind of connection. It works across many web services on a server at once, so teams don't need to edit each server's settings by hand. It is a practical way for large organisations to move towards quantum-safe security quickly.",
+   "customer_impact": "Teams running public web servers can block non-quantum-safe connections across many workloads without editing each configuration. The shield does not add new encryption, so servers must already support ML-KEM.",
+   "commercial": "Shirudo is open source, so it does not directly add licence revenue, but it opens conversations about quantum-safe migration services and Isovalent or security platform deployments. It helps SEs position Cisco as having practical tools for the NSA's call for immediate post-quantum transition. Use it to start discovery on large server fleets that need fast, low-disruption change.",
+   "buyers": "Security architects, infrastructure and platform engineering leads, and compliance or risk teams responsible for public-facing servers.",
+   "objection": "Open-source tools lack vendor support. Answer: Shirudo is a Cisco-backed project with clear documentation, and Cisco can position Isovalent and security services for production support and rollout planning.",
+   "pitch": "Cisco and OpenAI have released Shirudo, a free open-source tool that can block weak, non-quantum-safe encrypted connections on live servers. It works across every web service on a server without editing each configuration file, which matters when large fleets need to change quickly. It shows measurable results, so customers can prove to auditors that the protection is working.",
+   "next": "Cisco and Shirudo's creators are hosting a virtual panel and deep dive on Shirudo, moderated by Liz Rice; registration is open. Date not stated in the article.",
+   "glossary": [
+    {
+     "term": "Post-quantum cryptography (PQC)",
+     "meaning": "Encryption methods designed to stay secure even against future quantum computers."
+    },
+    {
+     "term": "TLS",
+     "meaning": "The security protocol that encrypts web traffic, shown as the padlock in a browser."
+    },
+    {
+     "term": "ML-KEM",
+     "meaning": "A post-quantum key exchange method that helps two computers agree on a secret code."
+    },
+    {
+     "term": "Shirudo",
+     "meaning": "A free, open-source Cisco and OpenAI project that applies small security shields to running servers."
+    },
+    {
+     "term": "Kernel",
+     "meaning": "The core control layer of a computer's operating system that manages all programmes."
+    },
+    {
+     "term": "NGINX",
+     "meaning": "A widely used web server software that delivers websites and applications."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "the-next-frontier-in-meeting-room-audio-deployment-a6b421",
    "date": "2026-12-07",
    "area": "Collaboration",
-   "product": "Cisco Ceiling Speaker Pro, Room Kit Pro G2, Cisco Workplace Designer",
-   "title": "Cisco Ceiling Speaker Pro is orderable now, cutting meeting room audio setup to minutes",
-   "summary": "Cisco has made the Ceiling Speaker Pro, a network-connected ceiling loudspeaker, available to order now. It removes the separate audio processing box and multi-day tuning work, so rooms are faster to install and easier for IT to manage.",
+   "product": "Cisco Ceiling Speaker Pro, Cisco Room Kit Pro G2, Cisco Ceiling Microphone Pro, Cisco Workplace Designer",
+   "title": "Cisco Ceiling Speaker Pro brings IP-based room audio that orders now and installs like an access point",
+   "summary": "Cisco has launched the Ceiling Speaker Pro, an IP-based ceiling loudspeaker that is orderable now and works with Microsoft Teams Rooms, Zoom Rooms, Google Meet (public beta) and Cisco Rooms. It runs over a single network cable and self-calibrates, cutting install time and cost compared with multi-vendor audio designs.",
    "status": "Available now",
    "impact": "Medium",
    "details": [
-    "Orderable now through Cisco partners or Cisco workspace experts",
-    "Works with native Microsoft Teams Rooms, Zoom Rooms, Cisco Rooms; Google Meet support is in public beta",
-    "Powered and networked by a single PoE+ Ethernet cable",
-    "No external DSP, amplifier rack or speaker wire needed",
-    "Self-calibrating gain and delay with intelligent zoning",
-    "Slimmer profile suits drop-ceiling grids; shares mounts with Ceiling Microphone Pro",
-    "Can extend coverage with a Room Kit Pro G2 and a PoE switch",
-    "Cisco claims rollout up to 5x faster and TCO up to 50% lower, depending on environment"
+    "Orderable now through Cisco partners or a Cisco workspace expert",
+    "Compatible with native Microsoft Teams Rooms, Zoom Rooms, Cisco Rooms; Google Meet in public beta",
+    "Single PoE+ Ethernet cable for audio, control and power",
+    "Built-in signal processing; no external DSP box",
+    "Self-calibration sets gain and delay in minutes",
+    "Shares mounting options with Cisco Ceiling Microphone Pro",
+    "Can extend coverage with Room Kit Pro G2 and a PoE switch",
+    "Claimed up to 5x faster rollout and up to 50% lower TCO versus multi-vendor designs"
    ],
    "compare": [
     {
@@ -4286,10 +4507,10 @@
     }
    ],
    "talk": [
-    "How many meeting rooms do you have where audio is still a separate system managed by a different team?",
-    "Ceiling Speaker Pro is orderable now and connects over one PoE+ cable, so no amplifier rack or DSP box is needed.",
-    "Setup takes minutes rather than multi-day site visits, and Cisco reports rollout up to 5x faster.",
-    "Cisco reports up to 50% lower total cost of ownership and up to 75% fewer audio-related service tickets, depending on the environment."
+    "How many meeting rooms do you have where audio is hard to set up or often needs an AV specialist? What does a typical install cost you today?",
+    "The speaker runs on one PoE+ network cable for audio, control and power, so there is no amplifier rack or separate DSP box to maintain.",
+    "Setup is claimed to take minutes rather than hours, and rollout up to 5x faster, which cuts engineering time on large-room projects.",
+    "IT can now see and manage ceiling audio in the same control plane as cameras and displays, rather than an isolated AV system."
    ],
    "source": "Webex Blog",
    "url": "https://blog.webex.com/workspaces/next-frontier-meeting-room-audio-deployments-cisco-ceiling-speaker-pro/",
@@ -4298,182 +4519,303 @@
    "raw_title": "The Next Frontier in Meeting Room Audio Deployments: Cisco ...",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Meeting rooms often need a tangle of separate speakers, amplifiers and control boxes, which is costly to install and hard for IT teams to look after. Cisco's new ceiling speaker connects to the office network using one cable that carries sound, control and power. It sets itself up in minutes instead of days, and IT can see and manage it alongside the other Cisco room equipment. The aim is clearer sound for everyone in large rooms with less work and lower running costs.",
-   "problem": "Large meeting rooms need good sound, but building it usually means combining many vendors' parts and paying specialists for days of tuning. Audio also sits outside IT's view, so problems are hard to spot and fix.",
-   "before": "Room audio was built from separate parts: speakers, amplifiers, a DSP box and microphones from different vendors. Each unit had to be tuned on site, and every firmware (device software) update had to be done unit by unit.",
-   "now": "The Ceiling Speaker Pro is an IP-based ceiling speaker that gets power, sound and control over a single PoE+ Ethernet cable. Signal processing is built into the speaker and the Cisco video device, so no external DSP is needed. It sets its own gain and delay, so setup takes minutes, and it is managed in one Cisco control plane alongside other room devices.",
-   "customer_impact": "AV and IT teams can install room audio in minutes on existing network cabling practices, with fewer parts to buy and maintain. Customers gain audio they can monitor and manage like other room devices.",
-   "commercial": "This opens a sale of the speaker alongside Cisco video bars, room kits and microphones, which is a natural attach for room refreshes. The pitch is lower install labour and total cost, which helps win large-room projects against multi-vendor designs. Expect the Room Kit Pro G2 and PoE switches to be pulled into larger deals.</commercial>\n<parameter name=\"buyers\">AV integrators, IT infrastructure and workplace technology leads, facilities and workplace managers planning large meeting rooms.</buyers>\n<parameter name=\"objection\">Ceiling speakers are cheap, so why pay for a Cisco one? Answer: the saving comes from removing the DSP box, amplifiers and site tuning, which Cisco says can cut total cost of ownership by up to 50% over the system's life, depending on the room.",
-   "buyers": "IT infrastructure managers, AV integrators and workplace or facilities teams responsible for meeting rooms.",
-   "objection": "Google Meet support is still in public beta. Answer: Microsoft Teams Rooms, Zoom Rooms and Cisco Rooms are fully supported today, so confirm your platform before ordering.",
-   "pitch": "Cisco Ceiling Speaker Pro is a network-connected ceiling speaker that you can order now. It gives large meeting rooms clear sound from one Ethernet cable, with no separate audio processing box to design and tune. IT can see and manage it alongside the rest of the room, so installs are faster and running costs are lower.",
-   "next": "Google Meet support on the Ceiling Speaker Pro is in public beta; no general availability date is given in the article.",
+   "plain": "Cisco has released a new ceiling speaker for meeting rooms that sends sound over the same network cable that powers it. Before, large rooms needed a tangle of separate amplifiers, speaker wires and sound-processing boxes from several suppliers, which took days to set up. This speaker sets itself up in minutes and can be managed by the IT team like other office equipment. It is available to order now through Cisco partners.",
+   "problem": "Large meeting rooms need good audio, but traditional setups combine parts from several vendors, need manual tuning and a separate sound-processing box, and are invisible to IT. This makes rooms costly to deploy and hard to support.",
+   "before": "Audio in large rooms needed multi-vendor amplifiers, speaker wiring, external DSP units and days of on-site calibration. Firmware updates had to be applied to each audio unit and often forced retuning. IT had little visibility because audio ran on a separate AV system.",
+   "now": "The Ceiling Speaker Pro is an IP ceiling speaker that connects over a single PoE+ Ethernet cable carrying audio, control and power. Signal processing is built into the speaker and the Cisco video device, so no external DSP is needed. It self-calibrates gain and delay and applies zoning, and it can be managed and observed centrally by IT.",
+   "customer_impact": "Customers can equip large meeting rooms with audio that installs quickly, needs no separate sound-processing box, and can be supported by IT. Customers report fewer service tickets after deploying Cisco AVoIP devices.",
+   "commercial": "This opens a room-audio attach opportunity alongside Room Kit Pro G2, video bars and Cisco Workplace Designer planning. It helps win large-room projects currently being built with multi-vendor designs, where the lower install cost and TCO claims can be tested. Services for room design and deployment can be bundled.",
+   "buyers": "AV integrators, IT infrastructure and network managers, facilities and workplace teams planning large meeting rooms or refreshes.",
+   "objection": "Customers may say they already have a working multi-vendor audio system. Answer that the claimed savings (up to 50% lower TCO, up to 75% fewer service tickets from customers) apply mainly when upgrading or building new, so it is worth assessing the next refresh.",
+   "pitch": "Cisco's new Ceiling Speaker Pro brings room audio onto the network, so one cable carries sound, control and power. Setup takes minutes instead of days, and IT can manage it like everything else in the room. It is orderable now through your Cisco partner.",
+   "next": "Google Meet support is in public beta. Cisco partners can already order the device.",
    "glossary": [
     {
-     "term": "Ceiling loudspeaker",
-     "meaning": "A speaker fitted into or onto the ceiling to fill a room with sound."
-    },
-    {
      "term": "IP-based",
-     "meaning": "Connected over the computer network, the same way data travels, rather than through traditional audio wiring."
+     "meaning": "Works over a computer network, the same way internet data travels."
     },
     {
-     "term": "PoE+ Ethernet cable",
-     "meaning": "A standard network cable that also carries electrical power to the device, up to a set power limit."
-    },
-    {
-     "term": "DSP (digital signal processor)",
-     "meaning": "A separate box that cleans up and shapes audio signals, which the new speaker builds in so it is no longer needed."
+     "term": "Ceiling loudspeaker",
+     "meaning": "A speaker fitted into the ceiling so sound spreads evenly across a room."
     },
     {
      "term": "AVoIP",
-     "meaning": "Audio and video sent over the IP network rather than through dedicated AV cables."
+     "meaning": "Audio and video sent over a computer network instead of separate cables."
+    },
+    {
+     "term": "DSP (digital signal processor)",
+     "meaning": "A device that shapes and adjusts sound electronically before it reaches speakers."
+    },
+    {
+     "term": "PoE+ Ethernet cable",
+     "meaning": "A standard network cable that also carries electrical power to the device."
+    },
+    {
+     "term": "Self-calibration",
+     "meaning": "The device automatically adjusts its own volume and timing without manual tuning."
     },
     {
      "term": "TCO (total cost of ownership)",
-     "meaning": "The full cost of buying, installing, running and maintaining equipment over its life."
+     "meaning": "The full cost of buying, installing, running and maintaining something over its life."
     }
    ],
-   "pv": 5
-  },
-  {
-   "id": "map-the-cryptography-in-your-cisco-network-a-pqc-f-afe3fc",
-   "date": "2026-12-05",
-   "area": "Data Center",
-   "product": "",
-   "title": "Map the cryptography in your Cisco network: A PQC field guide",
-   "summary": "To effectively assess quantum exposure, network teams need to identify how each connection establishes keys, authenticates devices, and protects software.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Networking",
-   "url": "https://blogs.cisco.com/networking/map-the-cryptography-in-your-cisco-network-a-pqc-field-guide/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Map the cryptography in your Cisco network: A PQC field guide",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "contact-center-ai-and-the-case-for-human-partnersh-01116f",
-   "date": "2026-12-04",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Contact center AI and the case for human partnership | Webex Blog",
-   "summary": "Explore how pairing AI’s speed and context with human judgment, empathy, and follow-through can strengthen contact center CX.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Webex Blog",
-   "url": "https://blog.webex.com/customer-experience/why-the-contact-center-needs-both-humans-and-an-ai-wingman/",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "Contact center AI and the case for human partnership | Webex Blog",
-   "kind": "blog",
-   "src_ok": true
+   "pv": 6,
+   "next_date": "2026-12"
   },
   {
    "id": "a-force-multiplier-for-the-noc-how-msps-can-unlock-372fb6",
    "date": "2026-12-04",
    "area": "AI & Agentic",
-   "product": "",
-   "title": "A Force Multiplier for the NOC: How MSPs Can Unlock Practical AgenticOps with Cisco IQ APIs",
-   "summary": "Scaling an MSP by adding headcount is obsolete. With enterprise networks facing 4,100 daily alerts, AgenticOps is the solution.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "product": "Cisco IQ for Partners (REST APIs, MCP server)",
+   "title": "Cisco IQ for Partners goes GA with APIs and MCP server for MSP automation",
+   "summary": "Cisco IQ for Partners is now generally available, with production REST APIs, developer documentation and a Model Context Protocol (MCP) server for managed service providers (MSPs). These let MSPs automate vulnerability checks, lifecycle planning and post-patch firmware verification across customer networks.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Cisco IQ for Partners is generally available, announced at Cisco Partner Summit 2026.",
+    "Includes production REST APIs, developer documentation and the Cisco IQ MCP server.",
+    "Four use cases: automated PSIRT ingestion and multi-tenant vulnerability assessment; EoL/EoS lifecycle management; inventory, device health and post-patch firmware conformance; natural-language fleet diagnostics.",
+    "Cisco and Omdia report (2026): enterprise networks average 4,100 alerts a day, 51% network-related; 46% of alerts closed uninvestigated; 45% of triage time lost to false positives; MTTR of 88 hours.",
+    "Cisco Builders Challenge offers a $1M prize pool.",
+    "Managed Services Voice of the Engineer (MS VoE) monthly webinars cover these platforms.",
+    "Part 2 of the series, with Meraki and Catalyst prompt examples, is coming next."
+   ],
+   "compare": [
+    {
+     "aspect": "Alert handling",
+     "before": "Engineers worked tickets one by one, and many alerts were closed uninvestigated.",
+     "now": "Policy-bounded AI workflows triage and assess alerts across tenants."
+    },
+    {
+     "aspect": "Vulnerability and lifecycle tracking",
+     "before": "Manual checks of advisories, end-of-life dates and device inventory.",
+     "now": "Automated PSIRT ingestion, lifecycle milestones and inventory checks via APIs and MCP."
+    },
+    {
+     "aspect": "Building automation",
+     "before": "Custom software needed to integrate tools.",
+     "now": "Production APIs and a pre-built MCP server reduce custom code needed."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "4,100",
+     "label": "Average network alerts per day in enterprises"
+    },
+    {
+     "value": "46%",
+     "label": "Alerts closed uninvestigated due to staffing"
+    },
+    {
+     "value": "88 hours",
+     "label": "MTTR (mean time to resolve), versus a 12.5-hour median"
+    },
+    {
+     "value": "$1M",
+     "label": "Cisco Builders Challenge prize pool"
+    }
+   ],
+   "talk": [
+    "Discovery question: how many alerts does your NOC receive daily, and what share is closed without investigation?",
+    "Cisco IQ for Partners is now generally available, with REST APIs and an MCP server for building AI workflows.",
+    "Start with one bottleneck, such as automated PSIRT sweeps or post-patch firmware checks, and pilot it.",
+    "Join the monthly MS VoE webinars and consider the $1M Cisco Builders Challenge."
+   ],
    "source": "Cisco Blogs: Partner",
    "url": "https://blogs.cisco.com/partner/a-force-multiplier-for-the-noc-how-msps-can-unlock-practical-agenticops-with-cisco-iq-apis/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "A Force Multiplier for the NOC: How MSPs Can Unlock Practical AgenticOps with Cisco IQ APIs",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Managed service providers are companies that run networks for other businesses. This update gives them official tools that let AI helpers do routine network checks, such as spotting out-of-date equipment or confirming updates were installed correctly. The aim is to stop skilled staff being buried under thousands of alerts a day. It means MSPs can serve more customers without hiring a large team for every extra task.",
+   "problem": "Networks generate thousands of alerts a day and MSPs cannot staff enough engineers to check them all. Many alerts are closed without investigation, and important security patches and equipment end-of-life dates are easy to miss.",
+   "before": "MSPs had to clear alerts and track vulnerabilities, product lifecycles and firmware versions largely by hand, ticket by ticket. Gathering device serial numbers and checking them was slow, repetitive work.",
+   "now": "Cisco IQ for Partners is now generally available, with production REST APIs, developer documentation and the Cisco IQ MCP server. MSPs can use these to build AI-driven workflows across multiple customer tenants, covering automated PSIRT ingestion, lifecycle milestones, inventory and firmware conformance checks, and natural-language fleet questions. The article says the APIs use policy-bounded controls, so agents act within set limits.",
+   "customer_impact": "MSP customers can get faster vulnerability handling, fewer missed alerts and better lifecycle planning without the MSP having to hire more engineers. MSPs can also offer these outcomes as a managed service.",
+   "commercial": "This helps MSP partners grow managed-service revenue by scaling operations without linear headcount growth. It also supports lifecycle and refresh conversations, since EoL/EoS tracking surfaces upgrade opportunities. SEs can position Cisco IQ as a way for partners to differentiate their managed offer.",
+   "buyers": "MSP technical leaders, NOC managers, architects and engineers; partner sales and vCIO teams for lifecycle-driven upgrade conversations.",
+   "objection": "\"We don't have developers to build this.\" Answer: the article says the MCP server offers pre-built tool configurations and that a single workflow can be piloted without a large R&D team.",
+   "pitch": "Cisco IQ for Partners is now generally available, giving MSPs official APIs and an MCP server to automate routine network work. It lets AI handle tasks like vulnerability checks and firmware verification across customers, with human oversight. Partners can start with one workflow and scale without adding headcount.",
+   "next": "Part 2 of the series will cover practical prompts, the MCP server blueprint and governance framework.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "MSP (managed service provider)",
+     "meaning": "A company that runs and looks after IT networks for other businesses for a monthly fee."
+    },
+    {
+     "term": "AgenticOps",
+     "meaning": "Running network operations with AI agents that carry out routine tasks on their own, with people checking their work."
+    },
+    {
+     "term": "REST API",
+     "meaning": "A standard way for one software system to request information or actions from another over the internet."
+    },
+    {
+     "term": "MCP (Model Context Protocol) server",
+     "meaning": "A connector that lets AI assistants securely use a product's data and actions in a standard way."
+    },
+    {
+     "term": "PSIRT",
+     "meaning": "Cisco's Product Security Incident Response Team, which publishes security advisories about its products."
+    },
+    {
+     "term": "EoL/EoS",
+     "meaning": "End of life and end of sale: milestones when a product stops being sold or supported."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "scaling-mcp-tools-without-scaling-confusion-729ad8",
    "date": "2026-12-04",
    "area": "AI & Agentic",
-   "product": "",
-   "title": "Scaling MCP Tools Without Scaling Confusion",
-   "summary": "As MCP tool catalogs grow, overlapping and ambiguous tool descriptions quietly hurt agent accuracy. ThousandEyes addresses this with Tool Analyzer, an LLM-as-judge that reviews the catalog and catches design problems before they reach production.",
+   "product": "ThousandEyes MCP Server, Tool Analyzer (internal tool)",
+   "title": "ThousandEyes uses an AI judge to catch confusing overlapping tools in its MCP catalogue",
+   "summary": "ThousandEyes built an internal AI reviewer called Tool Analyzer that checks its MCP tool catalogue for ambiguous or inconsistent tool descriptions before code is merged. In six weeks it completed 422 reviews across 36 pull requests and surfaced 265 issues, so agents pick the right tool more reliably.",
    "status": "Insight",
    "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "details": [
+    "Tool Analyzer is an internal LLM-as-judge built by ThousandEyes for its own use",
+    "Flags two categories: ambiguity and inconsistency",
+    "Runs in diff mode on pull requests; non-blocking today",
+    "First six weeks: 422 reviews on 36 pull requests",
+    "265 distinct issues found: 180 ambiguities and 85 inconsistencies",
+    "First review of a tool-changing PR raised three or four findings on average",
+    "Full audit mode reviews the entire catalogue periodically"
+   ],
+   "compare": [
+    {
+     "aspect": "Catching duplicate or confusing tools",
+     "before": "Relied on human reviewers who might miss overlaps elsewhere in the catalogue",
+     "now": "Automated catalogue-wide review flags overlapping or unclear tools on each change"
+    },
+    {
+     "aspect": "Timing of fixes",
+     "before": "Problems often surfaced as failed agent tasks in production",
+     "now": "Issues raised while the tool is being written, fixed with a small description edit"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "265",
+     "label": "distinct tool issues found in six weeks"
+    },
+    {
+     "value": "422",
+     "label": "Tool Analyzer reviews completed"
+    },
+    {
+     "value": "36",
+     "label": "pull requests reviewed"
+    }
+   ],
+   "talk": [
+    "Discovery question: How many teams are adding tools to your AI assistants, and who checks that the descriptions do not overlap?",
+    "ThousandEyes found 265 tool-design issues in six weeks, mostly small fixes caught before production.",
+    "Tool quality matters as much as the tool itself, because confusing descriptions make agents pick the wrong tool.",
+    "The ThousandEyes MCP Server is the result of this governance work, which you can point customers to."
+   ],
    "source": "ThousandEyes Blog",
    "url": "https://www.thousandeyes.com/blog/scaling-mcp-tools-without-scaling-confusion",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "Scaling MCP Tools Without Scaling Confusion",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Companies are connecting AI assistants to many tools, and each tool needs a clear written description so the assistant knows which one to use. When teams add tools independently, two can end up sounding so alike that the assistant gets confused. ThousandEyes built an internal AI checker that reads the whole list of tools and flags confusing or mismatched descriptions before changes go live. This helps keep AI assistants working reliably as the list grows.",
+   "problem": "As teams add tools to an AI assistant's catalogue, two tools can do similar jobs with different wording, so the assistant may pick the wrong one. Problems like this often only show up later as failed tasks in production.",
+   "before": "Tool descriptions were reviewed mainly by hand, and reviewers often did not notice a new tool duplicated one already in the catalogue. Benchmarks tested failures only after tasks ran.",
+   "now": "ThousandEyes runs Tool Analyzer automatically on each pull request that changes a tool. It compares the branch against the target and flags ambiguous or inconsistent issues the change adds, posting findings as GitHub annotations. The check is currently non-blocking, and it can also audit the whole catalogue periodically.",
+   "customer_impact": "Customers using the ThousandEyes MCP Server should see more consistent tool descriptions, so AI assistants pick the right tool more often. The change is internal and does not require any customer action.",
+   "commercial": "This is an engineering insight rather than a product launch, so there is no direct licence or upsell. It supports the credibility of the ThousandEyes MCP Server as a dependable integration for AI workflows. SEs can use it to show that Cisco applies quality controls to the AI tooling it ships.",
+   "buyers": "AI platform leads, network operations leaders exploring AI assistants, and developer teams building MCP integrations.",
+   "objection": "Customers may say they can review tool descriptions themselves. Answer: manual reviewers rarely spot a duplicate buried in a long catalogue, and an automated check runs on every change.",
+   "pitch": "ThousandEyes has built an AI checker that reads every tool an AI assistant can use and flags confusing or duplicate descriptions before they go live. In six weeks it found 265 issues across 36 code changes, most fixed with a one-line edit. It shows how Cisco keeps its AI-connected network tools reliable as they grow.",
+   "next": "No product release is announced. The check is currently non-blocking and may change as ThousandEyes expands its use.",
+   "glossary": [
+    {
+     "term": "MCP (Model Context Protocol)",
+     "meaning": "A standard way for AI assistants to connect to outside tools and data sources."
+    },
+    {
+     "term": "Tool catalogue",
+     "meaning": "The full list of tools an AI assistant can call, each with a name and description."
+    },
+    {
+     "term": "LLM-as-judge",
+     "meaning": "Using one AI language model to grade or review the output or design of another."
+    },
+    {
+     "term": "Pull request (PR)",
+     "meaning": "A proposed code change that engineers review before it is merged into the main code."
+    },
+    {
+     "term": "Schema",
+     "meaning": "A formal definition of the inputs and outputs a tool expects."
+    },
+    {
+     "term": "Tool Analyzer",
+     "meaning": "ThousandEyes' internal AI reviewer that checks the tool catalogue for design problems."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "clamav-vulnerabilities-affecting-cisco-products-no-a6b1ad",
    "date": "2026-12-04",
    "area": "Security",
-   "product": "Secure Endpoint Connector (Windows, Linux, Mac); Secure Endpoint Private Cloud",
-   "title": "Ten ClamAV flaws can crash Secure Endpoint scanning: update connectors now",
-   "summary": "Cisco has published an advisory covering ten ClamAV vulnerabilities that let a remote attacker stop file scanning with crafted files, causing denial of service. Fixed Secure Endpoint Connector releases are available, and there are no workarounds, so customers must upgrade.",
+   "product": "Secure Endpoint Connector (Windows, Linux, Mac); Secure Endpoint Private Cloud (not impacted once remediated)",
+   "title": "ClamAV flaws let attackers crash Secure Endpoint Connector scanning: patch to fixed releases",
+   "summary": "Cisco has published an advisory covering ten ClamAV vulnerabilities that can stop file scanning in several Cisco products. Fixed software is available for the Secure Endpoint Connector on Windows, Linux and Mac, and there are no workarounds.",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "Secure Endpoint Connector for Windows: first fixed release 8.6.4, Security Impact Rating High, CVSS 7.5.",
-    "Secure Endpoint Connector for Linux: first fixed release 1.29.3, Medium, CVSS 5.3.",
-    "Secure Endpoint Connector for Mac: first fixed release 1.27.5, Medium, CVSS 5.3.",
-    "Secure Endpoint Private Cloud: no impact once remediated; release TBD (Nov 2026).",
-    "Ten CVEs, including CVE-2026-76411, 76414, 76415, 76416, 76417, 76421, 76422, 76430, 76515 and 76516; all unauthenticated and remote.",
-    "Impact is denial of service only; no workarounds available.",
-    "Advisory first published 18 November 2026, last updated 4 December 2026."
+    "Ten CVEs in ClamAV (CVE-2026-76411, -76414, -76415, -76416, -76417, -76421, -76422, -76430, -76515, -76516) covering denial-of-service and scan-limit bypass issues.",
+    "Secure Endpoint Connector for Windows: CVSS 7.5, SIR High, fixed in 8.6.4 (bug CSCww14024).",
+    "Secure Endpoint Connector for Linux: CVSS 5.3, SIR Medium, fixed in 1.29.3 (bug CSCww14020).",
+    "Secure Endpoint Connector for Mac: CVSS 5.3, SIR Medium, fixed in 1.27.5 (bug CSCww14023).",
+    "Secure Endpoint Private Cloud: no impact once remediated; release TBD (November 2026) (bug CSCww14271).",
+    "No workarounds available; the vulnerabilities are unauthenticated and remote.",
+    "First published 18 November 2026; last updated 4 December 2026; version 1.2, final."
    ],
    "compare": [
     {
-     "aspect": "Patch route",
-     "before": "Connectors on older releases remained exposed to these scanner crashes.",
-     "now": "Upgrade to the fixed releases: 8.6.4 (Windows), 1.29.3 (Linux), 1.27.5 (Mac)."
+     "aspect": "Exposure",
+     "before": "Affected endpoint connector versions could be stopped by crafted files until updated.",
+     "now": "Fixed releases are available for each affected connector platform."
     },
     {
-     "aspect": "Workarounds",
-     "before": "None available.",
-     "now": "Still none; the upgrade is the only fix."
+     "aspect": "Mitigation",
+     "before": "No workarounds exist for these flaws.",
+     "now": "Customers must upgrade to the fixed release; no workaround is offered."
     },
     {
-     "aspect": "Private Cloud",
-     "before": "Not affected.",
-     "now": "Still not affected; no action needed."
+     "aspect": "Severity",
+     "before": "Not applicable.",
+     "now": "High on Windows (privileged scanning), Medium on Linux and Mac."
     }
    ],
    "numbers": [
     {
      "value": "10",
-     "label": "ClamAV vulnerabilities covered"
+     "label": "ClamAV CVEs in this advisory"
     },
     {
      "value": "7.5",
-     "label": "Base CVSS score (High on Windows)"
+     "label": "CVSS base score (Windows connector)"
     },
     {
      "value": "8.6.4",
-     "label": "First fixed Windows connector release"
+     "label": "First fixed Windows release"
     }
    ],
    "talk": [
-    "Which of your laptops and servers run Secure Endpoint Connector, and what versions are they on today?",
-    "Windows connectors are rated High because the scanner runs with elevated privileges, so prioritise those endpoints first.",
-    "Fixed releases are 8.6.4 for Windows, 1.29.3 for Linux and 1.27.5 for Mac; there are no workarounds.",
-    "Secure Endpoint Private Cloud itself is not affected; only the connector software needs updating."
+    "Discovery question: how do you currently track which Secure Endpoint Connector versions are running across Windows, Linux and Mac devices?",
+    "Windows connectors carry a High rating because the scanner runs with elevated rights, so prioritise them first.",
+    "Fixed versions are 8.6.4 for Windows, 1.29.3 for Linux and 1.27.5 for Mac, and there is no workaround, so upgrading is the only fix.",
+    "Secure Endpoint Private Cloud itself is not affected once remediated, so the focus is on the connectors."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA",
@@ -4481,45 +4823,45 @@
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "ClamAV Vulnerabilities Affecting Cisco Products: November 2026",
    "src_ok": true,
-   "plain": "Cisco's security software for laptops and servers uses a scanning engine called ClamAV to check files for viruses. Researchers found ten weaknesses in that engine, and a hacker could send a specially built file that makes the scanner stop working. Stopping the scanner can leave a device unprotected while attackers try other routes in. Cisco has released updated software, and because there is no other fix, customers need to install it.",
-   "problem": "Scanning engines that open untrusted files can be crashed or stalled by specially crafted files. When the scanner stops, the device loses real-time protection against malware. The flaws affect how the engine handles several common file formats.",
-   "before": "Customers ran older Secure Endpoint Connector and ClamAV-based versions that are open to these crashes. No workaround exists, so the only protection was to wait for or install a fixed release.",
-   "now": "Cisco has released fixed software for the affected connectors, and customers should upgrade to the first fixed release for their platform. Private Cloud is not affected and needs no change, while its fixed release is due in November 2026.",
-   "customer_impact": "Customers running Secure Endpoint Connector on Windows should upgrade to 8.6.4 as a priority, with Linux and Mac to follow. Until they do, a crafted file could stop scanning on those endpoints.",
-   "commercial": "This is a patch rather than a new sale, but it is a good reason to check connector versions across the estate. Customers on current subscriptions get the fix at no extra cost, which reinforces the value of staying on supported releases. It also opens a conversation about Secure Endpoint Private Cloud for customers who want to manage connectors centrally.",
-   "buyers": "Security operations leads, endpoint administrators and the Secure Endpoint product owner.",
-   "objection": "The CVSS score is 7.5 on every flaw, so why is the impact only Medium on Linux and Mac? Cisco rates these lower on Linux and Mac because the scanner runs with lower privileges there, so a crash has less reach; Windows stays High and should be patched first.",
-   "pitch": "Cisco has published an advisory on ten flaws in the ClamAV scanning engine used by Secure Endpoint Connector. An attacker could send a crafted file to stop scanning, leaving devices unprotected. Windows connectors are rated High and need updating first, with fixed versions available now and no workaround.",
-   "next": "Cisco says a fixed Secure Endpoint Private Cloud release is still to be determined, expected in November 2026.",
+   "plain": "Cisco's security software checks files for viruses using a scanning engine called ClamAV, and that engine has several flaws. An attacker who sends a specially crafted file can make the scanner freeze or crash, so it stops checking files. The Windows version of the Cisco endpoint software is rated high risk because it runs the scanner with extra system rights. Cisco has released fixed versions, and customers should install them because there is no temporary workaround.",
+   "problem": "Attackers can send a crafted file to a device running the affected scanner, causing scanning to stop or the device to be left unprotected. Because the scanner runs on the endpoint, a stopped scanner means malicious files may pass unchecked. The flaws also let some files bypass configured scan time or size limits.",
+   "before": "Customers running affected Secure Endpoint Connector versions were exposed to these flaws until they updated. The advisory says no workarounds exist, so there was no configuration change to reduce the risk.",
+   "now": "Cisco has released software updates for the affected Secure Endpoint Connector platforms. Fixed releases are 1.29.3 for Linux, 1.27.5 for Mac and 8.6.4 for Windows. Secure Endpoint Private Cloud is not affected once remediated, with its own release listed as to be confirmed (November 2026).",
+   "customer_impact": "Customers running Secure Endpoint Connector on Windows should treat this as urgent, since the scanner there runs with higher privileges. Linux and Mac customers should still upgrade to the fixed versions.",
+   "commercial": "This is a patch and hygiene conversation rather than a new sale, but it is a useful entry point to check endpoint connector versions across the estate. It can support upgrade services or a review of Secure Endpoint licences and deployment health. Use it to surface unmanaged or out-of-date agents.",
+   "buyers": "Security operations and endpoint management teams; IT administrators responsible for Windows fleets; the CISO for risk sign-off.",
+   "objection": "\"We have compensating controls, so we can wait.\" Answer: Cisco states there are no workarounds, and the flaws can be triggered remotely by a crafted file without authentication, so waiting leaves the scanner open to being stopped.",
+   "pitch": "Cisco has published an advisory on ten flaws in the ClamAV scanning engine used by Secure Endpoint Connector. An attacker can send a crafted file to make the scanner stop, so Windows devices are rated high risk. Fixed versions are available now and customers should upgrade, as there is no workaround.",
+   "next": "Customers should upgrade affected connectors to the fixed releases; Secure Endpoint Private Cloud's release is to be confirmed in November 2026.",
    "next_date": "2026-11",
    "glossary": [
     {
      "term": "ClamAV",
-     "meaning": "An open-source antivirus scanning engine that checks files for malicious content."
+     "meaning": "An open-source antivirus scanning engine that checks files for malware, used inside other security products."
     },
     {
      "term": "Secure Endpoint Connector",
-     "meaning": "Cisco software installed on laptops and servers that monitors and scans for threats."
+     "meaning": "Cisco's software agent installed on laptops, desktops and servers to detect and block threats."
+    },
+    {
+     "term": "Secure Endpoint Private Cloud",
+     "meaning": "An on-premises version of Cisco's endpoint security management platform; the advisory says it is not itself affected."
     },
     {
      "term": "Denial of service (DoS)",
-     "meaning": "An attack that stops a system or service from working properly for its users."
-    },
-    {
-     "term": "Workaround",
-     "meaning": "A temporary measure that reduces risk without installing the official fix."
+     "meaning": "An attack that overloads or breaks a system so it can no longer do its job."
     },
     {
      "term": "CVSS score",
-     "meaning": "A standard 0-10 score that rates how severe a security flaw is."
+     "meaning": "A standard 0 to 10 number showing how severe a security flaw is, with higher meaning more serious."
     },
     {
      "term": "Security Impact Rating (SIR)",
-     "meaning": "Cisco's own severity label, which takes into account how privileged the affected software is."
+     "meaning": "Cisco's own severity label, which here depends on whether the scanner runs with high or low system privileges."
     }
    ],
    "ai_tries": 2,
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "pqc-ota",
@@ -4620,29 +4962,36 @@
    "id": "ai-just-stress-tested-post-quantum-cryptography-do-1b4830",
    "date": "2026-12-03",
    "area": "Security",
-   "product": "Cisco IQ Quantum Assessment, Cisco Live Protect, Cisco post-quantum cryptography portfolio",
-   "title": "Cisco urges customers to accelerate post-quantum migration despite Anthropic research",
-   "summary": "Cisco says a theoretical quantum shortcut reported by Anthropic poses no practical threat to NIST post-quantum standards, so migration should continue. Cisco points customers to a cryptographic inventory, the Cisco IQ Quantum Assessment and its quantum-safe product roadmap.",
+   "product": "Cisco IQ Quantum Readiness Assessment, Cisco IQ (CBOM), NX-OS 10.7(1)F, Cisco Live Protect",
+   "title": "Cisco urges customers to keep post-quantum migration on track despite Anthropic research",
+   "summary": "Cisco says Anthropic's theoretical quantum shortcut poses no immediate threat, so customers should accelerate, not pause, post-quantum cryptography work. It points customers to Cisco IQ tools for inventorying cryptography and planning, and to NX-OS 10.7(1)F for quantum-resistant SSH key exchange on Nexus switches.",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "Anthropic published four research papers on a theoretical quantum algorithm targeting ML-KEM and ML-DSA, NIST post-quantum standards.",
-    "Nothing was shown to be compromised; the estimated work needed exceeds 2^1000 quantum operations.",
-    "NSA, CISA and ONCD issued a joint statement on 2 December urging acceleration of post-quantum migration.",
-    "Chrome intends to stop trusting certificate chains relying on ECDSA P-256 certificate authority keys from 15 March 2027.",
-    "Cisco IQ provides CBOM-based visibility into cryptographic assets and associated risk.",
-    "Cisco aims for quantum-safe communications across most core portfolio by mid-2027, aligned with NIST and CNSA 2.0 standards."
+    "Anthropic published four research papers on 30 November describing a theoretical quantum algorithm against ML-KEM and ML-DSA.",
+    "Estimated operations needed exceed 2^1000, far beyond practical reach even at the lowest standardised security levels.",
+    "Nothing demonstrated as compromised; the algorithm is less efficient than current tools at key sizes used today.",
+    "NSA, CISA and ONCD joint statement dated 2 December urges accelerating post-quantum migration.",
+    "Cisco IQ provides cryptographic visibility via CBOM; the Quantum Readiness Assessment supports a validated 90-day execution plan.",
+    "Chrome intends to stop trusting certificate chains relying on ECDSA P-256 CA keys starting 15 March 2027.",
+    "NX-OS 10.7(1)F adds ML-KEM-based PQC key exchange for SSH on Cisco N9000 CloudScale and Silicon One switches, alongside classical options.",
+    "Roadmap extends PQC key exchange to MACsec and TLS for NX-OS and ACI, and to SSH and TLS with Nexus One."
    ],
    "compare": [
     {
-     "aspect": "Response to new research",
-     "before": "Reactive concern and questions about whether to pause migration",
-     "now": "Keep migrating, build an inventory first, and prioritise upgrades"
+     "aspect": "Customer response to new research",
+     "before": "Reactive concern, with some asking whether to pause post-quantum migration.",
+     "now": "Cisco advises a planned, inventory-led acceleration of post-quantum work."
     },
     {
-     "aspect": "Planning basis",
-     "before": "Headlines triggered ad hoc responses",
-     "now": "A prioritised list from a cryptographic inventory and Quantum Readiness Assessment"
+     "aspect": "Cryptographic visibility",
+     "before": "Manual, incomplete inventory of algorithms and devices.",
+     "now": "Cisco IQ CBOM shows algorithms and associated risk, supporting prioritisation."
+    },
+    {
+     "aspect": "Nexus SSH key exchange",
+     "before": "Classical key exchange only.",
+     "now": "ML-KEM-based post-quantum key exchange with classical options kept for compatibility (NX-OS 10.7(1)F)."
     }
    ],
    "numbers": [
@@ -4651,19 +5000,19 @@
      "label": "Estimated quantum operations needed for the theoretical shortcut"
     },
     {
-     "value": "mid-2027",
-     "label": "Target for quantum-safe communications across most core Cisco portfolio"
+     "value": "15 Mar 2027",
+     "label": "Chrome stops trusting ECDSA P-256 CA keys"
     },
     {
-     "value": "March 15, 2027",
-     "label": "Chrome certificate trust change date for ECDSA P-256 CA keys"
+     "value": "90-day",
+     "label": "Validated execution plan from the Quantum Readiness Assessment"
     }
    ],
    "talk": [
-    "Do you currently have a complete inventory of where encryption is used across your devices and certificates?",
-    "The Anthropic research is theoretical; Cisco's view is that the right response is to keep migrating, not pause.",
-    "Cisco IQ gives visibility into cryptographic assets, and the Quantum Readiness Assessment turns that into a prioritised plan for refreshes and upgrades.",
-    "Cisco plans to implement quantum-safe communications across most of its core portfolio by mid-2027."
+    "Do you know today which of your systems use encryption that a future quantum computer could break?",
+    "Cisco IQ can build a cryptographic inventory (CBOM) and a Quantum Readiness Assessment to turn that list into a prioritised plan.",
+    "Upgrades to NX-OS 10.7(1)F add ML-KEM-based key exchange for SSH on supported Nexus 9000 switches, keeping classical options for compatibility.",
+    "Chrome stops trusting certificates relying on ECDSA P-256 CA keys from 15 March 2027, so check certificate chains now."
    ],
    "source": "Cisco Newsroom",
    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/ai-just-stress-tested-post-quantum-cryptography-don-t-pause-accelerate.html",
@@ -4672,132 +5021,96 @@
    "raw_title": "AI Just Stress-Tested Post-Quantum Cryptography. Don’t Pause. Accelerate.",
    "kind": "news",
    "src_ok": true,
-   "plain": "Researchers at Anthropic, an AI company, published papers describing a possible shortcut for breaking some modern data-scrambling methods used to keep information secret. Cisco says the shortcut would need an impossibly large amount of computing work, so it is not a real danger to today's standards. Cisco's advice is to keep moving to stronger encryption, not to wait. Customers should first list where and how their encryption is used, so they know which equipment needs upgrading.",
+   "plain": "Researchers published a paper suggesting a possible shortcut that could one day weaken the locks protecting computer data from future quantum computers. Cisco says this is not an immediate danger, and that customers should keep moving to new locks rather than wait. Cisco's tools help businesses list where their encryption is used and which equipment needs upgrading. It also recommends choosing equipment that is ready for these new locks, so businesses are not caught out later.",
    "problem": "Researchers have raised questions about the long-term strength of today's encryption against future quantum computers. Customers are unsure whether to pause their migration plans or keep going.",
    "before": "Customers often had no clear picture of which encryption methods their devices and certificates used. Many reacted to each new headline without a prioritised plan.",
    "now": "Cisco recommends building a cryptographic inventory first, then running a Quantum Readiness Assessment through Cisco IQ. Cisco also commits to quantum-safe communications across most of its core portfolio by mid-2027 and designs new platforms to be quantum-safe from the start.",
-   "customer_impact": "Customers should not pause post-quantum migration, and should build a cryptographic inventory and check certificate chains before the Chrome deadline. Cisco IQ and the Quantum Readiness Assessment can help prioritise hardware refreshes and software upgrades.",
-   "commercial": "This opens conversations on Cisco IQ and the Quantum Readiness Assessment as a paid, practical entry point for quantum exposure work. It supports hardware refresh deals for post-quantum-capable platforms built on a hardware root of trust. SEs can also link it to Cisco Live Protect and segmentation as attach or cross-sell.",
-   "buyers": "Chief information security officers, security architects, network and infrastructure leads, and compliance or risk teams responsible for certificates and encryption.",
-   "objection": "Customer asks whether they should pause post-quantum spending after the Anthropic news. Answer: the researchers showed no attack on any system in use, and NSA, CISA and ONCD joint guidance says to accelerate, not pause.",
-   "pitch": "A new AI research paper suggested a theoretical shortcut against future-proof encryption, but it is not a practical threat today. Cisco and the US government both say customers should keep moving to quantum-safe encryption. Cisco IQ Quantum Assessment is a good place to start, by finding out where your encryption is and what needs upgrading.",
-   "next": "Chrome intends to stop trusting certificate chains relying on ECDSA P-256 certificate authority keys, a deadline customers should check against their inventory.",
+   "customer_impact": "Customers should inventory cryptography now and plan upgrades without pausing, while checking certificate chains before the Chrome deadline. Those with Nexus switches can plan NX-OS 10.7(1)F for quantum-resistant SSH key exchange.",
+   "commercial": "Helps sell Cisco IQ Quantum Readiness Assessment and CBOM visibility as a discovery-led engagement that can lead to hardware refreshes and software upgrades. Positions post-quantum-capable platforms with a hardware root of trust as a refresh driver. Services and advisory work can follow the assessment through a validated 90-day execution plan.",
+   "buyers": "Chief information security officers, security architects, network and data-centre infrastructure leads, and compliance or risk teams.",
+   "objection": "Customers may ask whether the research means they should pause their migration. Answer that the research shows no compromised system and the shortcut needs far beyond practical quantum capability, and that NSA, CISA and ONCD all advise speeding up.",
+   "pitch": "Researchers have raised a theoretical quantum shortcut, but Cisco says it poses no immediate threat and customers should accelerate, not pause, their post-quantum move. Cisco IQ helps you inventory where your cryptography is used and prioritise hardware and software upgrades. Start with a Quantum Readiness Assessment so you have a clear, prioritised plan.",
+   "next": "Cisco IQ Quantum Assessment demo is available now; NX-OS 10.7(1)F will add ML-KEM SSH key exchange, with the broader roadmap extending to MACsec and TLS. Chrome's trust change for ECDSA P-256 CA keys takes effect on 15 March 2027.",
    "next_date": "2027-03",
    "glossary": [
     {
-     "term": "Post-quantum cryptography (PQC)",
+     "term": "Post-quantum cryptography",
      "meaning": "Encryption methods designed to stay safe even against future quantum computers."
     },
     {
-     "term": "Quantum computer",
-     "meaning": "A very different type of computer that could, in future, break some of today's encryption."
-    },
-    {
      "term": "ML-KEM and ML-DSA",
-     "meaning": "NIST-approved post-quantum standards for scrambling keys and signing data, respectively."
+     "meaning": "New NIST-standard encryption and digital signature methods designed to resist quantum computers."
     },
     {
-     "term": "Cryptographic inventory",
-     "meaning": "A list of every encryption method, key size and protocol an organisation uses, and where."
+     "term": "Cisco IQ Quantum Readiness Assessment",
+     "meaning": "A Cisco service that shows how exposed a customer's systems are to future quantum attacks and helps plan upgrades."
     },
     {
      "term": "CBOM",
-     "meaning": "Cryptographic Bill of Materials, a record of the encryption assets in a product or system."
+     "meaning": "Cryptographic Bill of Materials, a list of the encryption methods and keys used across a customer's assets."
     },
     {
      "term": "Crypto agility",
-     "meaning": "The ability to switch to a different encryption method quickly when a weakness is found."
+     "meaning": "The ability to switch encryption methods quickly when a weakness is found, without rebuilding systems."
     },
     {
-     "term": "Cisco Live Protect",
-     "meaning": "Cisco's protection that shields systems against vulnerabilities without a full update or reboot."
+     "term": "NX-OS 10.7(1)F",
+     "meaning": "A Cisco software release for Nexus data-centre switches that adds quantum-resistant secure management connections."
     }
    ],
-   "pv": 6
-  },
-  {
-   "id": "the-good-chocolate-3630b5",
-   "date": "2026-12-03",
-   "area": "Security",
-   "product": "",
-   "title": "The Good Chocolate",
-   "summary": "Who can resist skipping straight to the \"Good Chocolate\" in an advent calendar? Hazel and Nick Biasini show you how to do the same with agentic defense, finding the most practical guardrails and deception tactics that move the needle.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/the-good-chocolate/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "The Good Chocolate",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "countering-ai-with-ai-reconstructing-uat-10147-s-o-82c6ef",
-   "date": "2026-12-03",
-   "area": "Security",
-   "product": "",
-   "title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
-   "summary": "Talos reconstructed a UAT-10147 operation against a Vietnamese government server, tracing the actor’s reconnaissance, credential attacks, and attempts to exploit web applications and ArcGIS services.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
-   "kind": "blog",
-   "src_ok": true
+   "pv": 6,
+   "sources": [
+    {
+     "name": "Cisco Blogs: Networking",
+     "url": "https://blogs.cisco.com/networking/map-the-cryptography-in-your-cisco-network-a-pqc-field-guide/"
+    }
+   ]
   },
   {
    "id": "webex-innovations-that-make-collaboration-more-acc-7fed2f",
    "date": "2026-12-03",
    "area": "Collaboration",
    "product": "Webex Meetings, Webex AI Polling Agent, Notetaker Agent, Control Hub",
-   "title": "Webex adds docked captions, speaker labels and chat controls for more accessible meetings",
-   "summary": "Webex is introducing docked captions, speaker identification in transcripts, and admin controls for GIFs and emojis in meeting chat, alongside an AI Polling Agent that suggests polls. The changes aim to help more people follow and take part in meetings, especially those with disabilities or neurodivergent participants.",
-   "status": "Available now",
+   "title": "Webex adds docked captions, speaker labels and chat controls for accessible meetings",
+   "summary": "Webex is adding docked captions that stay at the bottom of the window, live speaker labels in captions and transcripts, and admin controls for GIFs and emoji in meeting chat. It also introduces an AI Polling Agent that suggests polls during meetings, all aimed at making meetings easier to follow for everyone.",
+   "status": "Announced",
    "impact": "Medium",
    "details": [
-    "Docked caption mode anchors captions at the bottom of the meeting window, alongside existing floating mode.",
-    "Caption appearance can be customised: font size, font, background and text colours, opacity and font style.",
-    "Live speaker diarization in Notetaker and Webex Meetings shows who said what, including when several people join from one room device.",
+    "Docked caption mode anchors captions at the bottom of the meeting window, alongside the existing floating mode.",
+    "Caption appearance can be personalised: font size, font, background and text colours, opacity and font style.",
+    "Live speaker diarization in Notetaker and Webex Meetings shows who said what in captions and transcripts.",
     "Notetaker Agent transcribes and summarises in-person and local meetings in real time and sends recaps to the user's inbox.",
-    "AI Polling Agent follows the live transcript and suggests Slido polls or Q&A; hosts can review, edit, dismiss or launch each suggestion.",
-    "Control Hub organisation-level controls let administrators manage GIFs and emojis in meeting and webinar chat.",
-    "Blog published 3 December 2026 to mark the International Day of Persons with Disabilities."
+    "AI Polling Agent suggests Slido polls or Q&A; hosts can review, edit, dismiss or launch each one.",
+    "Control Hub admins can set organisation-wide rules for GIFs and emoji in meeting and webinar chat."
    ],
    "compare": [
     {
-     "aspect": "Caption placement",
-     "before": "Floating caption box only, which could cover slides or content.",
-     "now": "Docked mode keeps captions at the bottom so nothing is hidden; floating mode remains."
+     "aspect": "Captions",
+     "before": "Floating box only, which could cover content.",
+     "now": "Floating or docked at the bottom, with personalised look."
     },
     {
-     "aspect": "Speaker clarity",
-     "before": "Shared room devices often captured speech without naming the speaker.",
-     "now": "Live speaker diarization shows who said what in captions and transcripts."
+     "aspect": "Speaker identity in shared rooms",
+     "before": "Captions may not show who spoke.",
+     "now": "Live speaker labels in captions and transcripts."
     },
     {
-     "aspect": "Chat distractions",
-     "before": "No central control over GIFs and emojis in meeting chat.",
-     "now": "Administrators can allow or block GIFs and emojis via Control Hub."
+     "aspect": "Poll creation",
+     "before": "Hosts write polls from scratch.",
+     "now": "AI suggests timely polls that hosts can edit or launch."
+    },
+    {
+     "aspect": "Chat reactions",
+     "before": "GIFs and emoji allowed by default in meeting chat.",
+     "now": "Admins can control GIFs and emoji organisation-wide."
     }
    ],
    "numbers": [],
    "talk": [
-    "Discovery question: Do you have employees or students who have told you captions or meeting notes are hard to use?",
-    "Docked captions keep text at the bottom of the window, so content on screen is never hidden.",
-    "Speaker labels in transcripts make recaps and reviews much clearer when several people share a room.",
-    "Admins can manage GIFs and emojis in chat centrally in Control Hub, which suits teams that want a calmer meeting environment."
+    "Discovery: How do your employees with hearing, attention or processing needs currently follow hybrid meetings?",
+    "Docked captions keep text clear of slides, and personal caption settings suit different needs.",
+    "Speaker labels in shared rooms mean captions and transcripts show who said what.",
+    "Control Hub lets admins decide whether GIFs and emoji appear in meeting and webinar chat."
    ],
    "source": "Webex Blog",
    "url": "https://blog.webex.com/collaboration/webex-innovations-that-make-collaboration-more-accessible-for-everyone/",
@@ -4806,73 +5119,73 @@
    "raw_title": "Webex Innovations that Make Collaboration more Accessible for ...",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Webex is making its online meetings easier for more people to follow. Captions, the on-screen text of what people say, can now be pinned to the bottom of the screen so they never cover up slides. The system can also show who is speaking, and meeting hosts can turn off animated pictures and emoji reactions that some people find distracting. These changes help people who are deaf, who think better visually, or who find busy meetings hard to follow.",
-   "problem": "People who rely on captions can lose track of who is speaking, especially in shared-room meetings. Captions can also cover important content, and animations or reactions in chat can distract people with attention or sensory differences.",
-   "before": "Captions could only float in a box that users moved around the window, so they could cover content. Notetaker and transcripts often did not show who was speaking when several people shared one room device. Administrators had no central way to control GIFs and emojis in meeting chat.",
-   "now": "Users can now dock captions to the bottom of the window as well as float them. They can personalise font size, colours, opacity and style. Live speaker diarization labels speakers in Notetaker and Webex Meetings, and Control Hub lets administrators allow or block GIFs and emojis in meeting and webinar chat.",
-   "customer_impact": "Organisations can make meetings more accessible for deaf, neurodivergent and other participants without buying new hardware. Administrators gain a central setting to reduce on-screen distractions.",
-   "commercial": "These features strengthen the case for Webex Suite and the AI capabilities that come with it, such as Notetaker and AI Polling Agent. Accessibility and inclusion are strong buying drivers in public sector, education and large enterprises, so they support conversations about broader Webex adoption. SEs can position them as part of a wider accessibility and compliance story.",
-   "buyers": "Head of HR or diversity and inclusion, IT and collaboration administrators (Control Hub owners), accessibility leads, and workplace or facilities teams for shared meeting rooms.",
-   "objection": "Customers may ask whether these are just nice-to-have features. Answer that they reduce barriers for real users, support accessibility commitments, and benefit many participants, such as people in noisy places or those following in a second language.",
-   "pitch": "Webex has made meetings easier for everyone to follow. Captions can now sit neatly at the bottom of the screen, transcripts show who is speaking, and admins can control distracting GIFs and emojis. It is a practical way to support inclusion without adding any new hardware.",
-   "next": "The article does not give a specific rollout date for the docked captions, speaker diarization or chat controls.",
+   "plain": "Webex is Cisco's video meeting tool, and this update makes meetings easier for everyone to follow, including people who are deaf, have attention differences, or process information better in writing. Captions (the on-screen text of what is said) can now be locked to the bottom of the window so they never cover slides. Meetings also show who is speaking when several people share one room, and an AI helper can suggest questions for polls. Administrators can also switch off distracting GIFs and emoji in meeting chat.",
+   "problem": "In meetings, captions often do not show who is speaking, especially when several people share one room device. Captions can also cover slides or content, and some participants find the chat's GIFs, emoji and screen reader announcements distracting.",
+   "before": "Captions could only float in a movable box, so they could hide content. Captions from a shared room device did not say who was speaking. Hosts had to write poll questions from scratch, and organisations had no central control over GIFs and emoji in meeting chat.",
+   "now": "Captions can now be docked to the bottom of the window or kept floating, and people can change font size, colours, opacity and style. Live speaker diarization labels who said what in Notetaker and Webex Meetings. AI Polling Agent suggests polls or Q&A from the live transcript, and admins can allow or block GIFs and emoji in meeting and webinar chat through Control Hub.",
+   "customer_impact": "Employees who rely on captions or who find meetings hard to follow get clearer, more controllable meetings. IT teams gain a central setting to reduce distractions in meetings and webinars.",
+   "commercial": "This supports Webex Suite positioning around accessibility and inclusion, which matters to public sector, education and large enterprises with diversity commitments. AI Polling Agent and Notetaker Agent are AI features that can drive interest in higher Webex licence tiers. Accessibility is a good way to open a conversation about meeting-room and hybrid work.",
+   "buyers": "Accessibility and HR diversity leads, IT collaboration administrators (Control Hub owners), and workplace or meeting-room teams.",
+   "objection": "Pushback: Captions already exist, so why change? Answer: Captions now avoid hiding content, label speakers in shared rooms, and can be tuned per person, which closes gaps that remain with basic captions.",
+   "pitch": "Webex has made meetings easier for everyone to follow. Captions can now sit at the bottom of the screen, show who is speaking in shared rooms, and be styled to suit each person. Administrators can also control distracting chat reactions across the whole organisation.",
+   "next": "No specific release date was given in the article.",
    "glossary": [
     {
-     "term": "Closed captions",
-     "meaning": "On-screen text that shows what people in a meeting are saying."
+     "term": "Webex",
+     "meaning": "Cisco's suite of video meetings, calling and messaging tools."
+    },
+    {
+     "term": "Docked captions",
+     "meaning": "On-screen captions fixed to the bottom of the meeting window so they do not cover content."
     },
     {
      "term": "Speaker diarization",
-     "meaning": "A feature that works out and labels who is speaking at each point in a recording or transcript."
+     "meaning": "A technology that works out who is speaking so each caption or transcript line is labelled with a name."
     },
     {
-     "term": "Transcript",
-     "meaning": "A written record of everything said in a meeting."
+     "term": "Notetaker Agent",
+     "meaning": "An AI helper that transcribes and summarises meetings, including in-room conversations, and lists action items."
+    },
+    {
+     "term": "AI Polling Agent",
+     "meaning": "An AI feature that watches the meeting and suggests live Slido polls or Q&A questions for the host to approve."
     },
     {
      "term": "Control Hub",
-     "meaning": "Cisco's online admin portal where IT teams manage Webex settings for their whole organisation."
-    },
-    {
-     "term": "Slido",
-     "meaning": "Cisco's audience polling and Q&A tool used during meetings and events."
-    },
-    {
-     "term": "Neurodivergent",
-     "meaning": "A term for people whose brains process information differently, such as those with autism or ADHD."
+     "meaning": "Cisco's web admin portal where IT teams manage Webex settings for their organisation."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "cisco-finesse-server-side-request-forgery-vulnerab-6938b8",
    "date": "2026-12-03",
    "area": "Security",
    "product": "Cisco Finesse, Packaged CCE, Unified CCE, Unified CCX",
-   "title": "Finesse SSRF flaw (CVE-2026-20362) lets unauthenticated attackers reach internal services: patch now",
-   "summary": "Cisco has published a High-severity advisory for a server-side request forgery flaw in Cisco Finesse, which can also affect Packaged CCE, Unified CCE and Unified CCX. Fixes are available in Finesse 12.6(2) ES09 and 15.0(1) SU2 ES1, and Unified CCX 15.0(1) SU1, with no workarounds.",
+   "title": "Finesse SSRF flaw lets unauthenticated attackers reach service data: patch now",
+   "summary": "Cisco has fixed a High-severity server-side request forgery flaw (CVE-2026-20362) in Cisco Finesse, which also affects contact-centre products that bundle it. Unauthenticated remote attackers could obtain limited sensitive information for associated services, so customers should upgrade to the fixed releases; no workarounds exist.</summary>\n<parameter name=\"status\">Advisory",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "Severity: High; CVSS base score 7.2; CVE-2026-20362; Cisco bug ID CSCwv36526.",
-    "Affects Cisco Finesse regardless of device configuration, plus Packaged CCE, Unified CCE and Unified CCX.",
-    "Finesse fixes: 12.6(2) ES09 and 15.0(1) SU2 ES1; releases 12.5 and earlier must migrate.",
-    "Unified CCX fix: 15.0(1) SU1.",
+    "CVE-2026-20362, CWE-918, Cisco bug ID CSCwv36526, CVSS base score 7.2 (High).",
+    "First published 7 October 2026; version 1.2 updated 3 December 2026 to add the 12.6 fixed release.",
+    "Finesse 12.5 and earlier: migrate to a fixed release.",
+    "Finesse 12.6: fixed in 12.6(2) ES09.",
+    "Finesse 15.0: fixed in 15.0(1) SU2 ES1.",
+    "Unified CCX 15.0: fixed in 15.0(1) SU1; 12.5 and earlier must migrate.",
     "Packaged CCE and Unified CCE customers must upgrade the Finesse component.",
-    "No workarounds; Cisco PSIRT knows of a public announcement but no malicious use.",
-    "Found by Horizon3 researchers Noah King and Brandon Peterson.",
-    "Advisory version 1.2 published 3 December 2026; first published 7 October 2026."
+    "Cisco Unified Intelligence Center is confirmed not affected. No workarounds available. Reported by Horizon3 researchers."
    ],
    "compare": [
     {
-     "aspect": "Workaround",
-     "before": "None available",
-     "now": "Still none; upgrading is the only fix"
+     "aspect": "Exposure",
+     "before": "Finesse in 12.5 and earlier, 15.0 earlier builds without the fix",
+     "now": "Fixed in 12.6(2) ES09, 15.0(1) SU2 ES1 and Unified CCX 15.0(1) SU1"
     },
     {
-     "aspect": "Fixed release",
-     "before": "Versions 12.5 and earlier are unfixed",
-     "now": "Fixes for 12.6 and 15.0 trains, plus Unified CCX 15.0"
+     "aspect": "Customer action",
+     "before": "Assume unpatched estate is safe if not internet facing",
+     "now": "Upgrade Finesse, as no workaround exists and the flaw needs no login"
     }
    ],
    "numbers": [
@@ -4881,16 +5194,16 @@
      "label": "CVSS base score (High)"
     },
     {
-     "value": "CVE-2026-20362",
-     "label": "Vulnerability identifier"
+     "value": "0",
+     "label": "Workarounds available"
     }
    ],
    "talk": [
-    "Discovery question: Which contact centre platforms and Finesse versions are you running today, and when were they last patched?",
-    "The flaw is unauthenticated, so no login is needed to attempt it; that makes timing of the upgrade important.",
-    "Fixes exist for 12.6 (12.6(2) ES09), 15.0 (15.0(1) SU2 ES1) and Unified CCX 15.0 (15.0(1) SU1); releases 12.5 and earlier must migrate.",
-    "Cisco says there is a public announcement about the flaw but no known malicious use yet.",
-    "Unified Intelligence Center is confirmed not affected."
+    "Discovery question: Which of your contact-centre systems use Finesse as the agent desktop, and what software versions are they running today?",
+    "Finesse 12.6 customers should move to 12.6(2) ES09 and 15.0 customers to 15.0(1) SU2 ES1 or later.",
+    "Unified CCX 15.0 customers should move to 15.0(1) SU1; releases 12.5 and earlier must migrate to a fixed release.",
+    "Packaged CCE and Unified CCE customers must upgrade the Finesse component itself to fix the issue.",
+    "Cisco is aware of a public announcement about the flaw but knows of no malicious use so far."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS",
@@ -4899,106 +5212,44 @@
    "raw_title": "Cisco Finesse Server-Side Request Forgery Vulnerability",
    "src_ok": true,
    "ai_tries": 2,
-   "plain": "Cisco Finesse is a software screen that call centre agents use to handle customer calls and see customer details. Researchers found a weakness that lets an outsider, with no login, send a specially built request to the system and trick it into fetching information from services behind it. This could reveal some sensitive details held for connected services. Cisco has released software updates that close the gap, and there is no simple switch-off workaround, so customers need to install the update.",
+   "plain": "Cisco Finesse is the software agents use to handle customer calls and chats in a contact centre. A security flaw means an outside attacker who sends a specially crafted web request could trick the system into fetching information it should not reveal, such as limited details from connected services. Cisco has released fixed software, and there is no temporary workaround, so the fix is the only real protection. Because the flaw can be reached without logging in, customers using Finesse or the contact-centre products built on it should act quickly.",
    "problem": "Contact centre software that is reachable over a network can be tricked into exposing sensitive information held for connected services. Attackers do not need a login to try this.",
    "before": "Finesse versions 12.5 and earlier, and Unified CCX versions before the fixed release, were exposed with no workaround available.",
    "now": "Fixed releases are 12.6(2) ES09, 15.0(1) SU2 ES1 for Finesse and 15.0(1) SU1 for Unified CCX; Packaged and Unified CCE customers must upgrade the Finesse component.",
-   "customer_impact": "Contact centres running affected Finesse or CCX/CCE versions should schedule upgrades promptly, as there is no workaround and public details exist. Sensitive service information could be exposed to an outsider.",
-   "commercial": "A security-driven upgrade is a good reason to review Finesse and CCE/CCX maintenance contracts and move legacy 12.5-or-earlier estates to supported releases. It also opens a conversation about Unified Intelligence Center, which Cisco confirms is not affected. Services teams can offer upgrade planning for contact centres.</commercial>\n<parameter name=\"buyers\">Contact centre operations managers, unified communications and contact centre admins, and security teams responsible for patch management.",
-   "objection": "We are not exposed to the internet, so this does not matter. Answer: the advisory says the flaw can be reached through the device's web management interface, so internal network exposure should be checked, and the upgrade is the only full fix.",
-   "pitch": "Cisco has issued a high-severity advisory for Finesse, the agent desktop used in contact centres. An outsider without a login could trick it into revealing some sensitive information from connected services. Fixed software is available now for the affected versions, and there is no workaround, so customers should schedule the upgrade promptly.",
-   "next": "Customers should upgrade to the fixed release for their train; no date beyond the advisory's last update (3 December 2026) is given.",
+   "customer_impact": "Contact-centre operators running Finesse, Packaged CCE, Unified CCE or Unified CCX may expose limited sensitive data to unauthenticated attackers until they upgrade.",
+   "commercial": "This is a patch and upgrade conversation rather than a new sale, but it opens a services and maintenance discussion. SEs can use it to check support contract coverage and offer upgrade planning for contact-centre estates. It also reinforces the value of current software subscriptions for timely fixes.",
+   "objection": "\"We are not exposed because our contact centre is internal.\" Answer: the advisory says the flaw affects Finesse regardless of device configuration and can be exploited by an unauthenticated remote attacker, so internal exposure should still be checked and patched.",
+   "pitch": "Cisco has published a High-severity advisory for Finesse, the agent software used in many contact centres. An outside attacker without a login could coax it into revealing limited information about connected services. Cisco has released fixed versions and there is no workaround, so customers should upgrade to the listed fixed releases as soon as possible.",
+   "next": "Customers should plan upgrades to the fixed releases listed in the advisory; no later date is given.",
    "next_date": "2026-12",
    "glossary": [
     {
      "term": "Cisco Finesse",
-     "meaning": "Cisco's agent desktop software that contact centre staff use to handle calls and customer records."
+     "meaning": "Cisco's agent desktop software that contact-centre staff use to handle calls and customer interactions."
     },
     {
      "term": "Server-side request forgery (SSRF)",
-     "meaning": "A flaw where an attacker tricks a server into making requests to other systems that the attacker could not reach directly."
+     "meaning": "A flaw that tricks a server into making requests to other systems on the attacker's behalf, which can expose information."
+    },
+    {
+     "term": "Packaged CCE / Unified CCE",
+     "meaning": "Cisco's enterprise contact-centre platforms that bundle Finesse as a component."
+    },
+    {
+     "term": "Unified CCX",
+     "meaning": "Cisco's contact-centre product for smaller and mid-sized deployments that also bundles Finesse."
     },
     {
      "term": "CVE-2026-20362",
-     "meaning": "The standard public identifier for this specific vulnerability."
-    },
-    {
-     "term": "Packaged CCE / Unified CCE / Unified CCX",
-     "meaning": "Cisco contact centre platforms that bundle Finesse and are also affected."
+     "meaning": "The public identifier assigned to this specific security vulnerability so customers can track it across tools."
     },
     {
      "term": "Workaround",
-     "meaning": "A temporary measure that reduces risk without installing the fix."
-    },
-    {
-     "term": "ES (engineering special)",
-     "meaning": "A targeted software patch released between full versions to fix specific issues."
+     "meaning": "A temporary configuration step that reduces risk until a software fix is installed; none exist for this flaw."
     }
    ],
-   "pv": 5
-  },
-  {
-   "id": "we-redesigned-cisco-offices-for-an-intelligent-wor-cf2a7a",
-   "date": "2026-12-02",
-   "area": "Collaboration",
-   "product": "",
-   "title": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
-   "summary": "The workplace is evolving and those organizations that get the redesign right will win the next decade of work. Hybrid […]",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Webex Blog",
-   "url": "https://blog.webex.com/workspaces/we-redesigned-cisco-offices-for-an-intelligent-workplace-experience-here-is-our-blueprint/",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "the-changing-economics-of-agentic-ai-4edd05",
-   "date": "2026-12-02",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "The changing economics of agentic AI",
-   "summary": "As AI agents move from pilots to production, enterprises must rethink where workloads run and how infrastructure decisions impact the economics of AI at scale.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Data Center",
-   "url": "https://blogs.cisco.com/datacenter/the-changing-economics-of-agentic-ai/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "The changing economics of agentic AI",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "augmenting-microsoft-with-flexible-security-for-th-0dd1fa",
-   "date": "2026-12-02",
-   "area": "Security",
-   "product": "",
-   "title": "Augmenting Microsoft with flexible security for the modern workforce",
-   "summary": "Your organization is on a hiring spree. A new fractional CMO needs to be onboarded.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Duo Blog",
-   "url": "https://duo.com/blog/augmenting-microsoft-with-flexible-security-for-the-modern-workforce",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Augmenting Microsoft with flexible security for the modern workforce",
-   "kind": "blog",
-   "src_ok": true
+   "pv": 6,
+   "buyers": "Contact-centre IT managers, UC or CX platform owners, security teams and Cisco Customer Success or TAC contacts."
   },
   {
    "id": "from-racked-to-ready-engineering-ai-factories-that-8e621a",

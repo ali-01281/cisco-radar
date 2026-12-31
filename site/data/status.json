@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-31T04:44:08Z",
+ "last_run": "2026-12-31T04:48:13Z",
  "new_items": 0,
  "ai_briefings": true,
  "feeds": [
@@ -156,6 +156,11 @@
   },
   {
    "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?"
+  },
+  {
+   "date": "2026-12-31",
    "why": "not news (careers, events, tutorials or similar)",
    "title": "Day 10: Enforce Endpoint Compliance at the Network Edge with Cisco ISE Posture"
   },
@@ -192,7 +197,17 @@
   {
    "date": "2026-12-31",
    "why": "AI judged it not SE news",
+   "title": "Bridging the Timing Gap: How Cisco Capital Powers AI-Era Cyber Defense"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
    "title": "Recognizing and Rewarding the Partner Ecosystem"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare"
   },
   {
    "date": "2026-12-31",
@@ -213,6 +228,26 @@
    "date": "2026-12-31",
    "why": "AI judged it not SE news",
    "title": "Bridging PR and cyber research with Blake Thompson Heuer"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Microsoft Releases Update to Address CVE-2026-105519"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Microsoft Patch Tuesday for December 2026 \u2014 Snort rules and prominent vulnerabilities"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Planning for the holidays, and your next cybersecurity event"
   },
   {
    "date": "2026-12-31",
@@ -313,41 +348,6 @@
    "date": "2026-12-31",
    "why": "not news (careers, events, tutorials or similar)",
    "title": "What Do ASIC Engineers Do at Cisco?"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "security advisory rated Informational",
-   "title": "Cisco Informational for Emergency Distrust of eMudhra Root and Intermediate Certificate Authorities"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "security advisory rated Informational",
-   "title": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "security advisory rated Medium",
-   "title": "Cisco IOS and IOS XE Software SNMPv3 Configuration Restriction Vulnerability"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Gone, But Not Dead: Revenant BGP Zombies"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Microsoft Releases Update to Address CVE-2026-105519"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare"
   }
  ]
 }

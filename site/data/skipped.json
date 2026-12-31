@@ -14,6 +14,11 @@
 "t": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?",
 "why": "AI judged it not SE news"
 },
+"httpsblogsciscocomdatacenterthechangingeconomicsofagenticai": {
+"d": "2026-12-31",
+"t": "The changing economics of agentic AI",
+"why": "AI judged it not SE news"
+},
 "httpsblogsciscocomlearning12daysoflearning2026day10": {
 "d": "2026-12-31",
 "t": "Day 10: Enforce Endpoint Compliance at the Network Edge with Cisco ISE Posture",
@@ -84,6 +89,11 @@
 "t": "Bridging PR and cyber research with Blake Thompson Heuer",
 "why": "AI judged it not SE news"
 },
+"httpsblogtalosintelligencecomcounteringaiwithaireconstructinguat10147sobservedoperationalattackchain": {
+"d": "2026-12-31",
+"t": "Countering AI with AI: Reconstructing UAT-10147\u2019s observed operational attack chain",
+"why": "AI judged it not SE news"
+},
 "httpsblogtalosintelligencecomcve2026142748nemesiisexploitation": {
 "d": "2026-12-31",
 "t": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
@@ -109,6 +119,11 @@
 "t": "Pour one out for our incident response friends",
 "why": "not news (careers, events, tutorials or similar)"
 },
+"httpsblogtalosintelligencecomthegoodchocolate": {
+"d": "2026-12-31",
+"t": "The Good Chocolate",
+"why": "AI judged it not SE news"
+},
 "httpsblogwebexcomcollaborationbuildingtomorrowsworkplacetodayeraconnectedintelligence": {
 "d": "2026-12-31",
 "t": "Connected Intelligence: Building Tomorrow\u2019s Workplace",
@@ -133,6 +148,11 @@
 "d": "2026-12-31",
 "t": "Webex Customer Experience: 2026 Year in Review",
 "why": "not news (careers, events, tutorials or similar)"
+},
+"httpsblogwebexcomcustomerexperiencewhythecontactcenterneedsbothhumansandanaiwingman": {
+"d": "2026-12-31",
+"t": "Contact center AI and the case for human partnership | Webex Blog",
+"why": "AI judged it not SE news"
 },
 "httpsblogwebexcomengineeringbuildingvoiceaithatcankeepupwithrealconversations": {
 "d": "2026-12-31",
@@ -174,9 +194,19 @@
 "t": "Cisco\u2019s Latest Collaboration Devices: Room Kit Pro G2, Desk Pro G2 & Wireless Phone 9821",
 "why": "older than 30 days"
 },
+"httpsblogwebexcomworkspacesweredesignedciscoofficesforanintelligentworkplaceexperiencehereisourblueprint": {
+"d": "2026-12-31",
+"t": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
+"why": "AI judged it not SE news"
+},
 "httpsduocomblog5waystouplevelidentitycompliancein2027": {
 "d": "2026-12-31",
 "t": "5 ways to uplevel identity compliance in 2027",
+"why": "AI judged it not SE news"
+},
+"httpsduocomblogaugmentingmicrosoftwithflexiblesecurityforthemodernworkforce": {
+"d": "2026-12-31",
+"t": "Augmenting Microsoft with flexible security for the modern workforce",
 "why": "AI judged it not SE news"
 },
 "httpsisovalentcomblogpostkubernetessecuritybestpractices": {
