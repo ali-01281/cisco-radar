@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T04:34:52Z",
+ "generated": "2026-12-31T04:39:23Z",
  "items": [
   {
    "id": "project-quarry-expands-to-detecting-memory-poisoni-5ea688",
@@ -290,53 +290,48 @@
    "id": "cisco-collaboration-devices-2026-frost-radar-d95ff2",
    "date": "2026-12-22",
    "area": "Collaboration",
-   "product": "Webex Room Kit Pro G2, Desk Pro G2, Board Pro G3, Ceiling Speaker Pro, RoomOS 27, Cisco Rooms, Workspace Advisor",
-   "title": "Cisco leads Frost Radar 2026 for meeting room devices, third year running",
-   "summary": "Frost & Sullivan placed Cisco highest in both growth and innovation in its 2026 Frost Radar for meeting room video devices, for the third year in a row. The recognition comes alongside new devices, RoomOS 27 features and wider meeting-platform choice on Cisco hardware.",
+   "product": "Webex Room Kit Pro G2, Desk Pro G2, Board Pro G3, Ceiling Speaker Pro, RoomOS 27, Cisco Cloud Control, Workspace Advisor",
+   "title": "Frost names Cisco top for growth and innovation in meeting room devices again",
+   "summary": "Frost & Sullivan's 2026 Frost Radar places Cisco highest in both growth and innovation for meeting room video devices for the third year running. The report evaluated 15 companies and highlights Cisco's new room devices, RoomOS 27 and multi-platform support.",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "Frost Radar 2026: Cisco placed highest in growth and innovation, third year in a row; report evaluated 15 companies",
-    "New devices: Room Kit Pro G2 (complex AV rooms), Desk Pro G2 (personal and huddle spaces), Board Pro G3 (collaborative whiteboard rooms), Ceiling Speaker Pro (audio-over-IP)",
-    "RoomOS 27: camera and audio intelligence, contextual noise removal, Audio Exclusion Zones",
+    "Frost & Sullivan 2026 Frost Radar: Cisco highest in growth and innovation, third year in a row, 15 companies evaluated",
+    "New devices: Room Kit Pro G2, Desk Pro G2, Board Pro G3 and Ceiling Speaker Pro (audio-over-IP)",
+    "RoomOS 27 with contextual noise removal and Audio Exclusion Zones",
     "Notetaker Agent on Cisco Rooms captures key points and action items",
-    "Native Zoom Rooms generally available on supported devices",
-    "Native Google Meet in public beta, general availability expected Q1 2027",
-    "Zero-touch provisioning and Smart Room Assurance with 3D visualisation and camera and microphone calibration",
-    "Cisco Cloud Control, AI Canvas and ThousandEyes agent for tracing media path"
+    "First Cisco devices built on the Microsoft Device Ecosystem Platform",
+    "Native Zoom Rooms generally available; native Google Meet in public beta, general availability expected Q1 2027",
+    "Zero-touch provisioning via Control Hub; Smart Room Assurance with 3D visualisation and calibration",
+    "Workspace Advisor suggests room setup improvements; ThousandEyes agent traces media path"
    ],
    "compare": [
     {
-     "aspect": "Meeting platform",
-     "before": "Room tied to one meeting service, with hardware replacement needed to switch",
-     "now": "Cisco devices support Webex, Microsoft Teams Rooms, native Zoom Rooms, and Google Meet in beta"
+     "aspect": "Meeting service choice",
+     "before": "Rooms tied closely to one meeting service",
+     "now": "Same devices support Zoom Rooms, Webex, Microsoft Teams Rooms and Google Meet (beta)"
     },
     {
-     "aspect": "Room setup",
-     "before": "Manual configuration and checking room by room",
-     "now": "Pre-staging from Control Hub and 3D validation of camera and microphone set-up"
-    },
-    {
-     "aspect": "Remote participant experience",
-     "before": "Remote attendees often lost track of who was speaking",
-     "now": "RoomOS 27 camera and audio intelligence follows the discussion around the table"
+     "aspect": "Room setup and checks",
+     "before": "IT configured and checked each room individually",
+     "now": "Zero-touch provisioning and Smart Room Assurance validate rooms remotely"
     }
    ],
    "numbers": [
     {
-     "value": "3rd year",
-     "label": "Cisco placed highest in growth and innovation in Frost Radar"
+     "value": "Top",
+     "label": "Growth and innovation rank in Frost Radar, third year running"
     },
     {
      "value": "15",
-     "label": "Companies evaluated in the 2026 Frost Radar"
+     "label": "Companies evaluated in the report"
     }
    ],
    "talk": [
-    "Discovery question: how many meeting rooms do you run, and how do you check they work before each meeting?",
-    "Frost & Sullivan ranked Cisco highest for growth and innovation in its 2026 Frost Radar, for the third year running.",
-    "Devices now run native Zoom Rooms, Webex and Microsoft Teams Rooms, so you do not have to replace hardware if your meeting platform changes.",
-    "RoomOS 27 and Workspace Advisor help remote participants follow discussions and spot setup gaps before meetings start."
+    "Discovery question: Which meeting services do your teams use today, and do you expect that to change in the next few years?",
+    "Cisco devices support Zoom Rooms, Webex and Microsoft Teams Rooms, so a room investment need not be locked to one platform.",
+    "RoomOS 27 helps remote participants follow discussions around the table, and Notetaker Agent captures action items on Cisco Rooms.",
+    "Zero-touch provisioning and Workspace Advisor can reduce the time IT spends setting up and fixing rooms."
    ],
    "source": "Webex Blog",
    "url": "https://blog.webex.com/workspaces/cisco-leads-the-2026-frost-radar-for-meeting-room-video-conferencing-devices/",
@@ -345,100 +340,91 @@
    "raw_title": "Cisco Collaboration Devices | 2026 Frost Radar™",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Cisco makes the screens, cameras and microphones used in meeting rooms. An independent research firm, Frost & Sullivan, has ranked Cisco top for both how fast it is growing and how much it innovates in this area, for the third year running. Cisco also says its newer room devices can now work with several different meeting services, so a company is not locked into one. This matters because a meeting room is an expensive, long-term purchase that should not have to be replaced when a company changes its meeting software.",
-   "problem": "Meeting rooms often have poor remote experiences, with remote participants unable to follow who is speaking. IT teams also struggle to set up and keep many rooms working across different meeting services.",
-   "before": "Customers had to pick one meeting service for their rooms and often replaced hardware to change platforms. Setting up and checking rooms was largely manual, and problems were found only when meetings went wrong.",
-   "now": "Cisco's room devices combine camera and audio intelligence in RoomOS 27 to help remote people follow the conversation. Devices can be pre-staged remotely and checked with 3D room visualisation, and Workspace Advisor flags setup gaps before meetings. Native Zoom Rooms is now generally available on supported devices alongside Webex and Microsoft Teams Rooms.",
-   "customer_impact": "IT and AV teams can set up and manage many rooms more easily, and can change meeting platforms without replacing room hardware. Remote participants should be able to follow meetings more easily.",
-   "commercial": "Frost Radar recognition supports Cisco's position in room devices when competing against rival video hardware vendors. The multi-platform support helps protect room investments and can support refresh deals, as customers can keep devices if they change meeting software. New devices and RoomOS 27 also create upgrade and attach opportunities for Control Hub, Cisco Cloud Control and Workspace Advisor.",
-   "buyers": "Workplace technology leads, AV and IT managers responsible for meeting rooms, and facilities teams planning office refits.",
-   "objection": "Analyst reports are vendor-selected and do not guarantee performance. Answer by pointing to the multi-platform support and remote validation tools, and suggest a room pilot to test them in the customer's own spaces.",
-   "pitch": "Frost & Sullivan has ranked Cisco highest for growth and innovation in meeting room devices for the third year running. Our latest room devices work with several meeting services, so you can change platforms without replacing hardware. RoomOS 27 and remote checking tools help teams keep every room working well.",
-   "next": "Google Meet native support on Cisco devices is expected to reach general availability in Q1 2027.",
-   "next_date": "2027-03",
+   "plain": "This is an independent industry report that ranks Cisco's meeting room equipment, such as the cameras, screens and microphones used in conference rooms. Cisco was placed at the top for both how fast it is growing and how new its ideas are. The article also describes new room devices, software that improves how remote people hear and see the room, and support for several meeting apps on the same hardware. For a customer, this means a room bought today can work with different meeting services later without being replaced.",
+   "problem": "Organisations run meetings on several different services and need meeting rooms that work well with all of them. Remote participants also struggle to follow conversations when people speak around a table, and IT teams must set up and check many rooms by hand.",
+   "before": "Meeting room hardware was often tied to one meeting service, and changing services could mean replacing rooms. IT teams had to configure and check each room individually.",
+   "now": "Cisco's devices now support several meeting services, including native Zoom Rooms (generally available), Webex and Microsoft Teams Rooms, with native Google Meet in public beta. RoomOS 27 combines camera and audio intelligence so remote people can follow the discussion, and Notetaker Agent can summarise in-room points and actions on Cisco Rooms.",
+   "customer_impact": "Customers can change meeting platforms without replacing every room, and IT teams can set up and monitor rooms more easily. Remote participants should follow in-room discussions more clearly.",
+   "commercial": "Analyst recognition supports conversations about refreshing meeting room estates with newer devices and RoomOS 27. The multi-platform support helps position Cisco where customers are unsure which meeting service they will standardise on. Cloud management tools such as Control Hub and Cloud Control can open attach and services discussions.",
+   "buyers": "Workplace technology leads, AV and IT managers, Webex or Control Hub administrators, facilities teams planning meeting room refreshes.",
+   "objection": "Analyst reports are vendor-selected views: answer by pointing to the customer's own room test, such as a pilot room that joins from a remote site, rather than relying on the ranking alone.",
+   "pitch": "Frost & Sullivan has ranked Cisco highest for growth and innovation in meeting room devices for the third year running. Our new Room Kit Pro, Desk Pro and Board Pro devices run on RoomOS 27 and support Zoom Rooms, Webex and Microsoft Teams Rooms on the same hardware. That means your meeting room investment can keep working even if your meeting platform changes.",
+   "next": "Native Google Meet on Cisco devices is expected to reach general availability in Q1 2027.",
+   "next_date": "2027-01",
    "glossary": [
     {
      "term": "Frost Radar",
-     "meaning": "An independent report by the research firm Frost & Sullivan that ranks vendors on growth and innovation."
+     "meaning": "An independent industry report from Frost & Sullivan that ranks technology vendors on growth and innovation."
     },
     {
      "term": "RoomOS 27",
-     "meaning": "The software release that runs Cisco's meeting room devices, bringing camera and audio features together."
+     "meaning": "The software that runs Cisco's meeting room devices, in its 27th version."
     },
     {
      "term": "Audio-over-IP",
-     "meaning": "A way of sending sound over a computer network cable instead of separate audio wiring."
+     "meaning": "A way of sending room sound over the company computer network instead of separate audio cables."
     },
     {
      "term": "Zero-touch provisioning",
-     "meaning": "Setting up a device remotely, in advance, without an engineer configuring it on site."
+     "meaning": "Setting up a device remotely so it works when plugged in, without an engineer configuring it on site."
     },
     {
      "term": "Control Hub",
-     "meaning": "Cisco's cloud admin portal for managing Webex devices and users."
+     "meaning": "Cisco's cloud portal where IT administrators manage Webex devices and services."
     },
     {
-     "term": "Microsoft Device Ecosystem Platform",
-     "meaning": "A Microsoft framework that lets third-party hardware run multiple meeting services on one device."
-    },
-    {
-     "term": "Workspace Advisor",
-     "meaning": "A Cisco tool that builds a digital model of a room and suggests setup improvements."
+     "term": "Native Google Meet",
+     "meaning": "Running Google's meeting service directly on the room device rather than through a separate computer."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "2026-in-review-from-better-meetings-to-a-more-inte-83ef72",
    "date": "2026-12-22",
    "area": "Collaboration",
-   "product": "Cisco Room Kit Pro G2, Cisco Desk Pro G2, Cisco Board Pro G3, Cisco Ceiling Speaker Pro, RoomOS 27, Cisco Workspace Designer, Cisco Cloud Control, AI Canvas, Workspace Advisor, Cisco Workspaces MCP, Webex Control Hub",
-   "title": "Cisco's 2026 meeting room year: new devices, RoomOS 27 and multi-platform support",
-   "summary": "Cisco reviews its 2026 collaboration device launches, including RoomOS 27 with audio intelligence and native Zoom Rooms support. It also highlights new workplace design, provisioning and management tools, plus analyst and industry awards.",
+   "product": "Cisco Room Kit Pro G2, Cisco Desk Pro G2, Cisco Board Pro G3, Cisco Ceiling Speaker Pro, RoomOS 27, Cisco Workspace Designer, Cisco Cloud Control, Workspace Advisor, Control Hub, Webex",
+   "title": "Cisco wraps 2026 with new meeting room devices, RoomOS 27 and AI workplace tools",
+   "summary": "Cisco's year-end review lists the 2026 collaboration device launches, including the Ceiling Speaker Pro now orderable, RoomOS 27 generally available, and multi-platform meeting support. It also covers Workspace Designer early access and several industry awards.",
    "status": "Available now",
    "impact": "Medium",
    "details": [
-    "Cisco Room Kit Pro G2 announced at ISE 2026 with NVIDIA-accelerated AI and AV-over-IP orchestration",
-    "Cisco Desk Pro G2 introduced in February with dual-lens camera",
+    "Cisco Room Kit Pro G2 announced at ISE 2026, with NVIDIA-accelerated AI and AV-over-IP",
+    "Cisco Desk Pro G2 introduced in February for personal workspaces and huddle spaces",
     "Cisco Board Pro G3 announced in June with AI Director and zero-touch provisioning",
-    "Cisco Ceiling Speaker Pro now orderable as part of audio-over-IP architecture",
-    "RoomOS 27 generally available now with audio Director Agent features, contextual noise removal and Audio Exclusion Zones",
-    "Native Zoom Rooms generally available on supported Cisco devices with the October RoomOS release",
+    "Cisco Ceiling Speaker Pro is orderable now as part of audio-over-IP architecture",
+    "Native Zoom Rooms generally available on supported devices with October RoomOS release",
     "Native Google Meet in public beta, coming early 2027",
-    "Cisco Workspace Designer in early access, general availability expected early 2027"
+    "RoomOS 27 generally available, with audio Director Agent, contextual noise removal and Audio Exclusion Zones",
+    "Cisco Workplace Designer in early access; general availability expected early 2027"
    ],
    "compare": [
     {
      "aspect": "Meeting app support",
-     "before": "Limited native options on Cisco devices",
-     "now": "Native Webex, Teams and Zoom, with Google Meet coming in early 2027"
+     "before": "Devices were tied mainly to one native meeting app for each customer",
+     "now": "Cisco devices support native Webex, Microsoft Teams Rooms, Zoom Rooms and Google Meet (beta)"
     },
     {
-     "aspect": "Room set-up",
-     "before": "Manual configuration on site",
-     "now": "Zero-touch provisioning and Smart Room Assurance calibration"
-    },
-    {
-     "aspect": "Desk booking",
-     "before": "Not available on standalone Room Navigators",
-     "now": "Booking from the Room Navigator since September"
+     "aspect": "Room audio",
+     "before": "Large rooms needed complex, custom audio design",
+     "now": "Ceiling Speaker Pro with audio-over-IP directs sound where it is needed"
     }
    ],
    "numbers": [
     {
-     "value": "2026-2027",
-     "label": "IDC MarketScape Leader period for AI-enabled smart conference room hardware"
+     "value": "Leader",
+     "label": "IDC MarketScape for AI-Enabled Smart Conference Room Hardware (2026-2027)"
     },
     {
-     "value": "Early 2027",
-     "label": "Expected timing for Google Meet native and worldwide AI Canvas"
+     "value": "4.9/5",
+     "label": "Not stated for this topic"
     }
    ],
    "talk": [
-    "Which meeting app do your teams use most, and do you also join calls on Zoom or Google Meet from the same rooms?",
-    "How much time does your IT team spend setting up and troubleshooting meeting rooms each month?",
-    "Cisco devices now run native Zoom Rooms and Microsoft Teams Rooms, so you can keep a single device estate. Would that help you standardise?",
-    "Workspace Advisor can check whether cameras, microphones and displays suit each room. Would your facilities team use that to plan room upgrades?"
+    "Which meeting spaces are hardest to set up today, and how much time does your AV team spend on them?",
+    "Ceiling Speaker Pro is orderable now, so which large rooms or training suites are on your upcoming refresh list?",
+    "RoomOS 27 is generally available, so how are you currently handling remote participants hearing in-room discussions?",
+    "Native Zoom Rooms and Google Meet support lets Cisco devices fit mixed meeting environments, so which platforms do your teams use?"
    ],
    "source": "Webex Blog",
    "url": "https://blog.webex.com/workspaces/2026-review-from-better-meetings-to-more-intelligent-workplace-experience/",
@@ -447,44 +433,44 @@
    "raw_title": "2026 in Review: From Better Meetings to a More Intelligent Workplace Experience",
    "kind": "blog",
    "src_ok": true,
-   "plain": "This is a year-end review from Cisco's meeting room team, listing the new devices and software they released in 2026. Meeting rooms are the screens, cameras and microphones people use for video calls. The updates aim to make rooms easier to set up, make meetings work across different meeting apps, and let staff see how their offices are used. Some items are available now, while others are still in testing or due in early 2027.",
+   "plain": "Cisco makes the screens, cameras, microphones and speakers used in meeting rooms and offices. This year it added new devices and software that help meetings start faster, sound clearer and let people book desks more easily. Many of these items are now available to buy or use, and some are still being tested or are due early next year. The post is a yearly summary, so it is useful background for conversations with customers about what is new.",
    "problem": "Organisations use several meeting apps, and rooms with multiple vendors are hard to set up, run and keep working. Staff also struggle to find and book space efficiently.",
    "before": "Customers often had to run separate devices and setups for each meeting app, and configuring rooms usually meant manual work on site. Room planning and usage data were harder to collect.",
    "now": "Cisco devices now support native Webex, Teams, Zoom and Google Meet experiences, with RoomOS 27 adding audio intelligence. Admins can pre-stage devices and use Workspace Advisor to check room set-up from a digital replica.",
-   "customer_impact": "Customers can run one set of Cisco meeting room devices across several meeting apps and manage them from one place. Set-up and troubleshooting should take less time for IT and AV teams.",
-   "commercial": "This review gives SEs a set of current room products to position in refresh and new-build projects. The multi-platform support helps remove a common objection from customers who use Zoom or Teams. Workspace Designer and Workspace Advisor also open conversations with facilities teams, which can lead to wider workplace services.",
-   "buyers": "Collaboration or AV leads, IT infrastructure managers, facilities and workplace teams, and meeting platform owners.",
-   "objection": "Customers may say they already have a meeting room vendor. Answer that Cisco devices run native Teams, Zoom and Google Meet, so they can be added without replacing the meeting app.",
-   "pitch": "Cisco has released a new range of meeting room devices and a RoomOS 27 update that brings smarter audio and camera features. Rooms now work natively with Webex, Microsoft Teams, Zoom and Google Meet, so customers can keep the apps their people already use. Ask your customer which meeting app they rely on and we can map the right device for each room.",
-   "next": "Native Google Meet on Cisco devices arrives in early 2027, and Cisco Workspace Designer general availability is expected in early 2027.",
+   "customer_impact": "Customers can deploy newer meeting room hardware and software that simplifies setup, improves audio and video, and supports their preferred meeting app. IT and facilities teams gain better tools to manage and plan rooms.",
+   "commercial": "This recap gives SEs a bundle of refresh stories across room kits, desk devices, boards and audio. Pairing devices with Control Hub, Cloud Control and Workspace Advisor supports attach for management and analytics. Awards and analyst recognition can help back up credibility in competitive room deals.",
+   "buyers": "Workplace and facilities leads, AV and IT managers, collaboration program owners, and real-estate teams planning new spaces.",
+   "objection": "Customers may say they already have working rooms; answer that the new devices and RoomOS 27 add AI-based camera and audio focus, and cut setup time.",
+   "pitch": "Cisco ended 2026 with a set of new meeting room devices and software that make rooms quicker to set up and easier to manage. The Ceiling Speaker Pro is now orderable, and RoomOS 27 is generally available with better audio focus. Cisco devices also now work natively with Webex, Microsoft Teams, Zoom and Google Meet, so customers do not have to pick one meeting app.",
+   "next": "Google Meet native support is due early 2027, and Workspace Designer and AI Canvas are due for general availability in early 2027.",
    "next_date": "2027-01",
    "glossary": [
     {
      "term": "RoomOS",
-     "meaning": "Cisco's software that runs its meeting room devices and adds smart features such as camera and audio control."
+     "meaning": "The software that runs Cisco's meeting room devices and controls cameras, audio and meeting features."
     },
     {
      "term": "Control Hub",
-     "meaning": "Cisco's cloud admin portal where IT teams manage their meeting devices and workplace settings."
-    },
-    {
-     "term": "Zero-touch provisioning",
-     "meaning": "A way to set up a new device automatically, without an engineer configuring it by hand on site."
+     "meaning": "Cisco's online admin portal where IT teams manage and set up their collaboration devices."
     },
     {
      "term": "AV-over-IP",
-     "meaning": "Sending audio and video signals over a standard computer network rather than through dedicated cables."
+     "meaning": "A way of sending audio and video signals over a standard computer network instead of dedicated cables."
     },
     {
-     "term": "Agentic AI",
-     "meaning": "AI that can take actions on its own to complete a task, rather than only answering questions."
+     "term": "Zero-touch provisioning",
+     "meaning": "Setting up a device automatically once it is connected, without an engineer configuring it by hand."
     },
     {
      "term": "MCP",
-     "meaning": "A standard way for AI tools to connect safely to other business software and data sources."
+     "meaning": "A standard way for AI tools to connect to and use data from other software systems."
+    },
+    {
+     "term": "Frost Radar",
+     "meaning": "An independent analyst report that ranks vendors on growth and innovation."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "two-pressures-on-sase-edge-trust-ai-speed-exploits-d3fdfe",
@@ -867,53 +853,64 @@
    "pv": 6
   },
   {
-   "id": "your-eyes-can-deceive-you-scaling-multi-mcp-assura-59e2cd",
-   "date": "2026-12-18",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
-   "summary": "See how MSPs are mastering AgenticOps. By integrating ThousandEyes and Cisco IQ via MCP, your team can build a self-healing NOC and accelerate root cause identification, proving that success relies on smart integration rather than massive teams.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/your-eyes-can-deceive-you-scaling-multi-mcp-assurance-with-thousandeyes-and-cisco-iq/",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
    "id": "the-agentic-security-operations-center-is-in-full-f6e4af",
    "date": "2026-12-18",
    "area": "AI & Agentic",
-   "product": "Cisco open-source MCP server prober (CIS MCP Server Benchmark)",
-   "title": "Cisco open-sources a tool that tests AI agent MCP servers against the CIS benchmark",
-   "summary": "Cisco has released a free, open-source tool that checks whether MCP servers, the connectors AI agents use to reach tools and data, match the new CIS MCP Server Benchmark. The post explains how to use the prober.",
-   "status": "Available now",
+   "product": "Splunk Enterprise Security, Splunk Attack Analyzer, Cisco Secure Firewall, Cisco AI Defense, DefenseClaw, Cisco UCS M8, Cisco Cloud Control, CIS MCP Benchmark Prober",
+   "title": "Cisco's agentic SOC handled 5.6 billion logs at Cisco Live with analysts in control",
+   "summary": "Cisco ran an agentic AI security operations centre at its largest events, letting AI do first-line alert work while analysts kept final decisions. The blog also releases an open-source Prober that tests remote AI tool servers (MCP servers) against a new CIS security benchmark.",
+   "status": "Insight",
    "impact": "Medium",
    "details": [
-    "Cisco has open-sourced a tool that tests MCP servers for alignment with the CIS MCP Server Benchmark.",
-    "The article explains how to use the tool.",
-    "Published 18 December 2026 on the Cisco Blogs, about a 7-minute read."
+    "Event SOC covered a network of 62,790 devices at Cisco Live Americas",
+    "Agentic workflows triaged 5.6 billion logs and 202.9 billion packets autonomously",
+    "Mean time to triage of 8 minutes with no backlog",
+    "More than a dozen analysts worked at Tier 2 from day one",
+    "Sensitive workflows ran on a Cisco UCS M8 server with NVIDIA GPUs",
+    "Escalation, closure and network-affecting actions remain with analysts",
+    "Prober runs 36 checks against remote MCP servers and needs Python 3.12 or newer",
+    "In Cisco's test, all five well-known hosted MCP servers failed at least one check and all had changed in three weeks"
    ],
    "compare": [
     {
-     "aspect": "Checking MCP servers",
-     "before": "Manual review against the CIS guidance",
-     "now": "Automated open-source prober tests against the CIS benchmark"
+     "aspect": "Alert triage",
+     "before": "Analysts worked through alerts largely by hand",
+     "now": "AI handles Tier 1 groundwork so analysts start at Tier 2"
+    },
+    {
+     "aspect": "Sensitive data",
+     "before": "Often sent to cloud AI services",
+     "now": "Sensitive workflows run locally on a Cisco UCS M8 server"
+    },
+    {
+     "aspect": "Third-party MCP server checks",
+     "before": "No established assessment process",
+     "now": "Open-source Prober tests servers from the client side against the CIS benchmark"
     }
    ],
-   "numbers": [],
+   "numbers": [
+    {
+     "value": "5.6 billion",
+     "label": "Logs triaged autonomously by agentic workflows"
+    },
+    {
+     "value": "202.9 billion",
+     "label": "Packets analysed autonomously"
+    },
+    {
+     "value": "8 minutes",
+     "label": "Mean time to triage"
+    },
+    {
+     "value": "36",
+     "label": "Checks run by the Prober"
+    }
+   ],
    "talk": [
-    "Discovery question: Which AI agents or automations in your environment connect to internal tools through MCP servers today?",
-    "Explain that the open-source prober checks MCP servers against the CIS benchmark, so teams get a repeatable pass or fail view.",
-    "Position it as a quick first check before deploying or expanding AI agent connections.",
-    "Pair the conversation with Cisco AI security offerings for ongoing protection once gaps are found."
+    "Discovery question: How long does your team take to triage an alert today, and where does the backlog build up?",
+    "Cisco's event SOC used AI for Tier 1 groundwork while analysts kept escalation and closure decisions, which addresses explainability concerns.",
+    "Sensitive workflows can run on-premises on UCS M8 with NVIDIA GPUs, so regulated data does not leave the environment.",
+    "The open-source CIS MCP Benchmark Prober can be run on a schedule to catch when third-party AI connectors change."
    ],
    "source": "Cisco Blogs",
    "url": "https://blogs.cisco.com/cisco-on-cisco/the-agentic-security-operations-center-is-in-full-force-at-cisco-heres-what-weve-learned",
@@ -922,107 +919,91 @@
    "raw_title": "The agentic security operations center is in full force at Cisco. Here’s what we’ve learned.",
    "kind": "blog",
    "src_ok": true,
-   "plain": "AI agents are computer helpers that can carry out tasks on their own, and they often connect to other systems through small connectors called MCP servers. If those connectors are set up badly, they can leave a company's systems open to misuse. Cisco has released a free tool that tests these connectors against a new set of recommended security rules. Customers can use it to find weak spots before attackers do.",
-   "problem": "Companies deploying AI agents often connect them to internal tools through MCP servers, and these connectors may not follow recommended security settings. Checking each one by hand is slow and hard to repeat.",
-   "before": "Teams had to review MCP server configurations manually against the CIS guidance, with no standard test tool to show gaps.",
-   "now": "Cisco has released an open-source prober that runs tests on MCP servers and reports how well they align with the CIS MCP Server Benchmark. The post also explains how to run it.",
-   "customer_impact": "Security and AI platform teams can quickly find weak MCP server settings before AI agents go into production. It costs nothing to try and gives a clear standard to measure against.",
-   "commercial": "This is a free tool that builds trust and opens conversations about securing agentic AI. It can lead to discussions on AI Defense and broader security services for ongoing monitoring and remediation.",
-   "buyers": "AI platform leads, application security teams, CISOs and security architects responsible for AI agent deployments.",
-   "objection": "Our team can check this manually. Answer: manual checks are slow and inconsistent; the prober gives a repeatable test against a published standard, and it is open source so it costs nothing to try.",
-   "pitch": "Cisco has released a free, open-source tool that tests the connectors your AI agents use against the new CIS MCP Server Benchmark. It shows where those connectors fall short of recommended security settings, so teams can fix gaps before attackers find them. It is a practical starting point for securing agentic AI.",
-   "next": "The article does not state a further milestone.",
+   "plain": "Security operations centres are the rooms where teams watch for and respond to cyber attacks. Cisco used AI agents, which are software helpers that carry out multi-step tasks, to do the first-level sorting of alerts during Cisco Live Americas. Human analysts then made every final call on escalating, closing or acting on an incident. A second part of the post covers a free tool that checks whether outside AI connectors are safe to use before a company relies on them.",
+   "problem": "Security teams are overwhelmed by alerts that arrive faster than people can check them. They are also wary of sending sensitive data to AI services and of AI decisions they cannot explain. Separately, AI connectors (MCP servers) often come from third parties whose security cannot be inspected.",
+   "before": "Analysts worked through alerts largely by hand, which was slow and left backlogs. Sensitive data was often sent to cloud AI services, and AI outputs were hard to verify. Third-party MCP servers had no established way to assess their security.",
+   "now": "Cisco's agentic workflows in Splunk Enterprise Security handle Tier 1 groundwork such as monitoring, prioritising and gathering evidence. Sensitive workflows run locally on a Cisco UCS M8 server with NVIDIA GPUs, and Cisco AI Defense and DefenseClaw log every prompt, response and tool call. The open-source Prober applies the CIS MCP Server Benchmark from the client side to test remote MCP servers and detect changes over time.",
+   "customer_impact": "Customers get a worked example of AI-assisted security operations that keeps humans accountable. Teams using third-party AI connectors can test them with a free tool before and after approval.",
+   "commercial": "This gives SEs a real-world reference for selling Splunk Enterprise Security with AI SOC Analyst, alongside Secure Firewall and AI Defense. It also supports conversations about on-premises GPU infrastructure for sensitive AI workloads, such as UCS servers. The open-source Prober is a low-cost entry point that can lead to AI Defense or services discussions.",
+   "buyers": "Security Operations Centre leaders, CISOs, security architects, and AI or platform engineering leads responsible for MCP and agent deployments.",
+   "objection": "Customers may say AI in the SOC is too risky to trust. Answer that the design keeps humans in charge of escalation, closure and response, and that every AI decision path is auditable.",
+   "pitch": "Cisco ran an AI-assisted security operations centre at Cisco Live, where agents handled first-level alert work across 62,790 devices in about eight minutes per triage. Analysts stayed in control of every decision, and sensitive data stayed on-site. Cisco has also released a free open-source tool that tests third-party AI connectors against a new security benchmark.",
+   "next": "Cisco invites readers to run the Prober on a schedule against their MCP servers; no specific release date is given.",
    "glossary": [
     {
-     "term": "AI agent",
-     "meaning": "A software assistant that can carry out multi-step tasks on its own, such as looking up data or calling other systems."
+     "term": "Agentic SOC",
+     "meaning": "A security operations centre where AI agents carry out routine investigation steps while people make the key decisions."
+    },
+    {
+     "term": "Tier 1 / Tier 2",
+     "meaning": "Tier 1 is first-line alert triage and Tier 2 is deeper investigation by more experienced analysts."
+    },
+    {
+     "term": "Splunk Enterprise Security",
+     "meaning": "Splunk's security analytics product that collects logs and raises alerts for security teams."
+    },
+    {
+     "term": "Cisco UCS M8 server",
+     "meaning": "A Cisco server model used here with NVIDIA graphics processors to run AI workloads on-site."
     },
     {
      "term": "MCP server",
-     "meaning": "A connector that lets an AI agent safely reach tools, files or data sources."
+     "meaning": "A service that lets AI agents connect to company systems and data, such as code repositories."
     },
     {
-     "term": "CIS MCP Server Benchmark",
-     "meaning": "A published checklist from the Center for Internet Security describing secure settings for MCP servers."
-    },
-    {
-     "term": "Open-source",
-     "meaning": "Software whose code is publicly available so anyone can use, inspect or change it."
-    },
-    {
-     "term": "Prober",
-     "meaning": "A tool that sends test requests to a system to check how it behaves and whether it meets set rules."
+     "term": "CIS Benchmark",
+     "meaning": "A widely used set of security best-practice checks published by the Center for Internet Security."
     }
    ],
-   "pv": 5
-  },
-  {
-   "id": "kubernetes-security-best-practices-a20957",
-   "date": "2026-12-17",
-   "area": "Security",
-   "product": "",
-   "title": "Kubernetes Security Best Practices",
-   "summary": "Kubernetes security best practices are a set of strategies and controls designed to protect containerized applications, workloads, and infrastructure from threats. In this blog we'll go over some things to keep in mind when securing Kubernetes.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Isovalent Blog",
-   "url": "https://isovalent.com/blog/post/kubernetes-security-best-practices/",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "Kubernetes Security Best Practices",
-   "kind": "blog",
-   "src_ok": true
+   "pv": 6,
+   "sources": [
+    {
+     "name": "Cisco Blogs: Security",
+     "url": "https://blogs.cisco.com/security/do-your-agents-mcp-servers-pass-the-new-cis-benchmark-test-them-with-our-open-source-prober/"
+    }
+   ]
   },
   {
    "id": "securing-self-hosted-ci-runners-with-shirudo-7beadb",
    "date": "2026-12-17",
-   "area": "AI & Agentic",
-   "product": "Shirudo (open source, Cisco Isovalent and OpenAI), ci-sandbox shield",
-   "title": "Shirudo's ci-sandbox shield limits what hacked CI jobs can reach on self-hosted runners",
-   "summary": "Cisco Isovalent and OpenAI's open-source Shirudo can sandbox self-hosted CI runners at the Linux kernel level, restricting network access, secret files and process access. In a demo, a simulated compromised job had all seven malicious steps blocked once the shield was loaded.",
+   "area": "Security",
+   "product": "Shirudo (open source, Cisco Isovalent with OpenAI), GitLab Runner",
+   "title": "Shirudo's ci-sandbox shield limits what compromised CI jobs can reach on self-hosted runners",
+   "summary": "Cisco Isovalent's open-source Shirudo, built with OpenAI, shows how a signed shield can restrict a compromised CI job on a self-hosted runner. In the demo, all seven risky steps succeed without the shield and are blocked with it, while the pipeline still completes.",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "Demo uses a self-hosted GitLab runner with a custom executor on a Linux target machine, with a separate operator machine holding signing keys.",
-    "Shield restrictions: connections only to localhost port 3128 and loopback ports 1024-65535; no access to files labelled ci-secrets.",
-    "Four controls: network restrictions, sensitive file protection, job isolation, environment variable protection.",
-    "Rules are defined in a Beefile and sandbox.toml, enforced by eBPF programs.",
-    "Without the shield all seven tested operations succeed; with it, all are denied while the pipeline completes.",
-    "The ci-sandbox shield is an example for learning and is not recommended for production use.",
-    "Context: a 5 December 2026 compromise of HashiCorp CI accounts; HashiCorp reported no evidence of unauthorised signing or compromised releases at time of writing.",
-    "Also mentioned as use cases: post-quantum-safe cryptography enforcement and mitigating PHP2Shell."
+    "Shirudo is open source and eBPF-based, running at the Linux kernel level",
+    "Demo uses a self-hosted GitLab runner with a custom executor on a Linux machine",
+    "Shield restricts network access, protects labelled sensitive files, isolates CI job stages and protects environment variables",
+    "Network allowed only to localhost port 3128 and loopback ports 1024-65535",
+    "Ci-sandbox shield is an example for learning and experimentation, not recommended for production",
+    "Shirudo also covers post-quantum-safe cryptography and mitigating PHP2Shell, per the article",
+    "Context: reported compromise of HashiCorp CI systems on 5 December 2026, with no evidence yet of unauthorised release signing"
    ],
    "compare": [
     {
-     "aspect": "Protection of CI jobs",
-     "before": "Protection mostly relied on CI platform settings, so a compromised job could reach secrets and network destinations.",
-     "now": "Kernel-level rules restrict the job itself, independent of the CI platform and the code it runs."
+     "aspect": "Compromised CI job",
+     "before": "Could send secrets out, read key files and inspect signer memory",
+     "now": "Those actions are denied by the shield while normal pipeline work continues"
     },
     {
-     "aspect": "Pipeline changes",
-     "before": "Not applicable; no runtime restriction was in place.",
-     "now": "Pipeline YAML is unchanged; the shield is loaded onto the runner."
+     "aspect": "Where policy lives",
+     "before": "Mainly in GitHub, GitLab or Gitea settings",
+     "now": "Enforced by Shirudo on the Linux machine, independent of the CI platform"
     }
    ],
    "numbers": [
     {
      "value": "7 of 7",
-     "label": "Demo operations blocked by the shield (all succeeded without it)"
-    },
-    {
-     "value": "5 Dec 2026",
-     "label": "Date of the HashiCorp CI compromise referenced"
+     "label": "risky CI job steps succeeded without the shield and were blocked with it"
     }
    ],
    "talk": [
-    "Discovery question: where do your build runners run today, and who can reach the signing keys and publishing tokens from a build job?",
-    "Shirudo applies rules inside the Linux kernel, so the restriction holds even if the CI platform or pipeline code is compromised.",
-    "The demo showed seven harmful actions blocked with no pipeline changes, but the team stresses it is an example, not a production-ready shield.",
-    "Use it alongside existing controls such as protected branches, approvals for fork pull requests and keeping signing keys outside the CI job."
+    "Discovery question: Do you run your own build or CI runners, and who controls the secrets those jobs can reach?",
+    "Shirudo is open source, so teams can test a sandbox policy without buying a new product.",
+    "In the demo, a compromised job could send secrets out, read key files and inspect a signing tool's memory; the shield blocked all of those.",
+    "Position this as an extra layer alongside existing controls such as protected branches, approvals and restricted secrets, not a replacement."
    ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/securing-self-hosted-ci-runners-with-shirudo/",
@@ -1031,72 +1012,72 @@
    "raw_title": "Securing Self-Hosted CI Runners With Shirudo",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Companies often run the automated machines that build and release their software. If an attacker gets into those build jobs, they can steal the keys used to sign and publish software. This article shows how Shirudo, a free open-source tool, puts a locked box around those build jobs so that even a hacked job cannot reach secret files, send data out or spy on other programs. In a demo, all seven harmful actions succeeded without the protection and were blocked with it. The article itself says this example is for learning and is not recommended for live production systems.",
-   "problem": "Automated build jobs often run with access to secret signing keys and publishing tokens. If one job is compromised, an attacker can misuse those secrets to distribute malicious software that looks trustworthy.",
-   "before": "Before a shield was loaded, a compromised pipeline job could send secrets to an outside address, read secret key files, connect to system services, start programs holding the signing token and inspect or signal other processes. Every one of the seven test steps succeeded.",
-   "now": "Shirudo loads a signed rule set onto a self-hosted runner and enforces it inside the Linux kernel, outside the CI platform. The ci-sandbox shield limits outbound connections, blocks access to labelled secret files, isolates job stages from each other and binds sensitive environment variables to authorised programs. The pipeline itself does not need to change, and the test pipeline still completes successfully.",
-   "customer_impact": "Teams running their own build runners can limit the damage a hijacked build job can do to signing keys and cloud credentials. It is currently a learning tool rather than a supported production product.",
-   "commercial": "This is an open-source, community-stage tool, so there is no direct licence to sell. It is useful for opening conversations about software supply chain security and CI hardening with DevSecOps teams, and can lead to discussions about Isovalent platform and security services. Be clear that the demo shield is not production-ready.",
-   "buyers": "DevSecOps leads, platform engineering teams, CI/CD administrators and security architects responsible for software release pipelines.",
-   "objection": "\"Isn't this just what our CI platform already does?\" Answer: platform settings protect secrets from the outside, but this adds a runtime layer on the machine itself, which the article presents as an extra layer, not a replacement for existing practices.",
-   "pitch": "Shirudo is a free, open-source tool from Cisco Isovalent and OpenAI that puts a locked box around automated build jobs on Linux machines. In a demo, a simulated hacked build job could steal secrets and send data out, but those actions were all blocked once the protection was loaded. It is an example to learn from rather than a production product, but it shows a practical way to limit damage from software supply chain attacks.",
-   "next": "Upcoming webinars with Shirudo's creators and maintainers from Cisco Isovalent and OpenAI were announced, with a hands-on lab available.",
+   "plain": "Software teams use automated build systems to turn code into finished programs, and those systems hold secret keys used to sign and publish releases. This article shows how a special protective rule, called a shield, can stop a hacked build job from stealing those secrets or reaching other parts of the machine. The protection works inside the Linux operating system itself, so it does not depend on the build platform. It is an open-source example for teams to learn from, not a finished product for production use.",
+   "problem": "Automated build jobs often run with access to release signing keys and publishing tokens. If a build job is compromised, attackers can use those secrets to distribute malicious software that looks trustworthy.",
+   "before": "Without a shield, a compromised CI job could run every command it tried, including sending secrets to an outside address and reading key files. Protection mostly relied on settings in the build platform itself.",
+   "now": "A signed Shirudo shield is loaded onto the build machine and restricts network use, file access, process isolation and environment variables at the Linux kernel level. The demo pipeline is unchanged, yet the risky steps are blocked and the job still completes. The shield is built and signed on a separate operator machine so the signing keys stay away from the runner.",
+   "customer_impact": "Teams running their own build runners could limit the damage from a compromised pipeline, reducing the risk of stolen signing keys. The ci-sandbox shield itself is a learning example and needs proper testing before production.",
+   "commercial": "This is an open-source, community-led item rather than a licensed product, so it does not directly drive a sale. It can open conversations about software supply chain security, Live Protect-style runtime protection and Isovalent platform services. Use it to build credibility with DevSecOps teams.",
+   "buyers": "DevSecOps and platform engineering leads, CI/CD owners, Linux and infrastructure security teams, and release engineering managers.",
+   "objection": "Shirudo is an example, not production-ready. Answer: Cisco states that the ci-sandbox shield is for learning and experimenting, so customers should treat it as a starting point and test it before any production use.",
+   "pitch": "Shirudo is an open-source Cisco Isovalent project, built with OpenAI, that protects the Linux machines running software build jobs. In a demo, a hacked build job could steal release keys and tokens, but with a Shirudo shield loaded, those actions were blocked while the build still finished. It is a useful way for teams to test extra protection for their release pipelines.",
+   "next": "Hands-on lab and a virtual event on Shirudo's latest developments and roadmap are available; dates for the event are not given in the article.",
    "glossary": [
     {
-     "term": "CI runner",
-     "meaning": "A machine that automatically runs the build and test steps of a software project each time code changes."
+     "term": "Shirudo",
+     "meaning": "An open-source security platform, built by Cisco Isovalent and OpenAI, that loads protective rules onto Linux servers."
     },
     {
-     "term": "Shirudo",
-     "meaning": "An open-source Linux security tool, created with OpenAI and Cisco Isovalent, that applies protection rules to a computer."
+     "term": "CI runner",
+     "meaning": "A machine that automatically runs the build and test steps of a software project's pipeline."
+    },
+    {
+     "term": "Self-hosted runner",
+     "meaning": "A CI runner that a company operates on its own machines rather than on the build platform's servers."
     },
     {
      "term": "eBPF",
-     "meaning": "A technology that lets small safe programs run inside the Linux operating system kernel to watch or block actions."
+     "meaning": "A Linux technology that lets small programs watch and control system activity inside the operating system kernel."
     },
     {
-     "term": "Shield (ci-sandbox)",
-     "meaning": "A packaged set of Shirudo security rules that restricts what build jobs can do; here, it is an example rather than a production product."
+     "term": "Software supply chain",
+     "meaning": "The full chain of tools, code and services used to build and deliver software to customers."
     },
     {
-     "term": "Supply chain compromise",
-     "meaning": "An attack that gets into the tools or processes used to build software, so malicious code reaches users through a trusted source."
+     "term": "Shield",
+     "meaning": "A signed package of protective rules that Shirudo loads onto a Linux machine."
     },
     {
-     "term": "Signing key",
-     "meaning": "A secret digital key used to prove that a piece of software really came from its publisher."
+     "term": "Post-quantum cryptography",
+     "meaning": "Encryption methods designed to resist attacks from future quantum computers."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "webex-ai-agent-ranks-first-for-workflow-reliabilit-f66ac6",
    "date": "2026-12-17",
    "area": "AI & Agentic",
    "product": "Webex AI Agent, Webex Contact Center, Webex Connect",
-   "title": "Webex AI Agent ranks first in Cekura's independent reliability benchmark for voice calls",
-   "summary": "Cekura, an independent AI agent testing partner, ranked Webex AI Agent first of 12 for repeatable task completion on voice calls, with pass rates rising from 90% to 97% in ten days. The agent also earned the top score for voice tone and clarity in a separate live phone-line test.",
+   "title": "Webex AI Agent ranks first in Cekura's independent workflow reliability benchmark",
+   "summary": "In Cekura's independent testing, Webex AI Agent rose from fourth to first for task reliability on voice, with passing calls up from 90% to 97%. It also earned the highest voice tone and clarity score among 17 platforms in a live phone-line test.",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "Task execution benchmark: moved from fourth to first in ten days; passed calls rose from 90% to 97%.",
+    "Ranked first out of 12 participating models and platforms for repeatable reliability in Cekura's workflow benchmark.",
+    "Passing calls rose from 90% to 97% in ten days.",
     "Medicare call pass rate rose from 50% to 94%; appointment call pass rate rose from 88% to 98%.",
     "Passed all three runs in 75 of 82 scenarios (91.5%); 98.4% task completion on calls with an expected outcome.",
     "Tool accuracy score of 4.98 out of 5.",
-    "Live phone-line test: 93.2 out of 100, fifth of 17 platforms; highest voice tone and clarity at 4.48 out of 5.",
-    "Response quality 99.7 out of 100; median response time 1.92 seconds; stopped speaking in 0.79 seconds on average when interrupted.",
+    "Voice benchmark: 93.2 out of 100, fifth overall among 17 platforms; highest voice tone and clarity at 4.48 out of 5.",
+    "Median response time of 1.92 seconds; stopped speaking in 0.79 seconds on average when interrupted.",
     "Tested over the phone through Webex Contact Center, with Webex Connect running workflow actions against test systems."
    ],
    "compare": [
     {
-     "aspect": "Task benchmark ranking",
-     "before": "Fourth on Cekura's voice task benchmark",
-     "now": "First of 12 models and platforms"
-    },
-    {
-     "aspect": "Appointment call pass rate",
-     "before": "88%",
-     "now": "98%"
+     "aspect": "Task pass rate",
+     "before": "90% of calls, ranked fourth",
+     "now": "97% of calls, ranked first"
     },
     {
      "aspect": "Medicare call pass rate",
@@ -1104,23 +1085,23 @@
      "now": "94%"
     },
     {
-     "aspect": "Interruption handling",
-     "before": "Not reported",
-     "now": "Stops speaking in 0.79 seconds on average when interrupted"
+     "aspect": "Appointment call pass rate",
+     "before": "88%",
+     "now": "98%"
     }
    ],
    "numbers": [
     {
      "value": "97%",
-     "label": "Calls passed in Cekura's task benchmark (up from 90%)"
+     "label": "Calls passed in Cekura's workflow benchmark (up from 90%)"
+    },
+    {
+     "value": "#1",
+     "label": "Ranked first of 12 models and platforms for reliability"
     },
     {
      "value": "4.48/5",
-     "label": "Voice tone and clarity, highest of all platforms tested"
-    },
-    {
-     "value": "98.4%",
-     "label": "Task completion on calls with an expected outcome"
+     "label": "Highest voice tone and clarity score"
     },
     {
      "value": "0.79 s",
@@ -1128,10 +1109,10 @@
     }
    ],
    "talk": [
-    "Discovery question: How many of your customer calls today end without the caller's task being completed, and how do you measure that?",
-    "Cekura's independent test moved Webex AI Agent from fourth to first for task completion on voice, rising from 90% to 97% of passed calls.",
-    "The agent scored 93.2 out of 100 overall, placing fifth of 17 platforms, and was top for voice tone and clarity at 4.48 out of 5.",
-    "Improvements came from replaying failed calls and making small, targeted fixes, and the same tools are available to customers in Webex AI Agent Studio."
+    "Question to ask: how many of your customer calls today end with a caller having to repeat themselves or call back because nothing was completed?",
+    "Cekura's workflow test found the agent completed passing calls 97% of the time, up from 90% after ten days of targeted fixes.",
+    "In a live phone-line test, the agent scored highest for voice tone and clarity, at 4.48 out of 5.",
+    "Webex AI Agent Studio gave the improvements to customers using the same tools Cisco used, so results are repeatable on their own builds."
    ],
    "source": "Webex Blog",
    "url": "https://blog.webex.com/customer-experience/webex-ai-agent-ranks-first-for-workflow-reliability-in-cekuras-benchmark/",
@@ -1140,72 +1121,73 @@
    "raw_title": "Webex AI Agent ranks first for workflow reliability in Cekura’s ...",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Businesses are starting to let AI agents handle customer phone calls, so they need to know the AI will understand callers and finish the job properly. Cisco's Webex AI Agent was tested by an independent company, Cekura, on tasks like booking appointments and handling health-insurance calls. It finished first for consistent task completion and came out top for how natural its voice sounded. The results suggest customers can expect fewer failed calls and a more pleasant experience.",
-   "problem": "Businesses adding AI to customer phone lines need to know the agent will understand callers, handle interruptions and finish tasks correctly every time, not just sometimes. Without independent measurement, it is hard for CX leaders to judge whether an AI agent is ready to scale.",
-   "before": "Before this work, Webex AI Agent ranked fourth on Cekura's voice task benchmark, with 90% of calls passing. Customers had to rely on general claims about accuracy rather than repeatable, independently tested results.",
-   "now": "Cisco's team replayed failed calls, made small targeted changes and checked each fix against scenarios that already worked. Webex AI Agent now passes 97% of calls in Cekura's task benchmark and ranks first of 12 models and platforms. Results were also measured on live phone lines, where it placed fifth of 17 platforms overall.",
-   "customer_impact": "Contact centre leaders can expect fewer failed AI-handled calls and a more natural conversation, backed by an independent benchmark. Customers who need appointments or service requests completed should see more of them finished on the first call.",
-   "commercial": "This gives SEs independent proof to support Webex AI Agent in competitive contact centre deals, especially where buyers worry about AI reliability. It helps position Webex Contact Center and Webex AI Agent Studio as a combined package for customers building their own voice agents. Use it to open conversations about pilots and expansion of AI-assisted service.",
-   "buyers": "Contact centre directors, CX leaders, customer service operations managers and digital transformation leads.",
-   "objection": "Benchmarks are vendor-selected and may not reflect our call types. Answer: The test was run by an independent partner on scheduling and Medicare-style calls with repeat runs; ask for a pilot using your own call scenarios in Webex AI Agent Studio.",
-   "pitch": "An independent tester, Cekura, ranked Webex AI Agent first for completing customer tasks reliably on phone calls, lifting pass rates from 90% to 97% in ten days. It also scored highest for voice tone and clarity in live phone-line tests. The same tools used for these results are available to your team in Webex AI Agent Studio.",
+   "plain": "Webex AI Agent is a computer program that answers customer phone calls and completes tasks such as booking appointments. An independent testing company, Cekura, checked how reliably it does these jobs and how natural its voice sounds on real phone lines. Webex AI Agent came first for finishing tasks correctly and for voice clarity. For a business, this suggests callers are less likely to be left stranded or misunderstood by an automated agent.",
+   "problem": "Businesses adopting AI for customer calls need to know whether the agent will understand callers, handle interruptions and complete tasks such as booking appointments every time, not just sometimes. Without independent measurement, it is hard to tell which AI agent is dependable.",
+   "before": "Per the article, the agent passed 90% of calls in Cekura's task benchmark and ranked fourth. Customers had to judge reliability without a standard comparison.",
+   "now": "After targeted changes made by replaying failed calls and re-checking fixes, the agent passed 97% of calls and ranked first. It also scored highest for voice tone and clarity in a separate live phone test.",
+   "customer_impact": "Contact centre leaders get an independent signal that the AI agent completes tasks reliably and sounds clear on phone calls. That can reduce failed calls and repeat contacts for customers.",
+   "commercial": "This is a proof point for selling Webex AI Agent and Webex Contact Center into CX and contact centre deals, especially where buyers are comparing AI voice agents. Use the benchmark results to support a pilot or a licence expansion for AI features. Be clear that the numbers come from one test with its own scenarios.",
+   "buyers": "Contact centre leaders, CX directors, customer service operations managers, and IT teams responsible for Webex Contact Center.",
+   "objection": "Vendor-commissioned or self-reported results may not reflect our call mix. Answer: Cekura is described as an independent testing partner, and the test used 82 scenarios repeated three times; suggest running a pilot on the customer's own call flows.",
+   "pitch": "Webex AI Agent just came first in an independent test of how reliably AI agents finish tasks on phone calls, moving from fourth to first in ten days. It also scored highest for voice tone and clarity on live phone lines. For customers who want automated calls that actually complete the job, this is a strong reason to start a pilot.",
    "glossary": [
     {
      "term": "AI agent",
-     "meaning": "A computer program that can hold a conversation and carry out tasks, such as booking an appointment, on its own."
+     "meaning": "A software program that uses artificial intelligence to hold conversations and carry out tasks on its own."
     },
     {
-     "term": "Webex Contact Center",
-     "meaning": "Cisco's cloud software that businesses use to run their customer phone lines and service queues."
+     "term": "Contact Center",
+     "meaning": "The system a company uses to handle incoming and outgoing customer calls, chats and messages."
     },
     {
      "term": "Webex Connect",
-     "meaning": "A Cisco tool that links the AI agent to other business systems so it can take actions such as updating a booking."
+     "meaning": "A Cisco service that links different software systems together so that automated workflows can run across them."
     },
     {
      "term": "Benchmark",
-     "meaning": "A standard test used to compare how well different products perform the same job."
+     "meaning": "A standard test used to compare how well different products perform on the same tasks."
     },
     {
      "term": "Voice activity detection",
-     "meaning": "Technology that tells the system when a caller starts speaking so the AI can stop and listen."
+     "meaning": "Technology that recognises when a person starts speaking on a call so the system can stop and listen."
     },
     {
-     "term": "Task completion rate",
-     "meaning": "The share of calls where the AI reached the intended result, such as a confirmed appointment."
+     "term": "Tool call accuracy",
+     "meaning": "How often the AI agent picks the correct action and passes on the correct information when it uses a connected system."
     }
    ],
-   "pv": 5,
-   "next": "No further milestone is stated in the article."
+   "pv": 6,
+   "next": "No specific next milestone given in the article."
   },
   {
    "id": "vulnerabilities-in-nginx-affecting-cisco-products-0face1",
    "date": "2026-12-17",
    "area": "Security",
-   "product": "Catalyst Center, ISE, Nexus 3000/9000, Secure Network Analytics, Webex Meetings and other Cisco products using nginx",
-   "title": "nginx flaws hit many Cisco products with remote code execution risk: check patch dates",
-   "summary": "Cisco has published a High-rated advisory on multiple nginx web server flaws that could let attackers run commands remotely on affected Cisco products. Several products are affected, some already fixed or cloud-remediated, while others have fixed releases due between December 2026 and May 2027.",
+   "product": "Catalyst Center, ISE, Nexus 3000/9000, Secure Network Analytics, Webex, Finesse, Intersight, ThousandEyes and other Cisco products using nginx",
+   "title": "nginx flaws put many Cisco products at risk of remote takeover: patch by fix dates",
+   "summary": "Cisco has published an advisory covering several nginx web server flaws that could let attackers run commands remotely on affected products. Fixes are being rolled out product by product, with many fixed releases due between December 2026 and May 2027.",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "Advisory cisco-sa-nginx-nov-2026-e8jska2s, rated High, first published 20 November 2026, last updated 17 December 2026",
     "Affects nginx releases 1.9.5 through 1.31.8; fixed in 1.31.9 (mainline) and 1.30.7 (stable)",
-    "No workarounds available; patching is the only fix",
-    "Affected or priority products include Catalyst Center (3.2.4, 3.3.3, 3.4.1 TBD), ISE 3.5 only (3.5 Patch 5, Dec 2026), Nexus 3000/9000 standalone NX-OS (various releases Dec 2026 to Feb 2027)",
-    "Also affected: Secure Network Analytics, Crosswork Network Controller, Intersight, Webex Assistant for Meetings (1.15.16), Webex Meetings and Webex Calling (cloud remediated)",
-    "Catalyst SD-WAN Controller, Manager and Validator, ASA, FTD, FMC, IOS XE and IOS XR are not affected",
-    "Proof-of-concept exploit code is available; Cisco is not aware of malicious use"
+    "Five CVEs: CVE-2026-113425, CVE-2026-121810, CVE-2026-123007, CVE-2026-123633, CVE-2026-123634",
+    "Security Impact Rating High, CVSS base score 8.1; no workarounds available",
+    "Proof-of-concept exploit code exists; Cisco is not aware of malicious use",
+    "Catalyst Center fixes: 3.2.4, 3.3.3, 3.4.1 (dates TBD)",
+    "ISE: only Release 3.5 affected, fix in 3.5 Patch 5 (Dec 2026)",
+    "Nexus 3000/9000 standalone NX-OS: fixes 10.3.11 and 10.5.7 (Dec 2026), 10.7.1 (Dec 2026), 10.4.9 (Jan 2027), 10.6.5 (Feb 2027); shield available",
+    "Finesse fix 15.0(1)SU3 (Jan 2027); Secure Network Analytics 7.5.3 rollup (Jan 2027)"
    ],
    "compare": [
     {
-     "aspect": "Threat",
-     "before": "No known nginx flaws in these Cisco products",
-     "now": "Multiple nginx remote code execution flaws affect several Cisco products"
+     "aspect": "Exposure",
+     "before": "Customers were not aware nginx flaws affected their Cisco products",
+     "now": "Advisory lists affected products and fixed releases by product"
     },
     {
-     "aspect": "Customer action",
-     "before": "Normal update cycle",
-     "now": "Check the affected list and upgrade to listed fixed releases; cloud services need no action"
+     "aspect": "Remediation",
+     "before": "No known fix dates for nginx-based components",
+     "now": "Fixed releases from Nov 2026 to May 2027, depending on product"
     }
    ],
    "numbers": [
@@ -1214,19 +1196,19 @@
      "label": "CVSS base score"
     },
     {
-     "value": "10",
-     "label": "CVEs listed (5 unique CVEs in advisory)"
+     "value": "5",
+     "label": "CVEs covered"
     },
     {
      "value": "1.31.9 / 1.30.7",
-     "label": "Fixed nginx releases (mainline / stable)"
+     "label": "nginx fixed releases"
     }
    ],
    "talk": [
-    "Discovery question: Which of your Cisco platforms run on-premises software that you patch yourselves, and who owns those upgrade windows?",
-    "The advisory is rated High, with a CVSS base score of 8.1, and proof-of-concept exploit code is publicly available, though Cisco is not aware of malicious use.",
-    "Several priority products are not affected, including ASA, FTD, FMC, IOS XE and the SD-WAN controllers, which helps narrow the scope.",
-    "Cloud-hosted services such as Webex Calling and Webex Meetings are already fixed and need no customer action."
+    "Discovery question: Do you know which of your Cisco management and collaboration products include the nginx component, and who is tracking their patch schedules?",
+    "Several Cisco products are affected, including Catalyst Center, ISE 3.5, Nexus 3000/9000 switches, Secure Network Analytics, Finesse and Intersight, each with its own fix date.",
+    "Some fixes are not until 2027, so ask customers whether they have a plan or interim measures for those products.",
+    "Cisco says no workarounds are available, so upgrading to the fixed release is the main route to protection."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
@@ -1235,86 +1217,84 @@
    "raw_title": "Vulnerabilities in nginx Affecting Cisco Products: November 2026",
    "ai_tries": 2,
    "src_ok": true,
-   "plain": "Cisco has found that a web server program called nginx, which many products use to handle web traffic, has serious security holes. These holes could let an attacker take control of a device from a distance. Cisco is releasing fixed software for its affected products on different dates, so customers need to check which devices they own and install the fix when it is ready. Some services, such as Webex Calling and Webex Meetings, have already been fixed in the cloud and need no action from the customer.",
-   "problem": "Many Cisco products rely on nginx, so a flaw in nginx can put several products at risk at once. The flaws could allow an attacker to take control of affected systems.",
-   "before": "Customers had no fixes for these nginx flaws until Cisco and nginx published updates. Affected customers needed to check which Cisco products were impacted.",
-   "now": "nginx fixes are available in versions 1.31.9 (mainline) and 1.30.7 (stable), and Cisco is shipping its product fixes on a staged schedule. Some products are not affected, and some have already been fixed in the cloud, so customers need to check the product-specific table.",
-   "customer_impact": "Customers running affected Cisco products on-premises must check the listed fixed-release dates and plan upgrades, as nginx flaws could allow remote takeover. Cloud-hosted Webex services need no action.",
-   "commercial": "This is a reason to open conversations about upgrade planning and maintenance support for affected on-premises products such as Catalyst Center, ISE 3.5 and Nexus switches. Customers with valid support contracts can get fixed software, which supports renewal and service attach. Highlight that cloud-hosted offers are already remediated as a simpler option.",
-   "buyers": "Security operations, network operations and IT infrastructure leads responsible for patching; Cisco TAC or Customer Success contacts for entitlement questions.",
-   "objection": "Customer says the flaw is not exploited, so they can wait. Answer: Cisco has public proof-of-concept exploit code available, so waiting increases risk; plan upgrades against the listed fixed-release dates.",
-   "pitch": "Cisco has disclosed a High-rated set of flaws in nginx, a web server component used across several Cisco products. The flaws could let an attacker run commands remotely, and public proof-of-concept code exists. Check the advisory's affected list against your estate now, and plan upgrades for the listed fixed-release dates, since cloud services like Webex are already fixed.</pyitch>\n<parameter name=\"next\">Cisco will update the advisory as more products are investigated; several fixed releases are targeted for December 2026 to May 2027.",
-   "next": "Cisco will keep updating the advisory as more products are investigated and fixed releases are confirmed.",
+   "plain": "Cisco has found that a web server software component called nginx, which many products use behind the scenes, has serious security holes. These holes could let a stranger take control of a device remotely. Cisco is releasing fixes for each affected product, but the dates vary, and some are months away. Customers and sales teams need to know which of their products are affected and when the fix arrives.",
+   "problem": "Web server software inside many Cisco products contains flaws that could let attackers run commands remotely. Because nginx is reused across many products, the exposure is spread across many teams and platforms.",
+   "before": "Customers relied on products being secure by default and had no advisory listing affected Cisco products or fix dates.",
+   "now": "Cisco has published the affected product list, fixed releases and dates, and notes that no workarounds exist. Customers should upgrade to the listed fixed release for each product, and the advisory will be updated as more information comes in.",
+   "customer_impact": "Customers running affected Cisco management, switching or collaboration products need to plan upgrades, and some fixes are not available until 2027.",
+   "commercial": "This advisory is a reason to review current versions and support contracts, since upgrades may need a valid service entitlement. It can open conversations about refresh and software subscription for products with late fix dates.",
+   "buyers": "Security operations, network operations, IT infrastructure and collaboration platform owners.",
+   "objection": "\"We are waiting for a fix date\" - Advise customers to plan now and check the advisory's bug IDs and fixed releases, since dates may change; Cisco TAC can help with interim steps.",
+   "pitch": "Cisco has published an advisory on serious nginx web server flaws that could let attackers run commands on affected devices. Many Cisco products are involved, and each has its own fix date, from December 2026 to mid-2027. Let's check which of your Cisco products are on the list so we can plan the upgrades now.",
+   "next": "Cisco will update the advisory as more products are confirmed and fix dates are firmed up.",
    "next_date": "2027-05",
    "glossary": [
     {
      "term": "nginx",
-     "meaning": "A widely used open-source web server program that many companies build into their products to handle web traffic."
+     "meaning": "A widely used open-source web server program that many companies build into their products."
     },
     {
      "term": "Remote code execution",
-     "meaning": "A flaw that lets an attacker run their own commands on a device without being physically present."
-    },
-    {
-     "term": "Catalyst Center",
-     "meaning": "Cisco's software for managing and automating campus and branch networks."
-    },
-    {
-     "term": "ISE (Identity Services Engine)",
-     "meaning": "Cisco's network access control product that decides which users and devices may connect."
-    },
-    {
-     "term": "Patch",
-     "meaning": "A software update that fixes a security flaw or bug."
+     "meaning": "A flaw that lets an attacker run their own commands on a device from another location."
     },
     {
      "term": "CVE",
-     "meaning": "A standard public identifier given to each known security vulnerability so it can be tracked."
+     "meaning": "A standard public reference number given to a specific security vulnerability."
     },
     {
-     "term": "Cloud remediated",
-     "meaning": "Cisco has already fixed the problem on its own cloud service, so customers need not do anything."
+     "term": "Catalyst Center",
+     "meaning": "Cisco's software for managing and automating enterprise campus networks."
+    },
+    {
+     "term": "ISE",
+     "meaning": "Identity Services Engine, Cisco's software that controls who and what can connect to a network."
+    },
+    {
+     "term": "Fixed release",
+     "meaning": "A software version that contains the repair for a known security flaw."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "cisco-secure-firewall-adaptive-security-appliance-2d6924",
    "date": "2026-12-17",
    "area": "Security",
-   "product": "Cisco Secure Firewall ASA and Secure FTD (remote access SSL VPN); Cisco Secure Access",
-   "title": "Four SSL VPN flaws let attackers bypass login on ASA and FTD: patch now",
-   "summary": "Cisco has published a High-rated advisory covering four flaws in the remote access SSL VPN of Secure Firewall ASA and FTD software, which could let an unauthenticated attacker obtain a valid VPN connection. Fixed software releases are available, there are no workarounds, and Secure Access (cloud) is already fixed with no customer action needed.</summary>\n<parameter name=\"status\">Advisory",
+   "product": "Cisco Secure Firewall ASA Software, Secure Firewall Threat Defense (FTD) Software, Secure Access",
+   "title": "Four SSL VPN flaws in Secure Firewall ASA and FTD let attackers bypass login: patch now",
+   "summary": "Cisco has published a High-rated advisory covering four vulnerabilities in the remote access SSL VPN feature of Secure Firewall ASA and FTD software, which could let unauthenticated attackers get into a VPN without valid credentials. Cisco has released fixed software and there are no workarounds, so affected customers should upgrade to a fixed release.</summary>\n<parameter name=\"status\">Advisory",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "Four CVEs: CVE-2026-131525 (CVSS 7.4, High, authentication bypass), CVE-2026-131527 (6.8, login hijack), CVE-2026-131526 (5.3, denial of service) and CVE-2026-131529 (5.3, VPN session hijack).",
-    "Affected when remote access SSL VPN is enabled and a tunnel group uses only AAA-type authentication (LDAP, RADIUS, LOCAL).",
-    "Not affected if all tunnel groups use certificates with SCEP enrollment disabled, or SAML 2.0 single sign-on.",
-    "Fixed ASA releases: 9.20.4.54, 9.22.3.50, 9.24.10.3; 9.18 and earlier, and 9.23, must migrate.",
-    "Fixed FTD releases: 7.4.12-HZ-3 hot fix (7.4.13 due January 2027), 7.6.10-ES-1 hot fix (7.6.11 due January 2027), 10.1.1 hot fixes; 7.2 and earlier must migrate.",
-    "Cisco PSIRT is not aware of any public exploitation or malicious use at publication; cloud-delivered Firewall Management Center and CDFW are not affected."
+    "Affected: ASA and FTD with remote access SSL VPN enabled (webvpn on an interface) and at least one tunnel group using only AAA-type authentication (LDAP, RADIUS or LOCAL), including DefaultRAGroup and DefaultWEBVPNGroup.",
+    "Not affected if all tunnel groups use certificate or SAML 2.0 SSO with SCEP enrollment disabled; certificate-based groups with SCEP enabled are affected.",
+    "CVE-2026-131525: High, CVSS 7.4, remote authentication bypass via stale VPN authentication handle.",
+    "CVE-2026-131527: Medium, CVSS 6.8, login hijack via staged authentication handle.",
+    "CVE-2026-131526: Medium, CVSS 5.3, login cancellation denial of service.",
+    "CVE-2026-131529: Medium, CVSS 5.3, pending VPN session hijack via crafted HTTP traffic.",
+    "Fixed ASA releases: 9.20.4.54, 9.22.3.50, 9.24.10.3; 9.18 and 9.23 require migration to a fixed release.",
+    "Fixed FTD releases: 7.4.12-HZ-3 hot fix or 7.4.13 (Jan 2027); 7.6.10-ES-1 hot fix or 7.6.11 (Jan 2027); 10.1.1 hot fixes; 7.7 and 10.0 require migration."
    ],
    "compare": [
     {
-     "aspect": "Remediation",
-     "before": "No workaround existed for affected releases",
-     "now": "Upgrade to listed fixed release; hot fixes available for some branches"
+     "aspect": "Remote access login",
+     "before": "Vulnerable login logic in tunnel groups using only AAA-style authentication",
+     "now": "Fixed software released; upgrade required, no workaround"
     },
     {
-     "aspect": "Secure Access (cloud)",
-     "before": "Exposed to the same flaw class",
-     "now": "Already fixed by Cisco, no user action needed"
+     "aspect": "Cloud service",
+     "before": "Customers relied on upgrade planning",
+     "now": "Cisco Secure Access already fixed, no user action"
     }
    ],
    "numbers": [
     {
      "value": "7.4",
-     "label": "Highest CVSS score (High)"
+     "label": "CVSS base score of the High-rated flaw"
     },
     {
      "value": "4",
-     "label": "CVEs covered"
+     "label": "CVEs covered in this advisory"
     },
     {
      "value": "0",
@@ -1322,11 +1302,10 @@
     }
    ],
    "talk": [
-    "Discovery question: Do you use ASA or FTD to give remote staff VPN access, and which login method do your tunnel groups use?",
-    "Only devices with SSL VPN enabled and at least one tunnel group using password-based login (AAA, LDAP, RADIUS or LOCAL) are affected; certificate or SAML single sign-on setups are not, per the advisory.",
-    "There is no workaround, so the only fix is upgrading to a fixed release listed in the advisory, such as ASA 9.20.4.54, 9.22.3.50 or 9.24.10.3.",
-    "Cisco Secure Access is already patched in the cloud, so customers using it need no action.",
-    "Use the Cisco Software Checker to confirm exposure for each device and release."
+    "Discovery question: Do you use remote access VPN on your ASA or FTD devices, and which authentication methods do your tunnel groups use?",
+    "Customers whose tunnel groups rely only on LDAP, RADIUS or local accounts are exposed and must upgrade, as there is no workaround.",
+    "Use Cisco Software Checker to confirm exposure and the first fixed release for each device.",
+    "Customers on 7.7 or 10.0 need to migrate to a fixed release; hot fixes are available for some other trains."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
@@ -1335,78 +1314,78 @@
    "raw_title": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software SSL VPN Vulnerabilities",
    "ai_tries": 2,
    "src_ok": true,
-   "plain": "Cisco's firewalls are security devices that sit between a company's network and the internet, and many let staff connect from home through a secure VPN (a private, encrypted connection). Cisco has found several weaknesses in the login process for these VPN connections. In the worst case, an outside attacker could get into the VPN without a valid password, and could sometimes take over another person's login attempt. Cisco has released fixed software, and customers with affected setups need to install it, because there is no temporary workaround.",
-   "problem": "Remote access VPN login flaws could let an outside attacker get into a company's network through the VPN without valid credentials, or take over another user's login attempt. This puts internal systems and data at risk.",
-   "before": "Before this fix, affected ASA and FTD devices with password-based VPN logins had no workaround, so the login process could be abused. Customers had no way to close the gap except by installing new software.",
-   "now": "Cisco has released fixed software for ASA and FTD releases affected by the flaws, and says there are no workarounds. Customers must upgrade to a fixed release, and the advisory's tables show which release fixes each branch. Secure Access is already protected in the cloud.",
-   "customer_impact": "Customers running affected ASA or FTD remote access VPN with password-based logins face possible unauthorised VPN access and must upgrade. Customers on Secure Access need no action.",
-   "commercial": "This drives urgent upgrade and professional services work for firewall estates, and is a natural conversation point for Secure Firewall refresh or support renewals on older releases. Customers on 9.18 and earlier, or 7.2 and earlier, must migrate, which opens a wider upgrade conversation.",
+   "plain": "Cisco's firewalls can let people connect to a company network through a remote access VPN, which is a private tunnel used by staff working from home or elsewhere. Cisco has found weaknesses in that login process that could let an outsider get into the tunnel without a valid password, or interfere with another person's login. Cisco has already fixed the software, but customers running an affected version must install the update, because there is no temporary workaround. Cisco's cloud-hosted Secure Access service has already been fixed and needs no action from customers.",
+   "problem": "Remote access VPNs are a common way for staff to reach internal systems, so flaws in their login process put the whole internal network at risk. These flaws could let an outsider get a VPN session with no valid credentials, or hijack or disrupt another user's login.",
+   "before": "Customers running a vulnerable release with a tunnel group using only AAA-style logins such as LDAP, RADIUS or local accounts were exposed. Cisco had no workaround, so the only fix was to upgrade.",
+   "now": "Cisco has released fixed software for each affected release train. Four CVEs are covered, one rated High (CVE-2026-131525) and three rated Medium, covering authentication bypass, login hijacking, a login-cancellation denial of service and a VPN session hijack. Cisco Secure Access, which is cloud-based, has already been fixed and needs no customer action.",
+   "customer_impact": "Customers running ASA or FTD with remote access VPN and password-based tunnel groups should upgrade to a fixed release now, since no workaround exists. Customers using certificate or SAML authentication with SCEP disabled are not affected.",
+   "commercial": "This is a urgent upgrade conversation that can pull in services for firmware upgrades, maintenance windows and configuration reviews. It is also a moment to talk about Secure Access and cloud-delivered options, which Cisco has already patched without customer action. Use it to raise the wider refresh of firewalls on unsupported releases such as 7.7 and 10.0 that need migration.</commercial>\n<parameter name=\"buyers\">Network security teams, firewall administrators, IT infrastructure leads and the CISO or security director responsible for remote access.",
    "buyers": "Network security teams, firewall administrators, IT security leads and CISOs responsible for remote access.",
-   "objection": "Customer says the VPN is only used by a few people. Answer: the flaws let an outsider get in without a password, so a small user base does not reduce the exposure; upgrading is the only fix.",
-   "pitch": "Cisco has disclosed four flaws in the remote VPN login on its ASA and FTD firewalls, and one could let an outsider connect without a password. There are no workarounds, so customers must install the fixed software releases listed in the advisory. Our team can run the Software Checker with you now to see which devices need upgrading first.",
-   "next": "Customers should upgrade to a fixed release; the advisory lists hot fixes and some releases with a January 2027 date.",
+   "objection": "We use certificate-based login, so we are safe. Answer: Only if every tunnel group, including DefaultRAGroup and DefaultWEBVPNGroup, uses certificates or SAML with SCEP disabled. Any group with SCEP enabled or AAA-only login is affected, so check the configuration with the show running-configuration command.",
+   "pitch": "Cisco has published a High-rated advisory on four flaws in the remote access VPN login on Secure Firewall ASA and FTD. The most serious one could let an outsider connect without a password, and there is no workaround. Customers using password-based VPN login should upgrade to a fixed release now, and we can help them check exposure and plan the change.",
+   "next": "Customers should check exposure with the Cisco Software Checker and install a fixed release; the advisory is final as of 17 December 2026.",
    "next_date": "2027-01",
    "glossary": [
     {
-     "term": "ASA",
-     "meaning": "Cisco's Adaptive Security Appliance, a firewall device that controls traffic entering and leaving a network."
-    },
-    {
-     "term": "FTD",
-     "meaning": "Cisco Secure Firewall Threat Defense, a newer firewall software platform that combines firewall and intrusion prevention features."
-    },
-    {
      "term": "SSL VPN",
-     "meaning": "A remote access VPN that lets staff connect securely over the internet using a web-based encrypted connection."
+     "meaning": "A secure remote access connection that lets staff reach company systems over the internet through a browser or client app."
+    },
+    {
+     "term": "Secure Firewall ASA",
+     "meaning": "Cisco's Adaptive Security Appliance, a hardware and software firewall that guards network entry points."
+    },
+    {
+     "term": "Threat Defense (FTD)",
+     "meaning": "Cisco's newer firewall software that combines firewall, intrusion prevention and filtering in one platform."
     },
     {
      "term": "Authentication bypass",
-     "meaning": "A flaw that lets someone get past the login check without providing valid credentials."
+     "meaning": "A flaw that lets someone get past the login check without proving who they are."
     },
     {
      "term": "Tunnel group",
-     "meaning": "A set of VPN connection settings that defines how users are logged in, such as by password, certificate or single sign-on."
+     "meaning": "A set of VPN connection settings that defines how users of a given group sign in."
     },
     {
-     "term": "CVSS",
-     "meaning": "A standard score from 0 to 10 that rates how severe a security flaw is."
+     "term": "Workaround",
+     "meaning": "A temporary configuration change that reduces risk until a full software fix is installed."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "building-quantum-resilience-how-cisco-thousandeyes-8ff4ce",
    "date": "2026-12-17",
-   "area": "Security",
-   "product": "Cisco ThousandEyes, Cisco Quantum Safe",
-   "title": "ThousandEyes adds post-quantum encryption to agents and platform by June 2027",
-   "summary": "ThousandEyes is rolling out post-quantum cryptography to its agent-to-platform communications, user access paths and agent software signing. General availability for in-scope services and agents is targeted for June 2027, with hybrid TLS enabled on platform endpoints from January 2027.",
+   "area": "Networking",
+   "product": "Cisco ThousandEyes (Enterprise Agents, Virtual Appliance, platform endpoints), Cisco Quantum Safe",
+   "title": "ThousandEyes plans post-quantum encryption across its platform by June 2027",
+   "summary": "ThousandEyes is adding NIST-standard post-quantum cryptography to agent-to-platform communications, access paths and agent software signing. Hybrid TLS on platform endpoints starts January 2027, with general availability for in-scope services and agents targeted by June 2027.",
    "status": "Announced",
    "impact": "Medium",
    "details": [
-    "General availability for in-scope ThousandEyes services and agents targeted by June 2027",
-    "Hybrid TLS on ThousandEyes platform endpoints starts January 2027; eligible agents negotiate it automatically",
-    "Enterprise Agent support for RHEL 10 has already shipped; RHEL 10.1 OpenSSL supports hybrid TLS key exchange",
-    "Cisco Application Hosting Framework 5.2 added PQC with Alpine Linux 3.23",
-    "ThousandEyes Virtual Appliance and Ubuntu Enterprise Agent packages move to Ubuntu 26.04 LTS before June 2027",
-    "Endpoint Agent PQC support depends on each platform's cryptographic libraries",
-    "Roadmap is in the public Cisco Quantum Safe roadmap; the article is a blog and includes a when-and-if-available disclaimer"
+    "Hybrid TLS uses X25519MLKEM768 (RFC 9954 and RFC 10024) in TLS 1.3.",
+    "Platform endpoint hybrid TLS enablement planned from January 2027.",
+    "General availability for in-scope ThousandEyes services and agents targeted by June 2027.",
+    "Enterprise Agent support for RHEL 10 has shipped; RHEL 10.1 system OpenSSL supports hybrid TLS.",
+    "Virtual Appliance and Ubuntu Enterprise Agent packages to move to Ubuntu 26.04 LTS before June 2027.",
+    "Endpoint Agent PQC support depends on each platform's cryptographic libraries.",
+    "CAF 5.2 image series added PQC support via Alpine Linux 3.23."
    ],
    "compare": [
     {
-     "aspect": "Key exchange on agent connections",
-     "before": "Classical Diffie-Hellman only, vulnerable to future quantum attacks",
-     "now": "Hybrid TLS (X25519MLKEM768) planned from January 2027 on platform endpoints"
+     "aspect": "Key exchange",
+     "before": "Classical Diffie-Hellman only",
+     "now": "Hybrid X25519 plus ML-KEM-768"
     },
     {
-     "aspect": "Software package signing",
-     "before": "Classical signatures",
-     "now": "ML-DSA post-quantum signatures planned so installers can verify packages"
+     "aspect": "Software signing",
+     "before": "Conventional signatures",
+     "now": "ML-DSA post-quantum signatures planned for agent packages"
     },
     {
-     "aspect": "Timeline",
-     "before": "No PQC timeline for ThousandEyes",
-     "now": "General availability targeted by June 2027"
+     "aspect": "Timing",
+     "before": "No PQC rollout dates",
+     "now": "Endpoints from January 2027; general availability by June 2027"
     }
    ],
    "numbers": [
@@ -1416,64 +1395,64 @@
     },
     {
      "value": "January 2027",
-     "label": "Hybrid TLS starts on platform endpoints"
+     "label": "Start of hybrid TLS on platform endpoints"
     },
     {
      "value": "21 hours",
-     "label": "Microsoft's estimate for a quantum computer to break P-256 key (cited in article)"
+     "label": "Microsoft estimate for a quantum computer to break P-256 key (cited in article)"
     }
    ],
    "talk": [
-    "Discovery question: Do you hold data that must stay confidential for 10 years or more, and have you listed where your network connections use older encryption?",
-    "ThousandEyes is adding post-quantum protection to agent communications, access paths and agent software signing.",
-    "Hybrid TLS will be enabled on ThousandEyes platform endpoints from January 2027, and agents can switch to it automatically.",
-    "General availability for in-scope services and agents is targeted for June 2027, shown on the public Cisco Quantum Safe roadmap."
+    "Which of your services carry data that must stay confidential for five or more years, and how are those connections protected today?",
+    "ThousandEyes is planning hybrid TLS on platform endpoints from January 2027, with general availability targeted for June 2027.",
+    "Enterprise Agents on RHEL 10 are already shipped, and RHEL 10.1's system library supports hybrid TLS key exchange.",
+    "Post-quantum signing of agent packages means customers can verify installers came from a trusted source and were not changed."
    ],
    "source": "ThousandEyes Blog",
    "url": "https://www.thousandeyes.com/blog/building-quantum-resilience",
    "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Building Quantum Resilience: How Cisco ThousandEyes is Preparing for a Post-Quantum World",
-   "plain": "Today's internet encryption could be broken in future by very powerful quantum computers, which work in a very different way from normal ones. Attackers can record scrambled data now and try to unlock it later, so the risk is real for information that must stay secret for years. ThousandEyes is a service that checks how well networks and internet links perform, and it is changing its locks so they resist these future computers. The changes arrive in stages, with the main ones due by mid-2027.",
-   "problem": "Encrypted traffic recorded today could be decrypted later by a powerful quantum computer. Current key exchange and software signatures rely on maths that such computers could break. Customers need a plan to move to stronger methods before that happens.",
-   "before": "Previously, ThousandEyes agent communications and software signing relied on classical encryption methods, such as Diffie-Hellman and RSA-style signatures. Customers had no PQC option for these connections in ThousandEyes.",
-   "now": "ThousandEyes is adding PQC for agent-to-platform communications, for each access path to the platform and for signing agent software. Hybrid TLS will be enabled on platform endpoints from January 2027, and eligible agents will negotiate it automatically. Enterprise Agent support for RHEL 10 has already shipped.",
-   "customer_impact": "Customers with long-lived sensitive data should check which ThousandEyes agents and endpoints they run, and plan for hybrid TLS pilots from early 2027. Endpoint Agents depend on their platform's libraries, so support will vary.",
-   "commercial": "This is a roadmap and planning item, not a sales-ready feature, so avoid promising dates beyond the stated targets. It supports conversations about security roadmaps and quantum readiness, and can pair with Cisco Quantum Safe framework discussions. Use it to open reviews of encryption inventories for customers in regulated sectors.",
-   "buyers": "Network security leads, infrastructure and monitoring teams running ThousandEyes agents, and CISOs or risk owners handling long-term data confidentiality.",
-   "objection": "Quantum computers that can break encryption do not exist yet, so why act now? Answer: data recorded today can be stored and decrypted later, and standards take a long time to deploy, so starting the inventory now is the prudent step.</objection>\n<parameter name=\"pitch\">Quantum computers may eventually break today's encryption, and attackers are already storing encrypted traffic to crack later. ThousandEyes is adding post-quantum protection to its agents, its platform and how it signs its software, with hybrid TLS starting on platform endpoints in January 2027. General availability for in-scope services and agents is targeted for June 2027, so customers can plan their upgrades now.",
-   "pitch": "Quantum computers may eventually break today's encryption, and attackers are already storing encrypted traffic to crack later. ThousandEyes is adding post-quantum protection to its agents, its platform and how it signs its software, with hybrid TLS starting on platform endpoints in January 2027. General availability for in-scope services and agents is targeted for June 2027, so customers can plan their upgrades now.",
-   "next": "Hybrid TLS enabled on ThousandEyes platform endpoints; general availability for in-scope services and agents follows.",
-   "next_date": "2027-01",
+   "plain": "Today's internet connections rely on locks that a future quantum computer could eventually open. ThousandEyes, Cisco's internet and network monitoring service, is replacing those locks with versions designed to resist such computers. The main risk is that someone records encrypted traffic now and decrypts it later, so changing early protects information that must stay private for years. The work is planned in stages, with the first endpoint changes starting in January 2027 and the main rollout targeted for June 2027.",
+   "problem": "Encrypted traffic recorded today could be decrypted by a future quantum computer, exposing information that must stay confidential for years. Software signatures could also be forged once quantum computers can break current signing methods.",
+   "before": "ThousandEyes connections and agent software used classical encryption and signatures (such as RSA and Diffie-Hellman) that a future quantum computer could break.",
+   "now": "ThousandEyes is adding ML-KEM key exchange through hybrid TLS and ML-DSA signatures for agent packages. Hybrid TLS keeps the classical exchange alongside the post-quantum one, so the session stays protected if either is broken. Platform endpoints start enabling it in January 2027.",
+   "customer_impact": "Customers with long-lived sensitive data routed through ThousandEyes agents should plan a hybrid TLS pilot and check which teams control those connections. Endpoint Agent PQC support will vary by the platform's cryptographic libraries.",
+   "commercial": "This is a roadmap and forward-looking security story rather than a purchase trigger today. It supports conversations about post-quantum readiness and can open discovery work on connection inventories. Use it to position ThousandEyes within broader Cisco Quantum Safe and SASE security conversations.",
+   "buyers": "Network architecture, security architecture and CISO teams; ThousandEyes administrators for agent deployments.",
+   "objection": "Quantum computers that can break encryption don't exist yet, so why act now? Answer: recorded traffic can be stored and decrypted later, and standards take years to deploy, so starting now reduces that exposure.",
+   "pitch": "ThousandEyes is moving its monitoring connections and agent software to post-quantum encryption, so data stays protected even against future quantum computers. The first platform changes start in January 2027, with the main rollout targeted for June 2027. Customers can start by inventorying which connections carry long-lived sensitive data and plan a pilot now.",
+   "next": "Hybrid TLS enabled on ThousandEyes platform endpoints; general availability for in-scope services and agents.",
+   "next_date": "2027-06",
    "glossary": [
     {
+     "term": "ThousandEyes",
+     "meaning": "Cisco's service that monitors internet and network performance from many vantage points."
+    },
+    {
      "term": "Post-quantum cryptography (PQC)",
-     "meaning": "Encryption methods designed to stay safe even against future quantum computers."
+     "meaning": "Encryption methods designed to resist attacks from future quantum computers."
     },
     {
      "term": "Hybrid TLS",
-     "meaning": "A secure connection method that mixes a current encryption method with a new post-quantum one, so both must be broken to expose data."
+     "meaning": "A secure connection setup that combines a classical and a post-quantum key exchange so either alone protects the session."
+    },
+    {
+     "term": "Harvest Now, Decrypt Later (HNDL)",
+     "meaning": "An attack where criminals record encrypted traffic today and try to decrypt it once quantum computers are strong enough."
     },
     {
      "term": "ML-KEM and ML-DSA",
-     "meaning": "NIST-approved post-quantum methods for agreeing on secret keys (ML-KEM) and signing software (ML-DSA)."
-    },
-    {
-     "term": "Harvest now, decrypt later",
-     "meaning": "An attack where someone stores encrypted traffic today and tries to decrypt it once quantum computers are strong enough."
+     "meaning": "NIST-standardised post-quantum methods for exchanging keys (ML-KEM) and creating digital signatures (ML-DSA)."
     },
     {
      "term": "Enterprise Agent",
-     "meaning": "ThousandEyes software installed inside a customer's network to run performance tests."
-    },
-    {
-     "term": "RHEL 10 and Ubuntu 26.04 LTS",
-     "meaning": "Versions of the Red Hat and Ubuntu Linux operating systems that ThousandEyes agents run on."
+     "meaning": "Software ThousandEyes customers install inside their own networks to run tests and collect data."
     }
    ],
    "src_ok": true,
    "ai_tries": 2,
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "network-as-code",
@@ -1589,102 +1568,61 @@
    ]
   },
   {
-   "id": "bridging-pr-and-cyber-research-with-blake-thompson-25eedb",
-   "date": "2026-12-16",
-   "area": "Security",
-   "product": "",
-   "title": "Bridging PR and cyber research with Blake Thompson Heuer",
-   "summary": "PR Manager Blake Thompson Heuer explores the essential partnership between cybersecurity researchers and PR professionals, with the shared goal of bringing complex discoveries to a wider audience.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/bridging-pr-and-cyber-research-with-blake-thompson-heuer/",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "Bridging PR and cyber research with Blake Thompson Heuer",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "5-ways-to-uplevel-identity-compliance-in-2027-25569d",
-   "date": "2026-12-16",
-   "area": "Security",
-   "product": "",
-   "title": "5 ways to uplevel identity compliance in 2027",
-   "summary": "Advancements in AI capabilities over the past year are keeping the compliance community busy as they put guardrails around the breakthrough technology. As 2027 approaches, cybersecurity teams are already expecting change across AI-related laws, cybersecurity standards, and risk-management guidance.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Duo Blog",
-   "url": "https://duo.com/blog/5-ways-to-uplevel-identity-compliance-in-2027",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "5 ways to uplevel identity compliance in 2027",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
    "id": "bringing-tabular-foundation-models-to-splunk-tunin-be2241",
    "date": "2026-12-16",
    "area": "AI & Agentic",
-   "product": "Splunk AI Toolkit, Splunk App for Data Science and Deep Learning (DSDL), TabPFN-3.5",
+   "product": "Splunk AI Toolkit, Splunk App for Data Science and Deep Learning (DSDL), TabPFN-3.5 (Prior Labs)",
    "title": "Splunk users can now predict outcomes from a few hundred labelled rows, no tuning",
-   "summary": "Splunk users can run a tabular foundation model (TabPFN-3.5) through DSDL to predict labels such as false positives or fraud from small labelled datasets without per-dataset tuning. The model runs fully inside the customer's own environment, including air-gapped setups, but it is a do-it-yourself integration and the open weights are licensed for testing only.</summary>\n<parameter name=\"status\">Insight",
+   "summary": "Splunk users can run a tabular foundation model (TabPFN-3.5) through DSDL to predict labels such as false positives or fraud from small sets of labelled data, with no per-dataset tuning. The setup runs fully on-premises and is a do-it-yourself integration, not Splunk-supported, and production use needs a commercial licence from Prior Labs.</summary>\n<parameter name=\"status\">Insight",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "Integration built on DSDL 5.2.5, where tabpfn is preinstalled in the Golden Image CPU container.",
-    "Two checkpoints: the default TabPFN-3.5 and TabPFN-3.5-Fast, about a third of the size and reported as up to six times faster (still alpha).",
-    "Fast checkpoint: 972 of 1,038 sessions correct (93.6%); default: 976 of 1,038 (94.0%).",
-    "CPU-only containers limit the training set to 5,000 rows by default; GPUs accept up to a million rows.",
-    "Open TabPFN-3.5 weights are licensed for testing, evaluation and internal benchmarking only; production needs a commercial licence from Prior Labs.",
-    "Hosted GPT-OSS and CDTSM now also run on-premises and air-gapped with AI tier generally available.",
-    "Do-it-yourself integration, not a Splunk-hosted or Splunk-supported model.",
-    "TabPFN-3.5-Plus is available on AWS Marketplace as a SageMaker endpoint; listing is free for non-commercial use."
+    "Uses TabPFN-3.5 from Prior Labs via DSDL 5.2.5, with tabpfn preinstalled in the Golden Image CPU container.",
+    "Default and TabPFN-3.5-Fast checkpoints; Fast is about a third the size and up to six times faster per Prior Labs (still alpha).",
+    "Firewall example: fast model 972 of 1,038 sessions correct (93.6%); default 976 (94.0%).",
+    "CPU-only containers limit training sets to 5,000 rows by default; up to a million rows on a GPU.",
+    "Runs on-premises and air-gapped; no data leaves the environment at fit or apply time.",
+    "Open weights are licensed for testing and internal benchmarking only; production needs a commercial Prior Labs licence.",
+    "Not a Splunk-hosted or Splunk-supported model; a DIY integration.",
+    "Option for AWS: TabPFN-3.5-Plus on AWS Marketplace as a SageMaker endpoint, free for non-commercial use."
    ],
    "compare": [
     {
-     "aspect": "Small labelled datasets",
-     "before": "Classical models needed per-dataset tuning to perform well.",
-     "now": "Pretrained model predicts from your labelled rows with no tuning."
+     "aspect": "Predicting from small labelled datasets",
+     "before": "Classic ML needed per-dataset tuning and struggled with scarce labels",
+     "now": "Pre-trained model predicts from a few hundred to a few thousand labelled rows with no tuning"
     },
     {
-     "aspect": "Where data runs",
-     "before": "Hosted models were Cloud-only for some foundation models.",
-     "now": "Model runs on-premises or air-gapped; no data leaves the environment."
+     "aspect": "Deployment",
+     "before": "Hosted foundation models were Cloud-only for some use cases",
+     "now": "Runs on-premises and air-gapped in the customer's own Splunk environment"
     },
     {
-     "aspect": "Setup",
-     "before": "Feature pipelines and custom tuning per dataset.",
-     "now": "Ordinary fit and apply SPL searches, schedulable like other DSDL algorithms."
+     "aspect": "Setup effort",
+     "before": "Separate feature pipelines and tuning per dataset",
+     "now": "Ordinary SPL fit and apply searches, schedulable like any DSDL algorithm"
     }
    ],
    "numbers": [
     {
      "value": "93.6%",
-     "label": "Sessions classified correctly by the fast checkpoint on a firewall traffic sample"
+     "label": "Firewall sessions classified correctly by the fast model on held-out data"
     },
     {
      "value": "5,000",
-     "label": "Default training-row limit in a CPU-only container"
+     "label": "Default training row limit in a CPU-only container"
     },
     {
-     "value": "6x",
-     "label": "Reported speed-up of the Fast checkpoint (per Prior Labs)"
+     "value": "Up to 6x",
+     "label": "Speed-up claimed by Prior Labs for the Fast checkpoint"
     }
    ],
    "talk": [
-    "Which alert types does your SOC close as false positives most often, and how much analyst time does that take?",
-    "Could a ranked risk score next to the analyst's own judgement speed up triage without auto-closing alerts?",
-    "Do you have a regulatory or contractual need to keep labelled security data on-premises or air-gapped?",
-    "This is a do-it-yourself integration, so budget for a Prior Labs commercial licence before any production use."
+    "Discovery question: Which decisions by your analysts, such as closing alerts as false positives, are recorded but never used to improve detection?",
+    "Splunk's AI Toolkit now runs hosted models on-premises and air-gapped, and this tabular model extends that to small labelled datasets.",
+    "In the firewall example, the fast model correctly classified 93.6% of held-out sessions, close to the default model's 94.0%.",
+    "Everything runs in the customer's own Splunk environment, so labelled data and predictions stay on-premises.",
+    "Production use needs a commercial licence from Prior Labs, and the integration is not Splunk-supported; set expectations early."
    ],
    "source": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/bringing-tabular-foundation-models-to-splunk.html",
@@ -1693,95 +1631,95 @@
    "raw_title": "Bringing Tabular Foundation Models to Splunk: Tuning-Free Prediction from Scarce Labels",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Computers can learn to make predictions from examples, such as spotting which security alerts are false alarms. Usually this needs a lot of careful setup for each new set of data. This approach uses a model that has already learned the general pattern, so it only needs a small set of past examples to make a prediction. It runs inside the customer's own Splunk system, so their data does not leave the building. It is a hands-on setup that Splunk has documented rather than a finished product, and commercial use needs a paid licence.",
-   "problem": "Security and business teams often have only a small set of confirmed examples, such as analysts' past alert decisions or confirmed fraud cases. Building a prediction model from that little data usually takes heavy tuning and custom work for each dataset.",
-   "before": "Splunk's AI Toolkit could fit classical models such as SVM and Random Forest, but these needed per-dataset tuning to work well on small, scarce labelled data. Large language models and the time series model covered other kinds of task but not predicting a label from a table of columns.",
-   "now": "Splunk's blog describes a working integration of the TabPFN-3.5 tabular foundation model through DSDL. SPL searches prepare a training table, then the fit and apply commands train and score the model, and the model file is downloaded once and loaded locally. In a test on a public firewall traffic sample, the fast checkpoint classified 93.6% of held-out sessions correctly.",
-   "customer_impact": "Security and analytics teams can test label prediction on their own alert and fraud data without a new app or hosted service. Production use needs a commercial licence from Prior Labs, so teams should plan for that cost.",
-   "commercial": "This helps position Splunk AI Toolkit and DSDL as a way to reduce analyst workload, for example by ranking alerts by false-positive risk. It supports on-premises and air-gapped sales, which matter for regulated customers. Because the model is a self-built integration with a third-party licence, SEs should position it as a proof of concept, with Professional Services or a Prior Labs licence as the path to production.",
+   "plain": "This is a way for Splunk users to make useful predictions from a small amount of past examples, such as which security alerts turned out to be false alarms. Normally this needs a lot of manual setup and fine-tuning for each new dataset. The new approach uses a pre-trained model that learns from the examples you give it, without that extra work. It runs inside the customer's own environment, so their data does not leave it. It is a do-it-yourself setup, and using it in live work requires a paid licence from the model's maker.",
+   "problem": "Security and business teams hold valuable past decisions, such as which alerts were false alarms, but have too few labelled examples for classic machine learning to work well. Those methods also need heavy tuning for every new dataset.",
+   "before": "Teams had to build separate feature pipelines and tune classic machine learning models for each dataset, which was slow and struggled with small labelled sets. Hosted models could summarise text or forecast time series, but could not predict outcomes from labelled tables on-premises.",
+   "now": "A pre-trained tabular model (TabPFN-3.5) can be called from Splunk using fit and apply searches via DSDL. It learns from the labelled rows supplied at prediction time, returns a predicted label and per-class probabilities, and needs no per-dataset training. The model file is downloaded once and then runs locally.",
+   "customer_impact": "Security and analytics teams can test whether their past alert decisions can predict false positives or fraud without heavy data science work and without data leaving their environment. Production use will need a commercial licence from Prior Labs.",
+   "commercial": "This is a proof-of-concept conversation rather than a directly sellable SKU, and it sits alongside Splunk's AI Toolkit and DSDL. It can open discussions on Splunk Enterprise and Cloud usage, DSDL services and Splunk professional services. Be clear that the Prior Labs licence and the DIY nature are separate from Cisco's supported offers.</commercial>\n<parameter name=\"buyers\">Security operations and SOC managers, Splunk platform administrators, data science teams, and fraud or customer analytics leads.",
    "buyers": "Security operations leads, SOC managers, Splunk platform administrators, and data science teams using DSDL.",
-   "objection": "Pushback: this is not supported by Splunk. Answer: that is accurate; Splunk documents it as a do-it-yourself DSDL integration. Start with a proof of concept on non-production data and confirm licensing with Prior Labs before going live.",
-   "pitch": "Splunk has shown that a pretrained model can predict outcomes such as false alerts from only a few hundred labelled examples, with no per-dataset tuning. It runs entirely inside your own Splunk environment, so sensitive data stays put. It is a documented, hands-on approach that needs a commercial licence for production use.",
-   "next": "Splunk invites feedback from teams trying alert-triage classification on their own data; further documentation is planned.",
+   "objection": "This is not supported by Splunk and needs a separate licence. Answer: correct, it is a do-it-yourself integration built on DSDL, and production use needs a commercial Prior Labs licence; position it as a proof of concept first, and use Splunk's supported AI Toolkit algorithms for production where needed.",
+   "pitch": "Splunk customers often have lots of past analyst decisions but not enough data for classic machine learning. A pre-trained tabular model can learn from a few hundred to a few thousand labelled examples without tuning, and it runs entirely inside the customer's environment. It is a do-it-yourself integration with a licence needed for production, so it is a good proof-of-concept conversation rather than a finished product.",
+   "next": "Prior Labs commercial licensing is required before production use; feedback from SE trials is requested by the authors.",
    "glossary": [
     {
      "term": "Splunk",
-     "meaning": "Cisco's software for collecting and searching large volumes of machine logs and security data."
+     "meaning": "A Cisco software platform that collects and searches machine logs so teams can spot security and operational problems."
     },
     {
      "term": "Tabular foundation model (TFM)",
-     "meaning": "A pretrained AI model that makes predictions from spreadsheet-style data without being trained again for each new dataset."
+     "meaning": "A pre-trained AI model that predicts an outcome from rows and columns of structured data, such as a spreadsheet table."
     },
     {
-     "term": "DSDL",
-     "meaning": "Splunk's add-on framework that runs data science tools in containers alongside Splunk."
+     "term": "DSDL (Data Science and Deep Learning app)",
+     "meaning": "A Splunk add-on that runs data science tools and custom models in separate containers next to Splunk."
+    },
+    {
+     "term": "TabPFN-3.5",
+     "meaning": "A specific open tabular foundation model from Prior Labs, used here as the example model."
     },
     {
      "term": "Air-gapped",
-     "meaning": "A computer environment disconnected from the internet for security reasons."
+     "meaning": "Set up so it is fully isolated from the internet and other networks."
     },
     {
-     "term": "False positive",
-     "meaning": "A security alert that looks like a threat but turns out to be harmless."
-    },
-    {
-     "term": "SPL",
-     "meaning": "Search Processing Language, the query language used to search data in Splunk."
+     "term": "Licence (commercial)",
+     "meaning": "The legal permission needed to use software in a paid or production business setting."
     }
    ],
-   "pv": 5,
+   "pv": 6,
    "next_date": "2027-01"
   },
   {
    "id": "vulnerability-in-oracle-openjdk-java4shell-affecti-249c59",
    "date": "2026-12-16",
    "area": "Security",
-   "product": "Multiple Cisco products (Secure Network Analytics, Secure Workload, Splunk AppDynamics, Unified Contact Center, Crosswork, HyperFlex and others)",
-   "title": "Java4Shell flaw in OpenJDK affects many Cisco products: check fix dates now",
-   "summary": "Cisco has published a High-severity advisory on CVE-2026-114938, a remote code execution flaw in Oracle's OpenJDK Java that affects a number of Cisco products. Fixes arrive on different dates per product, and some have no date yet, so SEs should check the affected list and plan upgrades or workarounds.</summary>\n<parameter name=\"status\">Advisory",
+   "product": "Multiple Cisco products (Smart PHY, Secure Network Analytics, Secure Workload, Finesse, Unified Intelligence Center, HyperFlex and others) affected by OpenJDK Java4Shell flaw",
+   "title": "Java4Shell flaw hits about 30 Cisco products; fixes due Dec 2026 to Mar 2027",
+   "summary": "Cisco has published an advisory for a High-severity remote code execution flaw (CVE-2026-114938) in Oracle's OpenJDK Java, affecting several Cisco products on x86-64 hardware. Many affected products have fixed-release dates between December 2026 and March 2027, while others still have dates to be confirmed, and workarounds exist for some.",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "Flaw: CVE-2026-114938, affects OpenJDK Java 17.0.6 and later on x86-64 platforms when processing Base64 content.",
-    "Only x86-64 systems with AVX-512 VBMI support are affected; ARM and Cisco Silicon One are not.",
-    "Advisory first published 18 Nov 2026, final version 1.7 on 16 Dec 2026, with workarounds available.",
-    "Fix dates: Smart PHY 27.1 (Mar 2027); Secure Workload 4.1 (Feb 2027); Secure Network Analytics patches planned for 7.6.1, 7.6.0 and 7.5.3, date TBD; Crosswork Workflow Manager 3.0 (Dec 2026); Cisco IQ Virtual Appliance 1.3.2 (Dec 2026).",
-    "Splunk AppDynamics: agents available now; On-Premises Enterprise Console 26.7.4; Virtual Appliance 26.7.2 or later; see SVD-2026-1102.",
-    "Unified Contact Center products (Finesse, UCCE Cloud Connect, UCCX Unified Intelligence Center) fixed in 15.0(1)SU3 (Jan 2027) or 15.0(1)SU2 (TBD).",
-    "Not affected: Catalyst Center, SD-WAN, ISE, IOS XE, IOS XR, Nexus Dashboard, NX-OS, ASA, FMC, FTD, UCS Central and UCS Director.",
-    "Cisco says proof-of-concept exploit code exists but it is not aware of malicious use."
+    "Identified as CVE-2026-114938, rated High severity, affecting OpenJDK Java 17.0.6 and later on x86-64 platforms.",
+    "Only systems using x86-64 CPUs with AVX-512 VBMI support are affected; ARM and Cisco Silicon One hardware are not.",
+    "Priority products such as Catalyst Center, Catalyst SD-WAN, ISE, IOS XE, IOS XR, Nexus Dashboard, NX-OS, ASA, FMC, FTD, UCS Central and UCS Director are confirmed not affected.",
+    "Fixed dates include Finesse 15.0(1)SU3 (Jan 2027), Unified Intelligence Center 15.0(1)SU3 (Jan 2027), Secure Workload 4.1 (Feb 2027), Smart PHY 27.1 (Mar 2027) and Cisco IQ Virtual Appliance 1.3.2 (Dec 2026).",
+    "Secure Network Analytics patches are planned for releases 7.6.1, 7.6.0 and 7.5.3, with the date still to be confirmed.",
+    "Splunk AppDynamics agents are available now, and the on-premises console is fixed in 26.7.4 and the virtual appliance in 26.7.2 or later (see SVD-2026-1102).",
+    "Cisco PSIRT knows of proof-of-concept exploit code but is not aware of any malicious use. The flaw was reported by researchers at Calif.io."
    ],
    "compare": [
     {
-     "aspect": "Scope",
-     "before": "Unclear which Cisco products used the affected Java code",
-     "now": "Cisco lists affected and not-affected products with bug IDs"
+     "aspect": "Affected products",
+     "before": "Customers did not know whether Cisco products used the vulnerable Java component.",
+     "now": "Cisco lists affected and unaffected products, with bug IDs and fixed-release dates."
     },
     {
-     "aspect": "Remedy",
-     "before": "Wait for a generic Java patch",
-     "now": "Product-specific fixed releases and workarounds where available"
+     "aspect": "Risk reduction",
+     "before": "No immediate mitigation was clear for affected products.",
+     "now": "Workarounds that disable the vulnerable Java feature exist for a number of products, and Snort rules are available for detection."
     }
    ],
    "numbers": [
     {
      "value": "CVE-2026-114938",
-     "label": "Flaw identifier"
+     "label": "Vulnerability identifier"
     },
     {
-     "value": "27 products",
-     "label": "Products with status listed (approx.)"
+     "value": "High",
+     "label": "Cisco severity rating"
     },
     {
-     "value": "Mar 2027",
-     "label": "Latest fix date listed (Smart PHY)"
+     "value": "Jan–Mar 2027",
+     "label": "Fix dates for many affected products"
     }
    ],
    "talk": [
-    "Discovery question: Do you know which of your Cisco management, analytics or contact centre products run on x86-64 servers with AVX-512 support?",
-    "Check the affected list against your estate: Secure Network Analytics, Secure Workload, Splunk AppDynamics, Finesse, UCCE and Unified Intelligence Center are among those listed.",
-    "Some fixes have dates such as Dec 2026 to Mar 2027, and several are still TBD, so plan interim workarounds where offered.",
-    "Cisco says proof-of-concept exploit code exists, but it knows of no malicious use so far."
+    "Which of your Cisco products run in your environment, such as Finesse, Unified Intelligence Center or Secure Network Analytics?",
+    "Cisco's priority products like ASA, FTD, ISE and Nexus Dashboard are confirmed not affected, so you can focus on the listed ones.",
+    "Several affected products have workarounds that switch off the vulnerable Java feature while you wait for the fixed release.",
+    "Snort rules are published for detection, so check whether your intrusion prevention is enabled.",
+    "Fixed dates run from December 2026 to March 2027, so plan upgrade windows now."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z",
@@ -1790,139 +1728,134 @@
    "raw_title": "Vulnerability in Oracle OpenJDK (Java4Shell) Affecting Cisco Products: November 2026",
    "ai_tries": 2,
    "src_ok": true,
-   "plain": "Java is a common piece of software that many business products use to run their programs. A flaw was found in one version of Java's core code that could let an attacker take control of a machine just by feeding it specially prepared data. Cisco checked its whole product range and found a number of products that use the affected Java code, while most of its other products are not affected. Customers need to check whether their products are on the list and install the fix or a temporary safeguard when it is ready.",
-   "problem": "Java software that many products rely on contains a flaw that could let an attacker take control of a device remotely. Customers may not realise which Cisco products embed Java and therefore need checking.",
-   "before": "Customers did not have a Cisco advisory on this OpenJDK flaw; they relied on Oracle's own patch notices and had to work out which Cisco products used the affected Java code.",
-   "now": "Cisco has listed which products are affected and which are not, with bug IDs and first fixed release dates where known. Several products have workarounds that disable the vulnerable Java features until fixes are installed.",
-   "customer_impact": "Customers running affected Cisco products need to check versions, apply fixes or workarounds, and plan upgrades on the dates Cisco has given. Products with TBD dates may need interim controls.",
-   "commercial": "This is a patch and upgrade conversation rather than a sales trigger, but it can prompt upgrade planning and service-contract reviews to confirm entitlement to fixed releases. SEs can position a wider exposure review across the estate. Be careful not to overstate sales value.",
-   "buyers": "Security operations, network and infrastructure teams, contact centre operations, and product owners for the listed products.",
-   "objection": "Our environment is not on an affected CPU. Answer: The advisory says only x86-64 systems with AVX-512 VBMI support are affected; ARM and Cisco Silicon One hardware are not, so confirm the CPU type before ruling it out.",
-   "pitch": "Cisco has published a High-severity advisory on a Java flaw that could let attackers run commands on affected systems. Several Cisco products, including security analytics, workload security and contact centre software, are on the affected list. Customers should check the list, apply the fixes on the dates given, and use the listed workarounds where fixes are still pending.</pitch>\n<parameter name=\"problem\">Java code used inside several Cisco products contains a flaw that could let an attacker run their own commands on the system. Customers who run these products need to know their exposure and when fixes will arrive.",
-   "next": "Cisco will update the advisory as bug fixes are finalised; several fix dates are still TBD.",
+   "plain": "Cisco has found that a flaw in a widely used piece of software called Java could let an attacker take control of some Cisco products remotely. The flaw is in a common building block that Oracle, the company behind Java, has already fixed. Cisco has checked its own products, and a number of them are affected, while the core networking and firewall products are not. Customers should find out which of their Cisco equipment is affected and plan the software updates or temporary workarounds.",
+   "problem": "Java is built into many business applications, so a flaw in it can expose any product that uses it. An attacker who exploits this flaw could run commands on an affected device without needing a login. Proof-of-concept exploit code is already available, which means attackers could try to use it.",
+   "before": "Customers relying on affected Cisco products had no fix until Oracle released its patch and Cisco tested and built updated software for each product. The advisory was first published on 18 November 2026 and has been updated to its final version on 16 December 2026.",
+   "now": "Cisco has listed each product as affected or not affected, with a bug ID and a fixed-release date for each affected one. Among the 14 priority products, including Catalyst Center, ISE, ASA, FTD and Nexus Dashboard, none are affected. Several affected products have workarounds that turn off the vulnerable Java feature, and Cisco has published Snort rules that can detect exploit traffic.",
+   "customer_impact": "Customers running affected Cisco products such as Finesse, Unified Intelligence Center, Secure Workload or Smart PHY should check their bug IDs and plan upgrades or workarounds now. Many fixes are not due until early 2027, so interim workarounds matter.",
+   "commercial": "This is a reason to review the installed base for affected products and to discuss upgrade planning, which can lead to software maintenance and service engagements. Customers with contracts for affected collaboration and analytics products will need upgrade help, and SEs can position Cisco's clear not-affected list for core networking and firewall platforms.",
+   "buyers": "Security and vulnerability management teams, IT operations leads, and owners of contact centre, collaboration and analytics platforms.",
+   "objection": "\"Our products aren't on the list, so we're fine.\" Answer: Cisco says the advisory lists only products known to include the affected component, and that unlisted products are not affected. Confirm your exact product and release in the advisory's tables and check the bug IDs.",
+   "pitch": "Cisco has published an advisory on a serious Java flaw that could let attackers run commands on some Cisco products. Core networking and firewall products are confirmed not affected, while a list of collaboration, analytics and infrastructure products has fixes due between December 2026 and March 2027. Let's check which of your systems are on the list and agree on a workaround and upgrade plan.",
+   "next": "Cisco will update the advisory as fixed-release dates are confirmed; Secure Network Analytics and Intersight Virtual Appliance dates are still to be confirmed.",
    "next_date": "2027-03",
    "glossary": [
     {
+     "term": "Java",
+     "meaning": "A widely used programming language and software platform that many business applications are built on."
+    },
+    {
      "term": "OpenJDK",
-     "meaning": "An open-source version of Java, the programming platform many business applications are built on."
+     "meaning": "A free, open-source version of the Java software platform maintained by Oracle and others."
     },
     {
      "term": "Remote code execution",
-     "meaning": "A flaw that lets an attacker run their own commands on a system from another location."
-    },
-    {
-     "term": "Base64",
-     "meaning": "A common way of encoding data as text so it can be sent between systems."
-    },
-    {
-     "term": "x86-64",
-     "meaning": "The standard 64-bit processor design used in most servers and PCs."
-    },
-    {
-     "term": "Workaround",
-     "meaning": "A temporary configuration change that reduces risk until the full software fix is installed."
+     "meaning": "A flaw that lets an attacker run their own commands on a device from another location, without being there in person."
     },
     {
      "term": "CVE",
-     "meaning": "A standard public reference number given to a security flaw so people can track it."
+     "meaning": "A standard public reference number used to identify a specific security vulnerability."
+    },
+    {
+     "term": "Base64",
+     "meaning": "A common way of encoding data as plain text characters, often used to pass files or images inside applications."
+    },
+    {
+     "term": "Workaround",
+     "meaning": "A temporary change, such as turning off a feature, that reduces risk until a full software fix is installed."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "cisco-thousandeyes-mcp-apps-for-interactive-troubl-7a6220",
    "date": "2026-12-16",
    "area": "Splunk & Observability",
    "product": "Cisco ThousandEyes AI Assistant, ThousandEyes MCP Server",
-   "title": "ThousandEyes MCP Apps bring interactive network path and latency charts into AI chats",
-   "summary": "Two ThousandEyes MCP Apps, Network Segmentation and Line Chart, are now generally available in the ThousandEyes AI Assistant and compatible MCP clients. They let engineers explore network paths and metric charts inside an AI conversation and then ask follow-up questions about what they see.",
+   "title": "ThousandEyes MCP Apps bring interactive network paths and latency charts into AI chats",
+   "summary": "Two ThousandEyes MCP Apps, Network Segmentation and Line Chart, are now generally available in the ThousandEyes AI Assistant and compatible MCP clients. They let engineers explore network routes and latency trends visually inside an AI conversation, then ask follow-up questions about what they find.",
    "status": "Available now",
    "impact": "Medium",
    "details": [
-    "Network Segmentation groups hops into segments: your network and its edge, your ISP, internet transit and the provider network.",
-    "Segment details show IP addresses, available hostnames and latency measurements.",
-    "Line Chart shows metric trends with hover values, time-range and refresh controls.",
-    "Works in the ThousandEyes AI Assistant and compatible MCP clients such as GitHub Copilot in Visual Studio Code, Claude, OpenAI Codex and Cursor.",
+    "Two MCP Apps are generally available: Network Segmentation and Line Chart.",
+    "Network Segmentation groups route hops into segments: your network and edge, ISP, internet transit and provider network.",
+    "Line Chart shows metric trends, with hover values, time-range and refresh controls.",
+    "Works in the ThousandEyes AI Assistant and MCP clients such as GitHub Copilot in VS Code, Claude, OpenAI Codex and Cursor.",
     "Client must support MCP Apps and have the ThousandEyes tool enabled.",
-    "Both apps are generally available now; more MCP Apps are planned.",
-    "Example prompts: network segmentation for a Webex test from Seattle over the last week; latency for a test over the last 24 hours."
+    "Example prompts: network segmentation for a Webex test from Seattle over the last week; latency for a test over the last 24 hours.",
+    "More MCP Apps are planned; customers can request workflows through their ThousandEyes account team."
    ],
    "compare": [
     {
-     "aspect": "Charts in AI answers",
-     "before": "Generated on the fly by the language model for each answer",
-     "now": "Purpose-built ThousandEyes components showing the real measurements"
+     "aspect": "Viewing network routes and latency",
+     "before": "Text answers or AI-generated charts, with switching to dashboards for detail.",
+     "now": "Purpose-built interactive route and chart views inside the same AI conversation."
     },
     {
-     "aspect": "Selecting a time period",
-     "before": "Users typed timestamps manually into follow-up questions",
-     "now": "Users select a point or range on the chart and ask follow-ups from it"
-    },
-    {
-     "aspect": "Path investigation",
-     "before": "Text answers, with the detailed path view opened separately",
-     "now": "Interactive segment map inside the chat, with the detailed path view still available"
+     "aspect": "Choosing a time period",
+     "before": "Timestamps had to be copied manually from charts into follow-up questions.",
+     "now": "Point and range selections carry straight into the next question."
     }
    ],
    "numbers": [
     {
      "value": "2",
-     "label": "MCP Apps generally available now"
+     "label": "MCP Apps now generally available"
     },
     {
      "value": "21 seconds",
-     "label": "Length of the Network Segmentation demo video"
+     "label": "length of the Network Segmentation demo video"
     }
    ],
    "talk": [
-    "Discovery: When a business app slows down, how long does your team take to tell whether the network or the provider is at fault?",
-    "Network Segmentation shows which segment adds latency, so you know which team or provider to involve.",
-    "Line Chart lets you select the exact spike and ask the AI to investigate that period, with no manual timestamp copying.",
-    "Works in the AI Assistant or in clients such as Claude, Cursor or GitHub Copilot that support MCP Apps."
+    "Discovery: How long does your team currently take to find where a slowdown starts across your network and provider paths?",
+    "Show the Network Segmentation app with a live test, so the audience sees the route split into segments and the owning team.",
+    "Explain that the visuals come from ThousandEyes rather than being generated by the AI, so the evidence can be trusted.",
+    "Point out that users can select a time window and ask follow-up questions without copying timestamps."
    ],
    "source": "ThousandEyes Blog",
    "url": "https://www.thousandeyes.com/blog/mcp-apps-for-interactive-troubleshooting",
    "origin": "auto+ai",
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco ThousandEyes MCP Apps for Interactive Troubleshooting",
-   "plain": "ThousandEyes watches how well computer networks and internet connections perform, so teams can see where slowdowns happen. This update lets people look at maps and graphs of that data directly inside their AI chat tool, instead of only reading the AI's written answer. That makes it quicker to find where a slowdown started and which company or team needs to look at it. The charts show the real measurements, not pictures the AI made up on the spot.",
-   "problem": "When a web app or video call is slow, teams must work out which part of the network path is causing the delay. Reading raw data or text answers makes it hard to see where and when the problem began. Engineers also lose time copying timestamps from charts into follow-up questions.",
-   "before": "Users asked the AI Assistant questions and got text answers, and any chart was generated fresh by the AI for each answer. Users had to type out times by hand to focus on a period. Detailed route views needed to be opened separately in ThousandEyes.",
-   "now": "Two purpose-built interactive apps now appear inside the AI conversation: Network Segmentation shows the stages of a network path, and Line Chart shows metric trends over time. Users can hover over routes and values, open segment details, and select a time range. Selections feed straight into follow-up questions, so the AI can investigate that exact period.",
-   "customer_impact": "Network and operations teams can find the slow part of a path faster, using real measurements inside their AI tools. Customers using compatible AI clients get this without new hardware or a separate tool.",
-   "commercial": "This is a feature on the ThousandEyes platform, so it supports adoption and renewal of ThousandEyes subscriptions rather than a new SKU. SEs can use it to show that AI-assisted troubleshooting gets more value from ThousandEyes data. Check the customer's licence and whether their AI client supports MCP Apps.",
-   "buyers": "Network operations and NOC leads, SRE and application performance teams, and IT leaders piloting AI tools.",
-   "objection": "Customers may ask whether the charts are reliable if an AI made them. Answer: the ThousandEyes app supplies the visuals and data, and the AI only helps interpret them, so users inspect the underlying measurements directly.",
-   "pitch": "ThousandEyes now puts live network path maps and performance charts inside your AI chat, so your team can see where a slowdown starts without leaving the conversation. The charts show real measurements rather than AI-drawn pictures, and you can select a time window and ask follow-up questions about it. Network Segmentation and Line Chart are generally available today in the ThousandEyes AI Assistant and compatible AI clients.",
+   "plain": "ThousandEyes watches how well computer networks and internet connections are working. This update lets people look at maps of the route their traffic takes and at graphs of speed delays directly inside an AI chat window. Instead of the AI guessing at a picture, the picture comes from ThousandEyes itself, so the evidence is accurate. This helps teams find where a slowdown happens and which company, such as an internet provider, needs to be contacted.",
+   "problem": "When an application runs slowly, teams often struggle to see which part of the network path is causing the delay. Reading raw data or relying on AI-generated charts can be slow and hard to trust.",
+   "before": "Users had to move between the AI chat and the ThousandEyes dashboard to inspect routes and charts. AI tools could only describe results in text or generate charts on the fly, which were not purpose-built.",
+   "now": "Network Segmentation and Line Chart are now generally available in the ThousandEyes AI Assistant and compatible MCP clients. The assistant brings the right ThousandEyes app into the conversation, and users can hover, inspect and select time periods. Users can then ask follow-up questions about the segment or period that matters.",
+   "customer_impact": "Network and operations teams can investigate slowdowns faster by viewing the actual route and metric data inside their AI assistant. Teams using compatible AI clients can get this without leaving their chat.",
+   "commercial": "This supports ThousandEyes adoption by making its data easier to use through AI, which can help grow usage among NetOps teams. It also gives SEs a modern AI story to pair with ThousandEyes assurance and AI Assistant conversations. Use it to deepen existing ThousandEyes or Cisco Cloud Control engagements.",
+   "buyers": "NetOps and network operations managers, IT operations leads, and teams already using AI tools such as Claude or GitHub Copilot.",
+   "objection": "Customers may ask whether they need a separate AI tool. Answer that the apps work in the ThousandEyes AI Assistant and in compatible MCP clients, and that the ThousandEyes tool must be enabled in the client.",
+   "pitch": "ThousandEyes MCP Apps now let your team see network routes and latency charts right inside an AI chat. Instead of guessing from text, they can look at the real evidence and ask follow-up questions about the exact part of the network that is slow. It helps teams find the problem faster and know which provider to call.",
    "glossary": [
     {
      "term": "ThousandEyes",
-     "meaning": "A Cisco product that monitors how well networks and internet services perform for a business."
-    },
-    {
-     "term": "AI Assistant",
-     "meaning": "The built-in chat helper inside ThousandEyes that answers questions about monitoring data."
+     "meaning": "Cisco's tool for monitoring network and internet performance from the user's point of view."
     },
     {
      "term": "MCP Apps",
-     "meaning": "Interactive panels, such as charts and maps, that appear inside an AI chat to show real tool data."
+     "meaning": "Interactive visual tools that appear inside an AI chat so users can explore data with charts and controls."
     },
     {
-     "term": "MCP Server",
-     "meaning": "A connector that lets outside AI tools safely ask ThousandEyes for its data."
+     "term": "MCP (Model Context Protocol)",
+     "meaning": "A common standard that lets AI tools connect to other software and data sources safely."
+    },
+    {
+     "term": "AI Assistant",
+     "meaning": "The built-in AI helper inside the ThousandEyes product that answers questions about test results."
     },
     {
      "term": "Latency",
-     "meaning": "The delay between sending data and getting a response, where higher delay means slower performance."
+     "meaning": "The delay between sending data and getting a response, usually measured in milliseconds."
     },
     {
      "term": "Network segmentation",
-     "meaning": "A view that splits the path of traffic into stages, such as the company network, the internet provider and the destination provider."
+     "meaning": "Splitting a network path into named sections, such as the company's own network, the internet provider and the wider internet."
     }
    ],
    "src_ok": true,
-   "pv": 5,
-   "next": "More ThousandEyes MCP Apps are planned. Customers wanting specific workflows should tell their ThousandEyes account team. The blog notes future plans are not guaranteed."
+   "pv": 6,
+   "next": "More ThousandEyes MCP Apps are planned, with no firm date given in the article. Customers can request specific workflows through their account team."
   },
   {
    "id": "asa-ftd-vpn-rce",
@@ -2398,100 +2331,59 @@
    ]
   },
   {
-   "id": "gone-but-not-dead-revenant-bgp-zombies-4e8452",
-   "date": "2026-12-15",
-   "area": "Networking",
-   "product": "",
-   "title": "Gone, But Not Dead: Revenant BGP Zombies",
-   "summary": "We observed a withdrawn BGP route disappear from every RIPE RIS peer and reappear twice over 8.5 months, without another origin announcement. The case shows why a zombie's disappearance from monitors may conceal a route that remains stuck elsewhere.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "ThousandEyes Blog",
-   "url": "https://www.thousandeyes.com/blog/gone-but-not-dead-revenant-bgp-zombies",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "Gone, But Not Dead: Revenant BGP Zombies",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "a-virtual-ebee-quest-for-the-winter-holiday-2026-2-d2881a",
-   "date": "2026-12-15",
-   "area": "Security",
-   "product": "",
-   "title": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
-   "summary": "Join our virtual ebee quest and spend the holiday 2026-2027 with education, learning, and maybe even win a price!",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Isovalent Blog",
-   "url": "https://isovalent.com/blog/post/virtual-ebee-quest-winter-2026/",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
    "id": "put-the-agentic-soc-to-work-with-splunk-enterprise-f35fdc",
    "date": "2026-12-15",
    "area": "Splunk & Observability",
    "product": "Splunk Enterprise Security (ES Essentials, ES Premier)",
-   "title": "Splunk ES Essentials gets agentic triage and SOAR at the same price",
-   "summary": "The latest Splunk Enterprise Security release is generally available and adds agentic investigation, triage and SOAR-style response to ES Essentials at no extra price. ES Essentials customers get 50 agentic investigations per day, while ES Premier adds native UEBA and 200 per day.",
+   "title": "Splunk Enterprise Security adds agentic investigation to Essentials at the same price",
+   "summary": "The latest Enterprise Security release is generally available and brings AI-agent investigation, triage and response into the Essentials edition at no extra price. Essentials customers get 50 agentic investigations per day, while Premier raises the allowance to 200 per day and adds native UEBA and the Malware Threat Reversing Agent.",
    "status": "Available now",
    "impact": "High",
    "details": [
     "Latest Enterprise Security release is generally available today.",
-    "ES Essentials: Investigation and Triage Agent, Guided Response and integrated agentic SOAR included at the same price.",
-    "ES Essentials allocation: 50 agentic investigations per day.",
-    "ES Premier: native UEBA, 200 agentic investigations per day, and Malware Threat Reversing Agent.",
-    "Integrated SOAR in ES Essentials and ES Premier; no separate SOAR experience needed.",
-    "Capabilities and eligibility may vary by edition and deployment; see product documentation."
+    "ES Essentials: Investigation and Triage Agent and Guided Response now included at the same price.",
+    "ES Essentials: daily allocation of 50 agentic investigations.",
+    "ES Premier: 200 agentic investigations per day, native UEBA, and the Malware Threat Reversing Agent.",
+    "ES Essentials and ES Premier both include integrated agentic SOAR inside ES.",
+    "Capabilities and eligibility may vary by edition and deployment; see product documentation.",
+    "Splunk was named a Leader in the 2026 Gartner Magic Quadrant for SIEM for the 12th consecutive time (cited in the article)."
    ],
    "compare": [
     {
-     "aspect": "Agentic investigation in Essentials",
-     "before": "Not included in the base edition as described",
-     "now": "Included at the same price, with 50 investigations per day"
+     "aspect": "Agentic investigation in entry edition",
+     "before": "Not included in ES Essentials; manual triage and context gathering",
+     "now": "Investigation and Triage Agent and Guided Response included in ES Essentials at the same price"
     },
     {
-     "aspect": "Automated response",
-     "before": "Typically needed a separate SOAR product",
-     "now": "Integrated agentic SOAR inside ES Essentials and Premier"
+     "aspect": "Automation / SOAR",
+     "before": "Needed a separate SOAR experience for coordinated response",
+     "now": "Integrated agentic SOAR inside ES Essentials and ES Premier"
     },
     {
-     "aspect": "Premier allocation",
-     "before": "Not stated",
-     "now": "200 agentic investigations per day, plus native UEBA"
+     "aspect": "Daily agentic investigations",
+     "before": "Not stated in the article",
+     "now": "50 per day on Essentials; 200 per day on Premier"
     }
    ],
    "numbers": [
     {
      "value": "50",
-     "label": "agentic investigations per day in ES Essentials"
+     "label": "agentic investigations per day on ES Essentials"
     },
     {
      "value": "200",
-     "label": "agentic investigations per day in ES Premier"
+     "label": "agentic investigations per day on ES Premier"
     },
     {
      "value": "12th",
-     "label": "consecutive year Splunk named Leader in Gartner SIEM Magic Quadrant"
+     "label": "consecutive year Splunk named a Gartner SIEM Leader (2026)"
     }
    ],
    "talk": [
-    "How many alerts does your team currently triage each day, and how much of that is routine context gathering?",
-    "Essentials now includes agentic triage and SOAR-style response at the same price, which may reduce manual work.",
-    "Analysts stay in control: agents run under approved policies, with guardrails, approvals and audit trails.",
-    "Premier adds native UEBA and 200 daily investigations if you need deeper behavioural analysis."
+    "How many alerts does your team handle each day, and how much of that time goes on initial context gathering?",
+    "Would a daily allocation of 50 agent-led investigations at the same price help you start an agentic SOC?",
+    "Integrated SOAR inside ES means fewer separate tools to buy and manage; which of your current automation tools could you retire?",
+    "When you outgrow Essentials, Premier adds native UEBA and 200 investigations a day; what capacity do you expect in the next year?"
    ],
    "source": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog/security/put-the-agentic-soc-to-work-with-splunk-enterprise-security.html",
@@ -2500,65 +2392,44 @@
    "raw_title": "Put the Agentic SOC to Work with Splunk Enterprise Security",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Splunk Enterprise Security is software that helps a company's security team spot and deal with cyber attacks. This update lets AI helpers, called agents, sort through alerts and carry out approved response steps, so people spend less time on repetitive checks. The core agent features are now included in the cheaper Essentials edition at the same price. The aim is to help smaller or stretched security teams get more done without hiring more staff.",
-   "problem": "Security teams receive more alerts than they can investigate, often with few staff and many disconnected tools. Gathering the same initial context and running routine response steps by hand slows them down.",
-   "before": "Agentic investigation and response were positioned as premium capabilities, and automated response typically needed a separate SOAR product. Analysts had to gather initial context and coordinate routine steps manually.",
-   "now": "ES Essentials now includes the Investigation and Triage Agent and Guided Response at the same price. Integrated agentic SOAR is included in both Essentials and Premier, so teams can run response actions inside ES without a separate SOAR experience. Agents can invoke those actions, while analysts direct the work and set policies.",
-   "customer_impact": "Security teams with limited staff can start using agent-driven triage and response without buying a higher edition or a separate SOAR tool. Teams needing more behavioural analytics and investigation capacity can step up to Premier.",
-   "commercial": "The Essentials uplift lets SEs position ES as an easy entry to agentic SOC without a price rise, which can support upgrades from older ES or competing SIEM tools. Premier remains the upsell for UEBA and higher investigation volumes. Check entitlement limits per edition and deployment before promising capacity.",
-   "buyers": "SOC managers, security operations leads, CISOs focused on cost, and existing Splunk ES administrators.",
-   "objection": "Agents will make risky decisions automatically. Answer: agents only run permitted tasks under approved policies, with approvals and audit trails, and analysts remain accountable for high-impact decisions.",
-   "pitch": "Splunk Enterprise Security has just made agentic security operations much more accessible. ES Essentials now includes AI investigation, triage and automated response at the same price, with 50 agentic investigations a day. Premier adds behavioural analytics and 200 daily investigations for teams that need more.",
-   "next": "The release is generally available today; check product documentation for edition eligibility and deployment details.",
+   "plain": "Splunk Enterprise Security is a product that helps a company's security team spot and deal with cyber attacks. This update adds helper software, called agents, that can sort through security warnings and suggest or carry out next steps, while people stay in charge of the important decisions. The main change is that these helpers are now included in the cheaper Essentials version at the same price. This means smaller security teams can start using them without buying a more expensive package.",
+   "problem": "Security teams are being asked to investigate more alerts faster, often with few staff and a mix of tools that makes it hard to connect evidence. Customers also want to control security costs and keep data where they want it.",
+   "before": "Teams had to gather initial context and coordinate routine response steps by hand. Agentic investigation and response were tied to the higher-tier experience, and a separate SOAR product was needed for automation.",
+   "now": "The Investigation and Triage Agent and Guided Response are now included in ES Essentials at the same price. Integrated agentic SOAR is included in both Essentials and Premier, so teams can run response actions inside ES without a separate SOAR product. Agents can invoke these actions, while analysts set policies and approve consequential decisions.",
+   "customer_impact": "Smaller security teams can start using agent-driven investigation and response without paying more, reducing manual triage work. Teams wanting broader capability and more capacity can move up to Premier.",
+   "commercial": "This gives SEs an easy entry point: pitch Essentials as a low-risk way to start an agentic SOC, then position Premier for higher volumes, native UEBA and the Malware Threat Reversing Agent. The included SOAR removes the need for a separate automation purchase, which can help with cost-control conversations. Expect upsell to Premier as investigation volumes grow beyond 50 per day.",
+   "buyers": "SOC managers, security operations leads, CISOs focused on cost control, and existing Splunk ES administrators.",
+   "objection": "Agents might make decisions without oversight. Answer: analysts set policies and guardrails, approvals and audit trails are available, and people stay accountable for high-impact decisions.",
+   "pitch": "Splunk Enterprise Security's latest release is now generally available, and the Essentials edition includes AI agents that help investigate and respond to alerts at the same price. Essentials customers get 50 agent-led investigations a day, with built-in automation so no separate tool is needed. Analysts stay in control, and Premier is there when teams need more capacity and advanced capabilities.",
+   "next": "Capabilities and eligibility vary by edition and deployment; check product documentation before committing.",
    "glossary": [
     {
      "term": "Splunk Enterprise Security (ES)",
-     "meaning": "Cisco's Splunk software that collects security data and helps teams detect and respond to threats."
+     "meaning": "Splunk's software that collects security data and helps teams detect and respond to threats."
     },
     {
      "term": "Agentic SOC",
-     "meaning": "A security operations centre where AI agents carry out routine investigation and response tasks under human control."
+     "meaning": "A security operations centre where AI agents handle routine investigation and response work under human oversight."
     },
     {
      "term": "Agent",
-     "meaning": "An AI helper that can perform multi-step tasks, such as gathering evidence or running approved actions."
+     "meaning": "An AI helper that can carry out defined tasks, such as sorting alerts, without a person doing each step."
     },
     {
      "term": "SOAR",
-     "meaning": "Security orchestration, automation and response, which automatically runs standard response steps across tools."
+     "meaning": "Security orchestration, automation and response, which automates steps for responding to security incidents."
     },
     {
      "term": "UEBA",
-     "meaning": "User and entity behaviour analytics, which spots unusual activity by users or devices compared with normal patterns."
+     "meaning": "User and entity behaviour analytics, which spots unusual activity by users or devices compared with their normal patterns."
     },
     {
-     "term": "Triage",
-     "meaning": "Sorting alerts by priority so the most urgent ones get attention first."
+     "term": "ES Essentials / ES Premier",
+     "meaning": "The two editions of Enterprise Security, with Premier offering broader capabilities and greater scale."
     }
    ],
-   "pv": 5,
+   "pv": 6,
    "next_date": "2026-12"
-  },
-  {
-   "id": "recognizing-and-rewarding-the-partner-ecosystem-4c2fbf",
-   "date": "2026-12-14",
-   "area": "Partners & Company",
-   "product": "",
-   "title": "Recognizing and Rewarding the Partner Ecosystem",
-   "summary": "Modern technology decisions are rarely made by one partner. Buying is collaborative, and value creation is distributed.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/recognizing-and-rewarding-the-partner-ecosystem/",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "Recognizing and Rewarding the Partner Ecosystem",
-   "kind": "blog",
-   "src_ok": true
   },
   {
    "id": "post-quantum-can-t-wait-5-moves-to-make-now-with-s-b224f2",
