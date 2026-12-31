@@ -78,7 +78,7 @@
       "type": "html",
       "link_re": "^https://www\\.splunk\\.com/en_us/blog/[a-z0-9-]+/[a-z0-9-]+\\.html$",
       "exclude_re": "/blog/(learn|author|tips-and-tricks)/",
-      "max": 20
+      "max": 60
     },
     {
       "name": "Webex Blog",
@@ -87,7 +87,7 @@
       "type": "html",
       "link_re": "^https://blog\\.webex\\.com/[a-z0-9-]+/[a-z0-9-]+/?$",
       "exclude_re": "/(category|tag|author|page|comments|feed)/",
-      "max": 20
+      "max": 60
     },
     {
       "name": "Duo Blog",
