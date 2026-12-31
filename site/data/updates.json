@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T04:48:13Z",
+ "generated": "2026-12-31T04:54:13Z",
  "items": [
   {
    "id": "project-quarry-expands-to-detecting-memory-poisoni-5ea688",
@@ -5255,158 +5255,434 @@
    "id": "from-racked-to-ready-engineering-ai-factories-that-8e621a",
    "date": "2026-12-01",
    "area": "Data Center",
-   "product": "",
-   "title": "From racked to ready: Engineering AI factories that prove their performance",
-   "summary": "See how Cisco Validated Infrastructure Services checks AI factory deployments against qualified designs and documents performance for production readiness.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "product": "Cisco Validated Infrastructure Services (CVIS), Cisco Secure AI Factory, Cisco Nexus One, Cisco AI Data Platform",
+   "title": "CVIS proves AI factories perform on-site with measured benchmark evidence before handover",
+   "summary": "Cisco Validated Infrastructure Services (CVIS) connects a qualified Secure AI Factory design to a repeatable on-site deployment, checks and benchmark process. It gives customers documented evidence that a GPU cluster meets agreed acceptance criteria before it goes live.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Five-stage engagement: Discover, Design, Prepare, Deploy, Validate, then Hand Over.",
+    "Six toolkit control points: BOM validation, blueprint mapping, template creation, bootstrap checks, configuration validation and benchmark validation.",
+    "Enterprise RA covers clusters under 1,000 GPUs; NVIDIA Cloud Partner RA covers over 1,000 GPUs for GPU-as-a-service and sovereign cloud.",
+    "Compute example: NVIDIA GB300 NVL72 racks; back-end fabric on Cisco N9100 Series; front-end on Cisco N9300 Series.",
+    "Storage example: Cisco AI Data Platform with VAST Data on Cisco EBox (UCS C225 M8) nodes.",
+    "Initial CVIS focus is supported NCP-RA configurations; other designs need confirmation.",
+    "Conformance to NCP-RA does not automatically grant NVIDIA Cloud Partner programme admission.",
+    "CVIS complements, and does not replace, product warranties, licences and support."
+   ],
+   "compare": [
+    {
+     "aspect": "Proving performance",
+     "before": "Ad hoc checks by separate installation teams, with no shared record",
+     "now": "Standard checks and benchmarks packaged into one documented evidence report"
+    },
+    {
+     "aspect": "Fault diagnosis",
+     "before": "Hard to tell whether an issue is application, fabric, storage or facilities",
+     "now": "As-built record lets teams compare current behaviour with the validated state"
+    },
+    {
+     "aspect": "Expansion",
+     "before": "Each cluster expansion varied in configuration",
+     "now": "Standardised scalable-unit checks repeat as capacity grows"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1,000",
+     "label": "GPU threshold between Enterprise RA and NCP-RA designs"
+    },
+    {
+     "value": "6",
+     "label": "technical control points in the CVIS toolkit"
+    },
+    {
+     "value": "5",
+     "label": "engagement stages from discovery to handover"
+    }
+   ],
+   "talk": [
+    "Question to ask: how will you currently prove a new AI cluster performs to spec before your teams start using it?",
+    "CVIS covers the whole stack: design checks, on-site cabling and configuration checks, and benchmarks packaged as an evidence report.",
+    "The evidence gives one shared record, so when a test fails you can tell whether the fault is in the application, the network, storage or the facility.",
+    "Check which reference design applies: Cisco Enterprise RA for under 1,000 GPUs, NVIDIA Cloud Partner RA for larger clusters."
+   ],
    "source": "Cisco Blogs: Data Center",
    "url": "https://blogs.cisco.com/datacenter/from-racked-to-ready-engineering-ai-factories-that-prove-their-performance/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "From racked to ready: Engineering AI factories that prove their performance",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Buying lots of AI computer chips does not guarantee they can do useful work. This service from Cisco checks that the whole system, including the network, storage, power and cooling, is installed to plan and works properly. It produces a written record and test results that show the system is ready, so customers can prove performance before they start charging for or relying on it. Think of it as an inspection and test drive for a very large AI computer room.",
+   "problem": "Large AI clusters often fail to deliver useful work after installation because of network congestion, storage stalls, mismatched firmware, cooling gaps or configurations that differ from the design. Several vendors and teams are often involved, so nobody has a clear record to find the cause. Customers need proof that the system is ready, not just that it is switched on.",
+   "before": "Customers had to rely on separate installation teams and consoles from different vendors. When benchmarks failed, teams had to work out whether the problem lay in the application, network, storage or facilities without a common as-built record.",
+   "now": "CVIS links a qualified Secure AI Factory design to a repeatable deployment and validation process. A software toolkit checks bill of materials, blueprint mapping, cabling, configuration and benchmarks, then packages results into an evidence report used as an acceptance baseline.",
+   "customer_impact": "Customers can show, with documented evidence, that an AI cluster is installed to design and performs to agreed criteria before it is handed to operations. This shortens the path from delivered hardware to usable capacity and speeds fault diagnosis.",
+   "commercial": "CVIS is a services offer that attaches to Secure AI Factory and Nexus One sales, adding specialist-led deployment and validation revenue. It is a strong differentiator for neocloud and sovereign-cloud buyers who must prove capacity readiness. Position it early in the deal, during design, so the reference architecture and BOM are validated before orders are placed.",
+   "buyers": "Neocloud and GPU-as-a-service leaders, sovereign cloud programme owners, enterprise AI platform and infrastructure heads, and data centre operations managers.",
+   "objection": "The customer may say their integrator already tests installations. Answer: CVIS adds a standard toolkit and a documented evidence package against a qualified design, and it complements rather than replaces warranties and support.",
+   "pitch": "Buying GPUs is easy, but getting them to deliver reliable AI work takes careful engineering. Cisco Validated Infrastructure Services checks the design, installation and performance of the whole AI factory against agreed criteria, and gives you a documented record. That means you can start charging for capacity sooner and troubleshoot faster with clear evidence.",
+   "next": "The article describes the CVIS initial motion as focused on supported NCP-RA configurations; other designs must be confirmed. Cloud Control inventory features are planned, not confirmed as generally available.",
+   "glossary": [
+    {
+     "term": "AI factory",
+     "meaning": "A large, dedicated set of computers and networks built to train and run artificial intelligence programs."
+    },
+    {
+     "term": "GPU",
+     "meaning": "A specialised computer chip that does the heavy maths needed for AI work."
+    },
+    {
+     "term": "Reference architecture",
+     "meaning": "A tested blueprint that shows how the parts of a system should fit together."
+    },
+    {
+     "term": "Benchmark",
+     "meaning": "A standard test that measures how fast or well a system performs."
+    },
+    {
+     "term": "Cooling loop / CDU",
+     "meaning": "Liquid cooling pipework and the unit (coolant distribution unit) that moves coolant around high-power equipment to stop it overheating."
+    },
+    {
+     "term": "Neocloud",
+     "meaning": "A cloud provider focused mainly on renting out GPU computing power for AI."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "bringing-enterprise-ai-to-private-data-with-cisco-42aade",
    "date": "2026-12-01",
-   "area": "Security",
-   "product": "",
-   "title": "Bringing enterprise AI to private data with Cisco and H2O.ai",
-   "summary": "Cisco and H2O.ai are partnering to help organizations build AI applications around enterprise data with Cisco Secure AI Factory with NVIDIA, simplifying deployments and accelerating time to value.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "area": "AI & Agentic",
+   "product": "Cisco Secure AI Factory with NVIDIA; H2O AI Cloud (H2O.ai partner software); Splunk by Cisco; AI Defense; Cisco Cloud Control; Cisco Compatible Solutions for AI",
+   "title": "Cisco and H2O.ai partner to run private enterprise AI on-premises with validated stack",
+   "summary": "Cisco and H2O.ai announce a partnership so customers can build and run AI applications on their own premises, close to sensitive data. H2O.ai has completed compatibility testing of its software on Cisco Secure AI Factory with NVIDIA through the Cisco Compatible Solutions for AI programme.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Partnership announced by Cisco and H2O.ai on 1 December 2026",
+    "H2O AI Cloud covers predictive, generative and agentic AI, including super agents",
+    "Supports on-premises and air-gapped deployments",
+    "H2O.ai completed compatibility testing via Cisco Compatible Solutions for AI",
+    "Cisco Secure AI Factory with NVIDIA blends compute, networking, storage, security, AgenticOps, Kubernetes and AI software",
+    "Splunk shows token usage and inference costs; AI Defense runs in Cisco Cloud Control",
+    "Example use cases: federal agencies, financial institutions, enterprise knowledge, healthcare, telecommunications"
+   ],
+   "compare": [
+    {
+     "aspect": "Building on-premises enterprise AI",
+     "before": "Customers assembled AI infrastructure and application software from separate pieces",
+     "now": "A pre-validated full-stack option with H2O.ai software tested for compatibility"
+    },
+    {
+     "aspect": "Data location",
+     "before": "Sensitive data often could not be used with AI outside the building",
+     "now": "Data and models stay under customer control on-premises or air-gapped"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "Dec 2026",
+     "label": "Announcement date"
+    }
+   ],
+   "talk": [
+    "Discovery question: Which of your AI projects are stuck because the data cannot leave your data centre or country?",
+    "The partnership pairs H2O.ai's AI-building software with Cisco's tested AI hardware and software stack.",
+    "H2O.ai completed Cisco Compatible Solutions for AI testing, so the combination has been checked for compatibility and scale.",
+    "Splunk can show AI token usage and inference costs on-premises, so spending does not surprise teams."
+   ],
    "source": "Cisco Blogs: Data Center",
    "url": "https://blogs.cisco.com/datacenter/bringing-enterprise-ai-to-private-data-with-cisco-and-h2o-ai/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "Bringing enterprise AI to private data with Cisco and H2O.ai",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Many organisations want to use AI on their most sensitive information but cannot send that information outside their own buildings. Cisco and H2O.ai are partnering so companies can build AI helpers that run on their own equipment, keeping data under their control. Cisco supplies a ready-made set of computer, networking, storage and security parts designed to work together for this. H2O.ai supplies the software that turns company data into AI tools such as search assistants and automated workflow helpers. The aim is to move AI from small experiments to systems that can be run reliably.",
+   "problem": "Organisations want AI that uses their most valuable, private data, but that data often cannot leave their buildings or countries. Building the compute, networking, storage and software for AI on-premises from separate parts is slow and risky.",
+   "before": "Customers had to assemble AI infrastructure and AI application software from disconnected pieces and check that they worked together. Keeping data on-premises while using AI tools was difficult to design and operate.",
+   "now": "H2O AI Cloud can now be deployed alongside Cisco Secure AI Factory with NVIDIA in customer-controlled environments, including on-premises and air-gapped sites. H2O.ai completed compatibility testing through Cisco Compatible Solutions for AI. Splunk and AI Defense, run through Cisco Cloud Control, help monitor cost and security.",
+   "customer_impact": "Customers can explore AI applications on their own sensitive data without sending it to outside services. They get a pre-tested infrastructure stack intended to reduce deployment risk.",
+   "commercial": "This opens a sale of Cisco Secure AI Factory with NVIDIA hardware and software alongside H2O.ai licences, and can pull in Splunk and AI Defense attach. It is a useful angle for regulated sectors such as federal, financial and healthcare where data sovereignty drives buying. SEs should position it against cloud-based AI offers that require data to leave the premises.",
+   "buyers": "Chief data and AI officers, data centre and infrastructure leads, security teams, and line-of-business leaders in regulated industries.",
+   "objection": "H2O.ai is a partner, so is it fully supported by Cisco? Answer: H2O.ai has completed Cisco Compatible Solutions for AI testing, which checks compatibility and scale on Cisco AI infrastructure; confirm the support arrangement with your partner team for specifics.",
+   "pitch": "Cisco and H2O.ai have partnered so organisations can build AI applications that run on their own premises, close to their sensitive data. H2O.ai's software has been tested on Cisco Secure AI Factory with NVIDIA through Cisco's compatibility programme. It gives customers a practical route from AI experiments to systems they can run with confidence and control.",
+   "next": "Customers can explore the partnership and use cases now; no specific availability date is stated in the article.",
+   "glossary": [
+    {
+     "term": "H2O AI Cloud",
+     "meaning": "H2O.ai's software platform for building predictive, generative and agentic AI applications from company data."
+    },
+    {
+     "term": "Sovereign AI",
+     "meaning": "AI run under the customer's own control so that their data and models stay where they choose."
+    },
+    {
+     "term": "Cisco Secure AI Factory with NVIDIA",
+     "meaning": "A pre-validated Cisco bundle of AI computing, networking, storage, security and software built with NVIDIA chips."
+    },
+    {
+     "term": "Agentic AI",
+     "meaning": "AI systems that can carry out multi-step tasks across tools and data, not just answer questions."
+    },
+    {
+     "term": "Air-gapped environment",
+     "meaning": "A computer setup physically isolated from the public internet for security."
+    },
+    {
+     "term": "Compatible Solutions for AI",
+     "meaning": "Cisco's programme that tests partner AI software on Cisco AI infrastructure for compatibility and scale."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "fast-forward-how-cisco-uses-ai-rrm-to-take-wi-fi-7-ad1169",
    "date": "2026-12-01",
    "area": "Wireless",
-   "product": "",
-   "title": "Fast Forward: How Cisco Uses AI RRM to Take Wi-Fi 7 Global",
-   "summary": "Cisco IT used AI Radio Resource Management to achieve an 89% reduction in site surveys, enabling faster Wi-Fi 7 rollouts for Cisco offices worldwide.",
+   "product": "Cisco Catalyst Center AI Radio Resource Management (AI RRM), Splunk Cloud Platform, Cisco Wireless Wi-Fi 7 access points",
+   "title": "Cisco IT cut Wi-Fi 7 site surveys by 89% using AI RRM and Splunk",
+   "summary": "Cisco IT used AI RRM in Catalyst Center, with Splunk Cloud Platform for deeper analysis, to skip manual site surveys at 39 of 44 refresh sites in one quarter. The result is an 89% cut in survey time, faster global Wi-Fi 7 rollouts and steadier wireless for staff.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Cisco IT skipped site surveys at 39 of 44 refresh sites in a single quarter",
+    "Result: an 89% reduction in time-consuming site surveys",
+    "Standard tracked: 2 APs at -65 dBm or better per space",
+    "AI RRM makes changes outside busy hours; up to 40% less co-channel interference",
+    "Up to 75% fewer RF changes at peak",
+    "Splunk Cloud Platform dashboards allow historic look-back beyond Catalyst Center's default window",
+    "Work started at Cisco's San Jose campus before rollout worldwide"
+   ],
+   "compare": [
+    {
+     "aspect": "Site surveys",
+     "before": "Manual surveys needed for widespread upgrades",
+     "now": "Surveys skipped at 39 of 44 refresh sites in one quarter"
+    },
+    {
+     "aspect": "Network changes",
+     "before": "Changes could disrupt active connections at busy hours",
+     "now": "Most adjustments made outside busy hours, up to 75% fewer RF changes at peak"
+    },
+    {
+     "aspect": "Insight depth",
+     "before": "Showed current state only, no memory or learning",
+     "now": "Learns patterns; Splunk adds longer history and shareable dashboards"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "89%",
+     "label": "reduction in site surveys"
+    },
+    {
+     "value": "39 of 44",
+     "label": "refresh sites where surveys were skipped in one quarter"
+    },
+    {
+     "value": "40%",
+     "label": "less co-channel interference (up to)"
+    },
+    {
+     "value": "75%",
+     "label": "fewer RF changes at peak (up to)"
+    }
+   ],
+   "talk": [
+    "Discovery question: how many sites are waiting for a Wi-Fi refresh, and how much survey effort does each one need?",
+    "Cisco IT skipped surveys at 39 of 44 refresh sites in one quarter.",
+    "AI RRM makes most changes outside busy hours, reducing disruption for users.",
+    "Splunk adds longer history and dashboards for SLA tracking across sites."
+   ],
    "source": "Cisco Blogs: Splunk",
    "url": "https://blogs.cisco.com/cisco-on-cisco/fast-forward-how-cisco-uses-ai-rrm-to-take-wi-fi-7-global",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "Fast Forward: How Cisco Uses AI RRM to Take Wi-Fi 7 Global",
    "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "the-times-they-are-a-changing-a-look-at-evolving-t-0e7ca4",
-   "date": "2026-12-01",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
-   "summary": "Third-party security product testing matters now more than ever. As capabilities develop and exploitation windows shrink, Talos proposes a future model for continuous independent assurance.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
-   "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Wi-Fi is the wireless internet inside an office, and a site survey is when an engineer walks around measuring how well it reaches each area. Cisco's own IT team used a new AI feature that tunes the Wi-Fi automatically, so they could skip many of those manual surveys. That made it quicker to upgrade Cisco's offices around the world to the newest Wi-Fi standard. Staff get a steadier connection and the engineers can spend their time on harder problems.",
+   "problem": "Wi-Fi refreshes depend on slow manual site surveys, which hold back upgrades across many offices. Traditional automation could only report on the network and could not reliably make changes during busy hours.",
+   "before": "Engineers spent significant time filling gaps left by traditional RRM, which had no memory or learning. Surveys were needed before refreshes, and changes risked disrupting active connections during busy hours.",
+   "now": "AI RRM in Catalyst Center learns from the network and makes adjustments outside busy hours where it can. Cisco IT also feeds AP spatial density data into Splunk Cloud Platform to track whether each office meets its coverage standard, so sites can be confirmed without a manual survey.",
+   "customer_impact": "Enterprises can roll out Wi-Fi 7 faster with fewer manual surveys and steadier wireless for staff. Engineers spend less time on routine checks.",
+   "commercial": "This is a customer-proof story that supports selling Catalyst Center with AI RRM and Wi-Fi 7 access points. Pairing with Splunk Cloud Platform creates a cross-sell conversation on analytics. Use it to position AI RRM as a way to reduce deployment labour cost in refresh projects.",
+   "buyers": "Network engineering and wireless operations leads, IT infrastructure managers planning Wi-Fi refreshes, and teams responsible for Splunk analytics or SLA reporting.",
+   "objection": "Customers may worry that automated radio changes could disrupt users. Cisco IT says AI RRM makes most adjustments outside busy hours, and the team checked results manually before fully trusting it.",
+   "pitch": "Cisco's own IT team used AI RRM in Catalyst Center to skip manual site surveys at 39 of 44 refresh sites in one quarter, an 89% cut. Adding Splunk gave them dashboards to confirm coverage against their standards. That let them roll out Wi-Fi 7 faster across their offices worldwide.",
+   "next": "Cisco says it plans to keep using AI RRM worldwide as it modernises its networks; no specific date given.",
+   "glossary": [
+    {
+     "term": "AI RRM",
+     "meaning": "An AI feature that automatically manages radio settings across Wi-Fi access points so they work well together."
+    },
+    {
+     "term": "Catalyst Center",
+     "meaning": "Cisco's central management software for running and monitoring enterprise networks."
+    },
+    {
+     "term": "Splunk Cloud Platform",
+     "meaning": "Cisco's cloud service for collecting and analysing large amounts of machine data, such as network logs."
+    },
+    {
+     "term": "Wi-Fi 7",
+     "meaning": "The newest generation of Wi-Fi, offering faster speeds and better handling of many devices at once."
+    },
+    {
+     "term": "Site survey",
+     "meaning": "A manual check where an engineer measures Wi-Fi coverage and signal across a building."
+    },
+    {
+     "term": "Access point (AP)",
+     "meaning": "A device that gives wireless devices such as laptops and phones a connection to the network."
+    },
+    {
+     "term": "Co-channel interference",
+     "meaning": "Interference that happens when nearby access points use the same radio channel and slow each other down."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "cisco-duo-named-a-visionary-leader-in-the-2026-fro-bac820",
    "date": "2026-12-01",
    "area": "Security",
-   "product": "",
-   "title": "Cisco Duo named a Visionary Leader in the 2026 Frost Radar™ for Workforce Identity and Access Management",
-   "summary": "For years, organizations have known Cisco Duo for making multifactor authentication (MFA) easier to deploy and easier for people to use. We're proud of that heritage—and even prouder of where it has taken us.",
+   "product": "Cisco Duo, Cisco Identity Intelligence",
+   "title": "Frost names Cisco Duo a Visionary Leader in workforce identity and access management",
+   "summary": "Frost & Sullivan has placed Cisco Duo as a Visionary Leader in its 2026 Frost Radar for Workforce Identity and Access Management, one of 18 companies selected from more than 75 qualified participants. The report praises Duo's growth and innovation, including its move from simple multifactor login checks to a wider identity security platform.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Frost & Sullivan named Cisco Duo a Visionary Leader in the Frost Radar: Workforce Identity and Access Management, 2026.",
+    "18 companies were selected for the Radar from more than 75 qualified participants.",
+    "Recognition cites strength across both growth and innovation.",
+    "Capabilities noted: adaptive MFA, passwordless authentication, single sign-on, device trust, directory services and identity intelligence.",
+    "Named features: Active Directory Defense (hybrid and legacy systems) and Agentic Identity (AI agent workers).",
+    "Cisco Identity Intelligence brings identity information together to assess posture and respond to identity threats."
+   ],
+   "compare": [
+    {
+     "aspect": "Scope",
+     "before": "Mainly multifactor authentication at login",
+     "now": "Identity security platform covering device trust, risk visibility and AI agents"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "18",
+     "label": "companies selected for the Frost Radar from more than 75 qualified participants"
+    }
+   ],
+   "talk": [
+    "Question to ask: how are your staff and contractors logging into apps today, and where do you feel the login process is weakest?",
+    "Duo has moved beyond the login prompt into device trust, identity intelligence and protection for older systems such as Active Directory.",
+    "Frost & Sullivan's Visionary Leader placement recognises both growth and innovation, which is a useful independent reference for buyers.",
+    "Duo can be added to existing identity providers, so customers do not need to start again from scratch."
+   ],
    "source": "Duo Blog",
    "url": "https://duo.com/blog/duo-named-an-iam-leader-in-2026-frost-radar",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "Cisco Duo named a Visionary Leader in the 2026 Frost Radar™ for Workforce Identity and Access Management",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Cisco Duo is a tool that checks people are who they say they are before letting them into work systems, usually by asking for a second proof such as a phone approval. An independent research firm, Frost & Sullivan, has ranked Duo as a \"Visionary Leader\", meaning it is seen as both strong at growing and good at new ideas. Duo has grown from a simple login check into a wider system that also judges risk, such as whether a device is safe. This gives customers more confidence that Duo can handle identity security as their needs change.",
+   "problem": "Logins are only one part of identity risk, and attackers keep targeting passwords and sign-in steps. Organisations also need to know whether a device is safe and whether an access request makes sense in context.",
+   "before": "Duo was known mainly for making multifactor authentication easy to deploy and use. Customers often needed separate tools to see identity risk or protect older systems.",
+   "now": "Duo now presents itself as a wider identity security platform. The article cites adaptive MFA, passwordless login, single sign-on, device trust, directory services and identity intelligence, plus Active Directory Defense and Agentic Identity for AI agents.",
+   "customer_impact": "Customers evaluating identity security can use an independent analyst view when shortlisting Duo. The recognition supports a move from login-only protection to wider identity risk visibility.",
+   "commercial": "This recognition helps Duo compete in identity and access management buying cycles and supports conversations about broader Duo and Cisco Identity Intelligence capabilities. SEs can use it to open discussions on expanding from MFA into device trust, identity risk and protection for legacy or AI agent identities. It is a credibility point rather than a new product or price change.",
+   "buyers": "Identity and access management leads, security operations managers, CISOs, IT administrators managing Active Directory.",
+   "objection": "Analyst placements are opinion rather than proof: point to the customer outcomes and product capabilities that the buyer can test in a proof of concept.",
+   "pitch": "Cisco Duo has been named a Visionary Leader in the 2026 Frost Radar for workforce identity and access management, an independent assessment of growth and innovation. Duo has grown from simple multifactor login checks into a broader identity security platform that covers device trust, identity intelligence and protection for AI agents. It can be added to the identity systems a customer already runs, so they can strengthen security without starting over.",
+   "next": "No specific next milestone is stated in the article.",
+   "glossary": [
+    {
+     "term": "Multifactor authentication (MFA)",
+     "meaning": "A login method that asks for two or more proofs of identity, such as a password plus a phone approval."
+    },
+    {
+     "term": "Frost Radar",
+     "meaning": "An independent analyst report by Frost & Sullivan that rates vendors on growth and innovation."
+    },
+    {
+     "term": "Identity and access management (IAM)",
+     "meaning": "The tools and rules that control who can get into which systems and data."
+    },
+    {
+     "term": "Single sign-on",
+     "meaning": "A way to log in once and then reach many apps without signing in again."
+    },
+    {
+     "term": "Passwordless authentication",
+     "meaning": "Logging in without a typed password, for example with a fingerprint or device key."
+    },
+    {
+     "term": "Active Directory",
+     "meaning": "Microsoft's directory that stores user accounts and controls access in many company networks."
+    },
+    {
+     "term": "Agentic Identity",
+     "meaning": "Identity controls for AI agents, which are software programs that act on a user's behalf."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "modernizing-applications-on-openshift-with-isovale-d4e88a",
    "date": "2026-12-01",
    "area": "Networking",
    "product": "Isovalent Enterprise Platform, Isovalent Networking for Kubernetes (INK), Isovalent Networking for Virtualization (INV), Hubble, Isovalent Packet Capture, Isovalent Policy Analyzer",
-   "title": "Isovalent Enterprise Platform brings identity-based access, visibility and VM networking to Red Hat OpenShift",
-   "summary": "Cisco's Isovalent platform now lists support for Red Hat OpenShift, covering application access rules, traffic visibility, packet capture and private networks for virtual machines. It also describes Isovalent Networking for Virtualization 1.20, which keeps VM connections alive during live moves within a cluster.",
+   "title": "Isovalent Enterprise Platform gives OpenShift teams identity-based access rules and clearer traffic visibility",
+   "summary": "Isovalent Enterprise Platform helps Red Hat OpenShift teams connect applications, limit access to specific HTTP operations, and investigate traffic with Hubble and packet capture. It also adds private networks for virtual machines on OpenShift, with Isovalent 1.20 keeping VM connections alive during live moves.",
    "status": "Available now",
    "impact": "Medium",
    "details": [
-    "Isovalent Enterprise Platform spans Kubernetes networking, VM networking, runtime security and load balancing.",
-    "INK supports label-based policy that keeps working when pods are replaced with new IP addresses.",
-    "INK's DNS Proxy HA runs DNS proxies separately from Cilium agents, to help during agent upgrades and restarts.",
-    "Hubble Timescape provides traffic history for investigations.",
-    "Isovalent Packet Capture selects pods by label and bounds captures by filters, duration or size, producing PCAPng files.",
-    "Policy Analyzer CLI offers policy analysis, optimisation suggestions and reachability simulation.",
-    "INV private networks are routed Layer 3 networks; overlapping address ranges are allowed between isolated tenants.",
-    "Isovalent is a certified Kubernetes networking choice for Red Hat OpenShift Container Platform; first available 3rd Party CNI for ARO HCP general availability."
+    "Available as a certified Kubernetes networking choice for Red Hat OpenShift Container Platform, including self-managed and hosted control plane profiles.",
+    "Red Hat identifies Isovalent as the first available third-party CNI for Azure Red Hat OpenShift with hosted control planes (ARO HCP) GA.",
+    "Example policy: allow GET /orders and block POST /admin on port 8080 of the same service.",
+    "INK DNS Proxy HA runs DNS proxies separately from Cilium agents to keep DNS-aware policy working during agent upgrades and restarts.",
+    "INV 1.20 transfers VM DHCP lease and connection-tracking state during supported live migrations within a cluster.",
+    "INV private networks are routed Layer 3 networks; applications needing shared Layer 2 behaviour need another design.",
+    "Global Private Networks let workloads reach eligible subnets across Cluster Mesh peers, subject to routing and policy.",
+    "Cisco publishes Isovalent in FlashStack, Cisco Adaptive Solutions, Cisco Secure AI Factory and Unified Edge reference designs."
    ],
    "compare": [
     {
      "aspect": "Access control",
-     "before": "Allowing a connection to a service port",
-     "now": "Rules combining caller identity with HTTP method and path"
+     "before": "Allowing a connection to a service port alone",
+     "now": "Rules combine caller identity with HTTP method and path, so approved operations are allowed and admin routes are blocked"
     },
     {
-     "aspect": "VM moves",
-     "before": "VMs could keep their IP but lose active connections during a move",
-     "now": "INV 1.20 transfers DHCP lease and connection state during supported live migrations within a cluster"
+     "aspect": "VM moves on OpenShift",
+     "before": "Active connections could be lost during a move",
+     "now": "DHCP lease and connection state carry over during supported live migrations within a cluster"
     },
     {
      "aspect": "Troubleshooting",
-     "before": "Separate tools and manual correlation",
-     "now": "Hubble flow context plus Packet Capture for packet-level detail"
+     "before": "Piecing together network evidence across tools",
+     "now": "Hubble shows source, destination, service and policy verdict; Packet Capture adds packet detail"
     }
    ],
    "numbers": [
     {
      "value": "1.20",
-     "label": "Isovalent Networking for Virtualization version with live-migration state transfer"
+     "label": "Isovalent Networking for Virtualization version adding live-migration state transfer"
     },
     {
-     "value": "24/7",
-     "label": "Support options available alongside Isovalent expertise"
+     "value": "8080",
+     "label": "Example service port used in the HTTP policy illustration"
     }
    ],
    "talk": [
-    "Discovery question: how do your teams currently check which applications can reach a database or internal API before a release?",
-    "Isovalent can limit access to specific actions, such as allowing a read request to an order service while blocking an admin request on the same port.",
-    "Hubble shows which workloads communicated and whether policy allowed or denied the traffic, which speeds up investigating failed connections.",
-    "For VM migrations to OpenShift, Isovalent Networking for Virtualization 1.20 can keep established sessions alive during supported live moves within a cluster."
+    "Discovery question: How do your teams currently confirm which applications on OpenShift can reach each other, and how long does it take to find out why a connection fails?",
+    "Isovalent rules can allow a caller to read approved data while blocking an admin route on the same service, which narrows access without blocking the whole service.",
+    "Hubble shows which workloads talked and whether policy allowed or denied each flow, so application and security teams can investigate the same evidence.",
+    "For VMs moving onto OpenShift, Isovalent 1.20 keeps DHCP leases and active connection state during supported live moves within a cluster."
    ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/modernizing-applications-on-openshift-with-isovalent-enterprise-platform/",
@@ -5415,78 +5691,83 @@
    "raw_title": "Modernizing Applications on OpenShift with Isovalent Enterprise Platform",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Companies that run their applications on Red Hat OpenShift, a popular platform for managing software in containers, need their applications to reach the right services and stay safe. Cisco's Isovalent product set helps with this by controlling which applications can talk to which services, and by showing what traffic actually happened. It can also connect virtual machines, which are computer systems run inside software, to the same platform. The article says Isovalent is now a certified networking option for OpenShift, and that a virtual machine can keep its connections alive when it moves to another server.",
-   "problem": "Moving applications to OpenShift can break connections to databases and services, and a loose access rule can expose admin functions. Teams often lack a clear view of which services applications really contact when something fails.",
-   "before": "Allowing a connection to a service port alone did not separate business requests from administrative ones on the same service. Investigating a blocked connection meant piecing together network evidence from several places.",
-   "now": "Isovalent rules can be written against application labels and HTTP methods and paths, so an approved read is allowed while an admin route is denied. Hubble shows source, destination and policy verdicts, and Packet Capture gives packet-level evidence. For VMs, Isovalent Networking for Virtualization 1.20 transfers DHCP lease and connection-tracking state during supported live migrations within a cluster.",
-   "customer_impact": "OpenShift teams can tighten access to shared services without blocking the business requests applications need. Platform teams get clearer evidence when a connection fails.",
-   "commercial": "This supports selling Isovalent Enterprise Platform as the networking and security layer for OpenShift, including VM workloads. It also gives an attach route into FlashStack and Adaptive Solutions designs that already include Isovalent. Cisco Nexus handoffs connect the platform to existing data-centre networks.",
-   "buyers": "Platform engineering teams running OpenShift, network and security architects, and virtualisation or infrastructure leads planning VM migrations.",
-   "objection": "Red Hat already offers networking for OpenShift, so why add Isovalent? Answer: Isovalent is positioned as a certified networking choice for OpenShift with identity-aware policy, HTTP-level control and deep visibility, and it fits with Cisco data-centre designs. Confirm the exact fit against the customer's OpenShift deployment model, as the article notes capability depends on deployment.",
-   "pitch": "Isovalent Enterprise Platform gives OpenShift teams one way to control which applications can reach each other, and to see the traffic that actually flows. It can allow only approved requests to a shared service and block administrative ones on the same port. It also brings virtual machines onto the same network design, with Cisco and Red Hat backing the setup.",
-   "next": "Isovalent offers a live demo and Q&A with its experts; no specific release date is given in the article.",
+   "plain": "Companies increasingly run their applications on a shared platform called OpenShift, and every application needs to reach the right databases and services without being exposed to the wrong ones. This article explains how Cisco's Isovalent software manages those connection rules, lets teams see which applications are talking to each other, and helps them check changes before they go live. It also covers how virtual machines, which are computers run inside software, can be moved onto the platform while keeping their network connections working. The main value is fewer outages and fewer accidental security gaps when applications change.",
+   "problem": "Applications on OpenShift often break because a route to a database is missing, or they get too much access, such as reaching an administrative function they should not use. Teams also struggle to see which services talk to each other when investigating failures. Changes and maintenance add further risk.",
+   "before": "Teams often allowed a connection to a whole service port, which could expose administrative functions too. Investigating a blocked connection meant piecing together network evidence across tools. Moving virtual machines onto OpenShift often meant dropping active sessions.",
+   "now": "Isovalent rules can be written against Kubernetes labels and the calling workload's identity, so they keep working when pods restart with new IP addresses. They can also permit a specific HTTP operation, such as reading orders, while rejecting an admin route on the same port. Hubble shows the traffic and verdicts, and Isovalent Packet Capture gives packet-level evidence when needed. Isovalent Networking for Virtualization 1.20 transfers VM DHCP lease and connection-tracking state during supported live migrations within a cluster.",
+   "customer_impact": "OpenShift teams can tighten who reaches which operations without rebuilding applications, and investigate blocked traffic faster. Teams moving VMs onto OpenShift can keep established sessions during supported moves.",
+   "commercial": "This supports selling Isovalent Enterprise Platform as an add-on for OpenShift networking, security and VM networking, often alongside Cisco compute and networking in FlashStack or Adaptive Solutions designs. It also gives a route into Cisco Nexus data-center conversations via Nexus handoffs. Expect pull-through for support, solution architect and Customer Reliability Engineering services.",
+   "buyers": "Platform engineering and OpenShift administrators, network architects, application security teams, and infrastructure leads planning VM migrations.",
+   "objection": "Our OpenShift is already working with another CNI. Answer: Red Hat lists Isovalent as a certified Kubernetes networking choice for OpenShift, and the article describes it as the first available third-party CNI for Azure Red Hat OpenShift with hosted control planes; the choice depends on how the customer runs OpenShift.",
+   "pitch": "Isovalent Enterprise Platform helps OpenShift teams control which applications can reach which services, down to specific web operations. Hubble shows real traffic and policy decisions so teams can investigate problems quickly. It also lets virtual machines join OpenShift with private networks and keeps their connections alive during moves.",
+   "next": "Isovalent offers live demos and Q&A with its experts; no specific release date is given beyond the 1.20 features described.",
    "glossary": [
     {
-     "term": "Red Hat OpenShift",
-     "meaning": "A software platform from Red Hat for running and managing applications in containers."
+     "term": "OpenShift",
+     "meaning": "A Red Hat software platform that runs and manages applications in containers across many servers."
     },
     {
      "term": "Isovalent Enterprise Platform",
-     "meaning": "Cisco's networking and security software for container and cloud applications, built on the open-source Cilium project."
-    },
-    {
-     "term": "Virtual machine (VM)",
-     "meaning": "A computer system that runs inside software on a physical server."
+     "meaning": "Cisco's networking and security software for container-based applications, built on the open-source Cilium project."
     },
     {
      "term": "Hubble",
-     "meaning": "A tool that shows which applications are communicating and whether network policy allowed or blocked the traffic."
+     "meaning": "A visibility tool that shows which applications communicate with each other and whether policy allowed or blocked the traffic."
     },
     {
-     "term": "Label-based policy",
-     "meaning": "An access rule that identifies applications by tags they carry, so it still works when they restart with new addresses."
+     "term": "HTTP method and path",
+     "meaning": "The action a web request asks for (such as reading or deleting data) and the address it targets, used here to allow some operations and block others."
+    },
+    {
+     "term": "Virtual machine (VM)",
+     "meaning": "A computer run as software inside another computer, often used for older applications."
+    },
+    {
+     "term": "Live migration",
+     "meaning": "Moving a running virtual machine to another physical server without shutting it down."
     },
     {
      "term": "BGP",
-     "meaning": "A standard way for network devices to share routing information with each other."
+     "meaning": "A standard way for networks to share routing information so traffic finds the right path."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "vulnerability-in-php-affecting-cisco-products-nove-630724",
    "date": "2026-12-01",
    "area": "Security",
-   "product": "Expressway Series, Expressway Select Series, Duo Access Gateway, URWB / Unified Industrial Wireless Software",
-   "title": "Critical PHP flaw (phpAfterShell) hits Expressway, Duo Access Gateway and industrial wireless",
-   "summary": "Cisco has published a critical advisory for a PHP remote code execution flaw, CVE-2026-126714, affecting four Cisco product lines. Fixes are due for Expressway in December 2026 and for industrial wireless in December 2026 and March 2027, while Duo Access Gateway is affected with no fixed date listed.",
+   "product": "Cisco URWB Unified Industrial Wireless Software, Expressway Series, Expressway Select Series, Duo Access Gateway",
+   "title": "Critical PHP flaw hits Expressway, Duo Access Gateway and industrial wireless: patch by fix dates",
+   "summary": "Cisco has published a critical advisory for a PHP remote code execution flaw (CVE-2026-126714, called phpAfterShell) affecting several products. Fixed releases are due from December 2026 to March 2027, and Cisco says there are no workarounds.",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "CVE-2026-126714, classed as critical, could lead to remote code execution.",
-    "Affected: Expressway Series and Expressway Select Series (fix X15.5.23, Dec 2026).",
-    "Affected: Ultra-Reliable Wireless Backhaul and Unified Industrial Wireless Software (26.2.1b, Dec 2026; 27.1.1, Mar 2027).",
-    "Affected: Duo Access Gateway 3.3.0, with no fixed release date listed.",
-    "No workarounds are available according to the advisory.",
-    "Catalyst Center, SD-WAN, ISE, IOS XE, IOS XR, Nexus, ASA, FMC, FTD, UCS Central and UCS Director are listed as not affected.",
-    "Cisco PSIRT says it is not aware of public announcements or malicious use. Advisory published 23 November 2026 and finalised 1 December 2026."
+    "Advisory cisco-sa-phpaftershell-nov-2026, version 1.2 Final, published 23 November 2026, last updated 1 December 2026",
+    "Vulnerability CVE-2026-126714 (CWE-367), disclosed by the PHP Foundation on 19 November 2026",
+    "Expressway Series and Expressway Select Series: fixed in X15.5.23 (December 2026)",
+    "URWB and Unified Industrial Wireless Software: fixed in 26.2.1b (December 2026) and 27.1.1 (March 2027)",
+    "Duo Access Gateway: affected in 3.3.0",
+    "Many priority products, including ISE, ASA, FTD, FMC, IOS XE and Catalyst Center, are confirmed not affected",
+    "No workarounds available",
+    "Cisco PSIRT is not aware of public announcements or malicious use"
    ],
    "compare": [
     {
-     "aspect": "Exposure",
-     "before": "PHP flaw disclosed by PHP Foundation on 19 November 2026.",
-     "now": "Cisco has mapped which of its products include the affected component."
+     "aspect": "Remedy",
+     "before": "Unclear which products were affected and when fixes would come",
+     "now": "Named affected products with fixed releases and dates"
     },
     {
-     "aspect": "Fix availability",
-     "before": "Customers had no vendor-specific fix dates.",
-     "now": "Expressway fix dates are published, with industrial wireless and Duo still to confirm."
+     "aspect": "Workarounds",
+     "before": "Unknown",
+     "now": "None available, so upgrade is the fix"
     }
    ],
    "numbers": [
     {
-     "value": "CVE-2026-126714",
-     "label": "Vulnerability identifier"
+     "value": "Critical",
+     "label": "Severity rating of the flaw"
     },
     {
      "value": "X15.5.23",
@@ -5498,10 +5779,10 @@
     }
    ],
    "talk": [
-    "Discovery question: Do you run Expressway or Duo Access Gateway in your environment, and who owns their patching?",
-    "Expressway fixed releases (X15.5.23) are due in December 2026, so plan the upgrade window now.",
-    "Industrial wireless (URWB) fixes are 26.2.1b in December 2026 and 27.1.1 in March 2027, so a staged plan may be needed.",
-    "Duo Access Gateway is listed as affected in version 3.3.0 with no fixed date in the advisory, so ask Cisco TAC or the account team for the timeline."
+    "Discovery question: Do you run Expressway, Duo Access Gateway or industrial wireless, and who owns patching for them?",
+    "Cisco rates this flaw critical and says no workarounds exist, so upgrading is the only fix.",
+    "Fixed releases: Expressway X15.5.23 due December 2026; URWB 26.2.1b due December 2026 and 27.1.1 due March 2027; Duo Access Gateway affected in 3.3.0 with fixed release in the linked notes.",
+    "Cisco says it is not aware of any public exploitation so far, but early action reduces risk."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe",
@@ -5509,21 +5790,21 @@
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Vulnerability in PHP Affecting Cisco Products: November 2026",
    "src_ok": true,
-   "plain": "A popular programming language used to build web software, called PHP, has a serious flaw that could let an outsider take control of a computer running it. Cisco has checked its products and found four product families that use the affected part. Most of Cisco's other major products were checked and are not affected. Customers running the listed products should plan their updates now, because some fixes are not yet available.",
-   "problem": "A flaw in PHP lets an outside attacker run commands on a device, which could give them control of systems that depend on it. Cisco products that bundle PHP must be checked and patched to stay safe.",
-   "before": "Customers had no vendor-specific information until the advisory was published. They needed to check each product and wait for fixed releases.",
-   "now": "Cisco has listed the affected products and versions and given fixed release dates where known. Expressway and industrial wireless have dates, and Duo Access Gateway is affected with no date yet. Customers should apply the fixed releases as soon as they are available.",
-   "customer_impact": "Customers running Expressway, Expressway Select, Duo Access Gateway 3.3.0 or the affected industrial wireless software must plan upgrades, as a remote attack could take control of these systems. No workarounds exist, so patching is the only fix.",
-   "commercial": "This is an upgrade driver for Expressway and industrial wireless customers, and it can open conversations about service contracts that include software upgrade rights. Duo customers may need a clear answer on timing before they accept a plan. Use the advisory to start a conversation about exposure across the wider estate.",
-   "buyers": "Network security teams, IT operations, unified communications administrators, industrial wireless engineers and Duo administrators.",
+   "plain": "A widely used programming tool called PHP, which runs parts of many websites and software products, has a serious security hole. The hole could let an attacker take control of a machine remotely, so it is rated critical. Cisco has checked its products and found that a few are affected, including Expressway (a system for secure video and voice calls), Duo Access Gateway (a login security gateway) and industrial wireless equipment. Customers using these products need to install the fixed software when it becomes available, because Cisco has no temporary workaround.",
+   "problem": "A serious flaw in PHP could let an attacker run commands on affected Cisco devices without logging in. Customers need to know which of their systems are exposed and when fixes arrive.",
+   "before": "Customers had to watch PHP-related advisories and check each product separately to see whether a fix existed.",
+   "now": "Cisco has listed affected products, fixed release versions and dates, and confirmed which priority products are not affected.",
+   "customer_impact": "Customers running affected Expressway, Duo Access Gateway or industrial wireless versions must plan upgrades, since no workaround exists. Customers on unaffected products such as ISE or ASA need take no action from this advisory.",
+   "commercial": "This creates an urgent upgrade conversation and may pull forward maintenance windows or support renewals. SEs can use the advisory to confirm that customers are on active support so they can get fixed software without delay. Duo and Expressway owners are the natural entry points.",
+   "buyers": "Network security teams, unified communications administrators, industrial OT and wireless engineers, and the TAC or support contract owners.",
    "objection": "We don't use PHP, so we're not exposed. Answer: the risk is in the Cisco product that bundles the affected PHP component, not in the customer's own code. Check the product list and version against the advisory rather than assuming safety.",
-   "pitch": "Cisco has published a critical advisory for a serious flaw in PHP, a common web language, that affects Expressway, Duo Access Gateway and some industrial wireless products. Cisco has fixes for Expressway due in December 2026 and for wireless in December 2026 and March 2027, and Duo's fix date is not yet listed. We recommend checking your versions against the advisory and planning upgrades now.",
-   "next": "Expressway fixes are due in December 2026, industrial wireless fixes in December 2026 and March 2027; Duo Access Gateway has no date listed.",
+   "pitch": "Cisco has disclosed a critical PHP flaw that could let attackers take control of some Cisco products remotely. Expressway, Duo Access Gateway and industrial wireless are affected, and there is no workaround. Customers should plan upgrades now, using the fixed release dates in the advisory.</pitch>\n<parameter name=\"objection\">We are not exposed because we do not use PHP directly. Answer: the advisory lists these Cisco products as affected because they include the vulnerable PHP component, so exposure depends on the product version, not on the customer's own use of PHP. Check the product list against the installed version.",
+   "next": "Customers should upgrade to the fixed releases once available; Expressway fixes are due December 2026 and industrial wireless 27.1.1 by March 2027.",
    "next_date": "2026-12",
    "glossary": [
     {
      "term": "PHP",
-     "meaning": "A widely used programming language for building websites and web applications."
+     "meaning": "A popular programming language used to build websites and web software."
     },
     {
      "term": "Remote code execution",
@@ -5531,22 +5812,22 @@
     },
     {
      "term": "CVE",
-     "meaning": "A public identifier code that names a specific security vulnerability so people can track it."
+     "meaning": "A standard public identifier for a known security vulnerability."
     },
     {
      "term": "Expressway",
-     "meaning": "Cisco's video and voice gateway that connects meeting and calling systems inside a company to outside networks."
+     "meaning": "Cisco's video and voice gateway that lets calls reach people outside the corporate network securely."
     },
     {
      "term": "Duo Access Gateway",
-     "meaning": "Cisco's login security gateway that checks user identity before granting access to applications."
+     "meaning": "A Cisco login security product that checks user identity before granting access to applications."
     },
     {
      "term": "URWB",
-     "meaning": "Ultra-Reliable Wireless Backhaul, a wireless link used to connect industrial equipment and sites reliably."
+     "meaning": "Ultra-Reliable Wireless Backhaul, a wireless link used to connect industrial equipment reliably."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "splunk-secops-aws",
@@ -5659,30 +5940,31 @@
    "id": "cisco-ucs-and-ucs-based-appliances-uefi-shell-secu-2b9589",
    "date": "2026-11-25",
    "area": "Security",
-   "product": "Cisco UCS servers, UCS-based appliances, 5000 Series ENCS, UCS E-Series, Unified Edge",
-   "title": "UEFI Shell flaw lets attackers bypass Secure Boot on many UCS servers: patch now",
-   "summary": "Cisco has published fixes for a high-severity flaw (CVE-2026-20293) that lets an attacker bypass UEFI Secure Boot and run unauthorised software on affected UCS servers and appliances. No workarounds exist, so customers must upgrade firmware or BIOS to the fixed releases listed in the advisory.",
+   "product": "Cisco UCS servers, UCS-based appliances (ENCS, E-Series, X-Series, C-Series, APIC, Secure Firewall Management Center and others)",
+   "title": "UCS UEFI Shell flaw lets attackers bypass Secure Boot; patch affected BIOS now",
+   "summary": "Cisco has published a High-severity advisory (CVE-2026-20293) for a flaw that lets attackers skip UEFI Secure Boot checks on many UCS servers and appliances. Fixed software is available for each affected release, and there are no workarounds, so upgrading is the only fix.",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "CVE-2026-20293, CVSS base score 7.1 (High), CWE-749.",
-    "Requires Secure Boot enabled and a vulnerable BIOS version; attacker needs valid user or admin credentials, or physical access.",
-    "Affects UCS B-, C-, S-, X-Series, C845A M8, C885A M8, C880A M8, E-Series M3 and M6, 5000 Series ENCS and Unified Edge.",
-    "Preconfigured C-Series appliances also affected, including APIC, Nexus Dashboard, Secure Firewall Management Center, ISE SNS and Secure Network Analytics.",
-    "Secure Email Gateways, Secure Email and Web Manager and Secure Web Appliances need physical KVM access to exploit.",
-    "No workarounds available; Cisco PSIRT knows of proof-of-concept code but no malicious use.",
-    "Found by Stas Lyakhov of Eclypsium; advisory first published 8 September 2026, version 1.3 on 25 November 2026."
+    "CVE-2026-20293, CWE-749, CVSS base score 7.1 (High)",
+    "Advisory first published 8 September 2026; version 1.3 (final) updated 25 November 2026",
+    "No workarounds available; Cisco recommends upgrading to fixed software",
+    "Affects UCS B-, C-, E-, S-, X-Series, Unified Edge, ENCS 5000 and preconfigured appliances with Secure Boot enabled",
+    "Fixed releases include UCS 6.0(2.260143) and 4.3(6h) or 6.0(2d) for some C-Series; ENCS NFVIS 4.15.7 (Dec 2026) and 4.12.9 (Jan 2027)",
+    "Physical KVM access required for some appliances (Secure Email Gateways, Secure Web Appliances, etc.)",
+    "Proof-of-concept exploit code exists; Cisco knows of no malicious use",
+    "Reported by Stas Lyakhov of Eclypsium"
    ],
    "compare": [
     {
      "aspect": "Secure Boot protection",
-     "before": "Enabled, but UEFI Shell memory commands could override it.",
-     "now": "Memory-modifying Shell commands are removed when Secure Boot is on."
+     "before": "Could be bypassed using UEFI Shell memory-changing commands while Secure Boot was on",
+     "now": "Those memory-changing commands are removed when Secure Boot is enabled"
     },
     {
      "aspect": "Customer action",
-     "before": "No fix available in the advisory.",
-     "now": "Upgrade to listed fixed firmware, BIOS or software release for each platform."
+     "before": "No workaround and no fix in place",
+     "now": "Upgrade to the listed fixed firmware or software release for each product"
     }
    ],
    "numbers": [
@@ -5692,18 +5974,18 @@
     },
     {
      "value": "CVE-2026-20293",
-     "label": "Vulnerability identifier"
+     "label": "Public reference number"
     },
     {
-     "value": "Jan 2027",
-     "label": "Latest NFVIS 4.12 fixed release date listed"
+     "value": "15+",
+     "label": "Cisco products and appliance families affected"
     }
    ],
    "talk": [
-    "Discovery question: Do you run UCS or Cisco-based appliances with Secure Boot turned on, and who owns their firmware patching?",
-    "Explain that the flaw needs valid login details or physical access, which narrows the risk but does not remove it.",
-    "Point out that there are no workarounds, so the only fix is upgrading to the fixed release for each platform.",
-    "Note that some appliances such as Secure Email Gateways need physical KVM access to exploit, which lowers their risk."
+    "Which UCS servers or preconfigured appliances in your estate have UEFI Secure Boot turned on, and do you know their current BIOS or firmware versions?",
+    "Can physical access to your data centre or remote KVM consoles be restricted to a small group of administrators?",
+    "The advisory lists fixed releases for each platform, so map your current versions against the first fixed release before the next maintenance window.",
+    "Several appliances, such as Secure Email Gateways and Secure Firewall Management Center, need vendor-specific steps, so check the remediation column for each one."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ucs-uefi-sb-bypass-eb6xC5GW",
@@ -5711,99 +5993,103 @@
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco UCS and UCS-Based Appliances UEFI Shell Secure Boot Bypass Vulnerability",
    "src_ok": true,
-   "plain": "Cisco has found a weakness in the start-up software of many of its server computers. Secure Boot is a safety check that makes sure only trusted software loads when a computer starts, and this weakness lets someone get past that check. An attacker would need login details or physical access to the machine, and proof-of-concept attack code exists, though Cisco knows of no real attacks so far. Cisco has released updates that close the gap, and customers should install them because there is no other protection.",
-   "problem": "Servers that rely on Secure Boot assume the start-up software is trusted, but this flaw lets an attacker change protected memory during boot and load unauthorised code before the operating system starts. That can hide attacks below the level most security tools can see.",
-   "before": "Secure Boot was enabled on these devices, but the UEFI Shell still included commands that could modify memory while Secure Boot was active, so the checks could be overridden.",
-   "now": "Cisco has removed the UEFI Shell memory-modifying commands when Secure Boot is enabled. Customers must install the fixed firmware, BIOS or software release for their platform, and some appliances need specific firmware packages or hotfixes.",
-   "customer_impact": "Any customer running affected UCS servers or Cisco-based appliances with Secure Boot on must plan firmware upgrades, since there are no workarounds. Risk is lower where only physical KVM access is needed, but it should still be scheduled.",
-   "commercial": "This creates a patching and services opportunity: firmware upgrade planning, Intersight-managed updates and maintenance windows for many server estates. It is also a natural conversation about refreshing older M5 or E-Series hardware that may lack fixed releases on the customer's preferred timeline.",
-   "buyers": "Data centre infrastructure managers, server and firmware operations teams, and CISOs or security architects responsible for vulnerability management.",
-   "objection": "\"Our servers are in a locked room, so we don't need to patch.\" Answer: Physical access is only one of the two routes; authenticated users with the user or admin role can also exploit it, and proof-of-concept code is public, so patching is still the recommended fix.",
-   "pitch": "Cisco has fixed a high-severity flaw in the start-up firmware of many UCS servers and appliances that could let an attacker bypass Secure Boot and run unauthorised software. There are no workarounds, so customers should upgrade to the fixed firmware or BIOS release for each platform listed in the advisory. Start with the platforms you run that have Secure Boot enabled.",
-   "next": "Customers should schedule firmware upgrades to the fixed releases listed for each platform; Cisco has already revised the fixed-release tables in version 1.3.",
-   "next_date": "2026-12",
+   "plain": "Cisco has found a weakness in the start-up software of many of its server products. Secure Boot is a safety check that makes sure a server only starts trusted software when it powers on. The weakness lets someone with a login, or someone with physical access to the machine, get around that check and run unauthorised software before the operating system loads. Cisco has released fixed software for every affected product, but there is no temporary workaround, so customers need to install the updates.",
+   "problem": "Secure Boot is meant to stop unauthorised software from running at start-up, but this flaw lets attackers with a login or physical access bypass it. That could let them run unapproved code before the operating system protects the machine.",
+   "before": "Before this fix, Secure Boot could be bypassed by anyone able to use the UEFI Shell's memory-changing commands, and there was nothing in the product to stop that.",
+   "now": "Cisco has removed UEFI Shell commands that can change memory when Secure Boot is enabled. Customers must install the fixed BIOS, IMC or server firmware release for each product, as set out in the fixed-release tables.",
+   "customer_impact": "Customers running affected UCS servers or appliances with Secure Boot enabled need to upgrade firmware to close the gap. Appliances that need physical KVM access carry lower risk, but they still need the fix.",
+   "commercial": "This is a firmware remediation, so no new licence is needed. It does open a conversation about lifecycle and refresh, since some older platforms such as M5 and early E-Series have late or no fixes. It is also a chance to offer Intersight-based firmware management to speed up upgrades across the estate.",
+   "buyers": "Data centre infrastructure leads, server and firmware operations teams, security and vulnerability management teams, and the owners of the affected appliances (for example Secure Firewall Management Center or Secure Network Analytics).",
+   "objection": "\"We keep our servers in a locked room, so the risk is low.\" Physical access is only one of two routes: a user or admin with valid credentials can also exploit it remotely. Physical-access-only appliances are still in scope, and the fix is free software, so there is little reason to delay.",
+   "pitch": "Cisco has published a High-severity advisory for a flaw that lets attackers bypass the Secure Boot check on many UCS servers and appliances. Fixed firmware is available for every affected platform, but there is no workaround, so customers need to upgrade. We can help them map their estate to the right fixed release and plan the work now.",
+   "next": "Customers should upgrade to the fixed releases listed in the advisory; some fixes are due in December 2026 and January 2027, and proof-of-concept exploit code is publicly available.",
+   "next_date": "2027-01",
    "glossary": [
     {
      "term": "UEFI Secure Boot",
-     "meaning": "A start-up safety check that only lets trusted software load when a computer switches on."
+     "meaning": "A start-up safety check that only lets a server run software that has been digitally approved by a trusted source."
     },
     {
      "term": "UEFI Shell",
-     "meaning": "A text-based command tool built into a server's start-up firmware, used for debugging and scripting."
-    },
-    {
-     "term": "UCS",
-     "meaning": "Cisco Unified Computing System, Cisco's family of data centre servers."
+     "meaning": "A simple command-line tool built into the server's start-up firmware, used for debugging and scripting boot options."
     },
     {
      "term": "BIOS",
-     "meaning": "The basic firmware that starts a server's hardware before its operating system loads."
+     "meaning": "The basic firmware that starts a server's hardware before the operating system loads."
     },
     {
-     "term": "Firmware",
-     "meaning": "Low-level software built into hardware, such as a server's management controller, that can be updated."
+     "term": "UCS",
+     "meaning": "Cisco Unified Computing System, Cisco's family of servers and related hardware."
     },
     {
-     "term": "CVE",
-     "meaning": "A standard public identifier for a known security vulnerability."
+     "term": "CVE-2026-20293",
+     "meaning": "The public reference number assigned to this specific security flaw so that it can be tracked across the industry."
+    },
+    {
+     "term": "Appliance",
+     "meaning": "A pre-built box that combines hardware and software to do one job, such as a firewall manager or email gateway."
     },
     {
      "term": "KVM console",
-     "meaning": "A remote screen, keyboard and mouse connection to a server, used for direct control."
+     "meaning": "A remote screen-and-keyboard connection that lets an administrator control a server as if they were standing in front of it."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "how-to-deploy-cilium-egress-gateway-ha-on-google-k-abc7f3",
    "date": "2026-11-23",
    "area": "Networking",
-   "product": "Isovalent Networking for Kubernetes (Cilium Egress Gateway HA), Google Kubernetes Engine",
-   "title": "Egress Gateway HA gives GKE workloads predictable source IPs that survive node replacement",
-   "summary": "This how-to shows how to build a highly available Egress Gateway on a regional GKE cluster, so traffic leaving the cluster carries a fixed set of known IP addresses. It explains how to assign those egress IPs with GCE alias ranges and install Isovalent Networking for Kubernetes, so legacy firewall rules keep working when nodes are replaced.",
+   "product": "Isovalent Networking for Kubernetes (Cilium Egress Gateway HA) on Google Kubernetes Engine",
+   "title": "Egress Gateway HA gives GKE workloads fixed, failover-ready outbound IPs for legacy firewalls",
+   "summary": "This how-to shows how to build a highly available Egress Gateway on a regional GKE cluster, so Pods leave the cluster through known gateway IPs. It explains how GCE alias IPs and Cilium's failover keep those addresses stable even when nodes are replaced or rebooted.",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "Regional GKE cluster in us-central1 with default-pool for workloads and egress-gw pool for gateways, one node per zone each.",
-    "Cluster must be created without GKE Dataplane V2; Isovalent replaces the GKE CNI.",
-    "Gateway nodes labelled io.cilium/egress-gateway=true; example egress IPs 10.70.15.10, .11 and .12.",
-    "Helm chart version 1.19.7+3 with EgressGatewayHA feature gate and healthcheckTimeout of 1s (probes every 500ms).",
-    "Operator pinned to default-pool so health checks are not lost if a gateway node fails.",
-    "Requires kubeProxyReplacement and BPF masquerading to be enabled.",
-    "If no active gateway remains, matching traffic is dropped rather than leaking from a random node IP."
+    "Regional GKE cluster in us-central1 with three zones and a separate egress-gw node pool labelled io.cilium/egress-gateway=true.",
+    "Cluster must be created without GKE Dataplane V2; BPF masquerading and kube-proxy replacement are required.",
+    "Each gateway node receives one /32 alias IP from the node subnet (example addresses 10.70.15.10, .11 and .12).",
+    "Helm chart version 1.19.7+3; EgressGatewayHA feature gate must be approved in enterprise values.",
+    "healthcheckTimeout set to 1s, so the operator probes gateways every 500ms instead of every 1s.",
+    "The cilium-operator runs as two replicas and is pinned to the default-pool workload nodes.",
+    "Connections through a failed gateway must be re-established; cordon a healthy gateway before maintenance to drain it."
    ],
    "compare": [
     {
-     "aspect": "Source IP of outbound traffic",
-     "before": "Changes to whichever node the Pod runs on, and after node replacement.",
-     "now": "A small set of fixed gateway IPs chosen by policy."
+     "aspect": "Outbound source IP",
+     "before": "Node IP that changed on every reschedule or node replacement",
+     "now": "Small set of fixed gateway egress IPs"
     },
     {
      "aspect": "Firewall maintenance",
-     "before": "On-premises allowlists updated after each node pool roll.",
-     "now": "Allowlists only need the stable gateway IPs."
+     "before": "Firewall rules updated after node pool rolls",
+     "now": "Allowlist the fixed egress IPs once"
     },
     {
      "aspect": "Gateway failure",
-     "before": "No gateway concept; traffic simply followed the node.",
-     "now": "Failed gateways are removed from the pool and new connections move to healthy ones."
+     "before": "Not applicable; traffic used whichever node was available",
+     "now": "New connections fail over to other active gateways automatically"
     }
    ],
    "numbers": [
     {
      "value": "3",
-     "label": "Gateway nodes, one per zone, with fixed egress IPs"
+     "label": "Gateway nodes, one per zone, each with a fixed egress IP"
     },
     {
      "value": "500ms",
-     "label": "Gateway health probe interval with 1s timeout"
+     "label": "Gateway health probe interval with 1s healthcheck timeout"
+    },
+    {
+     "value": "22/22",
+     "label": "Pods managed by Cilium in the example cluster"
     }
    ],
    "talk": [
-    "Discovery question: Do you have legacy systems or partner APIs that filter traffic by source IP, and how often do you update those allowlists after cluster upgrades?",
-    "Egress Gateway lets specific workloads leave the cluster through fixed gateway nodes with predictable IPs, so allowlists stay stable.",
-    "Gateway HA provides automatic failover for new connections and connection draining during maintenance.",
-    "Setup on GKE needs a cluster without Dataplane V2 and a GCE alias IP on each gateway node, which the guide walks through step by step."
+    "Discovery question: Do any of your Kubernetes workloads on Google Cloud have to reach partner APIs or on-premises systems that only allow specific source IPs?",
+    "Egress Gateway HA gives those outbound connections a small, fixed set of addresses that firewall teams can allowlist once.",
+    "Gateways fail over automatically for new connections, and nodes can be drained before maintenance so connections finish cleanly.",
+    "If no healthy gateway remains, matching traffic is dropped rather than leaking out with a random node IP, which is the intended behaviour."
    ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/how-to-deploy-cilium-egress-gateway-ha-on-google-kubernetes-engine-gke/",
@@ -5812,66 +6098,60 @@
    "raw_title": "How to Deploy Cilium Egress Gateway HA on Google Kubernetes Engine (GKE)",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Applications running in a Kubernetes cluster often talk to older systems that only accept traffic from specific addresses. On Google Cloud, the address a cluster's traffic appears to come from changes whenever a server in the cluster is replaced, which forces staff to keep updating those older systems' allowlists. This guide shows how to pin a small set of fixed addresses to dedicated gateway servers, so all outgoing traffic leaves from them. If one gateway fails, traffic moves to the others, which keeps the connection to the older systems reliable.",
-   "problem": "Workloads on GKE that call systems outside the cluster often get a different source IP whenever nodes are replaced, which breaks firewall rules that only allow fixed addresses.",
-   "before": "Traffic left the cluster using whichever node IP the Pod happened to run on, so teams had to update on-premises firewall rules after each node upgrade or repair.",
-   "now": "Selected Pods send traffic through dedicated gateway nodes that use fixed egress IPs, with automatic failover for new connections. The gateway node IPs are configured using GCE alias IP ranges and an init container that adds them to the network interface before the Cilium agent starts.",
-   "customer_impact": "Customers can keep strict source-IP firewall rules on legacy systems while running on GKE, without re-editing those rules after every node change. Existing connections through a failed gateway must be re-established.",
-   "commercial": "This supports sales of Isovalent Networking for Kubernetes into GKE estates where firewall-dependent legacy or partner integrations block cloud adoption. The EgressGatewayHA feature is an enterprise feature gate, so it is a natural upsell alongside the platform. Position it as removing operational toil for platform and network teams.",
-   "buyers": "Platform engineering and Kubernetes operations teams running GKE; network and security teams who own on-premises firewall rules.",
-   "objection": "Isn't this a lot of setup for a firewall problem? Answer: the setup is a one-off build of a small gateway node pool and policy, and it removes the recurring need to edit on-premises firewall rules every time a node pool rolls.",
-   "pitch": "Many customers have older systems that only accept traffic from fixed addresses, and cloud clusters keep changing their addresses. Isovalent Networking for Kubernetes can route selected outgoing traffic through a small set of gateway servers with fixed IPs. If a gateway fails, traffic moves to another one, so firewall rules stay stable and outages are reduced.",
-   "next": "The post notes that rebooting gateway nodes shows what failover looks like, which is covered later in the original guide.",
+   "plain": "Applications running inside a Kubernetes cluster often need to reach systems outside it, such as a database or a partner service that only accepts traffic from approved addresses. On Google Cloud, the address traffic appears to come from changes whenever a server in the cluster is replaced, so the firewall rules on the other side break. This guide shows how to give a set of gateway servers fixed addresses, route outbound traffic through them, and automatically switch to a healthy gateway if one fails. The result is that the outside system always sees the same small set of addresses.",
+   "problem": "Legacy systems often allow traffic only from fixed IP addresses. On Google Kubernetes Engine, the address of outbound traffic changes whenever a node is replaced, breaking those allowlists.",
+   "before": "Outbound traffic left the cluster using whichever node the Pod was running on, so its source address changed with rescheduling and node upgrades. Teams had to keep updating on-premises firewall rules, or leave them open more widely.",
+   "now": "Specific Pods are routed through a set of gateway nodes that each carry a fixed egress IP, assigned as a GCE alias IP and configured on the node by an init container. Cilium selects an active gateway for each new connection and keeps existing connections on the same gateway. If a gateway fails both health checks it is removed from the pool, and if none remain matching traffic is dropped.",
+   "customer_impact": "Teams can keep strict IP allowlists on legacy systems without manual firewall changes each time nodes are upgraded or repaired. Failover keeps new connections working when a gateway goes down.",
+   "commercial": "This is a technical how-to rather than a launch, so it is best used as proof that Isovalent Networking for Kubernetes solves a real GKE egress problem. It supports conversations about Enterprise licensing, since Egress Gateway HA sits behind an enterprise feature gate. It can also open discussions with platform teams about Hubble visibility and wider Isovalent adoption.",
+   "buyers": "Platform engineering teams, Kubernetes cluster administrators, and network or security teams that manage firewall allowlists for legacy systems.",
+   "objection": "Why not just use the cloud provider's own NAT service? Answer: that depends on the environment; this guide's approach keeps egress policy declared in Kubernetes and visible in Hubble, and it suits teams already running Isovalent. Check with the customer which tooling they already operate.",
+   "pitch": "Many Kubernetes applications must reach outside systems that only trust specific IP addresses, and on Google Cloud those addresses keep changing as nodes are replaced. Isovalent Networking for Kubernetes lets customers route that outbound traffic through gateway nodes with fixed IPs and automatic failover. This means firewall rules stay stable through upgrades and repairs, without manual updates.",
+   "next": "No date is given in the article.",
    "glossary": [
     {
      "term": "Kubernetes",
-     "meaning": "Software that runs and manages many containerised applications across a group of servers."
-    },
-    {
-     "term": "Egress Gateway",
-     "meaning": "A feature that sends selected outgoing traffic through designated gateway servers so it always uses known addresses."
+     "meaning": "A system that runs and manages many containerised applications across a group of servers."
     },
     {
      "term": "GKE (Google Kubernetes Engine)",
      "meaning": "Google Cloud's managed service for running Kubernetes clusters."
     },
     {
+     "term": "Egress Gateway",
+     "meaning": "A feature that sends outbound traffic from chosen applications through specific servers so it leaves with a predictable address."
+    },
+    {
+     "term": "Cilium",
+     "meaning": "Open-source networking software that controls how traffic moves between applications in Kubernetes."
+    },
+    {
+     "term": "Isovalent Networking for Kubernetes",
+     "meaning": "Cisco's enterprise distribution of Cilium for Kubernetes networking and security."
+    },
+    {
      "term": "GCE alias IP range",
-     "meaning": "An extra internal address assigned to a Google Cloud virtual machine so the cloud network routes that address to it."
-    },
-    {
-     "term": "SNAT",
-     "meaning": "Replacing the source address of outgoing network packets with a chosen address."
-    },
-    {
-     "term": "Allowlist",
-     "meaning": "A list of addresses a system is set to accept traffic from, blocking everything else."
-    },
-    {
-     "term": "Failover",
-     "meaning": "Automatically switching to a backup component when the main one stops working."
+     "meaning": "An extra IP address attached to a Google Cloud virtual machine so Google's network knows to deliver traffic for it to that machine."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "cisco-expressway-series-remote-code-execution-vuln-6c4713",
    "date": "2026-11-23",
    "area": "Security",
-   "product": "Cisco Expressway-C and Expressway-E (virtual and appliance, when clustered)",
-   "title": "Critical Expressway flaw lets unauthenticated attackers run root commands: upgrade to X15.5.20",
-   "summary": "Cisco has published a critical advisory for a remote code execution flaw in Expressway-C and Expressway-E devices that are configured in a cluster. Releases X14 and earlier must migrate, and X15.5.3 and earlier should upgrade to X15.5.20, which is the first fixed release. The flaw was added to CISA's Known Exploited Vulnerabilities list in November 2026, and no workarounds exist.",
+   "product": "Cisco Expressway-C and Expressway-E (virtual and appliance)",
+   "title": "Critical Expressway flaw lets attackers run root commands; upgrade to X15.5.20",
+   "summary": "Cisco has published a critical advisory for a remote code execution flaw in Expressway-C and Expressway-E devices that are configured in a cluster. Affected releases X15.5.3 and earlier must move to fixed release X15.5.20, and X14 and earlier must migrate; there are no workarounds.",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "CVE-2026-76466, CWE-798, Cisco bug ID CSCww27732",
-    "CVSS base score 9.8 (Critical)",
-    "Affects Expressway-C and Expressway-E, virtual and appliance, when configured in a cluster",
-    "X14 and earlier: migrate to a fixed release",
-    "X15.5.3 and earlier: upgrade to X15.5.20",
+    "Advisory cisco-sa-vcs-static-cred-hr7EWZ8t, CVE-2026-76466, CVSS base score 9.8 (critical)",
+    "Affects Expressway-C and Expressway-E, virtual and appliance, only when configured in a cluster",
+    "Fixed release: X15.5.20; X14 and earlier must migrate",
     "No workarounds available",
-    "Added to CISA KEV in November 2026; Cisco revision 1.1 notes it has no direct evidence of active exploitation",
-    "Reported by Stefan Aleksic of Jane Street"
+    "Added to CISA KEV in November 2026; Cisco says it has no direct evidence of active exploitation",
+    "First published 21 October 2026; updated 23 November 2026"
    ],
    "compare": [
     {
@@ -5900,10 +6180,10 @@
     }
    ],
    "talk": [
-    "Discovery question: Do you run Expressway-C or Expressway-E, and are any of them set up in a cluster?",
-    "Affected devices are those in a cluster, so check the configuration first, not just the software version.",
-    "Releases X15.5.3 and earlier should move to X15.5.20; X14 and earlier need migrating to a fixed release.",
-    "The flaw is on the CISA KEV list, so treat the patch as urgent this week rather than at the next maintenance window."
+    "Discovery question: Do you run Expressway-C or Expressway-E, and are any of them clustered together?",
+    "Affected versions are X15.5.3 and earlier; the fixed release is X15.5.20, and X14 and earlier must be migrated.",
+    "No workarounds exist, so upgrading is the only full remediation.",
+    "The fix is also included in Cisco's broader October 2026 Expressway security hardening release, so one upgrade covers both."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t",
@@ -5911,44 +6191,44 @@
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Cisco Expressway Series Remote Code Execution Vulnerability",
    "src_ok": true,
-   "plain": "Expressway is a Cisco device that lets video calls and meetings reach people inside and outside a company's network safely. A weakness was found that lets an outsider with network access take full control of the device without logging in. Cisco has released a fixed software version, and there is no temporary workaround, so the update is the only protection. The problem only applies to devices set up in a cluster, which is a group of devices working together.",
-   "problem": "Expressway devices in a cluster can be taken over remotely by an attacker who has network access, without any login.",
-   "before": "Customers ran Expressway releases with persistent cookies and weak client-certificate checks in clustering, which left the database service open to abuse.",
-   "now": "Cisco's fixed release X15.5.20 corrects the flaw, and the same fix appears in the October 2026 Expressway security hardening release. The flaw has a CVSS base score of 9.8, which is the top severity band.",
+   "plain": "Expressway is a Cisco device that helps video calls and phone calls get in and out of a company's network securely. A weakness in it could let an outside attacker take full control of the device without logging in, but only when the devices are set up together in a cluster. Cisco has released a software fix, and there is no temporary workaround, so the only real protection is to install the update. The U.S. government's list of actively targeted flaws has now added this one, which raises urgency for any customer running an affected version.",
+   "problem": "Expressway devices in a cluster can be attacked over the network by someone who does not have a login, allowing them to run commands with full administrator rights. Such an attack could expose calls, configuration and the wider network the device sits in.",
+   "before": "Clustered Expressway-C and Expressway-E devices on vulnerable releases accepted a service request that was not properly checked, and client certificates were not validated when TLS Verify Mode was enabled for clustering. Customers had no workaround and needed to upgrade.",
+   "now": "Cisco has released fixed software: X15.5.20 for the X15.5.3 and earlier line, while X14 and earlier must be migrated to a fixed release. The fix is also part of Cisco's October 2026 Expressway security hardening release. Cisco credits Stefan Aleksic of Jane Street for reporting the flaw.",
    "customer_impact": "Clustered Expressway customers face a critical, remotely exploitable flaw and must upgrade to X15.5.20 or migrate from older releases. Standalone devices outside a cluster are not listed as affected.",
-   "commercial": "This creates an urgent upgrade conversation and may prompt a review of Expressway support contracts, since older releases need migration. It is a good opening to discuss software subscription coverage and a wider health check of collaboration infrastructure. Position the work as risk reduction rather than a sale.",
-   "buyers": "Network security team, collaboration or unified communications administrators, and the IT security lead responsible for patch management.",
-   "objection": "The customer says the device is behind a firewall, so it is safe. Answer: the advisory describes exploitation by an attacker with network access, and the only fix is the software upgrade, so network placement alone is not a substitute for patching.",
-   "pitch": "A critical flaw in Cisco Expressway lets an outsider take control of the device without a password, and it is already on the US government's list of flaws attackers are using. Cisco has released fixed software, X15.5.20, and there is no workaround. Customers running clustered Expressway devices should upgrade now and talk to us about checking their versions.",
-   "next": "No further dates are given in the advisory; the fix is available now.",
+   "commercial": "This is a no-cost patch for customers with valid support, but it can open conversations about software subscriptions, support renewals and an upgrade of older Expressway appliances that cannot reach a fixed release. It is also a natural moment to review the hardening release and any other exposed collaboration infrastructure.",
+   "buyers": "Collaboration or unified communications infrastructure managers, network security teams, and IT operations leads responsible for video and voice platforms.",
+   "objection": "Customer says they are not exposed because the devices are not clustered. Answer: the advisory says only clustered devices are affected, so confirm the configuration first, but note that clustering can be added later and the fix is still worth scheduling.",
+   "pitch": "Cisco has issued a critical advisory for Expressway, the device that carries video and voice calls securely. An attacker without a login could take control of clustered devices running older software. Upgrading to X15.5.20 closes the gap, and there is no workaround, so this should be scheduled now.",
+   "next": "Customers should schedule upgrades to X15.5.20 or a later fixed release; the advisory has no further dated milestones.",
    "next_date": "2026-11",
    "glossary": [
     {
      "term": "Expressway",
-     "meaning": "A Cisco device that lets video and voice calls connect securely across a company's network and to outside users."
+     "meaning": "A Cisco device that routes video and voice calls securely between a company's network and outside callers."
     },
     {
      "term": "Remote code execution",
-     "meaning": "A flaw that lets an attacker run their own commands on a device from another location."
+     "meaning": "A flaw that lets an attacker run their own commands on a device from across the network."
     },
     {
      "term": "Cluster",
-     "meaning": "A group of devices set up to work together as one system."
-    },
-    {
-     "term": "CISA KEV",
-     "meaning": "The US government's list of security flaws known to be actively used by attackers, which organisations are expected to fix quickly."
+     "meaning": "A group of devices set up to work together as one system, sharing their load and settings."
     },
     {
      "term": "Root",
-     "meaning": "The highest-privilege administrator account on a device, with full control over it."
+     "meaning": "The highest-privilege administrator account on a Linux-based system, giving full control."
+    },
+    {
+     "term": "CISA KEV",
+     "meaning": "The U.S. Cybersecurity and Infrastructure Security Agency's list of vulnerabilities confirmed to be targeted in the wild."
     },
     {
      "term": "Workaround",
-     "meaning": "A temporary change that reduces risk until a proper software fix is installed."
+     "meaning": "A temporary configuration change that reduces risk until a full software fix is installed."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "shirudo",
@@ -6055,60 +6335,54 @@
    "date": "2026-11-20",
    "area": "AI & Agentic",
    "product": "Splunk, Lev-3B (open research model)",
-   "title": "Splunk's open Lev-3B research model scores log anomalies directly, no frontier LLM needed",
-   "summary": "Splunk has released Lev-3B, an open 3-billion-parameter research model that scores whether log sessions are anomalous and ranks possible attack techniques. It leads the compared models on anomaly detection for observability, while its security use is only a proposed hybrid design still to be validated.",
-   "status": "Insight",
+   "title": "Lev-3B open research model scores log anomalies and attack techniques for testing",
+   "summary": "Splunk has released Lev-3B, an open 3-billion-parameter research model that scores log entries directly for anomalies and matches them to MITRE ATT&CK attack techniques. It is an exploratory release: Splunk suggests testing it off the shelf for anomaly detection and evaluating a hybrid with a larger language model for security triage, with results not yet proven in production.",
+   "status": "Early access",
    "impact": "Low",
    "details": [
-    "Open 3-billion-parameter research model, Lev-3B, with Apache 2.0 licence for the adapter and pointer-head weights; base model and data retain their own terms.",
-    "Anomaly F1 on held-out known sources: BGL 99.36%, Spirit 88.33%, Thunderbird 88.20%.",
-    "Unseen source HDFS: Lev 43.32% anomaly F1 versus 25.91% for OpenAI Decisions zero-shot.",
-    "Security test: 130 MITRE ATT&CK parent techniques per question; 134 known-format and 178 unseen-format records.",
-    "Unseen-format accuracy 42.13% versus 41.6% for OpenAI Decisions five-shot; GPT-5.6 Sol five-shot reached 56.2% on unseen formats.",
-    "Lev macro recall lower than GPT-5.6 Sol zero-shot (34.55%/30.29% vs 42.03%/47.53%).",
-    "Setup needs Linux x86-64, Python 3.12 and a supported NVIDIA GPU; code snippets were not run by the authors.",
-    "Research is exploratory; hybrid security workflow combined quality, latency and savings remain unmeasured."
+    "Open 3-billion-parameter model; adapter and pointer-head weights are Apache 2.0 licensed, base model keeps its own terms",
+    "Anomaly detection tested on BGL, Spirit and Thunderbird (known sources) and HDFS (unseen source)",
+    "HDFS anomaly F1 43.32% vs 25.91% for OpenAI Decisions zero-shot",
+    "Security test covers 130 MITRE ATT&CK parent techniques, 134 known-format and 178 unseen-format records",
+    "Unseen-format accuracy 42.13% vs 41.6% for OpenAI Decisions five-shot; GPT-5.6 Sol five-shot reaches 56.2%",
+    "Requires Linux x86-64, Python 3.12 and a supported NVIDIA GPU; code snippets have not been run by Splunk",
+    "Results are from research benchmarks and do not establish production outcomes"
    ],
    "compare": [
     {
-     "aspect": "Output format",
-     "before": "Large AI models generate answer text that must be interpreted",
-     "now": "Lev returns a structured probability for each described option"
+     "aspect": "Log anomaly scoring",
+     "before": "Large language models generating free-text answers, or rule-based checks",
+     "now": "A small open model returning direct probability scores for each option"
     },
     {
-     "aspect": "Anomaly detection",
-     "before": "Typically needs a frontier language model stage",
-     "now": "Lev can classify directly, based on the research results"
-    },
-    {
-     "aspect": "Security triage",
-     "before": "Analysts or large models review every technique question",
-     "now": "Proposed hybrid: Lev handles confident cases and routes uncertain ones"
+     "aspect": "Attack technique matching",
+     "before": "Full large-model calls for every log",
+     "now": "Proposed hybrid: Lev handles confident cases, larger model reviews uncertain ones"
     }
    ],
    "numbers": [
     {
      "value": "43.32%",
-     "label": "Lev anomaly F1 on unseen HDFS logs"
+     "label": "Anomaly F1 on unseen HDFS logs (Lev-3B)"
     },
     {
      "value": "99.36%",
-     "label": "Lev anomaly F1 on BGL held-out logs"
-    },
-    {
-     "value": "130",
-     "label": "MITRE ATT&CK techniques offered per security question"
+     "label": "Anomaly F1 on held-out BGL logs"
     },
     {
      "value": "42.13%",
-     "label": "Lev accuracy on unseen log formats"
+     "label": "Accuracy on unseen log formats for ATT&CK technique identification"
+    },
+    {
+     "value": "130",
+     "label": "ATT&CK parent techniques in the security test"
     }
    ],
    "talk": [
-    "Discovery question: how much time does your team spend manually reviewing log alerts that turn out to be normal?",
-    "Lev-3B is an open research release for developers to test, not a supported Cisco or Splunk product feature yet.",
-    "For observability, the model led the compared models on anomaly F1 across four public log datasets, including an unseen HDFS source.",
-    "For security, the workflow is only a proposal: a small model handles confident cases and a larger model reviews the rest, and the combined quality is not yet measured."
+    "Discovery question: how much time does your team spend reviewing logs for unusual activity each week?",
+    "Lev-3B is an open research model, so it is a good way for teams to test AI-based log scoring without committing to a product.",
+    "Splunk's own results are research benchmarks; any use would need validation on the customer's own logs.",
+    "For security, the suggested approach is a hybrid where uncertain cases go to a larger model; this is still being tested."
    ],
    "source": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog/artificial-intelligence/introducing-lev-3b.html",
@@ -6117,43 +6391,43 @@
    "raw_title": "Introducing Lev-3B: Turn Log Evidence into Structured Decisions",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Lev-3B is a small, free-to-use AI model that reads computer log messages, the automatic diary entries that software and servers write. It can judge whether a set of log messages looks abnormal, and it can suggest which known attack pattern a log entry resembles. It is research work, so it is for developers to try, not a finished product. Its results on public test data look promising, but Splunk says customers must check it on their own logs before relying on it.",
-   "problem": "Teams receive huge volumes of log messages and need to quickly tell whether a session is abnormal or which attack technique it may match. Large AI models can answer these questions but are costly and slow to run on every log.",
-   "before": "Customers relied on rules, manual review or large general-purpose AI models to interpret logs. Large models give answers in text, which takes more effort to turn into a usable score.",
-   "now": "Lev-3B is a compact model that takes log evidence, a question and a list of possible answers, then returns a probability for each answer. For anomaly detection it can be used directly, without a larger AI model. For security it is proposed as a first step, with uncertain cases sent to a larger model for a second look.",
-   "customer_impact": "Customers get no change to any shipping product yet; it is a research release for developers to evaluate. Teams interested in AI-assisted log triage can test it on their own data.",
-   "commercial": "There is no licence, price or product to sell from this research release. SEs can use it to open conversations about AI-assisted log triage and Splunk's AI direction, but should avoid implying it is a supported capability. Any commercial discussion should wait for a product announcement.",
-   "buyers": "Splunk developers and data science teams, SOC analysts and observability/SRE leads who would evaluate it.",
-   "objection": "The benchmark results are from public datasets, so they may not hold on our logs. Agreed: Splunk itself says customers must validate the model on their own log sources before any operational use.",
-   "pitch": "Splunk has released Lev-3B, a small open AI research model that scores whether log sessions look abnormal. On public test data it led the models compared, though its score on an unseen log source was much lower. It is an experiment for developers to try on their own logs before anyone relies on it.",
-   "next": "Splunk asks developers to try the released model, assess it on their own sources and share feedback; no product date is given.",
+   "plain": "Lev-3B is a small, free AI model that reads computer log messages and answers questions about them, such as whether a set of logs looks abnormal. Logs are the running diaries that computers and networks produce, and finding odd entries in them is slow work for people. The model gives each possible answer a percentage score, which helps software decide what to look at first. It is a research release, so Splunk asks customers to test it on their own logs before trusting it.",
+   "problem": "Security and operations teams must sort through huge volumes of logs to find unusual activity and work out which attack technique it resembles. Large AI models can do this but are costly and slow to run on every log. Teams need a faster way to get useful, structured answers from logs.",
+   "before": "Teams either relied on rules and manual review or sent log data to large language models that generate free-text answers. Those approaches are slower and more expensive to run at volume. Answers also came back as prose that software had to interpret.",
+   "now": "Lev-3B takes log evidence, a question and a list of possible answers, then returns a probability for each option without writing text. For anomaly detection it can be used directly, with the top score flagging logs for triage. For attack-technique identification, Splunk suggests sending confident answers to Lev and uncertain cases to a larger model, a design that is still a proposal to test.",
+   "customer_impact": "Customers and developers can experiment with a free, compact model for log anomaly scoring, but must validate it on their own logs before relying on it. Security teams should treat the hybrid routing idea as something to test, not a deployable product.",
+   "commercial": "This is an early research release with no price, product SKU or licence change, so it is not a sales item yet. It may help position Splunk as a leader in open, efficient AI for logs and create conversations about AI-driven observability and security. SEs should avoid promising production results or committing customers to it.",
+   "buyers": "Splunk platform owners, SOC (security operations centre) leads, observability and SRE teams, and data science or AI developers interested in open models.",
+   "objection": "\"Can we trust a small model with security decisions?\" Answer: Splunk does not recommend using it for security decisions without local validation; its own tests show larger models such as GPT-5.6 Sol are more accurate on attack-technique matching, so the hybrid approach and human review are essential.",
+   "pitch": "Splunk has released Lev-3B, a small open AI model that scores log entries for unusual activity and can suggest likely attack techniques. It is a research release, so the right step is to test it on your own logs to see how it performs. It shows where Splunk is taking compact, efficient AI for observability and security.",
+   "next": "Splunk asks customers and developers to test the released model and share real-world feedback and datasets. No product availability date is given.",
    "glossary": [
     {
-     "term": "Lev-3B",
-     "meaning": "A small, open AI research model from Splunk with about 3 billion parameters, built to read log data and score possible answers."
+     "term": "Open research model",
+     "meaning": "An AI model whose design and weights are published so others can study, test and build on it."
     },
     {
      "term": "Log",
-     "meaning": "A automatically written record of events from a computer, server, application or network device."
+     "meaning": "A automatically written record of events from a computer, network device or application."
     },
     {
      "term": "Anomaly detection",
-     "meaning": "Spotting activity in logs that is unusual compared with normal behaviour."
+     "meaning": "Spotting activity that differs from normal behaviour, which may signal a fault or an attack."
     },
     {
      "term": "MITRE ATT&CK",
-     "meaning": "A public catalogue of attacker techniques that security teams use to describe what an intruder is doing."
+     "meaning": "A public catalogue of attacker behaviours, grouped into techniques, used by security teams to describe threats."
     },
     {
      "term": "F1 score",
-     "meaning": "A single accuracy figure that balances catching real problems with avoiding false alarms; higher is better."
+     "meaning": "A single accuracy measure that balances catching real problems against raising false alarms, where higher is better."
     },
     {
-     "term": "Frontier LLM",
-     "meaning": "A very large, general-purpose AI language model, such as those offered by leading AI labs."
+     "term": "Hybrid architecture",
+     "meaning": "A setup where a small, fast model handles confident answers and a larger model reviews the uncertain ones."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "isovalent-networking-for-kubernetes-certified-for-820fda",

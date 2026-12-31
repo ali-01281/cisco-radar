@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-31T04:48:13Z",
+ "last_run": "2026-12-31T04:54:13Z",
  "new_items": 0,
  "ai_briefings": true,
  "feeds": [
@@ -161,6 +161,11 @@
   },
   {
    "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "The changing economics of agentic AI"
+  },
+  {
+   "date": "2026-12-31",
    "why": "not news (careers, events, tutorials or similar)",
    "title": "Day 10: Enforce Endpoint Compliance at the Network Edge with Cisco ISE Posture"
   },
@@ -232,6 +237,11 @@
   {
    "date": "2026-12-31",
    "why": "AI judged it not SE news",
+   "title": "Countering AI with AI: Reconstructing UAT-10147\u2019s observed operational attack chain"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
    "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)"
   },
   {
@@ -256,13 +266,33 @@
   },
   {
    "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "The Good Chocolate"
+  },
+  {
+   "date": "2026-12-31",
    "why": "not news (careers, events, tutorials or similar)",
    "title": "Webex Customer Experience: 2026 Year in Review"
   },
   {
    "date": "2026-12-31",
    "why": "AI judged it not SE news",
+   "title": "Contact center AI and the case for human partnership | Webex Blog"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
    "title": "5 ways to uplevel identity compliance in 2027"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Augmenting Microsoft with flexible security for the modern workforce"
   },
   {
    "date": "2026-12-31",
@@ -318,36 +348,6 @@
    "date": "2026-12-31",
    "why": "AI judged it not SE news",
    "title": "Stellar talent and a world-class network at the Brooklyn Paramount"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "link leads off Cisco's sites",
-   "title": "Talking digital resilience, scaling AI, and the power of One Cisco with Oliver Tuszik"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "link leads off Cisco's sites",
-   "title": "Talking legacy debt, agentic SOCs, and diversity of thought with Jacqui Guichelaar"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "The Journey from Active Military Service to Cisco"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "The Switch Ep. 2: Optics - Connecting at the Speed of Light"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "link leads off Cisco's sites",
-   "title": "Washington, D.C.\u2019s Capital One Arena Scores With Fans, Assisted by New Technology"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "not news (careers, events, tutorials or similar)",
-   "title": "What Do ASIC Engineers Do at Cisco?"
   }
  ]
 }
