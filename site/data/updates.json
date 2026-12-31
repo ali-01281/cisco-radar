@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T04:58:55Z",
+ "generated": "2026-12-31T05:51:41Z",
  "items": [
   {
    "id": "project-quarry-expands-to-detecting-memory-poisoni-5ea688",
@@ -2343,6 +2343,106 @@
    ]
   },
   {
+   "id": "splunk-and-aws-partner-to-deliver-ai-native-aws-cl-986482",
+   "date": "2026-12-15",
+   "area": "Splunk & Observability",
+   "product": "Splunk SecOps on AWS, Splunk Enterprise Security, Amazon GuardDuty, AWS Security Hub",
+   "title": "Splunk SecOps on AWS brings agentic cloud threat response to lean security teams",
+   "summary": "Cisco and AWS have announced Splunk SecOps on AWS, an AWS-native agentic solution for cloud detection and response. It lets small security teams triage and investigate cloud threats without needing specialised detection engineers.",
+   "status": "Announced",
+   "impact": "High",
+   "details": [
+    "Built on a 14-year Splunk and AWS partnership, now at its deepest level of integration",
+    "Integrates natively with Amazon GuardDuty, AWS Security Hub and Amazon CloudWatch",
+    "Uses Cisco Data Fabric and Splunk Machine Data Lake as the data foundation",
+    "Normalises data to the OCSF standard and can pull from third-party tools such as CrowdStrike, Palo Alto, Microsoft Defender, Okta, ServiceNow, Cisco Firewall and Meraki",
+    "Governed by the customer's local team; high-risk actions await human approval",
+    "Cites Omdia research: 71% of organisations had cloud security incidents and 40% saw business process disruption"
+   ],
+   "compare": [
+    {
+     "aspect": "Skills needed",
+     "before": "Specialised detection engineering talent",
+     "now": "Ready-to-use AWS detections; no specialist skills required"
+    },
+    {
+     "aspect": "Alert handling",
+     "before": "Analysts sift through every finding",
+     "now": "Noise suppressed; fewer high-risk approvals reach analysts"
+    },
+    {
+     "aspect": "Data collection",
+     "before": "Manual correlation of logs from several providers",
+     "now": "Native AWS connections and standard OCSF data view"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "71%",
+     "label": "Organisations reporting cloud security incidents (Omdia)"
+    },
+    {
+     "value": "40%",
+     "label": "Organisations hit by business process disruption from cloud incidents (Omdia)"
+    },
+    {
+     "value": "14 years",
+     "label": "Splunk and AWS partnership"
+    }
+   ],
+   "talk": [
+    "Discovery: How many people on your team can build and tune cloud detections today?",
+    "Splunk SecOps on AWS uses AWS-native integration with GuardDuty, Security Hub and CloudWatch, so data flows in without custom connectors.",
+    "Agents suppress noise and bring only high-risk items to analysts, with human approval before any high-risk action.",
+    "It is governed by your local team and works across multicloud and third-party tools through OCSF."
+   ],
+   "source": "Splunk Blog (splunk.com)",
+   "url": "https://www.splunk.com/en_us/blog/security/splunk-and-aws-partner-to-deliver-ai-native-aws-cloud-secops-solution.html",
+   "origin": "auto+ai",
+   "added": "2026-12-31T05:51:41Z",
+   "raw_title": "Splunk and AWS Partner to Deliver AI-Native AWS Cloud SecOps Solution",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Cisco and Amazon Web Services (AWS) have launched a new security service that uses AI helpers to watch for and respond to attacks inside a company's cloud systems. Cloud systems are hard to monitor because they change very quickly and create huge amounts of activity records. The new service sorts out the noise, flags the serious threats, and asks a person to approve any high-risk action. It is aimed at small teams that do not have specialist security staff.",
+   "problem": "Cloud systems create fragmented, short-lived and very high-volume activity records, so security teams struggle to see how an attack unfolds. Many teams also lack the specialist skills needed to run cloud detection and response.",
+   "before": "Teams had to piece together logs from several cloud providers and tools by hand, and often needed highly specialised detection engineers. Log retention could be short, leaving gaps in investigations.",
+   "now": "Splunk SecOps on AWS runs on Amazon Bedrock and AWS frontier agents and connects out of the box to AWS telemetry. It suppresses findings that need no action, surfaces fewer high-risk items to analysts, and lets agents coordinate response, with humans approving high-risk actions.",
+   "customer_impact": "Lean security teams can get enterprise-grade cloud detection and response without hiring specialist staff. Customers keep control, with humans approving high-risk actions.",
+   "commercial": "This gives SEs a way into AWS-heavy accounts with a security operations offer that sits alongside Splunk and AWS services. It supports sales of Splunk licences and cloud-data consumption, and it helps with skills-gap conversations in mid-market and small enterprise accounts. Confirm pricing and packaging with the Splunk team, as the article does not state them.",
+   "buyers": "Security operations (SOC) leads, cloud security architects, CISOs in AWS-centric organisations, and AWS partner and alliance teams.",
+   "objection": "\"We already have an agentic SOC tool.\" Answer: this is AWS-native and built on AWS services such as Bedrock, and it extends existing Splunk and AWS investments rather than replacing them; ask which AWS services they already run.",
+   "pitch": "Cisco and AWS have launched Splunk SecOps on AWS, an AI-driven service that watches your cloud for threats. It connects directly to AWS services, so teams get enterprise-level cloud detection without hiring specialists. Your people stay in control, approving any high-risk action before it happens.",
+   "next": "The article announces the solution but gives no availability date, so check with the Splunk team for launch timing and pricing.",
+   "glossary": [
+    {
+     "term": "Splunk SecOps on AWS",
+     "meaning": "A new security service from Cisco and AWS that uses AI agents to detect and respond to cloud threats."
+    },
+    {
+     "term": "Cloud detection and response (CDR)",
+     "meaning": "The practice of spotting and responding to attacks in cloud systems."
+    },
+    {
+     "term": "Agentic",
+     "meaning": "Describes AI software that can carry out multi-step tasks on its own, within limits set by people."
+    },
+    {
+     "term": "Amazon GuardDuty",
+     "meaning": "An AWS service that watches account activity for signs of threats."
+    },
+    {
+     "term": "AWS Security Hub",
+     "meaning": "An AWS dashboard that gathers security alerts from many AWS tools in one place."
+    },
+    {
+     "term": "SIEM / XDR",
+     "meaning": "Tools that collect security logs from across an organisation and help find and respond to attacks."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
    "id": "put-the-agentic-soc-to-work-with-splunk-enterprise-f35fdc",
    "date": "2026-12-15",
    "area": "Splunk & Observability",
@@ -4488,6 +4588,79 @@
    ],
    "pv": 6,
    "next_date": "2026-12"
+  },
+  {
+   "id": "houston-methodist-scales-with-cisco-8730eb",
+   "date": "2026-12-05",
+   "area": "Collaboration",
+   "product": "Cisco Unified Communications Manager, Cisco 9800 Series phones, Cisco Room Devices (RoomOS), Cisco Contact Center, Webex App, Cisco ISE",
+   "title": "Houston Methodist runs 30,000+ Cisco devices on one standard, with fewer outages",
+   "summary": "Houston Methodist standardised its phones, meeting rooms, contact centre and network on Cisco across more than 30,000 devices. The team reports fewer tickets and less downtime, and will add over 1,000 desk phones for a new 26-floor tower in 2027 without rebuilding its infrastructure.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "More than 30,000 Cisco devices across the health system",
+    "Cisco Desk Phone 9851 at workstations and Cisco Wireless Phone 9821 handsets for mobile staff",
+    "A 740-seat on-premises Cisco Contact Center routes main-number calls",
+    "Meeting rooms moving to RoomOS devices running Microsoft Teams Rooms, registered to Collaboration Control Hub",
+    "Every device registered in Cisco ISE; unregistered devices lose their port",
+    "Centennial Tower (26 floors) opens in 2027 with more than 1,000 Cisco Desk Phone 9851s",
+    "Testing Wireless Phone 9821 as a replacement for analogue patient-room phones"
+   ],
+   "compare": [],
+   "numbers": [],
+   "talk": [
+    "How many phones, room systems and sites do you support today, and which models are still older generations?",
+    "Where does your team lose time on troubleshooting, moves and upgrades?",
+    "Houston Methodist cut tickets and downtime by standardising on one Cisco set. What would one standard save you?",
+    "Staff who do not need a desk phone can use the Webex App instead. Which roles in your organisation could switch?"
+   ],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/collaboration/houston-methodist-builds-one-cisco-standard-across-30000-devices-so-clinicians-can-focus-on-patients/",
+   "origin": "auto+ai",
+   "added": "2026-12-31T05:51:41Z",
+   "raw_title": "Houston Methodist Scales with Cisco",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Houston Methodist is a large hospital group in Texas that uses Cisco for its phones, meeting rooms, patient call centre and computer network. Before, it had a mix of older phone systems and room equipment from different makers, which made support hard and unpredictable. By using one Cisco standard, the hospital says it has fewer problems and less downtime, and it can add new phones for a new tower without starting again. This is a customer story, so it shows what one hospital achieved rather than a new product launch.",
+   "problem": "A large hospital with many devices from different generations and makers found support unpredictable and calls at risk. Staff who bought their own phones also created security and integration concerns. Growth needed a repeatable way to add devices.",
+   "before": "The hospital used a mix of room systems, including Poly equipment, and moved from an older Nortel phone system. Adding a phone meant new wiring and cross-connects. Clinical teams sometimes bought iPhones outside the IT process.",
+   "now": "The hospital has standardised on Cisco phones, RoomOS meeting rooms and a central UCM cluster at each site. Devices are registered in ISE, and unregistered laptops are shut out of network ports. Staff who do not need a desk phone use the Webex App as a softphone.",
+   "customer_impact": "Clinicians and patients get more reliable calls, and IT spends less time on fixes and upgrades. The hospital can add a new tower without rebuilding its network or phone systems.",
+   "commercial": "This is a reference case for a full collaboration and network standard, covering phones, room devices, contact centre and ISE. It supports upsell of desk phones, wireless handsets and Webex App seats for a large expansion. The Webex App point helps sell softphone licences as a cheaper alternative to extra endpoints.",
+   "buyers": "Healthcare CIO and IT directors, collaboration or telecom engineering leads, contact centre managers, and clinical operations leaders.",
+   "objection": "Standardising on one vendor creates lock-in risk. Answer: the hospital kept its existing calling environment running and added devices onto it; open integrations such as Microsoft Teams Rooms also remain in use.",
+   "pitch": "Houston Methodist put more than 30,000 devices on one Cisco standard, covering phones, meeting rooms, its patient call centre and network security. The team reports fewer tickets and less downtime, and it can add over 1,000 phones for a new tower without rebuilding. Ask us how a similar standard could simplify your own estate.",
+   "next": "The hospital's Centennial Tower opens in 2027, when more than 1,000 Desk Phone 9851s will be deployed.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "Cisco Unified Communications Manager (UCM)",
+     "meaning": "The central Cisco software that connects and controls phone calls across an organisation."
+    },
+    {
+     "term": "Contact Center",
+     "meaning": "A system that routes incoming customer calls to the right team or person."
+    },
+    {
+     "term": "RoomOS",
+     "meaning": "Cisco's operating software that runs video and meeting room devices."
+    },
+    {
+     "term": "Identity Services Engine (ISE)",
+     "meaning": "A Cisco tool that checks who or what device is allowed onto a company network."
+    },
+    {
+     "term": "Softphone",
+     "meaning": "An app on a laptop or phone that works as a desk phone."
+    },
+    {
+     "term": "Session border controller",
+     "meaning": "A device that securely links internal phone systems with outside calling services."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "a-force-multiplier-for-the-noc-how-msps-can-unlock-372fb6",
