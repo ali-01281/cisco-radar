@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T04:39:23Z",
+ "generated": "2026-12-31T04:44:08Z",
  "items": [
   {
    "id": "project-quarry-expands-to-detecting-memory-poisoni-5ea688",
@@ -2436,50 +2436,37 @@
    "date": "2026-12-14",
    "area": "Splunk & Observability",
    "product": "Splunk Enterprise, Splunk Enterprise Security, Splunk Observability Cloud, Cisco Secure Network Analytics, Cisco Data Fabric",
-   "title": "Splunk outlines five steps to start post-quantum crypto migration, citing Enterprise 10.4 support",
-   "summary": "Splunk by Cisco sets out five practical steps for planning the move to post-quantum cryptography, using existing inventories and telemetry. It highlights that Splunk Enterprise 10.4 adds post-quantum support for TLS 1.3 connections with hybrid key exchange.",
+   "title": "Splunk offers a five-step plan and tools to start post-quantum migration now",
+   "summary": "Splunk by Cisco sets out five practical steps for mapping cryptography, prioritising systems and keeping services healthy during post-quantum changes. It also confirms that Splunk Enterprise 10.4 supports post-quantum cryptography in TLS 1.3 connections with hybrid key exchange.",
    "status": "Insight",
    "impact": "Medium",
    "details": [
     "Splunk Enterprise 10.4 includes post-quantum capabilities for TLS 1.3 connections, with hybrid key exchange.",
-    "Splunk is aligning its PQC roadmap with NIST post-quantum standards and NSA CNSA 2.0 timelines.",
+    "Splunk Enterprise 10.4 post-quantum support was added earlier this year, per the article.",
+    "Splunk Secure Network Analytics and firewall logs can expose key exchange, encryption algorithm and TLS version fields.",
     "Cisco IQ telemetry can add asset inventory, role and criticality context.",
-    "Splunk can analyse Cisco Secure Network Analytics and firewall logs for key exchange, algorithm and TLS version fields.",
-    "Third-party add-ons include CryptView Collector, CryptView CBOM app and SSL Certificate Monitor Add-on; they cover specific sources only.",
-    "Cisco Data Fabric is positioned to bring infrastructure, security and service health views together."
+    "Third-party add-ons include CryptView Collector, the CryptView CBOM for Splunk app and the SSL Certificate Monitor Add-on.",
+    "Splunk is aligning its PQC roadmap with NIST post-quantum standards and NSA CNSA 2.0 timelines.",
+    "The article states that the completeness of the view depends on the available data sources."
    ],
    "compare": [
     {
-     "aspect": "Finding cryptography",
-     "before": "Separate inventories and manual checks",
-     "now": "CBOMs and certificate records correlated with live telemetry"
+     "aspect": "Post-quantum support in Splunk",
+     "before": "Earlier this year, Splunk Enterprise added support for post-quantum cryptography in TLS 1.3 connections.",
+     "now": "Splunk Enterprise 10.4 includes post-quantum capabilities for TLS 1.3 with hybrid key exchange."
     },
     {
-     "aspect": "Prioritising upgrades",
-     "before": "Based on general judgement",
-     "now": "Ranked by data sensitivity, exposure, criticality and vulnerabilities"
-    },
-    {
-     "aspect": "Monitoring changes",
-     "before": "Service health tracked separately from encryption changes",
-     "now": "Service objectives and certificate tests tracked during rollout"
+     "aspect": "Finding cryptography exposure",
+     "before": "Inventories and telemetry were held in separate sources and checked manually.",
+     "now": "Splunk correlates CBOMs, certificate records and operational telemetry to spot gaps and dependencies."
     }
    ],
-   "numbers": [
-    {
-     "value": "10.4",
-     "label": "Splunk Enterprise version with post-quantum TLS 1.3 support"
-    },
-    {
-     "value": "5",
-     "label": "recommended first moves for PQC readiness"
-    }
-   ],
+   "numbers": [],
    "talk": [
-    "Do you know where encryption is used across your systems today, and is there an up-to-date inventory?",
-    "Which of your systems hold data that must stay confidential for many years, and should they be upgraded first?",
-    "Splunk Enterprise 10.4 adds post-quantum support for TLS 1.3 connections with hybrid key exchange.",
-    "Splunk can combine certificate records, network logs and asset context to help prioritise migration work."
+    "Which systems in your environment protect data that must stay confidential for many years, such as health, financial or government records?",
+    "Do you already have a cryptographic bill of materials, or do you know where encryption is used across your applications?",
+    "Splunk can combine network, firewall and asset data to show where weak encryption is used and which systems to fix first.",
+    "Splunk Enterprise 10.4 already supports post-quantum key exchange for TLS 1.3 connections, so customers can start protecting data in transit now."
    ],
    "source": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog/observability/post-quantum-moves-to-make-now.html",
@@ -2488,16 +2475,16 @@
    "raw_title": "Post-Quantum Can’t Wait: 5 Moves to Make Now with Splunk by Cisco",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Quantum computers may one day be able to break the locks that protect today's internet traffic and stored data. This article explains how organisations can start preparing now by finding where their encryption is used and which systems to upgrade first. It also describes how Splunk tools can bring together the information needed to plan and monitor these changes. Splunk Enterprise 10.4 already includes new locks designed to resist future quantum attacks for data sent between systems.",
-   "problem": "Organisations often do not know where cryptography is used across applications, infrastructure and devices. Data captured today could be decrypted later once quantum computers mature, and updating encryption can disrupt services.",
-   "before": "Teams had to rely on separate inventories and manual checks to find cryptography in use. Monitoring of service health during encryption changes was disconnected from security and inventory data.",
-   "now": "Splunk can correlate CBOMs, certificate records and operational telemetry to show documented versus observed encryption. Splunk Enterprise Security adds asset, identity and risk context to rank systems for modernisation. Splunk Observability Cloud tracks service health and certificate tests during rollout.",
-   "customer_impact": "Customers can start mapping cryptographic exposure with tools they may already run. Splunk Enterprise 10.4 customers gain post-quantum protection for machine data in transit.",
-   "commercial": "This is a conversation starter for security and observability refreshes, and for Splunk Enterprise Security and Observability Cloud upsell. It supports attach opportunities with Cisco Secure Network Analytics and Cisco IQ. SEs should position it as a multi-year roadmap rather than a one-off product sale.",
-   "buyers": "CISO and security architects, risk and compliance leads, infrastructure and operations managers, and Splunk platform owners.",
-   "objection": "Customers may say their CBOM is incomplete. Answer that Splunk correlates whatever sources exist, and the article notes completeness depends on available data; the first step is building a baseline from current inventories.",
-   "pitch": "Quantum computers could eventually break today's encryption, so organisations need to start planning now. Splunk by Cisco offers a five-step approach that uses the inventories and telemetry customers already have to show where encryption is used and what to fix first. Splunk Enterprise 10.4 already includes post-quantum protection for data in transit.",
-   "next": "Splunk says it is accelerating its PQC roadmap in line with NIST and NSA CNSA 2.0 timelines; no specific delivery date is given.",
+   "plain": "Quantum computers may one day break the locks that protect today's internet traffic and stored data. This article explains how organisations can start moving to new, harder-to-break locks now, and how Splunk's data tools can help them find where those locks are used. It also notes that Splunk Enterprise 10.4 can already protect data sent between systems using the new locks. The main message is to start early, because the work takes years.",
+   "problem": "Organisations often do not know where cryptography is used across their applications, networks and devices. Moving to post-quantum encryption is complex, and changes can slow or break business services.",
+   "before": "Teams had to assemble cryptographic inventories and service health data by hand, from separate tools. Mapping which systems used which encryption, and deciding what to upgrade first, required heavy coordination.",
+   "now": "The article describes using Splunk to combine existing cryptographic inventories, such as CBOMs and certificate records, with operational telemetry. Splunk Enterprise Security can add asset, identity and risk context to prioritise systems, and Splunk Observability Cloud can track service health during rollout. Splunk Enterprise 10.4 adds post-quantum support for TLS 1.3 with hybrid key exchange.",
+   "customer_impact": "Customers can start mapping cryptographic exposure and protecting data in transit with Splunk Enterprise 10.4, while keeping business services healthy during change. They still need to combine data sources, as the article notes that coverage depends on what they collect.",
+   "commercial": "This content opens conversations about Splunk Enterprise 10.4 upgrades and Splunk Enterprise Security or Observability Cloud for PQC programmes. It helps position Splunk as a way to tie security, infrastructure and operations data together. Be careful not to overstate coverage, since the article says the view depends on available data sources.",
+   "buyers": "CISOs, security architects, infrastructure and network engineering leads, and SRE or observability teams responsible for service health.",
+   "objection": "Quantum computers are not here yet, so this can wait. Answer: data captured today can be decrypted later, and multi-year migrations need to start early.",
+   "pitch": "Quantum computers could eventually break today's encryption, and organisations need years to switch. Splunk helps teams find where encryption is used, decide what to fix first, and keep services running during the change. Splunk Enterprise 10.4 already protects data in transit with post-quantum-ready encryption.",
+   "next": "Ongoing PQC roadmap delivery in alignment with NIST and CNSA 2.0 timelines; the article gives no specific date.",
    "glossary": [
     {
      "term": "Post-quantum cryptography (PQC)",
@@ -2505,44 +2492,43 @@
     },
     {
      "term": "Crypto-agility",
-     "meaning": "The ability to change encryption methods quickly as standards and threats evolve."
+     "meaning": "The ability to quickly swap out encryption methods as standards and threats change."
+    },
+    {
+     "term": "Cryptographic bill of materials (CBOM)",
+     "meaning": "A list of all the encryption methods, libraries and certificates an organisation uses."
     },
     {
      "term": "TLS 1.3",
-     "meaning": "The current standard protocol that secures data sent between web servers and clients."
-    },
-    {
-     "term": "CBOM (cryptographic bill of materials)",
-     "meaning": "A list of all the encryption algorithms, libraries and certificates an organisation uses."
+     "meaning": "The current standard protocol that keeps data sent over networks and websites private."
     },
     {
      "term": "Hybrid key exchange",
-     "meaning": "Combining a traditional encryption method with a quantum-resistant one for extra protection."
+     "meaning": "Combining a traditional encryption key with a post-quantum key so both must be broken to read the data."
     },
     {
-     "term": "Splunk Enterprise Security",
-     "meaning": "Splunk's security tool that collects and analyses logs to detect and prioritise risks."
+     "term": "Splunk Observability Cloud",
+     "meaning": "A Splunk cloud service that monitors how well applications and business services are performing."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "architect-lasting-customer-relationships-with-dial-ed3f0b",
    "date": "2026-12-14",
    "area": "AI & Agentic",
-   "product": "Webex AI Agent Platform, Webex Contact Center, Dialog, AI Agent Studio, Cisco Cloud Control",
+   "product": "Dialog, Webex AI Agent Platform, Webex Contact Center, Cisco Cloud Control",
    "title": "Dialog gives Webex AI agents memory and follow-through beyond each conversation",
-   "summary": "Cisco introduces Dialog, the agentic harness behind the Webex AI Agent Platform, which lets agents keep customer context, pick up unfinished work and act after a chat ends. It aims to cut the repeated explaining, ticket hopping and queuing customers face today, under enterprise policy controls.",
+   "summary": "Cisco introduces Dialog, an agentic foundation for the Webex AI Agent Platform that keeps customer context and continues work after a conversation ends. It lets agents resume unfinished requests, wait for business events or human decisions, and only close requests once outcomes are verified.",
    "status": "Announced",
-   "impact": "Medium",
+   "impact": "High",
    "details": [
     "Dialog is the agentic harness powering the Webex AI Agent Platform.",
-    "Four capabilities: long-horizon agentic execution, relationship context, self learning and rapid onboarding.",
-    "Learning changes to playbooks, skills and knowledge can be compared, tested and approved before deployment.",
-    "AI Agent Studio lets teams onboard agents from existing conversations, policies and procedures.",
-    "Supports AI Concierge, AI Receptionist and third-party conversational experiences.",
+    "Four capabilities: long-horizon agentic execution, relationship context, self-learning and rapid onboarding.",
+    "Supports AI Concierge and AI Receptionist, plus third-party conversational experiences.",
     "Runs on Cisco's networking and security infrastructure and is managed through Cisco Cloud Control.",
-    "GetixHealth is an early design partner exploring Dialog in Webex Contact Center for financial assistance eligibility workflows."
+    "Dialog is a new capability in Webex Contact Center, currently being explored by early design partners.",
+    "Improvements to playbooks, skills and knowledge are compared, tested and approved as new versions before deployment."
    ],
    "compare": [
     {
@@ -2580,43 +2566,43 @@
    "raw_title": "Architect lasting customer relationships with Dialog in the ...",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Customers often have to repeat their problem, open new tickets and wait in new queues, because each contact starts fresh. Dialog is a software layer that lets Cisco's AI customer service agents remember the history, keep working on a request after the chat ends, and pick up again when a document or a person's decision arrives. It is designed to run within the rules and approval steps a company sets, so the AI does not act outside its limits. The aim is for customers to feel they have one continuous relationship rather than a series of separate contacts.",
-   "problem": "Customers often must explain the same issue again, open new tickets and wait in multiple queues. Most AI systems treat each conversation as a fresh start, so the work stalls when the chat ends.",
-   "before": "Customer experience systems were built around single interactions: a conversation started, an agent responded, and the session ended. Any follow-through depended on the customer or on staff manually passing information between teams and systems.",
-   "now": "Dialog keeps the progress of each request and resumes it after a business event, scheduled follow-up or human decision. It keeps a persistent view of the customer across channels and teams, and it can suggest playbook improvements that teams compare, test and approve before deployment. Teams set up agents in AI Agent Studio using existing policies and procedures.</now>\n<parameter name=\"details\">[\"Dialog is the agentic harness powering the Webex AI Agent Platform.\",\"Four capabilities: long-horizon agentic execution, relationship context, self learning and rapid onboarding.\",\"Requests are marked fulfilled only once defined outcomes are verified.\",\"Playbook, skill and knowledge changes are compared, tested and approved before a new version is deployed.\",\"Supports AI Concierge, AI Receptionist and third-party conversational experiences.\",\"Runs on Cisco's networking and security infrastructure and is managed through Cisco Cloud Control.\",\"Early design partner GetixHealth is exploring Dialog in Webex Contact Center for financial assistance eligibility workflows; it expects eligibility workload to double.\",\"No pricing, availability date or general release date is stated in the article.\"]",
-   "customer_impact": "Customers stop repeating themselves and get follow-through without re-queuing, while staff keep control of complex cases. Organisations keep governance over how AI acts on their behalf.",
-   "commercial": "Dialog strengthens the case for Webex AI Agent and Webex Contact Center as a continuity platform rather than a single-chat bot. It supports conversations about expanding AI agent scope into back-office workflows. Position it as an upsell for existing Webex Contact Center customers, but confirm availability and packaging, as the article gives none.</commercial>\n<parameter name=\"buyers\">Contact centre leaders, customer experience directors, CIOs and CISOs in regulated sectors such as healthcare and financial services.</buyers>\n<next>Cisco has not stated a general availability date in this article; GetixHealth is still exploring the capability.</next>\n<next_date></next_date>\n<same_as></same_as>\n<objection>Will the AI agent act without proper oversight? Answer: Dialog works within enterprise policies and guardrails, changes to playbooks are tested and approved before deployment, and Cisco Cloud Control provides management and governance.</objection>",
-   "buyers": "Contact centre leaders, customer experience and service operations heads, CIOs and CISOs concerned with AI governance.",
+   "plain": "Dialog is a new engine that helps customer-service AI assistants remember a customer's history and keep working on their problem after the chat or call has ended. Today customers often have to repeat themselves and wait across several teams. Dialog aims to carry the context forward so the customer does not have to start over. Companies stay in control, because the AI follows their rules and can be managed through Cisco's central cloud management tool.",
+   "problem": "Customers often must explain their issue again, open new tickets and wait in new queues because each conversation starts fresh. Their needs depend on policies, other teams and details shared days earlier, which the service system does not carry forward.",
+   "before": "Customer experience systems were built around single interactions. An agent answered, the session ended, and the customer or staff had to chase the next step and pass context between teams and systems by hand.",
+   "now": "Dialog keeps a persistent understanding of each customer and brand relationship across channels and time. Agents can pause work while waiting for an event, a scheduled follow-up or a human decision, then resume where they left off. Teams can onboard agents from existing policies and procedures in AI Agent Studio and approve proposed improvements before deployment.",
+   "customer_impact": "Customers no longer need to explain their issue again or chase each team, and staff can focus on complex cases. Companies keep policy control over what the AI does.",
+   "commercial": "Dialog is a natural upsell for customers already using Webex AI Agent or Webex Contact Center, and it supports a move to higher-value AI tiers. It also strengthens the case for Cisco Cloud Control governance as a cross-sell. Position it against contact-centre rivals by stressing continuity and governance, not just faster answers.",
+   "buyers": "Contact centre leaders, customer experience and CX product owners, CIO and CISO teams, and healthcare or regulated-industry operations managers.",
    "objection": "Pushback: \"We already have a chatbot that works.\" Answer: Dialog is about what happens after the chat ends, carrying open requests and approvals forward, so ask where your customers currently have to start over.",
-   "pitch": "Dialog is the relationship layer behind Webex AI Agent, so customers don't have to start over each time they get in touch. It remembers history and open requests, keeps working after a chat ends, and resumes when the next step happens. Your teams keep control through policies, approvals and Cisco Cloud Control.</pitch>\n<parameter name=\"problem\">Customers must explain their issue again, open new tickets and wait in new queues because each contact starts from scratch. Follow-up work often depends on policies, other teams and systems, and context gets lost between channels.",
-   "next": "Dialog is described as a new capability; the article gives no general availability date.",
+   "pitch": "Dialog is a new engine for Webex AI Agents that remembers each customer and keeps working on their request after the conversation ends. It waits for the next step, resumes where it left off and only closes a request once the outcome is confirmed. Companies keep control through their own policies and Cisco Cloud Control.",
+   "next": "Cisco describes Dialog as a new capability in Webex Contact Center being explored by early design partners; no general availability date is given in the article.",
    "glossary": [
     {
-     "term": "Agentic AI",
-     "meaning": "Artificial intelligence that can take actions and carry out multi-step tasks, not just generate replies."
+     "term": "Dialog",
+     "meaning": "Cisco's new engine that lets customer-service AI agents remember context and keep working on tasks over time."
     },
     {
-     "term": "Agentic harness",
-     "meaning": "The underlying software framework that manages how AI agents run, remember context and connect to other systems."
+     "term": "Agentic AI",
+     "meaning": "Artificial intelligence that can take actions, such as updating systems or chasing a next step, rather than only writing replies."
     },
     {
      "term": "Webex AI Agent Platform",
-     "meaning": "Cisco's platform for building customer-facing AI agents that handle conversations in Webex services."
+     "meaning": "Cisco's Webex product for building AI assistants that handle customer conversations."
     },
     {
      "term": "Webex Contact Center",
-     "meaning": "Cisco's cloud software for handling customer calls, chats and messages in a service centre."
-    },
-    {
-     "term": "AI Agent Studio",
-     "meaning": "The Cisco tool where teams set up an AI agent's role, knowledge, policies and permitted actions."
+     "meaning": "Cisco's cloud software for running a company's customer phone, chat and messaging support."
     },
     {
      "term": "Cisco Cloud Control",
-     "meaning": "Cisco's cloud management console used to govern and manage its products and services."
+     "meaning": "Cisco's cloud management service used to set security and governance rules across products."
+    },
+    {
+     "term": "AI Agent Studio",
+     "meaning": "The tool where a company describes an AI agent's role, adds its policies and tests it before going live."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "access-manager",
@@ -2723,179 +2709,147 @@
    "id": "this-is-the-way-how-msps-turn-cisco-iq-apis-and-mc-6ebf08",
    "date": "2026-12-11",
    "area": "AI & Agentic",
-   "product": "",
-   "title": "This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps",
-   "summary": "Move from reactive NOC firefighting to AgenticOps. Learn how to leverage Cisco IQ APIs and the Model Context Protocol to operationalize production workflows across multi-tenant estates—with no custom code required.",
+   "product": "Cisco IQ (APIs and MCP Server), Meraki, Catalyst",
+   "title": "Cisco IQ APIs and MCP server let MSPs build read-only AgenticOps workflows without custom code",
+   "summary": "Managed service providers can use Cisco IQ's official APIs and MCP server to let AI agents gather telemetry, assess exposure and draft change tickets across customer networks. Agents work in read-only discovery mode, and engineers sign off before any production change is made.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Five Cisco IQ API domains: Product, Asset, Assessment, Lifecycle, and Conformance & Standards",
+    "Official Cisco IQ MCP Server connects AI agents to Meraki and Catalyst endpoints",
+    "10 production-ready NOC prompts organised across the five domains",
+    "Agents operate in strict read-only discovery loops; NOC engineers sign off before changes",
+    "Cisco AI-Era Cyber Defense Partner Playbook describes a 5-level maturity model for vulnerability operations",
+    "Part 3 of the series will cover multi-MCP orchestration with telemetry and active monitoring servers",
+    "$1M Cisco Builders Challenge and monthly MS VoE webinars are offered as next steps"
+   ],
+   "compare": [
+    {
+     "aspect": "Build effort",
+     "before": "Custom scripts and middleware written by specialist developers",
+     "now": "Official APIs and MCP server connect AI agents with no custom glue code"
+    },
+    {
+     "aspect": "Change control",
+     "before": "Manual checks and ticket-driven firefighting",
+     "now": "Read-only AI discovery with engineer sign-off before any change"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "5",
+     "label": "Cisco IQ API domains"
+    },
+    {
+     "value": "10",
+     "label": "Ready-to-use NOC prompts"
+    },
+    {
+     "value": "Level 1 to 4",
+     "label": "Maturity climb in the partner playbook"
+    }
+   ],
+   "talk": [
+    "Discovery question: How much of your NOC team's time goes to reacting to tickets and manually checking customer devices each week?",
+    "Cisco IQ gives MSPs five API domains covering inventory, security advisories, lifecycle dates and configuration conformance.",
+    "The Cisco IQ MCP server lets AI agents query Meraki and Catalyst across several customer tenants without custom code.",
+    "Agents work read-only and stage changes for engineer sign-off, so production stays under human control."
+   ],
    "source": "Cisco Blogs: Partner",
    "url": "https://blogs.cisco.com/partner/this-is-the-way-how-msps-turn-cisco-iq-apis-and-mcp-into-practical-agenticops/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:34:52Z",
    "raw_title": "This Is the Way: How MSPs Turn Cisco IQ APIs and MCP into Practical AgenticOps",
    "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "microsoft-releases-update-to-address-cve-2026-1055-4426a9",
-   "date": "2026-12-11",
-   "area": "Security",
-   "product": "",
-   "title": "Microsoft Releases Update to Address CVE-2026-105519",
-   "summary": "Cisco Talos is tracking the out-of-band (OOB) disclosure of CVE-2026-105519, affecting Microsoft IIS.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "Microsoft Releases Update to Address CVE-2026-105519",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "patching-at-the-speed-of-risk-accelerating-securit-7ee26e",
-   "date": "2026-12-11",
-   "area": "Security",
-   "product": "",
-   "title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
-   "summary": "AI is accelerating cyber threats.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Splunk Blog (splunk.com)",
-   "url": "https://www.splunk.com/en_us/blog/security/accelerating-security-without-disrupting-the-business.html",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "small-business-cybersecurity-5-trends-to-watch-in-0f5719",
-   "date": "2026-12-10",
-   "area": "Security",
-   "product": "",
-   "title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
-   "summary": "AI is turbocharging cybercrime, making phishing and ransomware serious risks for SMBs. Don't face these threats alone.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/small-business-cybersecurity-5-trends-to-watch-in-2027-and-how-to-prepare/",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "planning-for-the-holidays-and-your-next-cybersecur-5b9b6a",
-   "date": "2026-12-10",
-   "area": "Security",
-   "product": "",
-   "title": "Planning for the holidays, and your next cybersecurity event",
-   "summary": "Pierre offers tips on staying ahead of new security threats while making sure to acknowledge your team's hard work during this busy season.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/planning-for-the-holidays-and-your-next-cybersecurity-event/",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "Planning for the holidays, and your next cybersecurity event",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "cve-2026-142748-nemesiis-and-cve-2026-145705-iis2b-151c95",
-   "date": "2026-12-10",
-   "area": "Security",
-   "product": "",
-   "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
-   "summary": "Cisco Talos is tracking two of the vulnerabilities that were disclosed and patched by Microsoft on December 8th 2026.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
-   "origin": "auto",
-   "added": "2026-12-31T04:34:52Z",
-   "raw_title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
-   "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "This is a guide for companies that run networks for other businesses, showing how to use AI helpers to watch those networks and spot problems. Cisco has published a set of tools, called APIs, that let software ask Cisco for information about equipment, software versions and security warnings. A newer tool, the MCP server, lets an AI assistant use these tools directly without a team of programmers writing custom links. The AI only reads and prepares suggested fixes, and a human engineer must approve any change before it happens.",
+   "problem": "Network operators at MSPs spend much of their time reacting to tickets and manually checking devices across many customers. Building custom scripts to pull this data together is slow, fragile and needs software engineering skills many firms lack.",
+   "before": "MSP engineers had to learn scripting languages such as Python and write their own code to pull data from Cisco systems. Keeping that custom middleware working was costly and fragile.",
+   "now": "Cisco IQ publishes five API domains covering product catalogue, asset inventory, assessment, lifecycle and conformance data. The Cisco IQ MCP server connects these directly to an AI agent, which discovers the tools and queries Meraki and Catalyst endpoints across several customer tenants in parallel. The article gives 10 ready-to-use NOC prompts mapped to these domains, and agents stage change tickets for engineer sign-off rather than writing to production.",
+   "customer_impact": "MSP customers can get faster insight into security exposure, end-of-support dates and configuration drift across their estates. Their engineers keep control over any production change.",
+   "commercial": "This helps partners grow managed services by letting them offer AI-driven NOC operations without hiring large software teams. It supports conversations about Meraki and Catalyst managed services and about Cisco IQ as a subscription or partner capability. Partners can also be pointed to the Builders Challenge as a route to build and showcase their own agentic workflows.</commercial>\n<parameter name=\"buyers\">MSP NOC managers, managed services practice leads, network architects and partner technical leaders.",
+   "objection": "Our team can't trust AI with customer networks. Answer: The model described is read-only discovery with mandatory engineer sign-off before any change is committed, so the AI prepares work rather than making it.",
+   "pitch": "Cisco IQ now offers official APIs and an MCP server that let AI agents check your customers' Meraki and Catalyst networks across tenants. The agents only read data and draft change tickets, and your engineers approve everything before it goes live. This lets MSPs offer smarter managed services without building custom software.",
+   "next": "Part 3 of the series, on multi-MCP orchestration, is coming up. Monthly MS VoE webinars are also available for partners.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "Cisco IQ",
+     "meaning": "Cisco's set of intelligence services that provide data on equipment, software versions, security advisories and support dates."
+    },
+    {
+     "term": "API",
+     "meaning": "A set of rules that lets one piece of software request information from another automatically."
+    },
+    {
+     "term": "MCP (Model Context Protocol) server",
+     "meaning": "A connector that lets an AI assistant find and use business tools and data sources in a standard way."
+    },
+    {
+     "term": "AgenticOps",
+     "meaning": "Running network operations with AI agents that gather information and carry out multi-step tasks under human oversight."
+    },
+    {
+     "term": "MSP (managed service provider)",
+     "meaning": "A company that runs IT or network services on behalf of other businesses for a fee."
+    },
+    {
+     "term": "Meraki and Catalyst",
+     "meaning": "Cisco's cloud-managed networking brand (Meraki) and its enterprise campus networking brand (Catalyst)."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "php2shell-take-two-mitigating-with-shirudo-6840e8",
    "date": "2026-12-10",
    "area": "Security",
-   "product": "Shirudo, Isovalent (Cisco) eBPF security platform",
-   "title": "Shirudo sandbox shields Apache against PHP2Shell flaws without upgrading PHP or rebooting",
-   "summary": "Cisco's Isovalent team shows how an open source Shirudo package can restrict what an attacker can do on a compromised Apache server running PHP. The shield blocks unauthorised programs, outside network connections and PHP file changes while PHP is upgraded later, with no reboot.",
+   "product": "Shirudo, Isovalent (Tetragon), Apache with mod_php (third-party)",
+   "title": "Shirudo app-sandbox shields Apache against PHP2Shell without a PHP upgrade or reboot",
+   "summary": "Isovalent shows how a signed Shirudo package can restrict what an attacker can do after exploiting the PHP2Shell flaws on Apache, blocking program launches, outbound connections and PHP file changes. The shield loads into the running system with no PHP upgrade or reboot.</summary>\n<parameter name=\"status\">Insight",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "Mitigates PHP2Shell: CVE-2026-109618 (memory corruption after PHP runs out of memory) and CVE-2026-109619 (stale global state between requests).",
-    "Affects PHP-FPM, Apache with mod_php, php-cgi, FrankenPHP and LiteSpeed; article focuses on Apache with mod_php.",
-    "Disclosed by PHP on 21 October 2026; the advisory still recommends upgrading PHP.",
-    "Sandbox blocks program execution (exec list empty), external network connections (only private and loopback ranges allowed) and create, rename or write of *.php files.",
-    "Package is built as app-sandbox version 1.0.0, signed by the operator and distributed via an OCI registry.",
-    "Installation needs no PHP upgrade and no reboot; remote attestation lets operators verify the deployment.",
-    "Shirudo is open source; Isovalent may later distribute pre-built, signed shields through trusted registries.",
-    "Hands-on Mitigating PHP2Shell with Shirudo lab is available."
+    "Advisories: CVE-2026-109618 (memory corruption after PHP runs out of memory) and CVE-2026-109619 (stale global state carried between requests).",
+    "Affects PHP-FPM, Apache with mod_php, php-cgi, FrankenPHP and LiteSpeed; this article focuses on Apache with mod_php.",
+    "Sandbox rules: no additional programs allowed (exec = []), network access limited to localnet ranges, deny create, rename and write for *.php.",
+    "Package app-sandbox-1.0.0 is built with signed upatch and unload directive, distributed via an OCI registry, with signed registry index.",
+    "Signing keys stay on the operator machine; target verifies package authenticity and integrity before loading.",
+    "Mitigation is a test and lab example; real applications may need different permissions.",
+    "Disclosed by PHP on 21 October 2026; article published 10 December 2026."
    ],
    "compare": [
     {
-     "aspect": "Mitigation method",
-     "before": "Upgrade PHP across all production servers and wait for rollout.",
-     "now": "Load a signed eBPF shield on running servers to restrict attacker actions while patching continues."
+     "aspect": "Protection during patch window",
+     "before": "Wait for PHP upgrade across all servers; compromised processes unrestricted",
+     "now": "Signed shield loaded into running kernel restricts program launches, outbound traffic and PHP file writes"
     },
     {
-     "aspect": "Reboot needed",
-     "before": "Typically yes for a PHP update on affected systems.",
-     "now": "No reboot or PHP change needed for the shield."
+     "aspect": "Downtime",
+     "before": "Upgrades typically need a rollout and may need restarts",
+     "now": "No PHP upgrade or reboot required for the mitigation"
     },
     {
-     "aspect": "Attacker actions in test",
-     "before": "Writing PHP files, running programs and outbound connections all succeeded.",
-     "now": "Those actions are blocked by the sandbox while local services keep working."
+     "aspect": "Who builds the protection",
+     "before": "Operators write their own fixes",
+     "now": "Operators can build and sign shields, or use pre-built shields from trusted registries such as Isovalent's"
     }
    ],
    "numbers": [
     {
      "value": "2",
-     "label": "Critical PHP flaws (PHP2Shell) disclosed 21 October 2026"
+     "label": "Critical PHP vulnerabilities covered"
     },
     {
      "value": "0",
-     "label": "Reboots required for the Shirudo shield"
+     "label": "PHP upgrades or reboots needed for the mitigation"
     }
    ],
    "talk": [
-    "Discovery question: How long does a PHP or web server patch take to roll out across your production estate today?",
-    "The shield works at the operating system level, so PHP itself does not need to be upgraded first.",
-    "Rules are cryptographically signed, so an attacker with server access cannot quietly switch them off.",
-    "Shirudo is open source and designed to work with AI agents to build shields quickly after a new disclosure."
+    "Question: How long does it take your team to roll out a PHP security update across production servers today?",
+    "Shirudo lets you restrict what an attacker can do on a running server, without waiting for a PHP upgrade or reboot.",
+    "Shields are cryptographically signed and verified on the target, so only approved protections can be loaded.",
+    "Isovalent is also positioned to distribute pre-built, tested shields through trusted registries."
    ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/php2shell-mitigate-with-shirudo/",
@@ -2904,162 +2858,298 @@
    "raw_title": "PHP2Shell, Take Two: Mitigating with Shirudo",
    "kind": "blog",
    "src_ok": true,
-   "plain": "PHP is a widely used programming language that runs many websites. Two serious flaws in it let an outsider take control of a web server without logging in. This article shows a way to limit the damage while the official fix is rolled out, by putting rules on what the web server is allowed to do. The rules are signed, so they cannot be changed quietly, and they can be applied without restarting the machine.",
-   "problem": "Two critical PHP flaws let an unauthenticated attacker run code on web servers. Rolling out a full security update across production systems takes time, leaving servers exposed meanwhile.",
-   "before": "Operators had to upgrade PHP across their infrastructure to close the flaws, which takes time. In the test, a compromised Apache server could write and rename PHP files, run programs and connect to external servers without any restriction.",
-   "now": "Operators can build, sign and deploy an app-sandbox shield that restricts Apache and the PHP it runs. Apache is blocked from launching unlabelled programs such as a shell, connecting outside private network ranges and creating, renaming or writing PHP files, while local services and normal application data writes still work.",
-   "customer_impact": "Customers running Apache with PHP can reduce exposure to PHP2Shell now, without an immediate PHP upgrade or downtime, while still planning the official patch. The shield limits what an attacker can do but is a stopgap, not a replacement for the fix.",
-   "commercial": "This is an open source technique rather than a licensed product, so it does not directly sell licences. It can support Isovalent and Tetragon conversations about runtime security and give SEs a way to help customers with urgent PHP exposure. It also opens a future angle around pre-built, signed shields from trusted registries.",
-   "buyers": "Linux platform and infrastructure teams, web hosting and application operations, security operations teams responsible for patch windows.",
-   "objection": "Customers may ask whether a sandbox replaces patching. Answer: no, it limits what an attacker can do while the PHP upgrade is rolled out, and the official fix should still be applied.",
-   "pitch": "Two critical PHP flaws let attackers run code on web servers. Shirudo lets operators apply a signed protection that stops a compromised Apache server from launching programs, reaching outside networks or changing PHP files. It works without upgrading PHP or rebooting, giving teams time to patch properly.",
-   "next": "The article points readers to the hands-on Mitigating PHP2Shell with Shirudo lab; no further release date is given.",
+   "plain": "PHP is a widely used programming language that runs many websites, and two serious flaws in it let outside attackers run their own commands on a server. Upgrading every server takes time, so this article shows a stopgap. A small signed protective package is loaded onto the running server and stops a hacker who has got in from starting other programs, calling out to outside computers or writing new web pages that act as back doors. The server keeps serving its normal pages, and no restart or PHP update is needed for the protection to work.",
+   "problem": "PHP servers affected by the two disclosed flaws can be taken over by unauthenticated attackers, but patching production systems across an estate takes time. Operators need a way to limit the damage in the meantime.",
+   "before": "Operators had to upgrade PHP on every affected server and wait for the rollout to finish. Until then, a compromised Apache process could launch programs, reach outside servers and write PHP back doors without restriction.",
+   "now": "A signed Shirudo app-sandbox package restricts what Apache and the PHP code it runs can do, enforced by eBPF programs in the Linux kernel. Program launches are limited to Apache's own label, outbound connections are limited to local and private address ranges, and creating, renaming or writing *.php files is denied. The package is built, signed and pushed from an operator machine, then verified and installed on the target without a PHP upgrade or reboot.",
+   "customer_impact": "Customers with PHP servers that cannot be patched immediately can reduce what an attacker could do after exploitation. Security teams get a signed, verifiable way to deploy temporary shields.",
+   "commercial": "This is a technical guide rather than a product launch, so it is a conversation starter rather than a sale. It positions Isovalent and Shirudo as a way to bridge patch delays, which could lead to talks on Isovalent Enterprise or Tetragon-based runtime security. Be careful not to overstate it: the article describes a lab example, not a supported product feature.",
+   "buyers": "Linux platform and infrastructure security teams, web hosting operations, and DevSecOps leads responsible for PHP estates.",
+   "objection": "Isn't a shield just a temporary workaround? Answer: yes, it is designed to reduce exposure while a proper security fix (here, a PHP upgrade) is rolled out, not to replace patching.",
+   "pitch": "Isovalent has shown how a signed Shirudo shield can stop an attacker who exploits the PHP2Shell flaws from launching programs, calling outside servers or writing back doors on an Apache server. It works on the running system, with no PHP upgrade or reboot needed. It buys security teams time while patches roll out.",
+   "next": "No specific next milestone is stated in the article. The lab and a prior Tetragon-based article are referenced for hands-on use.",
    "next_date": "2026-12",
    "glossary": [
     {
-     "term": "PHP",
-     "meaning": "A popular programming language used to build many websites and web applications."
-    },
-    {
-     "term": "Remote code execution",
-     "meaning": "A flaw that lets an attacker run their own commands on a server they do not control."
-    },
-    {
-     "term": "Apache",
-     "meaning": "A widely used web server software that delivers websites to visitors."
-    },
-    {
-     "term": "eBPF",
-     "meaning": "A Linux technology that safely runs small checks inside the operating system kernel, the core of the server."
+     "term": "PHP2Shell",
+     "meaning": "A name for two critical PHP flaws that let unauthenticated attackers run code on affected web servers."
     },
     {
      "term": "Shirudo",
-     "meaning": "An open source Cisco-linked platform for deploying signed temporary protections, called upatches, on running Linux systems."
+     "meaning": "An open-source Linux security platform that loads signed protective shields onto running systems."
     },
     {
-     "term": "Sandbox",
-     "meaning": "A restricted area where a program can only do what it has been explicitly allowed to do."
+     "term": "eBPF",
+     "meaning": "A Linux feature that runs small, checked programs inside the operating system kernel to observe and control activity."
+    },
+    {
+     "term": "Upatch",
+     "meaning": "A Shirudo term for a temporary protective shield that blocks a vulnerability while a full fix is rolled out."
     },
     {
      "term": "Remote attestation",
-     "meaning": "A way to prove that a machine is running the expected, unaltered security software."
+     "meaning": "A way to check remotely that a system is running the exact, approved security software it should be."
+    },
+    {
+     "term": "Apache with mod_php",
+     "meaning": "A popular web server setup in which PHP code runs directly inside the web server's processes."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "understanding-quantum-risk-and-the-role-of-pqc-in-1f6d2f",
    "date": "2026-12-09",
-   "area": "Security",
-   "product": "",
-   "title": "Understanding Quantum Risk and the Role of PQC in the WAN",
-   "summary": "Secure your WAN against quantum threats via awareness, prioritization, and crypto-agility. Cisco provides the tools and hybrid cryptography needed to transition to PQC-safe algorithms without disrupting network availability.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "area": "Networking",
+   "product": "Cisco 8000 Series Secure Routers, Catalyst 8000 Edge Series, ISR 1000, AutoVPN (MX OS), Catalyst SD-WAN Manager, Cisco IQ Quantum Readiness Assessment",
+   "title": "Cisco routers add quantum-safe encryption across releases 26.1 to 27.1.1",
+   "summary": "Cisco's WAN routers are gaining post-quantum cryptography (PQC) algorithms in stages, from IOS XE 26.1 through 27.1.1 (planned). Hybrid key exchange lets customers add quantum-safe protection while still connecting to older branch devices.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Cisco 8000 Series Secure Routers: 26.1 adds quantum-safe key setup for IKEv2/IPsec VPNs, MACsec and SSH using ML-KEM.",
+    "26.2 adds ML-KEM for SD-WAN IPsec and TLS 1.3.",
+    "26.2.2 adds ML-DSA (FIPS 204) PKI authentication for IPsec VPNs and quantum-safe signed software and firmware with secure boot.",
+    "27.1 adds ML-KEM for GETVPN and a quantum safety monitoring dashboard in Catalyst SD-WAN Manager.",
+    "Catalyst 8000 Edge Series and ISR 1000: 27.1.1 (planned) adds ML-KEM for IKEv2/IPsec VPNs, MACsec, SSH, SD-WAN IPsec and TLS.",
+    "AutoVPN: 26.1 for IOS XE and 27.1 for MX OS add ML-KEM.",
+    "IOS XE 26.2.2 supports CNSA 2.0 PQC secure boot for Secure Routers.",
+    "Hybrid key exchange combines classical cryptography with ML-KEM and falls back to classical methods if the remote site lacks PQC."
+   ],
+   "compare": [
+    {
+     "aspect": "Quantum-safe key exchange",
+     "before": "Classical algorithms only on WAN and VPN links.",
+     "now": "ML-KEM available on Secure Routers, Edge Series, ISR 1000 and AutoVPN, delivered in software releases."
+    },
+    {
+     "aspect": "Migration approach",
+     "before": "No clear phased path; both ends had to change together.",
+     "now": "Hybrid cryptography lets hubs upgrade first and branches follow at their own pace."
+    },
+    {
+     "aspect": "Hardware trust",
+     "before": "Software and firmware signed with classical methods.",
+     "now": "26.2.2 adds quantum-safe signing and secure boot with ML-DSA, LMS and a Hardware Root of Trust."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "27.1.1",
+     "label": "Planned release adding ML-KEM to Edge Series and ISR 1000"
+    },
+    {
+     "value": "26.1",
+     "label": "First release adding quantum-safe key setup to Secure Routers and AutoVPN"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you know which of your branch routers and VPN links carry data that must stay confidential for many years?",
+    "Start the migration at hub routers, which can talk to both PQC-enabled and classic branch devices at the same time.",
+    "Cisco IQ Quantum Readiness Assessment can map which hardware and software releases support PQC for each function.",
+    "Crypto-agility means software updates can add new protections later, so long hardware refresh cycles do not block progress."
+   ],
    "source": "Cisco Blogs: Networking",
    "url": "https://blogs.cisco.com/networking/understanding-quantum-risk-and-the-role-of-pqc-in-the-wan/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:34:52Z",
    "raw_title": "Understanding Quantum Risk and the Role of PQC in the WAN",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Quantum computers may one day be powerful enough to break the locks that protect today's business data, so companies are preparing new, sturdier locks. This update explains how Cisco's branch and wide-area network (WAN) routers, the devices linking offices together, are gaining these new locks in stages. Customers can switch on the new protection while older branch sites still connect the old way, so nothing has to stop at once. Cisco also offers a readiness assessment to show which devices are ready and where to start.",
+   "problem": "Branch and WAN links carry sensitive data that must stay private for years, yet future quantum computers could break today's encryption. Many routers have long hardware refresh cycles, so customers cannot replace everything at once.",
+   "before": "Customers had to inventory their WAN cryptography themselves and work out which routers and software releases supported PQC. Changes had to be coordinated across both ends of every connection, with no clear phased path.",
+   "now": "Cisco routers gain PQC algorithms through software releases, starting with 26.1 and continuing through 27.1 and the planned 27.1.1. Hybrid key exchange lets hub routers protect traffic with PQC while still serving remote sites that only support classical methods. Customers can expand the migration at their own pace.",
+   "customer_impact": "Network teams can start quantum-safe protection on key hub routers now, without breaking connections to branches that have not yet upgraded. A readiness assessment helps them decide where to start.",
+   "commercial": "This supports refresh conversations, since the strongest PQC features need newer hardware with secure boot, and software updates extend protection to supported devices. It also opens a services opportunity through the Cisco IQ Quantum Readiness Assessment. Position Cisco as a competitor that offers a phased, standards-based path rather than a rip-and-replace project.",
+   "buyers": "Network architects, WAN and branch networking leads, security architects, and IT risk or compliance owners responsible for CNSA 2.0 or NIST alignment.",
+   "objection": "\"Quantum computers are years away, so why act now?\" Answer: data captured today can be decrypted later, so long-lived confidential data is at risk now. The hybrid approach means the work starts without disrupting current operations.",
+   "pitch": "Quantum computers could eventually break today's encryption, so networks need to be ready. Cisco's branch and WAN routers are adding post-quantum protection through software releases from 26.1 onwards, and hybrid mode lets you upgrade gradually. Our Quantum Readiness Assessment can show you where to begin.",
+   "next": "Cisco plans to add ML-KEM to Catalyst 8000 Edge Series and ISR 1000 in release 27.1.1, which is listed as planned rather than available.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "Post-quantum cryptography (PQC)",
+     "meaning": "Encryption methods designed to resist attacks from future quantum computers."
+    },
+    {
+     "term": "WAN (wide area network)",
+     "meaning": "The private network that connects a company's offices, branches and data centres over long distances."
+    },
+    {
+     "term": "ML-KEM (FIPS 203)",
+     "meaning": "A post-quantum standard for safely agreeing on secret keys used to encrypt traffic."
+    },
+    {
+     "term": "IPsec VPN",
+     "meaning": "A secure encrypted tunnel that carries private traffic across an untrusted network such as the internet."
+    },
+    {
+     "term": "Hybrid cryptography",
+     "meaning": "Combining an existing encryption method with a post-quantum one so connections stay secure during the transition."
+    },
+    {
+     "term": "Crypto-agility",
+     "meaning": "The ability to update encryption methods quickly as standards and threats change, without rebuilding the network."
+    },
+    {
+     "term": "Secure boot",
+     "meaning": "A check that a device only starts up running verified, trusted software."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "introducing-ai-smart-search-from-incident-report-t-1c9455",
    "date": "2026-12-09",
-   "area": "Security",
-   "product": "",
-   "title": "Introducing AI Smart Search: From incident report to footage, faster",
-   "summary": "With new AI Smart Search capabilities for Cisco Smart Cameras, help security teams locate footage faster by using simple, plain-English descriptions based on initial reports and bypassing manual filter configurations.",
-   "status": "Insight",
+   "area": "Networking",
+   "product": "Cisco Smart Cameras (Meraki Vision Portal)",
+   "title": "AI Smart Search lets Meraki camera teams find footage from a plain-English description",
+   "summary": "Cisco Smart Cameras now let reviewers search video by typing a plain-English description of a person or vehicle, such as clothing or vehicle colour. This shortens the path from an incident report to the relevant footage, with no firmware change and no extra licence.",
+   "status": "Available now",
    "impact": "Medium",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Networking",
-   "url": "https://blogs.cisco.com/networking/introducing-ai-smart-search-from-incident-report-to-footage-faster/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Introducing AI Smart Search: From incident report to footage, faster",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "the-agentic-enterprise-is-here-is-your-infrastruct-d0dde7",
-   "date": "2026-12-09",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?",
-   "summary": "Scaling AI agents requires unified infrastructure. Learn how to secure your workforce, control token costs, and prove ROI through an integrated system.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Data Center",
-   "url": "https://blogs.cisco.com/datacenter/the-agentic-enterprise-is-here-is-your-infrastructure-ready-to-keep-up/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "vulnerabilities-in-node-js-and-brotli-affecting-ci-8882cc",
-   "date": "2026-12-09",
-   "area": "Security",
-   "product": "Multiple Cisco products (Node.js and Brotli dependencies, incl. Duo Network Gateway, Nexus 3000/9000, RoomOS, Secure Workload, ESC)",
-   "title": "Node.js and Brotli flaws hit many Cisco products: check fix dates now",
-   "summary": "Cisco has published an advisory covering high-rated flaws in Node.js and the Brotli decoder that affect a range of Cisco products, with fixed releases arriving between November 2026 and February 2027. Cisco says ASA, FTD, FMC, ISE, IOS XE and SD-WAN are not impacted, and no workarounds exist.</summary>\n<parameter name=\"status\">Advisory",
-   "status": "Advisory",
-   "impact": "High",
    "details": [
-    "Advisory cisco-sa-oct2026-node-js-Jj3SQ19u, version 1.17 final, published 27 October 2026 and updated 9 December 2026.",
-    "Four High-rated flaws: CVE-2026-111497 (Brotli out-of-bounds write, potential RCE), CVE-2026-105482 (DNS truncation with NUL characters), CVE-2026-105483 and CVE-2026-106069 (TLS hostname validation bypass).",
-    "CVSS base score 7.4; no workarounds available.",
-    "Not impacted: Catalyst SD-WAN, ISE, IOS XE, IOS XR, ASA, FMC and FTD.",
-    "Fixed releases include Duo Network Gateway 3.4.2, Packet Tracer 9.2.0 (Dec 2026), Nexus 9000 and 3000 Guest Shell 4.9 or NX-OS 10.x releases (Dec 2026 to Feb 2027), and RoomOS on-premises 11.41.2.3 or 26.7.4.3.",
-    "Secure Workload 4.1.x (Feb 2027); Smart PHY 27.1 (Mar 2027); Private 5G 22.23.4 (date TBD).",
-    "Cisco PSIRT is aware of proof-of-concept exploit code but not of malicious use.",
-    "Splunk and AppDynamics products are covered in a separate Splunk advisory."
+    "Available now in the Meraki Vision Portal for eligible organisations.",
+    "Supported Gen 3 dome camera models: MV13, MV23, MV63 and MV73.",
+    "Supported attributes include clothing colour, vehicle colour and vehicle type.",
+    "Search up to four cameras at a time.",
+    "Each search can cover up to three days; eligible clips can be searched up to two weeks back.",
+    "Person results can continue into a cross-camera search; vehicle results open associated footage.",
+    "No camera firmware change and no additional licence required.",
+    "Does not add new detection; cannot understand arbitrary objects, actions or scenes."
    ],
    "compare": [
     {
-     "aspect": "Cisco product status",
-     "before": "Unknown which products used the affected Node.js and Brotli code",
-     "now": "Affected products, fixed releases and unaffected products are listed"
+     "aspect": "Starting a search",
+     "before": "Translate the report into separate attributes and filters first",
+     "now": "Type the report description in plain English"
     },
     {
-     "aspect": "Customer action",
-     "before": "Waiting for product-by-product information",
-     "now": "Check the affected list, then install the fixed release for each product"
+     "aspect": "Learning curve",
+     "before": "Occasional users must learn the search interface first",
+     "now": "Start from what the team already knows"
+    },
+    {
+     "aspect": "Camera scope",
+     "before": "Filters applied per attribute",
+     "now": "Up to four cameras, up to three days per search"
     }
    ],
    "numbers": [
     {
      "value": "4",
-     "label": "High-rated CVEs addressed"
+     "label": "cameras searchable at once"
     },
     {
-     "value": "7.4",
-     "label": "CVSS base score"
+     "value": "3 days",
+     "label": "maximum span per search"
     },
     {
-     "value": "Feb 2027",
-     "label": "Latest listed fix date (Secure Workload 4.1.x)"
+     "value": "2 weeks",
+     "label": "how far back eligible clips can be searched"
     }
    ],
    "talk": [
-    "Question to ask first: which of your Cisco products run Node.js-based management tools or Nexus switches with Guest Shell enabled?",
-    "Four flaws are rated High; the most serious one (CVE-2026-111497) could allow remote code execution through the Brotli decoder.",
-    "Cisco says there are no workarounds, so the only fix is installing the updated software release for each product.",
-    "Several fixes are not due until 2027, so teams should plan upgrades and ask Cisco for dates on each affected product."
+    "Discovery question: when an incident report comes in, how long does it take your team to get from the report to the right footage today?",
+    "AI Smart Search lets reviewers type the report wording as written, instead of translating it into filters first.",
+    "It works only on supported Gen 3 dome cameras, using the people, vehicle and attribute labels the cameras already generate.",
+    "No camera firmware change or additional licence is needed, so existing Gen 3 customers can try it on eligible organisations."
+   ],
+   "source": "Cisco Blogs: Networking",
+   "url": "https://blogs.cisco.com/networking/introducing-ai-smart-search-from-incident-report-to-footage-faster/",
+   "origin": "auto+ai",
+   "added": "2026-12-31T04:25:25Z",
+   "raw_title": "Introducing AI Smart Search: From incident report to footage, faster",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Cisco has added a feature to its cloud-managed security cameras that lets staff search video by typing a normal sentence, such as \"a person in a red top near the east entrance\". Before, staff had to translate that description into a set of filters and settings before they could start looking. Now the search can begin straight away from what the team already knows about an incident. It is aimed at security and facilities teams who need to review footage quickly, including occasional users who may not know the search tools well.",
+   "problem": "Security and facilities teams often receive an incident report written as a sentence, but video search tools need that sentence translated into filters, camera choices and time ranges. This slows investigators down and makes occasional users learn the interface before they can start.",
+   "before": "Reviewers had to break a description into separate attributes and set each filter by hand, choose cameras and set time ranges before a search could start. Occasional users often needed to learn the interface first.",
+   "now": "Users type the description in plain English, such as clothing or vehicle colour, and add camera names or tags and a time range. The search then uses the people, vehicle and attribute labels already generated by supported Gen 3 cameras. Results can be opened for footage review or followed into a cross-camera search.",
+   "customer_impact": "Security and facilities teams can move from an incident report to relevant footage faster, without learning filter settings first. Existing eligible Gen 3 camera customers get this with no firmware change or extra licence.",
+   "commercial": "This is a value-add for existing Gen 3 Smart Camera customers, so it supports adoption and expansion of the camera estate without extra licence cost. It can help position Gen 3 dome cameras in refresh or new physical security discussions. SEs should be clear it is a search improvement on existing detection, not new analytics.",
+   "buyers": "Physical security managers, facilities and building operations leads, and IT or Meraki administrators who manage the Meraki Vision Portal.",
+   "objection": "\"Can it find anything in the video, like any object or action?\" Answer: no. It searches only people and vehicles using the supported attributes the cameras already generate, and it does not add new detection.",
+   "pitch": "Cisco has added AI Smart Search to its Meraki smart cameras. Security staff can type a plain-English description of a person or vehicle, such as clothing colour, and the search starts from the report rather than from a set of filters. It works on supported Gen 3 dome cameras with no firmware change and no extra licence, so teams can start reviewing footage faster.",
+   "next": "Free 90-day camera trial is available for customers to try the feature.",
+   "glossary": [
+    {
+     "term": "Cisco Smart Cameras",
+     "meaning": "Cisco's cloud-managed video cameras, which connect to the Cisco networking platform for physical security."
+    },
+    {
+     "term": "Meraki Vision Portal",
+     "meaning": "The cloud web portal where customers sign in to manage and review video from their cameras."
+    },
+    {
+     "term": "Event Search",
+     "meaning": "The existing camera feature that finds recorded video based on people, vehicles and time ranges."
+    },
+    {
+     "term": "Gen 3 dome camera",
+     "meaning": "A third-generation ceiling-style camera with a round housing, of the supported MV13, MV23, MV63 and MV73 models."
+    },
+    {
+     "term": "Metadata",
+     "meaning": "Descriptive labels, such as clothing colour or vehicle type, that the camera already attaches to what it sees."
+    },
+    {
+     "term": "Firmware",
+     "meaning": "The built-in software that runs a device, which here does not need updating for this feature."
+    }
+   ],
+   "pv": 6
+  },
+  {
+   "id": "vulnerabilities-in-node-js-and-brotli-affecting-ci-8882cc",
+   "date": "2026-12-09",
+   "area": "Security",
+   "product": "Multiple Cisco products (Node.js and Brotli dependencies), incl. AI PODs for Collaboration, Secure Workload, Nexus 3000/9000 (Guest Shell), Private 5G, Business Process Automation, Packet Tracer, Cloud Connect, CMX",
+   "title": "Node.js and Brotli flaws reach many Cisco products; patch affected software now",
+   "summary": "Cisco has published an advisory covering high-severity flaws in Node.js and the Brotli decoder that could allow remote code execution or traffic interception in affected products. Several products have fixed releases now, while others have fixes due between November 2026 and February 2027.",
+   "status": "Advisory",
+   "impact": "High",
+   "details": [
+    "Four high-severity (SIR High) CVEs, with a base CVSS score of 7.4.",
+    "CVE-2026-111497 is a Brotli decoder out-of-bounds write that could allow remote code execution.",
+    "Affected Node.js release lines: 22.x, 24.x and 26.x.",
+    "No workarounds are available; fixes come in software releases.",
+    "Examples of fixed releases: Packet Tracer 9.2.0 (Dec 2026), Duo Authentication Proxy 6.8.1 (Nov 2026), Nexus 9000 NX-OS 10.7.1 (Dec 2026), Secure Workload 4.1.x (Feb 2027).",
+    "Priority products ASA, FTD, FMC, ISE, IOS XE, IOS XR and Catalyst SD-WAN are reported as not impacted.",
+    "Cisco PSIRT is aware of proof-of-concept exploit code but knows of no malicious use.",
+    "Advisory version 1.17 was finalised on 9 December 2026."
+   ],
+   "compare": [
+    {
+     "aspect": "Finding exposure",
+     "before": "Customers checked each product separately.",
+     "now": "Cisco lists affected and unaffected products with bug IDs and fix dates."
+    },
+    {
+     "aspect": "Fix timing",
+     "before": "Unclear when fixes would arrive.",
+     "now": "Fixed release dates run from November 2026 to February 2027."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "4",
+     "label": "High-severity CVEs"
+    },
+    {
+     "value": "7.4",
+     "label": "Base CVSS score"
+    },
+    {
+     "value": "Nov 2026 to Feb 2027",
+     "label": "Fix release window"
+    }
+   ],
+   "talk": [
+    "Which of your Cisco platforms or software versions are in your estate, and do you know whether they run Node.js or Brotli components?",
+    "Several affected products have fixes arriving between November 2026 and February 2027, so plan upgrade windows against those dates.",
+    "Cisco reports no known malicious use yet, but proof-of-concept exploit code is publicly available, so the window to act is short.",
+    "No workarounds are listed; the fix is a software upgrade, so check memory and hardware compatibility first."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
@@ -3067,75 +3157,74 @@
    "added": "2026-12-17T23:00:07Z",
    "raw_title": "Vulnerabilities in Node.js and Brotli Affecting Cisco Products: October 2026",
    "src_ok": true,
-   "plain": "Cisco has published a security warning about weaknesses in Node.js, a widely used engine that runs many web-based programs, and in Brotli, a tool that unpacks compressed data. Some of Cisco's products use these building blocks, so an attacker could potentially take control of or spy on them. Cisco lists which products are affected and when each fix will be ready. Customers should check that list and plan to install the updates on time.",
-   "problem": "Node.js and Brotli are common building blocks inside many software products, so a flaw in them can reach Cisco products that use them. The flaws could let attackers run commands remotely or intercept traffic.",
-   "before": "Customers had no notice of which Cisco products used the affected components. Cisco was still investigating and updating its affected-product list through November and December 2026.",
-   "now": "Cisco has confirmed which products are affected, which are not, and the fixed release for each. Four High-rated CVEs are addressed, with no workarounds available. Cisco also says it is not aware of malicious use of these flaws, though proof-of-concept exploit code exists.",
-   "customer_impact": "Customers running affected Cisco products need to find their fixed release and schedule upgrades, since there is no workaround. Those running unaffected platforms such as ASA, FTD and ISE can confirm their exposure from the advisory.</customer_impact>\n<parameter name=\"commercial\">This advisory gives SEs a reason to review customers' estate and confirm software-maintenance coverage so fixed releases can be obtained. It can open upgrade and refresh conversations for products with fixes arriving late 2026 or 2027. Customers with older or end-of-support products may need a hardware or licence conversation.</commercial>\n<parameter name=\"buyers\">Security operations and PSIRT contacts, network and data centre operations leads, and the customer's Cisco account team or TAC contacts.</buyers>\n<next\">Fixed releases roll out between November 2026 and February 2027, with some dates still TBD.</next>\n<next_date>2027-02</next_date>\n<same_as>Java4Shell flaw in OpenJDK affects many Cisco products: check fix dates now</same_as>",
-   "commercial": "This advisory creates an urgent reason to review installed bases and upgrade plans, which can support software subscription renewals and upgrade services. SEs can use the not-impacted list to reassure priority-product customers quickly. Nexus and Duo customers are the most likely to need action in the near term.",
-   "buyers": "Security operations and vulnerability management teams, network operations leads, and owners of Nexus data centre switches and Duo deployments.",
-   "objection": "The customer says they don't use the affected products. Answer: Confirm against the full product list and the not-impacted table, then document it, since the advisory is marked final and can be checked against their inventory.",
-   "pitch": "Cisco has published a high-rated advisory covering weaknesses in Node.js and the Brotli decoder that affect a number of Cisco products. There are no workarounds, so customers need to install the fixed releases, several of which arrive from November 2026 to February 2027. Cisco says ASA, Firewall Threat Defense, Management Center, ISE, IOS XE and SD-WAN are not affected.",
-   "next": "Several fixed releases are due between November 2026 and February 2027; the advisory was last updated on 9 December 2026.",
+   "plain": "Cisco has found that some of its products use a piece of third-party software called Node.js, which has security holes in how it reads compressed data and checks website identities. If an attacker exploited these holes, they could potentially run their own commands on a device or secretly listen in on traffic. Cisco has listed which products are affected and when fixed versions arrive, so customers know what to update. Products not on the list have been checked and are not affected.",
+   "problem": "Node.js and the Brotli decoder are widely reused components, so a flaw in them can affect many unrelated products at once. Customers may not know which of their devices contain these components.",
+   "before": "Customers had to track separate Cisco bug IDs and fixed release dates for each product to find out their exposure.",
+   "now": "Cisco lists each affected product with its bug ID and fixed release date, and names products that are not affected, so customers can plan upgrades product by product.",
+   "customer_impact": "Customers running affected Cisco products should identify exposure and schedule fixed releases, since proof-of-concept exploit code is public. Unaffected priority products such as ASA, FTD and ISE need no action from this advisory.",
+   "commercial": "This advisory creates an upgrade and remediation conversation across many product lines, including collaboration, data centre and network management. SEs can use it to review customers' estates and position upgrades or support contracts for affected platforms. Customers with Cisco Services or IQ may value help mapping exposure and scheduling changes.",
+   "buyers": "Security operations, network and infrastructure leads, product owners for collaboration and data centre platforms, and TAC or maintenance contract holders.",
+   "objection": "\"We have not seen any attacks, so we can wait.\" Answer: Cisco has seen no malicious use so far, but proof-of-concept exploit code is public, and fixes are scheduled over several months, so planning now avoids a rushed change later.",
+   "pitch": "Cisco has published an advisory on high-severity flaws in Node.js and the Brotli decoder that affect a number of its products. Some have fixes out now and others are due through early 2027, with no workarounds available. Customers should check the advisory against their estate and plan upgrades now, starting with the products in use that are on the list.",
+   "next": "Fixed releases roll out between November 2026 and February 2027; the advisory is final as of 9 December 2026.",
    "next_date": "2027-02",
    "glossary": [
     {
      "term": "Node.js",
-     "meaning": "A software engine that runs many web applications and tools behind the scenes."
+     "meaning": "A widely used open-source engine that runs JavaScript programs behind the scenes in many software products."
     },
     {
      "term": "Brotli",
-     "meaning": "A compression method that shrinks data so it can be sent and unpacked quickly."
+     "meaning": "A compression method that shrinks data so it travels faster, which software must unpack again on arrival."
     },
     {
      "term": "Remote code execution",
-     "meaning": "An attack where someone outside the network runs their own commands on a device."
+     "meaning": "An attack where someone outside the system runs their own commands on it without being logged in."
     },
     {
      "term": "TLS certificate validation",
      "meaning": "The check that confirms a secure connection really goes to the server it claims to be."
     },
     {
-     "term": "CVE",
-     "meaning": "A standard public ID number given to a specific security weakness."
+     "term": "CVSS",
+     "meaning": "A standard 0-10 score that rates how serious a security flaw is."
     },
     {
      "term": "Guest Shell",
-     "meaning": "A sandboxed Linux environment that runs inside some Cisco Nexus switches."
+     "meaning": "A sandboxed Linux environment inside Nexus switches where add-on programs can run."
     }
    ],
    "ai_tries": 2,
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "cisco-secure-email-gateway-code-injection-vulnerab-0fd77d",
    "date": "2026-12-09",
    "area": "Security",
-   "product": "Cisco Secure Email Gateway (AsyncOS, Anti-Spam engine), Cisco Secure Email Cloud Gateway",
-   "title": "Critical Secure Email Gateway flaw is being actively exploited: update Anti-Spam engine now",
-   "summary": "Cisco has published a critical advisory for a code injection flaw in the Anti-Spam engine of Secure Email Gateway, which attackers are already exploiting. Updating the Anti-Spam engine to 3.13.3-118 or later fixes it without a software upgrade or restart.",
+   "product": "Cisco Secure Email Gateway (AsyncOS, Anti-Spam engine)",
+   "title": "Critical Secure Email Gateway flaw under active attack: update Anti-Spam engine now",
+   "summary": "Cisco has disclosed a critical code injection flaw (CVE-2026-131530) in the Anti-Spam engine of Secure Email Gateway that lets an unauthenticated attacker run commands as root via a crafted email. Cisco says active exploitation has been seen, and the fix is an Anti-Spam engine update (3.13.3-118 or later) that needs no software upgrade or restart.",
    "status": "Advisory",
    "impact": "High",
    "details": [
-    "Affects Cisco Secure Email Gateway, physical and virtual, regardless of configuration, if Anti-Spam engine is earlier than 3.13.3-118.",
-    "Fix in Anti-Spam versions 3.13.3-118 and later; applies to all licensed and supported AsyncOS releases.",
-    "Check with antispamstatus ironport or antispamstatus multiscan at the CLI.",
-    "Update with antispamupdate ironport force or antispamupdate multiscan force, or enable automatic updates in Security Services > Service Updates.",
-    "No restart needed. Cisco Secure Email Cloud Gateway customers need no action.",
-    "Secure Email and Web Manager and Secure Web Appliance are confirmed not affected.",
-    "CVE-2026-131530, Bug ID CSCwy13840, CVSS base 6.5 but rated Critical by Cisco due to chained privilege escalation.",
-    "Cisco PSIRT became aware of active exploitation in December 2026; flaw found during internal scanning."
+    "Affects Cisco Secure Email Gateway, physical and virtual, running Anti-Spam engine earlier than 3.13.3-118",
+    "Fixed in Anti-Spam versions 3.13.3-118 and later; no software upgrade or restart needed",
+    "Automatic updates, if enabled, apply the fix; manual update uses antispamupdate with force option",
+    "No workarounds available",
+    "Secure Email and Web Manager and Secure Web Appliance confirmed not affected",
+    "Cisco Secure Email Cloud customers need no action; Cisco has contacted customers with suspected compromise",
+    "Active exploitation seen by Cisco PSIRT in December 2026"
    ],
    "compare": [
     {
-     "aspect": "Patch method",
-     "before": "Not applicable: no workaround existed to block the flaw",
-     "now": "Anti-Spam engine update, 3.13.3-118 or later, with no software upgrade or restart"
+     "aspect": "Update effort",
+     "before": "Vulnerable until the Anti-Spam engine is updated",
+     "now": "Fix delivered as an engine update with no upgrade or reboot"
     },
     {
-     "aspect": "Customer action",
-     "before": "No way to close the risk without fixing the device",
-     "now": "Update manually or turn on automatic updates; check logs for suspected compromise"
+     "aspect": "Cloud customers",
+     "before": "Exposed until patched",
+     "now": "Cisco has already deployed the fix in Secure Email Cloud"
     }
    ],
    "numbers": [
@@ -3144,19 +3233,15 @@
      "label": "First fixed Anti-Spam engine version"
     },
     {
-     "value": "6.5 / Critical",
-     "label": "CVSS base score and Cisco's severity rating"
-    },
-    {
-     "value": "Root",
-     "label": "Privilege level attackers could gain"
+     "value": "CVSS 6.5 (rated Critical)",
+     "label": "Base score; Cisco rates SIR as Critical due to chained weaknesses"
     }
    ],
    "talk": [
-    "Discovery question: Which of your Secure Email Gateway appliances, physical or virtual, are on Anti-Spam engine versions earlier than 3.13.3-118?",
-    "Check automatic updates are enabled; if they are switched off, run the manual Anti-Spam update command with the force option.",
-    "Run the antispamstatus check at the command line to confirm the version on each device, including every cluster member.",
-    "If compromise is suspected, record forensics first, because upgrading or rebooting can destroy evidence; then contact TAC."
+    "Discovery question: Do you run Secure Email Gateway physically or virtually, and do you have automatic Anti-Spam updates switched on?",
+    "This is a critical advisory with active exploitation, so check the Anti-Spam version first using the antispamstatus command.",
+    "The fix is in Anti-Spam engine 3.13.3-118 or later and needs no software upgrade or reboot.",
+    "If a device may have been hit, record forensic data before upgrading or rebuilding, and involve Cisco TAC."
    ],
    "source": "Cisco Security Advisories",
    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
@@ -3165,43 +3250,43 @@
    "raw_title": "Cisco Secure Email Gateway Code Injection Vulnerability",
    "src_ok": true,
    "ai_tries": 1,
-   "plain": "Cisco's email security gateway is the filter that checks email before it reaches staff. A weakness in how it reads the hidden technical details of an email let an outside attacker sneak in commands that run with full control of the device. Cisco has seen this being used in real attacks already. The good news is that the fix is a small update to the spam-checking part, so there is no need to replace or fully upgrade the device.",
+   "plain": "Cisco Secure Email Gateway is the security device that checks incoming email for spam and threats before it reaches staff. A flaw was found that lets an attacker send a specially built email and take full control of the device without logging in. Cisco has already seen attacks using this flaw in the wild. The good news is that the fix is a routine update to the spam-checking part of the device, so it does not need a full upgrade or a restart.",
    "problem": "Attackers can send a specially crafted email with hidden code in its headers, and the gateway's parsing logic does not block it. This can give them full root control of the email appliance.",
    "before": "Devices that had not updated the Anti-Spam engine stayed open to the flaw. Customers with automatic updates disabled had to apply changes themselves.",
    "now": "The fix is delivered as an updated Anti-Spam engine, version 3.13.3-118 or later, which blocks the whole attack chain. It applies without a software upgrade or product restart. Cisco says there are no workarounds, so the update is the only real fix.",
-   "customer_impact": "Any unpatched gateway is exposed to attackers who could take full control of the email filter and possibly move to other cluster members. Customers need to check versions now, though the fix is quick and needs no downtime.",
-   "commercial": "This is a patch-now event rather than a sale, but it opens a conversation about security posture and renewal health for email security. SEs can offer a version audit and help with cluster and virtual appliance rebuilds, which can lead to services engagements. Customers with expired support or licences may not receive the fix, which supports a renewal conversation.",
-   "buyers": "Email security administrators, network security operations leads, CISOs for organisations with exposed gateways, and managed service providers.",
-   "objection": "\"We have not seen any problem.\" Answer: Cisco confirmed active exploitation, and the check takes minutes using the antispamstatus command, so verifying costs little.",
-   "pitch": "A critical flaw in Cisco Secure Email Gateway is already being exploited, letting attackers run commands with full device control via crafted emails. The fix is an Anti-Spam engine update to 3.13.3-118 or later, which needs no software upgrade or restart. Customers with automatic updates on are protected, and those with them off should apply the update manually today.",
-   "next": "Customers should apply the Anti-Spam update now; Cisco has already deployed the fix to Secure Email Cloud infrastructure.",
+   "customer_impact": "Any customer running a vulnerable Anti-Spam engine on Secure Email Gateway, physical or virtual, is exposed to root-level takeover by email. Customers should update now and check logs for signs of compromise.",
+   "commercial": "This is a patch-now event, so it creates urgency for customer security and managed-services conversations. It is a good opening for a health check of email security estate and possibly a conversation about Secure Email Cloud, where Cisco has already applied the fix for cloud customers.",
+   "buyers": "Security operations leads, email and messaging administrators, and CISOs.",
+   "objection": "Our email gateway is not exposed to the internet. Answer: the attack arrives as ordinary email, so the device is reachable by design; patch it regardless of firewall placement.",
+   "pitch": "Cisco has disclosed a critical flaw in Secure Email Gateway that attackers are already exploiting. It lets someone take full control of the device by sending a specially crafted email. The fix is an Anti-Spam engine update, version 3.13.3-118 or later, which needs no restart, so customers should apply it now.",
+   "next": "Customers should update the Anti-Spam engine and review system logs for compromise indicators. Cisco recommends contacting TAC if exploitation is suspected.",
    "glossary": [
     {
      "term": "Secure Email Gateway",
-     "meaning": "Cisco's appliance or virtual server that filters incoming and outgoing email for spam and threats."
+     "meaning": "A Cisco appliance or cloud service that filters incoming and outgoing email for spam, malware and other threats."
     },
     {
      "term": "Anti-Spam engine",
-     "meaning": "The software component inside the gateway that scans emails to detect spam and malicious content."
+     "meaning": "The software component inside the email gateway that scores and blocks unwanted email."
     },
     {
      "term": "Code injection",
-     "meaning": "A flaw where an attacker hides commands inside normal-looking data so the system runs them."
+     "meaning": "A flaw where an attacker hides commands inside data the system reads, so the system runs them."
     },
     {
      "term": "Root privileges",
-     "meaning": "Full administrator-level control of a device, allowing any action on it."
+     "meaning": "Full administrator-level control of a device, allowing any change or action."
     },
     {
-     "term": "CVSS",
-     "meaning": "A standard 0 to 10 score for how severe a security flaw is; here Cisco rated it Critical for impact."
+     "term": "CVE",
+     "meaning": "A public reference number given to a specific security vulnerability so it can be tracked across vendors."
     },
     {
-     "term": "TAC",
-     "meaning": "Cisco's Technical Assistance Center, the support team customers call for help."
+     "term": "Indicators of compromise",
+     "meaning": "Log entries or traces that suggest a device has been attacked or breached."
     }
    ],
-   "pv": 5,
+   "pv": 6,
    "next_date": "2026-12"
   },
   {
@@ -3307,159 +3392,367 @@
   {
    "id": "drive-netops-efficiency-with-the-cisco-agentic-wor-dcf466",
    "date": "2026-12-08",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Drive NetOps efficiency with the Cisco Agentic Workflows ecosystem",
-   "summary": "Shift from manual network operations tasks to outcome-based automation with Cisco Agentic Workflows. Discover verified partner workflows in the Cisco App Marketplace to securely accelerate your infrastructure goals and simplify complex IT tasks.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "area": "Networking",
+   "product": "Cisco Agentic Workflows, Cisco Cloud Control, Meraki dashboard, Cisco App Marketplace, Cisco AI Assistant",
+   "title": "Cisco Agentic Workflows adds a partner app marketplace and verified network automations",
+   "summary": "Cisco has opened an agentic AI category in the Cisco App Marketplace and a Workflows Exchange in Cisco Cloud Control and the Meraki dashboard. Teams can install Cisco-verified partner workflows or build their own with adapters for tools they already use.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Cisco Agentic Workflows is free to use and integrated in Cisco Cloud Control and the Meraki dashboard.",
+    "Five partners have built six Cisco-verified workflows so far, including BOUNDLESS, EfficientIP, BT, NetOp AI and 7SIGNAL.",
+    "Adapters are listed for Red Hat Ansible, HashiCorp Terraform, NetBox, Infoblox and ServiceNow.",
+    "Workflows can be triggered by webhooks, a schedule, or the Cisco AI Assistant.",
+    "The Cisco App Marketplace has a new agentic AI category for Cisco Workflows apps.",
+    "Cisco automation can span Catalyst Center, Catalyst SD-WAN, ISE and third-party tools.",
+    "Workflows can be reviewed before installation; technology partners can submit workflows for review."
+   ],
+   "compare": [
+    {
+     "aspect": "Building automation",
+     "before": "Teams wrote or configured each network task themselves.",
+     "now": "Teams can install Cisco-verified partner workflows or build their own with adapters."
+    },
+    {
+     "aspect": "Finding help",
+     "before": "Partner expertise was harder to find and reuse.",
+     "now": "Partner workflows are listed in the Workflows Exchange and Cisco App Marketplace."
+    },
+    {
+     "aspect": "Triggering tasks",
+     "before": "Tasks were started manually or through separate tools.",
+     "now": "Workflows can be started by webhooks, a schedule or by asking the Cisco AI Assistant for an outcome."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "6",
+     "label": "Cisco-verified partner-built workflows from five partners"
+    },
+    {
+     "value": "Free",
+     "label": "Cisco Agentic Workflows is free to use"
+    }
+   ],
+   "talk": [
+    "Discovery question: How much of your team's week goes into routine network changes such as provisioning ports or VLANs?",
+    "Workflows can be installed from a Cisco-verified library or built in a visual editor, so teams can start small.",
+    "Human approval and the ability to reverse changes keep control with the network team.",
+    "Adapters connect workflows to tools already in use, such as Ansible, Terraform, NetBox, Infoblox and ServiceNow."
+   ],
    "source": "Cisco Blogs: Networking",
    "url": "https://blogs.cisco.com/networking/drive-netops-efficiency-with-the-cisco-agentic-workflows-ecosystem/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "Drive NetOps efficiency with the Cisco Agentic Workflows ecosystem",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Cisco has made a library of ready-made automated tasks for running computer networks. A network team can pick one made by Cisco-approved partner companies, or build their own, and the system carries out routine jobs such as setting up new connections. The tasks run in a predictable, repeatable way and people can approve steps and undo changes. This saves time on routine work and reduces mistakes made by hand.",
+   "problem": "Network teams spend much of their time on repetitive configuration tasks, and manual changes can cause errors. Tools for these jobs are often spread across many systems.",
+   "before": "Teams had to script or configure each network task by hand, or rely on their own tools and staff. Partner expertise and cross-tool automation were harder to reuse.",
+   "now": "Cisco-verified partner workflows can be browsed in the Workflows Exchange and installed in Cloud Control or Meraki. Teams can also build workflows in a visual editor using adapters for other tools. Workflows can be started by webhooks, a schedule, or the Cisco AI Assistant, which can recommend a workflow for a stated outcome.",
+   "customer_impact": "Customers can automate routine network changes with human approval and reversal options. They can start from proven partner workflows instead of building everything themselves.",
+   "commercial": "Free workflow tooling can pull customers into Cisco Cloud Control and Meraki, which supports attach and adoption conversations. Partner workflows and the App Marketplace give SEs a way to bring in partner ecosystems alongside Cisco platforms.",
+   "buyers": "Network operations managers, network automation or DevOps leads, and Meraki or Cloud Control administrators.",
+   "objection": "Automated changes feel risky. Answer: workflows include checks before changes are applied, approval steps and the option to reverse changes, so people stay in control.",
+   "pitch": "Cisco Agentic Workflows lets your network team automate routine jobs like setting up switch ports and addresses, using ready-made workflows checked by Cisco. Teams stay in control with approvals and the ability to undo changes. It works inside Cisco Cloud Control and the Meraki dashboard and connects to the tools you already use.",
+   "next": "Cisco Agentic Workflows is available now; partners can submit validated workflows for review.",
+   "glossary": [
+    {
+     "term": "Agentic Workflows",
+     "meaning": "Pre-built or custom sequences of automated steps that AI-driven tools can run to manage a network."
+    },
+    {
+     "term": "Cisco Cloud Control",
+     "meaning": "Cisco's cloud-based console for managing networking and security services from one place."
+    },
+    {
+     "term": "Meraki dashboard",
+     "meaning": "The web-based control panel used to manage Cisco Meraki networks."
+    },
+    {
+     "term": "Workflows Exchange",
+     "meaning": "A library inside Cisco Cloud Control and Meraki where ready-made workflows can be browsed and installed."
+    },
+    {
+     "term": "Adapter",
+     "meaning": "A connector that lets a Cisco workflow trigger actions in another tool, such as Ansible or ServiceNow."
+    },
+    {
+     "term": "VLAN",
+     "meaning": "A virtual local area network, a way of splitting one physical network into separate logical groups."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "data-center-modernization-the-potential-21-7m-impa-4475e9",
    "date": "2026-12-08",
    "area": "Data Center",
-   "product": "",
-   "title": "Data center modernization: The potential $21.7M impact of Cisco UCS",
-   "summary": "You can’t build an AI-ready future on rigid legacy infrastructure. A commissioned Forrester TEI study reveals how Cisco UCS and Intersight helped organizations reduce data center TCO and automate operations.",
+   "product": "Cisco UCS, Cisco Intersight",
+   "title": "Forrester study finds Cisco UCS and Intersight return 243% ROI over three years",
+   "summary": "A commissioned Forrester Total Economic Impact study models $21.7M in total benefits, a $15.4M net present value and payback in under six months for a composite 1,000-server organisation. The gains come from less downtime, fewer racks and faster server provisioning, with an online ROI calculator to build a customer-specific case.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Forrester modelled a composite company with $10 billion revenue and 1,000 servers over three years",
+    "Total quantified benefits $21.7M: reliability and uptime $14.5M, hardware and TCO $5.6M, IT talent $1.6M",
+    "38 hours of critical downtime avoided over three years",
+    "Mean time to resolution cut by 50% with Intersight proactive parts dispatch",
+    "17 racks eliminated through higher compute density",
+    "Server provisioning dropped from weeks to hours",
+    "Interactive Forrester ROI calculator available for Cisco UCS"
+   ],
+   "compare": [
+    {
+     "aspect": "Server setup",
+     "before": "Configured box by box, manually",
+     "now": "Standardised software profiles, provisioned in hours"
+    },
+    {
+     "aspect": "Downtime",
+     "before": "Reactive firefighting and risky maintenance windows",
+     "now": "Proactive, policy-based automation; 38 hours avoided in the model"
+    },
+    {
+     "aspect": "Hardware footprint",
+     "before": "Five or more cables per server, many racks",
+     "now": "Unified fabric chassis; 17 racks eliminated in the model"
+    },
+    {
+     "aspect": "Staffing",
+     "before": "Small teams bogged down in repetitive tasks",
+     "now": "Staff redeployed to projects; one customer runs infrastructure with two people"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "243%",
+     "label": "Return on investment over three years"
+    },
+    {
+     "value": "$15.4M",
+     "label": "Net present value"
+    },
+    {
+     "value": "<6 months",
+     "label": "Payback period"
+    },
+    {
+     "value": "$21.7M",
+     "label": "Total quantified benefits"
+    }
+   ],
+   "talk": [
+    "How many physical servers do you manage today, and how much time does your team spend configuring them one by one?",
+    "When did you last have to take systems offline for a hardware refresh, and what did that cost you?",
+    "Using the Forrester calculator, we can plug in your server count and team size to see a three-year estimate.",
+    "Intersight reduces mean time to resolution by 50 per cent in the study, which matters when outages are expensive."
+   ],
    "source": "Cisco Blogs: Data Center",
    "url": "https://blogs.cisco.com/datacenter/data-center-modernization-the-potential-21-7m-impact-of-cisco-ucs/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "Data center modernization: The potential $21.7M impact of Cisco UCS",
    "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "bridging-the-timing-gap-how-cisco-capital-powers-a-655421",
-   "date": "2026-12-08",
-   "area": "Security",
-   "product": "",
-   "title": "Bridging the Timing Gap: How Cisco Capital Powers AI-Era Cyber Defense",
-   "summary": "Don't let budget constraints stall your AI-era modernization. Cisco Capital helps navigate tech debt and budget shocks with flexible, strategic financing solutions designed to keep your business moving at the speed of today’s market.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Cisco Blogs: Partner",
-   "url": "https://blogs.cisco.com/partner/bridging-the-timing-gap-how-cisco-capital-powers-ai-era-cyber-defense/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Bridging the Timing Gap: How Cisco Capital Powers AI-Era Cyber Defense",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "microsoft-patch-tuesday-for-december-2026-snort-ru-69d7bd",
-   "date": "2026-12-08",
-   "area": "Security",
-   "product": "",
-   "title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
-   "summary": "Microsoft has released its monthly security update for December 2026, which includes 1330 vulnerabilities affecting a range of products, including 108 that Microsoft marked as \"critical.\" Microsoft notes that 2 of the vulnerabilities disclosed this month have been exploited in the wild.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/",
-   "origin": "auto",
-   "added": "2026-12-31T04:25:25Z",
-   "raw_title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
-   "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "This is a study that puts a money figure on the benefit of modernising a company's server equipment with Cisco's UCS servers and the Intersight management software. Servers are the computers that run a company's applications and data. The study found that managing them with software, rather than setting up each one by hand, cuts downtime, saves hardware and frees up staff time. Forrester, an independent research firm, modelled a made-up large company to show the typical results. A sales team can use the online calculator to estimate what a similar change might be worth to a particular customer.",
+   "problem": "Large organisations manage servers by hand, which is slow, error-prone and costly. Small teams spend their time on repetitive setup instead of new projects. Hardware upgrades can take months and disrupt live systems.",
+   "before": "Teams configured each server individually, often using many cables and separate switch ports. Upgrades required manual operating system reinstalls and risky maintenance windows. Provisioning a new server could take weeks.",
+   "now": "Cisco UCS and Intersight use software profiles to standardise and automate server setup, so hardware is decoupled from its identity and policy. Intersight provides centralised, cloud-based management with proactive alerts and parts dispatch. According to the study, this reduces downtime, consolidates racks and speeds provisioning from weeks to hours.",
+   "customer_impact": "Customers can estimate a three-year return for their own environment using the Forrester calculator. The study suggests lower downtime, fewer racks and freed-up IT staff.",
+   "commercial": "This gives SEs a financial case to support server refresh and UCS plus Intersight adoption, especially where customers face aging hardware or manual operations. It helps position Intersight as a subscription-style management layer, which can support attach and recurring software revenue. Use the calculator in early conversations to frame the deal around measurable payback.",
+   "buyers": "Data centre infrastructure managers, IT operations leads, CIOs and CFOs who approve refresh budgets.",
+   "objection": "The study uses a composite company, so the numbers may not apply to us. Answer: That is why the calculator takes your own server count, team size and footprint, so the estimate reflects your environment.",
+   "pitch": "A Forrester study found that Cisco UCS and Intersight could return 243 per cent over three years for a modelled 1,000-server company, with payback in under six months. The savings come from less downtime, fewer racks and servers set up in hours rather than weeks. We can run the free calculator with your own numbers to see what it would mean for you.",
+   "next": "Customers can use the Forrester ROI calculator and download the full report to build a business case.",
+   "glossary": [
+    {
+     "term": "Cisco UCS",
+     "meaning": "Cisco's Unified Computing System, a family of servers that combines computing, storage and networking in one managed system."
+    },
+    {
+     "term": "Cisco Intersight",
+     "meaning": "Cisco's cloud-based software for managing and monitoring servers from one place."
+    },
+    {
+     "term": "Forrester Total Economic Impact (TEI) study",
+     "meaning": "An independent research method that estimates the costs and benefits of a product for a modelled customer over several years."
+    },
+    {
+     "term": "ROI (return on investment)",
+     "meaning": "The money gained from an investment compared with its cost, shown as a percentage."
+    },
+    {
+     "term": "NPV (net present value)",
+     "meaning": "The total value of future savings and costs, adjusted to what they are worth today."
+    },
+    {
+     "term": "Composite organisation",
+     "meaning": "A made-up company built from several real customer interviews to represent a typical case."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "isovalent-runtime-security-1-20-lower-memory-use-c-f3efee",
    "date": "2026-12-08",
    "area": "Security",
-   "product": "",
-   "title": "Isovalent Runtime Security 1.20: Lower memory use, CVE shields, finer policy control, and more!",
-   "summary": "Isovalent Runtime Security 1.20 lowers sensor memory use and gives teams CVE shields, finer policy control, uprobe overrides, and direct Splunk export.",
-   "status": "Early access",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "product": "Isovalent Runtime Security 1.20",
+   "title": "Isovalent Runtime Security 1.20 cuts agent memory by ~93% and adds finer policy control",
+   "summary": "Isovalent Runtime Security v1.20 adds a slim deployment that cuts peak memory under load from 1,002 MiB to 74 MiB, and sends events straight to Splunk with no sidecar. It also adds finer policy controls and more CVE shields, including for PHP2Shell and copyfail.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Slim deployment: peak memory under load 74 MiB vs 1,002 MiB for default (~93% lower); idle peak ~56% lower.",
+    "Default sensor uses about 100 MiB idle and about 800 MiB under stress testing.",
+    "Slim image removes layer 3, 4 and 7 networking and Kubernetes support by default.",
+    "matchCmdArgs filters policies on process arguments, also for file integrity monitoring policies.",
+    "nodeSelector loads policies per node, including VMs, and can target a specific kernel build ID.",
+    "gRPC policies persist through sensor restarts.",
+    "Uprobe controls: return-value override, function override, argument override, binary digest, and caller filtering.",
+    "CVE shields include PHP2Shell (CVE-2026-109618 and CVE-2026-109619) and copyfail."
+   ],
+   "compare": [
+    {
+     "aspect": "Memory footprint",
+     "before": "Default sensor only; about 800 MiB under stress testing",
+     "now": "Slim option peaks at 74 MiB under load"
+    },
+    {
+     "aspect": "Policy loading",
+     "before": "Every sensor loaded every policy",
+     "now": "nodeSelector decides which nodes load each policy"
+    },
+    {
+     "aspect": "Splunk export",
+     "before": "Through an OpenTelemetry collector",
+     "now": "Direct to Splunk HEC endpoint"
+    },
+    {
+     "aspect": "Policy after restart",
+     "before": "gRPC policies needed a reload, leaving a gap",
+     "now": "Persistent through restarts"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1,002 to 74 MiB",
+     "label": "Peak memory under load, default vs slim deployment"
+    },
+    {
+     "value": "~93%",
+     "label": "Reduction in peak memory under load"
+    },
+    {
+     "value": "~56%",
+     "label": "Reduction in idle peak memory"
+    },
+    {
+     "value": "10",
+     "label": "Shields installed during the load benchmark"
+    }
+   ],
+   "talk": [
+    "Discovery question: Do you run security agents on memory-constrained nodes or VMs, and how much spare memory do they have?",
+    "The slim deployment reduced peak memory under load from 1,002 MiB to 74 MiB in Cisco's test, a drop of about 93%.",
+    "Finer policy rules let teams block a command only when it runs with specific arguments, reducing false alarms.",
+    "Events can now go straight to Splunk without an extra collector component, which simplifies the setup."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/isovalent-runtime-security-1-20/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2026-12-31T04:25:25Z",
    "raw_title": "Isovalent Runtime Security 1.20: Lower memory use, CVE shields, finer policy control, and more!",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Isovalent Runtime Security is software that watches and controls what happens inside a company's servers and containers, and can stop suspicious actions. This new version offers a lighter option that uses far less computer memory, which matters for machines with limited resources. It also lets security teams write more precise rules, such as blocking one command only when it is run with certain arguments. Ready-made protections for newly disclosed flaws, such as PHP2Shell, can now be applied while a official patch is still being prepared.",
+   "before": "The sensor loaded every policy on every node, and full monitoring features used a large amount of memory even when only blocking was needed. Events reaching Splunk went through an OpenTelemetry collector, and policies lost their state after a restart when applied through the gRPC API.",
+   "now": "A slim deployment option removes most monitoring features, leaving only enforcement. Policies can now filter on command-line arguments, load only on chosen nodes or kernel builds, and persist through restarts. Events go directly to a Splunk HEC endpoint, and more CVE shields are available.",
+   "customer_impact": "Teams can run enforcement on machines with limited memory and block known flaws without waiting for patch cycles. Existing policies can also be scoped more precisely to reduce noise.",
+   "commercial": "The slim deployment helps Isovalent Runtime Security reach smaller nodes and VMs that were previously too heavy to run it. Cisco SEs can position it as an enforcement-only layer for blocking known vulnerabilities, which may open doors in edge or constrained environments. Attach opportunities include Splunk, given direct event export and an early-access Splunk app. Licensing details were not stated in the article, so confirm packaging before quoting.",
+   "buyers": "Container platform and Kubernetes teams, security operations and vulnerability management leads, and Splunk administrators.",
+   "objection": "The slim deployment drops visibility, so it may not replace full monitoring. Answer: it is designed for enforcement-focused work such as guardrails or blocking a known flaw; the default deployment stays the right choice for full nodes and VMs where broad visibility is needed.",
+   "pitch": "Isovalent Runtime Security 1.20 gives customers a slim option that uses about 93% less memory under load in Cisco's tests. It also lets security teams write sharper rules and send events directly to Splunk. Ready-made shields now cover recent PHP flaws, so teams can reduce risk while waiting for patches.",
+   "next": "Isovalent Splunk App is in early access; the Shirudo deep-dive panel is scheduled as a virtual event.",
+   "glossary": [
+    {
+     "term": "Isovalent Runtime Security (IRS)",
+     "meaning": "Cisco software that monitors and controls activity inside servers, virtual machines and containers in real time."
+    },
+    {
+     "term": "Slim deployment",
+     "meaning": "A lighter version of the sensor that keeps only the blocking features and drops most of the monitoring features to save memory."
+    },
+    {
+     "term": "CVE shield",
+     "meaning": "A ready-made rule that blocks the misuse of a specific published security flaw before the vendor's fix is installed."
+    },
+    {
+     "term": "Kubernetes",
+     "meaning": "Software that runs and manages many containers across a group of computers."
+    },
+    {
+     "term": "PHP2Shell",
+     "meaning": "A pair of recently disclosed flaws in the PHP web language that let attackers run commands on a web server without logging in."
+    },
+    {
+     "term": "Splunk HEC",
+     "meaning": "Splunk's HTTP Event Collector, an entry point that receives log events sent over the web from other systems."
+    }
+   ],
+   "pv": 6
   },
   {
    "id": "isovalent-load-balancer-1-20-b6664a",
    "date": "2026-12-08",
    "area": "Networking",
-   "product": "Isovalent Load Balancer (ILB) 1.20, Isovalent Enterprise Platform 26.11",
-   "title": "Isovalent Load Balancer 1.20 adds a web application firewall and per-Gateway proxy capacity",
-   "summary": "Isovalent Load Balancer 1.20 lets teams give busy Gateways their own Envoy proxy capacity and restrict access by source address and by login on individual routes. It also adds a web application firewall that can inspect and block common web attacks on supported HTTP and HTTPS proxies before they reach the application.",
+   "product": "Isovalent Load Balancer 1.20",
+   "title": "Isovalent Load Balancer 1.20 adds per-Gateway proxies, route access limits and a web firewall",
+   "summary": "Isovalent Load Balancer 1.20 lets a busy Gateway run its own Envoy proxy capacity and restricts access per route, including source address ranges and HTTP Basic login. It also adds a web application firewall that can inspect and block common web attacks on supported LBService HTTP and HTTPS proxies before they reach the application.",
    "status": "Available now",
    "impact": "Medium",
    "details": [
-    "Per-Gateway mode uses the built-in cilium-deployment class, enabled with enterprise.gatewayAPI.deployment.enabled.",
-    "The example config gives each Gateway four Envoy replicas on nodes labelled workload: ingress.",
-    "Source CIDR rules apply to TCP and UDP via eBPF Service source ranges, and to TLS via Envoy source address checks.",
-    "Basic authentication uses an IsovalentAuthFilter and a Secret holding a .htpasswd credential file; Envoy strips the Authorization header before forwarding.",
-    "WAF is configured on LBService spec.applications.httpProxy or httpsProxy; Monitor mode logs matched rules, Enforce mode blocks them.",
-    "Individual CRS rules can be tuned to exclude a flagged field without disabling the rule.",
-    "The CRS image can be replaced via Helm values enterprise.waf.crs.image.repository and tag.",
-    "TCPRoute and UDPRoute use the shared cilium class in 1.20; changing a listener port updates the Service without restarting existing pods."
+    "Per-Gateway Envoy deployments via cilium-deployment class, enabled with enterprise.gatewayAPI.deployment.enabled",
+    "Example config gives each Gateway four Envoy replicas on nodes labelled workload: ingress",
+    "Source CIDR rules (IPv4 and IPv6) for TCP, UDP and TLS routes via IsovalentL4RouteAccessControlPolicy",
+    "HTTP Basic authentication on HTTP route rules via IsovalentAuthFilter",
+    "WAF on LBService httpProxy or httpsProxy, using Coraza and the bundled OWASP Core Rule Set",
+    "WAF runs in Monitor or Enforce mode; false positives can be excluded per field and rule",
+    "Part of Isovalent Enterprise Platform 26.11"
    ],
    "compare": [
     {
-     "aspect": "Proxy capacity",
-     "before": "All Gateways shared one Envoy DaemonSet with similar sizing.",
-     "now": "A Gateway can get dedicated Envoy replicas and node placement."
+     "aspect": "Gateway capacity",
+     "before": "Gateways shared one Envoy DaemonSet with similar capacity and placement",
+     "now": "A Gateway can get its own Envoy replicas and node placement"
     },
     {
      "aspect": "Route access",
-     "before": "Limited route-level restrictions.",
-     "now": "Source IP range rules on TCP, UDP and TLS routes; Basic login on HTTP route rules."
+     "before": "Access control applied only at a broader level",
+     "now": "Source address ranges set per TCP, UDP or TLS route; Basic login per HTTP rule"
     },
     {
-     "aspect": "Web attack protection",
-     "before": "Not included in the load balancer.",
-     "now": "Built-in WAF with OWASP rules, in Monitor or Enforce mode."
+     "aspect": "Web request protection",
+     "before": "Not part of the load balancer's built-in features",
+     "now": "Built-in WAF inspects and can block common web attacks on supported proxies"
     }
    ],
    "numbers": [
     {
-     "value": "1.20",
-     "label": "Isovalent Load Balancer release"
+     "value": "4",
+     "label": "Envoy replicas in the example per-Gateway config"
     },
     {
-     "value": "4",
-     "label": "Envoy replicas in the example Gateway config"
+     "value": "1.20",
+     "label": "Isovalent Load Balancer release"
     }
    ],
    "talk": [
-    "Discovery question: Do you have applications whose traffic spikes sharply, such as sales or launches, and does one spike affect other services?",
-    "Per-Gateway Envoy deployments let a busy Gateway get its own proxy replicas and node placement while other Gateways keep the shared setup.",
-    "Route access controls restrict TCP, UDP and TLS routes to approved IPv4 or IPv6 source ranges, such as application subnets only.",
-    "The new WAF blocks common web attacks like SQL injection and cross-site scripting on supported LBService HTTP/HTTPS proxies, and can run in Monitor mode first to test."
+    "Discovery question: Do you have online services where traffic spikes, such as sales or launches, and do they share capacity with other apps?",
+    "Per-Gateway Envoy deployments let one busy front door get its own proxy capacity without affecting other Gateways.",
+    "Route-level access controls restrict source IP ranges for TCP, UDP and TLS routes and add HTTP Basic login to specific paths.",
+    "The new WAF inspects web requests on supported LBService proxies and can block common attacks in Enforce mode, or only report them in Monitor mode."
    ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/isovalent-load-balancer-120/",
@@ -3468,44 +3761,44 @@
    "raw_title": "Isovalent Load Balancer 1.20",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Isovalent Load Balancer is software that directs internet traffic to the right applications running in a Kubernetes cluster, which is a system for running many small app pieces at once. Version 1.20 lets a team give a busy part of their traffic its own dedicated capacity, so a sale-day surge on one shop page does not slow down everything else. It also lets teams limit who can reach certain parts of an app, such as a preview page, and adds a security filter that checks web requests for common attacks before they reach the app. Together these help businesses keep busy services fast and safer without rebuilding their apps.",
+   "plain": "Isovalent Load Balancer is software that directs visitor traffic to the right application running inside a Kubernetes cluster, which is a system for running many small software services together. This release lets a busy part of a website get its own dedicated capacity, so a sale does not slow down everything else. It also lets teams limit who can reach particular parts of an app, and adds a security guard that inspects web requests and blocks common attacks such as SQL injection. For customers, this means better control over traffic peaks and stronger protection for their online services.",
    "problem": "Busy Kubernetes services, such as a store's checkout during a sale, can overload shared proxy capacity and affect other services. Teams also need to restrict who can reach particular routes, and need protection against web attacks on applications behind the load balancer.",
    "before": "Gateways shared one Envoy DaemonSet, so teams could not give a single Gateway its own proxy capacity. Route-level restrictions were limited, and web attack inspection was not part of the load balancer.",
    "now": "A Gateway can now get its own Envoy deployment with its own replicas and node placement, while other Gateways keep the shared setup. TCP, UDP and TLS routes accept IPv4 and IPv6 source range rules, and HTTP route rules can require Basic authentication. The new WAF, using Coraza and the OWASP Core Rule Set, inspects requests on supported LBService HTTP and HTTPS proxies and can run in Monitor or Enforce mode.",
-   "customer_impact": "Platform teams can isolate busy services and restrict sensitive routes without a full rebuild. Teams running supported HTTP or HTTPS services can add a web attack filter and test it in Monitor mode first.",
-   "commercial": "This release supports upsell of Isovalent Enterprise Platform 26.11 and its Enterprise features, since the per-Gateway, access control and WAF capabilities are enterprise configuration options. It is a natural conversation for customers already upgrading Kubernetes networking. The hands-on WAF lab gives a low-friction way to show value before a sale.",
-   "buyers": "Platform engineering and Kubernetes operations teams; application security teams responsible for web protection; cloud architecture leads.",
-   "objection": "Our existing WAF already covers this. Answer: ILB's WAF applies only to supported LBService proxies in the cluster, so check whether your existing WAF already protects those services before adding it; the ILB WAF is most useful for apps already routed through ILB.",
-   "pitch": "Isovalent Load Balancer 1.20 lets platform teams give busy parts of their traffic dedicated capacity, so a sale-day surge stays contained. It also adds source address controls and a login check on individual routes, so only the right people reach sensitive areas. Finally, a built-in web application firewall can block common attacks before they reach the app, and it can be tested in a monitoring mode first.",
-   "next": "The Isovalent Enterprise Platform 26.11 release is the platform context for this update; a hands-on WAF lab is available now in the Isovalent lab catalogue.",
+   "customer_impact": "Platform teams can protect busy checkout or storefront services from traffic spikes and add web attack protection without a separate appliance. Teams gain finer control over who can reach each route.",
+   "commercial": "This helps position Isovalent Enterprise Platform 26.11 as more than a networking tool, with added security and traffic control for Kubernetes applications. It is a natural conversation for customers already using ILB who need to plan an upgrade to 1.20. The WAF and hands-on lab can also open a cross-sell into security-minded platform teams.",
+   "buyers": "Platform engineering teams, Kubernetes platform owners, application security teams and cloud infrastructure leads.",
+   "objection": "Is the WAF the same as a full security platform? Answer: it is a focused web-request filter for supported LBService HTTP and HTTPS proxies, using the OWASP Core Rule Set, and should be planned alongside wider security controls.",
+   "pitch": "Isovalent Load Balancer 1.20 gives platform teams more control over busy applications and their security. Each busy front door can get dedicated proxy capacity, so a sale does not slow everything else. A new web application firewall can block common web attacks before they reach the application, and teams can restrict access by network address or login.",
+   "next": "A hands-on WAF lab is available now in the Isovalent lab catalogue, and specialists can help plan upgrades to 1.20.",
    "next_date": "2026-12",
    "glossary": [
     {
      "term": "Kubernetes",
-     "meaning": "A system that runs and manages many small software pieces (containers) across a group of servers."
+     "meaning": "A system that runs and manages many software services across a group of computers."
     },
     {
      "term": "Gateway",
-     "meaning": "A front door object that decides how outside traffic is routed into applications inside the cluster."
+     "meaning": "A front door that decides where incoming network requests should be sent."
     },
     {
      "term": "Envoy",
-     "meaning": "A traffic proxy program that receives requests and forwards them on to the right application."
+     "meaning": "A traffic-handling proxy that passes requests between users and applications."
     },
     {
      "term": "Web application firewall (WAF)",
-     "meaning": "A security filter that inspects web requests and blocks ones that look like attacks, such as SQL injection or cross-site scripting."
+     "meaning": "A security filter that checks web requests and blocks suspicious ones before they reach an app."
     },
     {
-     "term": "Source CIDR rule",
-     "meaning": "A rule that allows or denies traffic based on the range of network addresses it comes from."
+     "term": "SQL injection",
+     "meaning": "An attack that slips database commands into a web form to steal or change data."
     },
     {
-     "term": "Basic authentication",
-     "meaning": "A simple username and password check that must pass before a web page or route will respond."
+     "term": "OWASP Core Rule Set",
+     "meaning": "A widely used public list of rules for spotting common web attacks."
     }
    ],
-   "pv": 5
+   "pv": 6
   },
   {
    "id": "isovalent-networking-for-kubernetes-1-20-cf9ce6",

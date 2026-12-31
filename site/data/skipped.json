@@ -9,6 +9,11 @@
 "t": "NoteStradamus: Notes to Predict Closed LLM Behavior",
 "why": "AI judged it not SE news"
 },
+"httpsblogsciscocomdatacentertheagenticenterpriseishereisyourinfrastructurereadytokeepup": {
+"d": "2026-12-31",
+"t": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?",
+"why": "AI judged it not SE news"
+},
 "httpsblogsciscocomlearning12daysoflearning2026day10": {
 "d": "2026-12-31",
 "t": "Day 10: Enforce Endpoint Compliance at the Network Edge with Cisco ISE Posture",
@@ -44,9 +49,19 @@
 "t": "Day 9: Trace and Filter Traffic Inside the Linux Kernel with eBPF",
 "why": "not news (careers, events, tutorials or similar)"
 },
+"httpsblogsciscocompartnerbridgingthetiminggaphowciscocapitalpowersaieracyberdefense": {
+"d": "2026-12-31",
+"t": "Bridging the Timing Gap: How Cisco Capital Powers AI-Era Cyber Defense",
+"why": "AI judged it not SE news"
+},
 "httpsblogsciscocompartnerrecognizingandrewardingthepartnerecosystem": {
 "d": "2026-12-31",
 "t": "Recognizing and Rewarding the Partner Ecosystem",
+"why": "AI judged it not SE news"
+},
+"httpsblogsciscocompartnersmallbusinesscybersecurity5trendstowatchin2027andhowtoprepare": {
+"d": "2026-12-31",
+"t": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
 "why": "AI judged it not SE news"
 },
 "httpsblogsciscocompartneryoureyescandeceiveyouscalingmultimcpassurancewiththousandeyesandciscoiq": {
@@ -67,6 +82,26 @@
 "httpsblogtalosintelligencecombridgingprandcyberresearchwithblakethompsonheuer": {
 "d": "2026-12-31",
 "t": "Bridging PR and cyber research with Blake Thompson Heuer",
+"why": "AI judged it not SE news"
+},
+"httpsblogtalosintelligencecomcve2026142748nemesiisexploitation": {
+"d": "2026-12-31",
+"t": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+"why": "AI judged it not SE news"
+},
+"httpsblogtalosintelligencecommicrosoftoobcve2026105519": {
+"d": "2026-12-31",
+"t": "Microsoft Releases Update to Address CVE-2026-105519",
+"why": "AI judged it not SE news"
+},
+"httpsblogtalosintelligencecommicrosoftpatchtuesdayfordecember2026": {
+"d": "2026-12-31",
+"t": "Microsoft Patch Tuesday for December 2026 \u2014 Snort rules and prominent vulnerabilities",
+"why": "AI judged it not SE news"
+},
+"httpsblogtalosintelligencecomplanningfortheholidaysandyournextcybersecurityevent": {
+"d": "2026-12-31",
+"t": "Planning for the holidays, and your next cybersecurity event",
 "why": "AI judged it not SE news"
 },
 "httpsblogtalosintelligencecompouroneoutforourincidentresponsefriends": {
@@ -318,6 +353,11 @@
 "d": "2026-12-31",
 "t": "From Vision to Value: New Splunk Platform Innovations Supporting Cisco Data Fabric Are Generally Available",
 "why": "older than 30 days"
+},
+"httpswwwsplunkcomenusblogsecurityacceleratingsecuritywithoutdisruptingthebusinesshtml": {
+"d": "2026-12-31",
+"t": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
+"why": "AI judged it not SE news"
 },
 "httpswwwthousandeyescombloggonebutnotdeadrevenantbgpzombies": {
 "d": "2026-12-31",

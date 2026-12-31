@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-31T04:39:23Z",
+ "last_run": "2026-12-31T04:44:08Z",
  "new_items": 0,
  "ai_briefings": true,
  "feeds": [
@@ -192,12 +192,27 @@
   {
    "date": "2026-12-31",
    "why": "AI judged it not SE news",
+   "title": "Recognizing and Rewarding the Partner Ecosystem"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
    "title": "Objects at Rest Stay at Rest: 5 Security Predictions for 2027"
   },
   {
    "date": "2026-12-31",
    "why": "AI judged it not SE news",
    "title": "The Exploitation Gap Is Widening \u2014 What 2027 Likely Holds"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Bridging PR and cyber research with Blake Thompson Heuer"
   },
   {
    "date": "2026-12-31",
@@ -208,6 +223,21 @@
    "date": "2026-12-31",
    "why": "not news (careers, events, tutorials or similar)",
    "title": "Webex Customer Experience: 2026 Year in Review"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "5 ways to uplevel identity compliance in 2027"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Kubernetes Security Best Practices"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "A Virtual ebee Quest for the Winter Holiday 2026-2027"
   },
   {
    "date": "2026-12-31",
@@ -302,37 +332,22 @@
   {
    "date": "2026-12-31",
    "why": "AI judged it not SE news",
-   "title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Kubernetes Security Best Practices"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "Bridging PR and cyber research with Blake Thompson Heuer"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
-   "title": "5 ways to uplevel identity compliance in 2027"
-  },
-  {
-   "date": "2026-12-31",
-   "why": "AI judged it not SE news",
    "title": "Gone, But Not Dead: Revenant BGP Zombies"
   },
   {
    "date": "2026-12-31",
    "why": "AI judged it not SE news",
-   "title": "A Virtual ebee Quest for the Winter Holiday 2026-2027"
+   "title": "Microsoft Releases Update to Address CVE-2026-105519"
   },
   {
    "date": "2026-12-31",
    "why": "AI judged it not SE news",
-   "title": "Recognizing and Rewarding the Partner Ecosystem"
+   "title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business"
+  },
+  {
+   "date": "2026-12-31",
+   "why": "AI judged it not SE news",
+   "title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare"
   }
  ]
 }
