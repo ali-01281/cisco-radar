@@ -82,8 +82,12 @@
     },
     {
       "name": "Webex Blog",
-      "url": "https://blog.webex.com/feed/",
-      "kind": "blog"
+      "url": "https://blog.webex.com/",
+      "kind": "blog",
+      "type": "html",
+      "link_re": "^https://blog\\.webex\\.com/[a-z0-9-]+/[a-z0-9-]+/?$",
+      "exclude_re": "/(category|tag|author|page|comments|feed)/",
+      "max": 20
     },
     {
       "name": "Duo Blog",
