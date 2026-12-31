@@ -326,6 +326,15 @@
       ? `${waiting} more Cisco posts queued for a full briefing on the next check.`
       : `${waiting} more Cisco posts found, waiting for a full briefing (needs the AI key in GitHub).`));
     f.filter((x) => !x.ok).forEach((x) => ul.append(el('li', 'tiny', `Not reachable: ${x.name}`)));
+    const sk = (status && Array.isArray(status.skipped)) ? status.skipped : [];
+    if (sk.length) {
+      const li = el('li'), d = el('details', 'skipped');
+      d.append(el('summary', null, `${sk.length} Cisco post${sk.length > 1 ? 's' : ''} skipped as not news this week`));
+      const list = el('ul');
+      sk.forEach((x) => { const r = el('li'); r.append(el('span', 'when', fmtShort(x.date)), ' ', el('span', null, x.title), el('small', null, x.why)); list.append(r); });
+      d.append(list, el('p', 'tiny', 'If something here looks like real news, tell Claude and the filter can be adjusted.'));
+      li.append(d); ul.append(li);
+    }
   }
 
   // ---------- briefing drawer ----------

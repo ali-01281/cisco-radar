@@ -417,3 +417,10 @@ h3 { font-size: 15px; margin: 0; }
 .part-h { font-family: var(--font); font-size: 21px; font-weight: 700; text-transform: none; letter-spacing: -.015em; color: var(--ink); display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .part-h::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--accent); box-shadow: var(--glow); }
 .part .d-sec h3 { font-size: 12px; letter-spacing: .1em; }
+
+/* skipped-posts list in the status box */
+.skipped > summary { cursor: pointer; font-size: 14px; color: var(--accent); }
+.skipped ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; max-height: 300px; overflow: auto; }
+.skipped li { font-size: 13px; line-height: 1.4; }
+.skipped li small { display: block; color: var(--muted); font-size: 12px; }
+.skipped li .when { margin-right: 4px; }
