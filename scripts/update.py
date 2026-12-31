@@ -37,7 +37,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FEEDS = ROOT / "config" / "feeds.json"
 DATA = ROOT / "site" / "data" / "updates.json"
 STATUS = ROOT / "site" / "data" / "status.json"
-REJECTED = ROOT / "site" / "data" / "rejected.json"  # posts already judged not SE news, so they are never paid for twice
+REJECTED = ROOT / "site" / "data" / "rejected.json"  # old list (before 24 Dec 2026), only read once to migrate
+SKIPPED = ROOT / "site" / "data" / "skipped.json"    # posts already judged not SE news (with the reason), never paid for twice
 RSS_OUT = ROOT / "site" / "feed.xml"
 SITE_URL = os.environ.get("SITE_URL", "")
 MAX_ITEMS = 800
@@ -78,7 +79,7 @@ NOISE_PATHS = ["/wearecisco/", "/our-corporate-purpose/", "/csr/", "/learning/",
 
 
 def is_noise(url, title, summary=""):
-    u, t = (url or "").lower(), f"{title} {summary}".lower()
+    u, t = (url or "").lower(), (title or "").lower()  # headline only: a stray word in a summary must not sink real news
     return any(p in u for p in NOISE_PATHS) or any(w in t for w in NOISE_WORDS)
 
 
@@ -269,7 +270,7 @@ def key(s):
 
 BRIEF_PROMPT = """You write briefings for Cisco Solution Engineers (SEs). Below is one new item from a Cisco-owned source, with the article text.
 Return ONLY one JSON object, no prose, with these keys:
-"relevant": true only if the article is mainly about Cisco's own products, services, security advisories, company moves or research, and an SE or customer should know it (new product, feature, platform support, availability change, pricing/licensing change, important security advisory, partnership, acquisition, certification, a study with hard numbers). false for: event logistics, investor admin, recruiting/culture posts, generic opinion or marketing with nothing new; articles mainly about another vendor's products or patches (e.g. Microsoft Patch Tuesday round-ups).
+"relevant": true if the article tells an SE or customer something concrete about Cisco's own products, services or company: a new product, feature, release or version, platform support, availability or pricing/licensing change, a security advisory, a new capability or protection (e.g. "Cisco product X now detects/blocks Y"), Cisco research or an open-source tool, an analyst recognition or award (e.g. named a Leader in a Gartner/IDC/Forrester/Frost report), a partnership, acquisition or certification, a customer case study with results, or a study with hard numbers. If in doubt, true. false only for: event logistics, investor admin, recruiting/careers/culture/CSR posts, holiday or fun posts, tutorials and training series, predictions or opinion pieces that announce nothing about a Cisco product, and articles mainly about another vendor's products or patches (e.g. Microsoft Patch Tuesday round-ups).
 "area": one of {areas}.
 "product": the Cisco product(s), short.
 "title": a headline that states the article's main change and why it matters, max 14 words, accurate to what the article is mainly about (never headline a side mention) (e.g. "Live Protect now shields Secure Firewalls with no policy push or reboot"). Never a vague blog title.
@@ -514,15 +515,22 @@ def main():
     items = store.get("items", [])
     seen = {key(i.get("url")) for i in items} | {key(i.get("title")) for i in items} | {key(i.get("raw_title")) for i in items}
     seen |= {key(x.get("url")) for i in items for x in i.get("sources", [])}
-    rejected = json.loads(REJECTED.read_text()) if REJECTED.exists() else {}
+    if SKIPPED.exists():
+        rejected = json.loads(SKIPPED.read_text())
+    else:
+        # One-time: the old list holds posts rejected under the over-strict rule of 17-23 Dec 2026.
+        # Keep only entries older than 3 weeks; everything newer gets judged again under the fairer rule.
+        old_list = json.loads(REJECTED.read_text()) if REJECTED.exists() else {}
+        keep_before = iso(now_utc() - timedelta(days=21))[:10]
+        rejected = {k: {"d": v, "why": "earlier", "t": ""} for k, v in old_list.items() if isinstance(v, str) and v < keep_before}
     ALL[:] = items
     KNOWN[:] = [i.get("title", "") for i in items
                 if i.get("origin") != "auto" and (now_utc() - (parse_date(i.get("date")) or now_utc())).days <= 45]
     seen |= set(rejected)
 
-    def reject(url):
+    def reject(url, why="", title=""):
         k = key(url)
-        rejected[k] = iso(now_utc())[:10]
+        rejected[k] = {"d": iso(now_utc())[:10], "why": why, "t": (title or "")[:140]}
         seen.add(k)
     cutoff = now_utc() - timedelta(days=LOOKBACK_DAYS)
     api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
@@ -548,19 +556,19 @@ def main():
             pub = e["published"] or now_utc()
             if pub < cutoff or not allowed(e["url"]):
                 if f.get("type") == "html":
-                    reject(e["url"])  # remember old list-page links so their pages aren't re-read every run
+                    reject(e["url"], "older than 30 days", e["title"])  # remember old list-page links so their pages aren't re-read every run
                 continue
             if key(e["url"]) in seen or key(e["title"]) in seen:
                 continue
             text0 = f"{e['title']} {e['summary']}"
             if is_noise(e["url"], e["title"], e["summary"]):
-                reject(e["url"])
+                reject(e["url"], "not news (careers, events, tutorials or similar)", e["title"])
                 continue
             kind = f.get("kind")
             try:
                 body = article_text(e["url"])
             except OffCisco as oc:
-                reject(e["url"])
+                reject(e["url"], "link leads off Cisco's sites", e["title"])
                 print(f"  - skipped, link leaves Cisco ({oc}): {e['title'][:60]}")
                 continue
             full = f"{text0} {body[:4000]}"
@@ -568,7 +576,7 @@ def main():
                 rating = re.search(r"Security Impact Rating:?\s*(Critical|High|Medium|Low|Informational)", body + " " + e["summary"], re.I)
                 rating = rating.group(1).title() if rating else ("Critical" if "critical" in full.lower() else "")
                 if rating not in ("Critical", "High"):
-                    reject(e["url"])
+                    reject(e["url"], f"security advisory rated {rating or 'Medium or lower'}", e["title"])
                     continue
                 status, impact, area = "Advisory", "High" if rating == "Critical" else "Medium", "Security"
             else:
@@ -593,7 +601,7 @@ def main():
                 try:
                     d = claude_brief(it, f["name"], body or e["summary"], api_key, model)
                     if d.get("relevant") is False:
-                        reject(e["url"])
+                        reject(e["url"], "AI judged it not SE news", e["title"])
                         print(f"  - skipped as not SE-relevant: {e['title'][:70]}")
                         continue
                     target = find_known(new_items + items, d.get("same_as"), it.get("date"))
@@ -634,7 +642,7 @@ def main():
         if str(it.get("origin", "")).startswith("auto") and not it.get("src_ok"):
             try:
                 if not allowed(final_url(it["url"])):
-                    reject(it["url"])
+                    reject(it["url"], "link leads off Cisco's sites", it.get("title"))
                     print(f"  - removed, link leaves Cisco: {it['title'][:60]}")
                     continue
                 it["src_ok"] = True
@@ -683,7 +691,7 @@ def main():
                 try:
                     d = claude_brief(it, it.get("source", ""), article_text(it["url"]) or it.get("summary", ""), api_key, model)
                     if d.get("relevant") is False:
-                        reject(it["url"])
+                        reject(it["url"], "AI judged it not SE news", it.get("raw_title") or it.get("title"))
                         print(f"  - dropped as not SE-relevant: {it['title'][:70]}")
                         continue
                     target = find_known([x for x in items if x is not it], d.get("same_as"), it.get("date"))
@@ -695,7 +703,7 @@ def main():
                     if it.get("kind") == "security":
                         it["status"], it["area"] = "Advisory", "Security"
                 except OffCisco as oc:
-                    reject(it["url"])
+                    reject(it["url"], "link leads off Cisco's sites", it.get("title"))
                     print(f"  - dropped, link leaves Cisco ({oc}): {it['title'][:60]}")
                     continue
                 except Exception as ex:  # noqa: BLE001
@@ -709,9 +717,14 @@ def main():
     items = items[:MAX_ITEMS]
     DATA.write_text(json.dumps({"generated": run_at, "items": items}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     old = iso(now_utc() - timedelta(days=LOOKBACK_DAYS + 15))[:10]
-    REJECTED.write_text(json.dumps({k: v for k, v in rejected.items() if v >= old}, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    rejected = {k: v for k, v in rejected.items() if isinstance(v, dict) and v.get("d", "") >= old}
+    SKIPPED.write_text(json.dumps(rejected, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    week = iso(now_utc() - timedelta(days=7))[:10]
+    recent_skips = sorted(({"date": v["d"], "why": v["why"], "title": v["t"]} for v in rejected.values()
+                           if v.get("t") and v["d"] >= week and v["why"] != "older than 30 days"),
+                          key=lambda x: x["date"], reverse=True)[:40]
     STATUS.write_text(json.dumps({"last_run": run_at, "new_items": len(new_items), "ai_briefings": bool(api_key),
-                                  "feeds": health}, indent=1) + "\n", encoding="utf-8")
+                                  "feeds": health, "skipped": recent_skips}, indent=1) + "\n", encoding="utf-8")
     write_rss(items)
 
     hook = os.environ.get("WEBEX_WEBHOOK_URL", "").strip()
