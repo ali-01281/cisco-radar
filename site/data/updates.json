@@ -1,6 +1,72 @@
 {
- "generated": "2027-01-01T12:34:25Z",
+ "generated": "2027-01-01T20:25:27Z",
  "items": [
+  {
+   "id": "day-12-everything-we-covered-and-what-to-learn-nex-ece603",
+   "date": "2027-01-01",
+   "area": "Partners & Company",
+   "product": "Cisco U., Networking Academy, Cisco Certifications",
+   "title": "12 Days of Learning wraps with a recap, learning paths and a certification exam giveaway",
+   "summary": "Cisco's 12 Days of Learning series has ended, and the final post recaps every topic with links to free Cisco U. tutorials and Networking Academy courses. Entries for a giveaway of 12 Associate-level certification exam vouchers close on February 1, 2027.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Topics covered include AI and LLMs, Vim and Linux, ACLs, Python and Git, prompting, SSH defence, eBPF, ISE posture and MCP servers.",
+    "Giveaway: 12 Associate-level certification exam vouchers.",
+    "Giveaway entry closes February 1, 2027 at 11:59 p.m. Pacific Time.",
+    "Winners are chosen at random and notified by email on February 2, 2027.",
+    "Discussion happens in the Cisco Learning Network."
+   ],
+   "compare": [],
+   "numbers": [
+    {
+     "value": "12",
+     "label": "Associate-level exam vouchers in the giveaway"
+    }
+   ],
+   "talk": [],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-12",
+   "origin": "auto+ai",
+   "added": "2027-01-01T20:25:27Z",
+   "raw_title": "Day 12: Everything We Covered and What to Learn Next",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This is the closing post of a 12-day series of free learning lessons from Cisco about technology topics such as computer networks, security and AI. It gathers all the lessons in one list and suggests which ones to start with depending on whether someone is a beginner, studying for a certificate, or interested in automation or security. It also reminds readers of a prize draw where 12 people can win a free exam for an entry-level Cisco certification. Nothing in it is a new product or a sales change.",
+   "problem": "People who want to learn networking, security, automation or AI often do not know where to start or which free resources to use. Scattered lessons make it hard to follow a clear learning path.",
+   "before": "During the 12-day series, lessons were published as separate daily posts, so readers had to find and track each one themselves.",
+   "now": "The final post collects all 12 topics in one table, pairing each with a Cisco U. tutorial and a Networking Academy course. It also gives starting suggestions for beginners, certification candidates, automation learners and security learners.",
+   "customer_impact": "Learners and new IT staff get a clear free path to build skills, and those aiming for certification get a chance at a free exam.",
+   "commercial": "This is a learning and certification marketing post with no product to sell. It can still help SEs point prospects and junior staff at free Cisco U. resources, which builds goodwill and future skills in the market. The certification giveaway may be a useful prompt for customers' staff to engage with Cisco certifications.",
+   "buyers": "Not a sales item. Relevant for customer IT managers and training leads, and for partners running skills programmes.",
+   "pitch": "Cisco has just finished 12 days of free learning lessons covering networking, security, AI and automation. The final post gathers them all and suggests where to start. It is a good resource to share with your team, and there is a chance to win a free Associate-level certification exam.",
+   "next": "Giveaway entries close on February 1, 2027, and winners are notified on February 2, 2027.",
+   "next_date": "2027-02",
+   "glossary": [
+    {
+     "term": "Cisco U.",
+     "meaning": "Cisco's free online learning platform with courses and tutorials."
+    },
+    {
+     "term": "Networking Academy",
+     "meaning": "Cisco's programme that offers free or low-cost IT and networking courses worldwide."
+    },
+    {
+     "term": "Associate-level certification",
+     "meaning": "An entry-level professional qualification from Cisco, proving basic skills in a technology area."
+    },
+    {
+     "term": "Access Control List (ACL)",
+     "meaning": "A set of rules on a network device that decides which traffic is allowed or blocked."
+    },
+    {
+     "term": "MCP server",
+     "meaning": "A tool that lets AI assistants safely connect to and control other systems, such as network devices."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
   {
    "id": "day-11-build-an-mcp-server-to-manage-cisco-devices-f9ac6e",
    "date": "2026-12-31",
