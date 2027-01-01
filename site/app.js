@@ -121,7 +121,8 @@
   let leadLabel = 'Biggest news';
   function bigOnes() {
     let pool = [];
-    for (const [days, label] of LEAD_WINDOWS) { pool = items.filter((i) => ageDays(i.date) <= days); leadLabel = label; if (pool.length) break; }
+    // Minor ("Low") posts never take the top spot while real news exists in the last 6 weeks.
+    for (const [days, label] of LEAD_WINDOWS) { pool = items.filter((i) => ageDays(i.date) <= days && i.impact !== 'Low'); leadLabel = label; if (pool.length) break; }
     if (!pool.length) { pool = items.slice(); leadLabel = 'Latest news'; }
     return pool.slice().sort((a, b) => (a.status === 'Advisory') - (b.status === 'Advisory')
       || (IMPACT_RANK[a.impact] ?? 3) - (IMPACT_RANK[b.impact] ?? 3)
@@ -154,9 +155,9 @@
     // Newest first, but minor ("Low") posts only fill spare slots, so real news isn't pushed out.
     const minorLast = (list) => list.filter((i) => i.impact !== 'Low').concat(list.filter((i) => i.impact === 'Low'));
     const wk = items.filter((i) => ageDays(i.date) <= 7 && i.id !== lead);
-    const show = minorLast(wk.length >= 3 ? wk : items.filter((i) => i.id !== lead && ageDays(i.date) <= 42)).slice(0, 6);
+    const show = minorLast(items.filter((i) => i.id !== lead && ageDays(i.date) <= 42)).slice(0, 6);
     show.forEach((it) => ol.append(card(it)));
-    $('#wkCount').textContent = wk.length > show.length ? `${show.length} of ${wk.length}` : '';
+    $('#wkCount').textContent = wk.length ? `${wk.length} new this week` : '';
   }
   function renderAreaTiles() {
     const box = $('#areaTiles'); box.replaceChildren();
