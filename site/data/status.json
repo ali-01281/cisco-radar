@@ -1,6 +1,6 @@
 {
- "last_run": "2027-01-01T01:43:39Z",
- "new_items": 0,
+ "last_run": "2027-01-01T01:48:32Z",
+ "new_items": 2,
  "ai_briefings": true,
  "feeds": [
   {
@@ -104,7 +104,7 @@
    "url": "https://blog.talosintelligence.com/rss/",
    "ok": true,
    "entries": 15,
-   "new": 0,
+   "new": 1,
    "error": ""
   },
   {
@@ -127,8 +127,8 @@
    "name": "Webex Blog",
    "url": "https://blog.webex.com/",
    "ok": true,
-   "entries": 0,
-   "new": 0,
+   "entries": 1,
+   "new": 1,
    "error": ""
   },
   {

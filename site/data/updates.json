@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T01:43:39Z",
+ "generated": "2027-01-01T01:48:32Z",
  "items": [
   {
    "id": "day-11-build-an-mcp-server-to-manage-cisco-devices-f9ac6e",
@@ -2174,6 +2174,91 @@
    ]
   },
   {
+   "id": "pour-one-out-for-our-incident-response-friends-f743e2",
+   "date": "2026-12-17",
+   "area": "Security",
+   "product": "Talos Threat Intelligence; Microsoft IIS (not a Cisco product)",
+   "title": "Talos says attackers now exploit flaws within hours, so patch windows must shrink",
+   "summary": "Talos argues that AI-driven attack tools now weaponise vulnerabilities far faster, making the traditional 30-day patch window obsolete. It urges defenders to get back to basics: cut exposed systems, lock down credentials and keep endpoint detection near full coverage.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "KEV catalogue: 1,826 entries; 342 added in 2026 vs 245 in 2025 (about 40% rise)",
+    "Author expects the 2026 total to reach about 360",
+    "Recent flaws mentioned: NemesIIS, PHP2Shell, IIS2Bleed (Microsoft IIS)",
+    "Attack tools named: ARTEX and CyberStrikeAI",
+    "Recommended actions: audit exposed IP space, retire legacy apps, secure SSH keys, near-100% EDR deployment, harden EDR against AI tools",
+    "Talos incident response engagements show these tools operating around the clock"
+   ],
+   "compare": [
+    {
+     "aspect": "Patch timing",
+     "before": "A 30-day critical patching window was considered the norm.",
+     "now": "The author says the window is effectively about one day once weaponisation is accounted for."
+    },
+    {
+     "aspect": "Attacker speed",
+     "before": "Human-led attacks that followed predictable playbooks.",
+     "now": "AI-driven frameworks that scan and move laterally around the clock, with erratic behaviour."
+    }
+   ],
+   "numbers": [],
+   "talk": [
+    "How long does your team take, today, from a critical flaw being published to a patch being live?",
+    "Talos reports AI attack tools are moving faster than human defenders. Where are your biggest blind spots without full endpoint coverage?",
+    "Do your incident response retainers and exposure audits reflect how quickly attacks now move?"
+   ],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/pour-one-out-for-our-incident-response-friends/",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:48:32Z",
+   "raw_title": "Pour one out for our incident response friends",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This is a newsletter from Cisco's security research team, Talos, about how attacks are getting faster. Criminals now use automated AI tools to find and break into weak computer systems, often before companies can react. The writer says companies must fix security gaps much sooner and protect their systems more carefully. Nothing here is a new Cisco product, but it gives useful context for conversations about security urgency.",
+   "problem": "Attackers now weaponise security flaws within hours, using AI tools that work around the clock. Standard monthly patch cycles leave organisations exposed for too long. Incident response teams are also overloaded and burning out.",
+   "before": "Many organisations patched critical flaws within a 30-day window, and the article notes this was already tight. Attackers were fast, but the speed and scale have now changed.",
+   "now": "The newsletter says CISA's KEV catalogue reached 1,826 entries, with 342 added in 2026, about 40% more than 2025's 245. It argues AI-driven attack frameworks can scan, break in and move laterally before human defenders notice. Its advice is basic hygiene: reduce exposed systems, lock down credentials and keep EDR coverage close to 100%.",
+   "customer_impact": "Security teams may need to rethink patch schedules and prioritise exposed systems. Incident response teams are under strain and may need more support.",
+   "commercial": "This is a useful context piece for security conversations about faster patching and endpoint coverage. It supports discussions on EDR coverage and incident response retainers, though it does not name a Cisco product. Use it as a conversation opener rather than a direct sales argument.",
+   "buyers": "CISO, SOC managers, IT operations and patch management leads.",
+   "objection": "Patching everything quickly risks outages on business-critical systems. Answer: prioritise by exposure and pair fast patching with recovery and failover planning, as the article itself acknowledges the trade-off.",
+   "pitch": "Talos says attackers are now using AI tools that exploit security flaws within hours, so the old monthly patch cycle is no longer enough. The advice is to cut exposed systems, lock down credentials and keep endpoint security close to full coverage. That is a good moment to review how quickly your own team can respond.",
+   "next": "No specific next step. The newsletter returns in the new year.",
+   "glossary": [
+    {
+     "term": "Talos",
+     "meaning": "Cisco's threat intelligence team that tracks cyber attackers and publishes research."
+    },
+    {
+     "term": "Agentic offensive framework (AOF)",
+     "meaning": "An automated attack tool that uses AI to scan, break in and move around networks with little human help."
+    },
+    {
+     "term": "KEV catalogue",
+     "meaning": "A public list, kept by US agency CISA, of security flaws confirmed to be used in real attacks."
+    },
+    {
+     "term": "Patch",
+     "meaning": "A software update that fixes a security flaw."
+    },
+    {
+     "term": "EDR (endpoint detection and response)",
+     "meaning": "Security software on laptops and servers that spots and stops suspicious activity."
+    },
+    {
+     "term": "Incident response (IR)",
+     "meaning": "The work of investigating and recovering from a cyber attack."
+    },
+    {
+     "term": "IIS",
+     "meaning": "Microsoft's web server software, which several recent flaws have affected."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
    "id": "what-do-asic-engineers-do-at-cisco-b07a44",
    "date": "2026-12-17",
    "area": "Partners & Company",
@@ -3233,6 +3318,79 @@
      "meaning": "Cisco experts paid to help a customer design and set something up."
     }
    ]
+  },
+  {
+   "id": "webex-customer-experience-2026-year-in-review-7bfaee",
+   "date": "2026-12-16",
+   "area": "Collaboration",
+   "product": "Webex Contact Center, Webex AI Agent, Dialog, AI Quality Management",
+   "title": "Webex CX 2026 recap: AI agents, supervisor tools and Dialog for longer customer journeys",
+   "summary": "This year-end review lists Webex Customer Experience launches, including AI Routing, AI Concierge, AI Workforce Engagement Management, Dialog and India data residency. It shows how AI agents, supervisors and customer context are being joined up across longer journeys.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "AI Routing uses real-time intent and sentiment to match customers with suitable agents (Cisco Live EMEA).",
+    "AI Concierge connects conversations with enterprise knowledge, systems and other agents (Cisco Live US).",
+    "AI Quality Management scores interactions across human and AI agents; Workforce Management is soon to launch.",
+    "Dialog was introduced at WebexOne 2026 as an agentic foundation for longer-running journeys.",
+    "Contact Center launched in India with local infrastructure in Mumbai for data residency.",
+    "Webex AI Agent for Cisco CCE 15 brings conversational AI to on-premises contact centres; CCX expansion is planned.",
+    "AI Agent 360, powered by AI Defense, provides runtime protection against manipulation and unauthorised tool use.",
+    "Integrations with Google Cloud and NVIDIA, plus Agent-to-Agent and MCP connections, were expanded."
+   ],
+   "compare": [],
+   "numbers": [],
+   "talk": [
+    "Discovery: how much of your customer call volume does your team actually review today?",
+    "AI Quality Management lets supervisors score interactions across human and AI agents instead of a small sample.",
+    "Dialog and persistent memory aim to stop customers repeating themselves when a request is handed on.",
+    "On-premises options, such as Webex AI Agent for CCE 15, suit organisations with strict data sovereignty needs."
+   ],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/customer-experience/webex-customer-experience-in-2026-ai-people-and-connected-context/",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:48:32Z",
+   "raw_title": "Webex Customer Experience: 2026 Year in Review",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Webex is Cisco's software for running customer service phone lines, chat and support. This year Cisco added AI helpers that can answer customers and route them to the right person, plus tools that help managers check quality and staffing across both human staff and AI. The article is mainly a yearly roundup, but it names several launches and customer results that sales teams can point to. The main theme is that customers should not have to repeat themselves when a request moves between people, AI and business systems.",
+   "problem": "Customers often have to repeat themselves when requests pass between channels, teams and systems. Supervisors also review only a small share of calls, so they miss patterns in service quality.",
+   "before": "Contact centre quality checks relied on a small sample of calls. Customers had to restart conversations when they were handed from one person or system to another.",
+   "now": "Cisco added AI Routing, AI Concierge with persistent memory, and AI Workforce Engagement Management, which includes AI Quality Management (launched earlier in the year) and Workforce Management (coming soon). Dialog was introduced at WebexOne 2026 as a foundation to carry context across channels and over time. Webex CC also launched in India with local infrastructure in Mumbai, and AI capabilities were extended to on-premises contact centres.",
+   "customer_impact": "Contact centres can handle more routine calls with AI while supervisors get fuller quality visibility. Customers are promised fewer restarts when their request passes between people and AI.",
+   "commercial": "This recap gives SEs customer examples to use in renewals and expansion talks, such as Community Health Network and New Castle County. AI Quality Management and the upcoming Workforce Management can be positioned as add-on tiers for supervisors. On-premises AI for CCE 15 helps sell to organisations that cannot move to the cloud.",
+   "buyers": "Contact centre directors, customer experience leaders, workforce managers, and IT or data residency teams in regulated sectors.",
+   "objection": "\"We are not ready for AI in customer service.\" Answer: start with AI Quality Management, which reviews existing interactions and does not replace agents; customer results such as Estes Express Lines show gains in agent wrap-up time.",
+   "pitch": "Cisco's Webex customer experience software now lets AI agents answer customers, pass them to the right person and remember the context. Supervisors can review far more interactions and plan staffing across people and AI. Customers such as Estes and New Castle County report shorter waits and faster service.",
+   "next": "Workforce Management for Webex AI Workforce Engagement Management is to launch soon; CCX AI Agent expansion is planned. No specific dates were given.",
+   "glossary": [
+    {
+     "term": "Webex Contact Center",
+     "meaning": "Cisco's cloud software for running customer service calls, chat and messaging."
+    },
+    {
+     "term": "Webex AI Agent",
+     "meaning": "An AI assistant that talks to customers and can complete tasks such as booking appointments."
+    },
+    {
+     "term": "Dialog",
+     "meaning": "Cisco's foundation that lets AI agents and people keep track of a customer's needs over a longer period."
+    },
+    {
+     "term": "AI Quality Management",
+     "meaning": "A tool that reviews a large share of customer interactions with AI instead of a small sample of calls."
+    },
+    {
+     "term": "Workforce Management",
+     "meaning": "Tools for forecasting demand and planning staff shifts for a mix of human and AI agents."
+    },
+    {
+     "term": "EHR integration",
+     "meaning": "A link to a hospital's electronic health records system, so the AI can check patient details."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "a-rising-young-golf-star-s-journey-to-the-pros-d90e37",
@@ -7793,23 +7951,102 @@
   {
    "id": "contact-center-ai-and-the-case-for-human-partnersh-01116f",
    "date": "2026-12-04",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Contact center AI and the case for human partnership | Webex Blog",
-   "summary": "Explore how pairing AI’s speed and context with human judgment, empathy, and follow-through can strengthen contact center CX.",
+   "area": "Collaboration",
+   "product": "Webex Contact Center, Webex AI Agent, Cisco AI Assistant",
+   "title": "Webex argues AI should back up contact centre agents, not replace them",
+   "summary": "This opinion post argues that contact centres should use AI to handle routine steps and carry context, while human agents handle complex or sensitive cases. It cites a McKinsey case study and urges leaders to measure resolution quality, not just AI volume.",
    "status": "Insight",
    "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "details": [
+    "McKinsey case study: at a large utility, conversational AI agents handled about 40% of calls and resolved more than 80% of those without a human.",
+    "When a human was needed, the transfer included verified account details and conversation history.",
+    "The utility reported a six-percentage-point rise in customer satisfaction.",
+    "McKinsey found 71% of Gen Z and 94% of people aged 59 and over said live calls were the quickest way to reach customer care.",
+    "Suggested measures: resolution quality, repeat contacts, customer effort and whether agents have context.",
+    "Webex Contact Center combines AI self-service, agent assistance and customer interaction management."
+   ],
+   "compare": [
+    {
+     "aspect": "Goal of AI",
+     "before": "Reduce the number of people involved and speed up responses.",
+     "now": "Support agents and carry context so that people can focus on judgement and trust."
+    },
+    {
+     "aspect": "Success measures",
+     "before": "Volume of interactions handled and speed.",
+     "now": "Resolution quality, repeat contacts, customer effort and agent readiness."
+    },
+    {
+     "aspect": "Handoff to a person",
+     "before": "Customers may need to repeat their issue.",
+     "now": "Agents receive verified details and conversation history."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "40%",
+     "label": "Share of calls handled by AI agents at one utility (McKinsey case)"
+    },
+    {
+     "value": "80%+",
+     "label": "Share of those AI-handled calls resolved without a human"
+    },
+    {
+     "value": "6 points",
+     "label": "Rise in customer satisfaction reported by the utility"
+    }
+   ],
+   "talk": [
+    "Question to ask: Where do your agents spend time searching for information or repeating steps that could be automated?",
+    "Point out that AI should hand over verified details and history so customers do not repeat themselves.",
+    "Suggest measuring resolution quality and repeat contacts alongside AI volume and speed.",
+    "Position Webex Contact Center as combining AI self-service, agent assistance and interaction management in one platform."
+   ],
    "source": "Webex Blog",
    "url": "https://blog.webex.com/customer-experience/why-the-contact-center-needs-both-humans-and-an-ai-wingman/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Contact center AI and the case for human partnership | Webex Blog",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "This article is a view on how companies that answer customer phone calls and messages should use artificial intelligence (AI, computer software that can perform tasks that normally need a person). The author says AI works best as a helper that finds information and handles simple requests, leaving people free to deal with difficult or personal issues. He points to a large utility company where AI handled many routine calls and passed the rest to people with the customer's details. The main message is that companies should judge success by how well customers are served, not just by how many calls the AI takes.",
+   "problem": "Customer service teams are under pressure to answer faster, but automation alone can make customers repeat themselves or feel stuck. Complex or emotional issues still need human judgement and trust.",
+   "before": "Companies often introduced AI mainly to reduce the number of people needed, with success measured by speed and volume. Handoffs to people could lose context, forcing customers to explain their problem again.",
+   "now": "The article recommends designing AI to support agents: it finds information, captures details and takes routine requests, while agents handle exceptions and build trust. Handoffs should pass on verified details and conversation history. Agents should be involved from the start, and success should be measured by resolution quality, repeat contacts and customer effort.",
+   "customer_impact": "Contact centre customers can get faster answers for simple issues and still reach a person with full context when needed. Agents can spend more time on complicated or sensitive cases.",
+   "commercial": "This is a thought-leadership piece rather than a product launch, but it gives SEs a framing for conversations about AI in contact centres. It supports selling Webex AI Agent, AI Assistant and the wider Webex Contact Center platform as tools for agent support, not just cost cutting.",
+   "buyers": "Contact centre directors, customer experience leaders, operations managers and team supervisors.",
+   "objection": "Customers may simply prefer self-service, so why keep people involved? Answer: the article says some customers want a fast self-service route, while others need a person for complicated or personal issues, so the aim is a clear path for both.",
+   "pitch": "Cisco's Webex team argues that the best contact centres use AI as a wingman for their agents, not a replacement. AI handles routine steps and passes on full context, so people can focus on complex and sensitive customer needs. Ask us how Webex Contact Center can help you measure real customer results, not just call volume.",
+   "next": "No specific next step or date is given beyond an invitation to contact Webex Sales.",
+   "glossary": [
+    {
+     "term": "Contact centre",
+     "meaning": "A team that handles customer calls, chats and messages for a company."
+    },
+    {
+     "term": "AI agent",
+     "meaning": "A software program that can carry out tasks or hold conversations with customers on its own."
+    },
+    {
+     "term": "CX (customer experience)",
+     "meaning": "How a customer feels about every interaction they have with a company."
+    },
+    {
+     "term": "Self-service",
+     "meaning": "When a customer solves their problem without speaking to a person, for example through an automated system."
+    },
+    {
+     "term": "Webex Contact Center",
+     "meaning": "Cisco's cloud software for running a customer service team."
+    },
+    {
+     "term": "Conversational AI",
+     "meaning": "AI that can understand and reply to people in everyday language."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "a-force-multiplier-for-the-noc-how-msps-can-unlock-372fb6",
@@ -8279,43 +8516,180 @@
    "id": "the-good-chocolate-3630b5",
    "date": "2026-12-03",
    "area": "Security",
-   "product": "",
-   "title": "The Good Chocolate",
-   "summary": "Who can resist skipping straight to the \"Good Chocolate\" in an advent calendar? Hazel and Nick Biasini show you how to do the same with agentic defense, finding the most practical guardrails and deception tactics that move the needle.",
+   "product": "Talos threat intelligence",
+   "title": "Talos finds attacker group using AI tools to hunt known flaws at scale",
+   "summary": "Talos analysed an exposed server of threat group UAT-10147 and found it used AI models to speed up attacks on known, unpatched flaws. Its main advice is to patch the targeted flaws and lock down admin portals and exposed legacy services.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
+   "impact": "Medium",
+   "details": [
+    "Talos analysed over 6,000 files from an exposed UAT-10147 server.",
+    "The group mass-scanned more than 650,000 internet-facing systems.",
+    "Targeted n-day flaws in CyberPanel, PHP-CGI, cPanel, WordPress and ArcGIS.",
+    "Broad scanning yielded limited results; focused AI-assisted attacks were highly effective.",
+    "Talos recommends patching the targeted flaws and locking down admin portals.",
+    "Defenders should review external attack surface for exposed legacy services.",
+    "Snort rule IDs and IOCs are available in the full Talos blog."
+   ],
+   "compare": [
+    {
+     "aspect": "Attack development",
+     "before": "Exploit code written and adapted by hand.",
+     "now": "LLMs used to rapidly generate and iterate exploit scripts and payloads."
+    },
+    {
+     "aspect": "Target selection",
+     "before": "Manual reconnaissance of targets.",
+     "now": "AI processes large volumes of reconnaissance data to focus on known weak systems."
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "How quickly could your team patch a known flaw on an internet-facing system today?",
+    "Do you have an inventory of exposed legacy services and admin portals?",
+    "Talos saw AI speed up attacks on known flaws; how would you detect that activity?",
+    "Snort rules from Talos can detect this campaign; are they active in your estate?"
+   ],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/the-good-chocolate/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "The Good Chocolate",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Talos, Cisco's threat research team, found the working files of a criminal group left on an exposed computer. The group used AI language tools to write attack code faster and to sort through data about targets. Their main success came from attacking old, already-known weaknesses in popular website software that had not been fixed. The practical message for customers is that keeping software updated and closing exposed old services matters more than ever.",
+   "problem": "Attackers are using AI to scan huge numbers of internet-facing systems and quickly build attacks on known flaws. Organisations that have not patched these flaws or left old services exposed are easy targets.",
+   "before": "Attackers had to write and adapt exploit code by hand, which took more time and skill. Defenders relied on patching speed alone to stay ahead of known flaws.",
+   "now": "Talos reports that UAT-10147 used LLMs to rapidly iterate exploit scripts and generate custom payloads, and to process large volumes of reconnaissance data. Its broad scanning gave limited results, but the AI-assisted focus on specific n-day flaws was highly effective at gaining access. Talos has published Snort rule IDs and indicators of compromise in the full blog.",
+   "customer_impact": "Customers running the named platforms (WordPress, cPanel, ArcGIS and similar) face faster, AI-assisted attacks on unpatched known flaws. Patching and closing exposed legacy services reduces that risk.",
+   "commercial": "This supports conversations about vulnerability management, attack surface reduction and intrusion prevention with Snort-based detection. It gives SEs a current reason to review exposed services and patch cadence with security teams. Position Cisco Talos intelligence and Snort coverage as evidence for faster detection.",
+   "buyers": "CISO and security operations leads, infrastructure and web hosting teams, vulnerability management owners.",
+   "objection": "\"We already patch regularly.\" Answer: Talos notes the group targeted specific known flaws, so patch timing and exposure reduction both matter; ask how long it takes to patch internet-facing systems.",
+   "pitch": "Cisco's Talos team found a criminal group using AI tools to speed up attacks on old, known software flaws. Their scanning was broad, but the focused AI attacks worked well. Keeping systems patched and closing exposed old services is the clearest way to reduce this risk, and Cisco Snort rules can help detect it.",
+   "next": "Full Talos blog contains Snort rule IDs and indicators of compromise; no date given.",
+   "glossary": [
+    {
+     "term": "Threat actor",
+     "meaning": "A criminal or hostile group that carries out cyber attacks."
+    },
+    {
+     "term": "LLM (large language model)",
+     "meaning": "An AI system trained on large amounts of text that can write and analyse language and code."
+    },
+    {
+     "term": "N-day vulnerability",
+     "meaning": "A security flaw that is already publicly known and has a fix available, but has not yet been applied everywhere."
+    },
+    {
+     "term": "Exploit script",
+     "meaning": "A piece of code that takes advantage of a security flaw to break into a system."
+    },
+    {
+     "term": "Snort rule",
+     "meaning": "A detection rule used by Cisco's Snort intrusion prevention tool to spot and block attack traffic."
+    },
+    {
+     "term": "IOC (indicator of compromise)",
+     "meaning": "A clue, such as a file signature or network address, that shows a system may have been breached."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "countering-ai-with-ai-reconstructing-uat-10147-s-o-82c6ef",
    "date": "2026-12-03",
    "area": "Security",
-   "product": "",
-   "title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
-   "summary": "Talos reconstructed a UAT-10147 operation against a Vietnamese government server, tracing the actor’s reconnaissance, credential attacks, and attempts to exploit web applications and ArcGIS services.",
+   "product": "Cisco Talos threat research",
+   "title": "Talos details how attacker group UAT-10147 used AI to scale scanning and exploit attempts",
+   "summary": "Talos rebuilt an attack campaign from files left on an exposed attacker server, showing AI mainly helped with scale and speed. The research found that broad scanning produced few confirmed breaches, while known older flaws led to more successful intrusions.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Files analysed: 6,360; about 209 showed strong indications of AI-assisted creation",
+    "Total network targets listed: 656,857; high-interest targets: 20,427",
+    "Target lists linked to more than 650,000 internet-facing systems worldwide, mostly in Asia-Pacific",
+    "Focus on a Vietnamese government server, plus WordPress campaigns and ArcGIS services",
+    "Tested CVE-2024-51567 (CyberPanel) against 13,028 IPs; verified command execution on 24 hosts",
+    "Broad scanning produced few verified compromises; recent n-day flaws produced more code execution",
+    "Talos notes AI-based authorship detectors are unreliable on their own"
+   ],
+   "compare": [
+    {
+     "aspect": "Attacker capacity",
+     "before": "Scanning and testing at scale needed large manual effort.",
+     "now": "AI helped one attacker probe many technologies and regenerate tools quickly."
+    },
+    {
+     "aspect": "Success rate",
+     "before": "Assumed AI would quickly lead to many breaches.",
+     "now": "Broad AI-assisted scanning gave few confirmed compromises; known flaws worked best."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "6,360",
+     "label": "files analysed from exposed server"
+    },
+    {
+     "value": "656,857",
+     "label": "network targets in the files"
+    },
+    {
+     "value": "24",
+     "label": "hosts with verified command execution in one CyberPanel test"
+    }
+   ],
+   "talk": [
+    "Discovery question: how quickly does your team patch internet-facing systems after a known flaw is published?",
+    "AI-assisted attackers mostly scan widely, then exploit well-known older flaws that are still unpatched.",
+    "Talos found broad scanning gave few confirmed breaches; the real risk is known, unpatched weaknesses.",
+    "Threat intelligence from Talos can help prioritise which exposures to fix first."
+   ],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Cisco's security researchers found an exposed server used by a hacking group and studied the files on it. The group used AI tools to search huge numbers of internet addresses for weak points faster than a person could. The researchers found that this mostly helped them look at more targets, while actual break-ins still depended on well-known, older weaknesses. This helps customers understand that AI is speeding up attacks, so basic security hygiene still matters.",
+   "problem": "Attackers can now use AI to find and test weak systems far faster than before, so defenders face a much larger volume of probing. Organisations need to know which threats are real and which are mostly noise.",
+   "before": "Earlier Talos research in August 2026 reported the group's use of AI-assisted tools against web servers. The follow-up had no detailed view of how the group chose targets and changed tactics.",
+   "now": "Talos analysed 6,360 files from the exposed server, using scripts plus large language models (AI systems that understand and write text) to organise about 15GB of data. Researchers then checked AI findings against the original logs. They found the AI mainly helped with summarising, linking tools to results and building timelines, while conclusions about intent and authorship needed human review.",
+   "customer_impact": "Security teams should expect faster, higher-volume probing, and that patching known flaws remains the most effective defence. The research does not show AI making attacks reliably successful on its own.",
+   "commercial": "This is a thought-leadership piece that supports conversations about threat intelligence and faster patching. SEs can link it to exposure management and security services, but it is not a product launch.",
+   "buyers": "CISOs, security operations managers, and web hosting or public-facing infrastructure owners.",
+   "objection": "AI attacks are too new to plan for. Answer: the research shows the actor's successes came from well-understood flaws, so standard patching and exposure reduction still apply.",
+   "pitch": "Cisco Talos examined files from an exposed attacker server and found AI helped the group scan and test far more targets. Most of the real break-ins came from well-known, older weaknesses. The lesson is to patch known flaws quickly, because AI is making scanning faster rather than making every attack succeed.",
+   "next": "No dated milestone is stated in the article.",
+   "glossary": [
+    {
+     "term": "UAT-10147",
+     "meaning": "Cisco Talos's internal name for a hacking group being tracked by researchers."
+    },
+    {
+     "term": "Talos",
+     "meaning": "Cisco's threat intelligence team that studies cyberattacks and publishes research."
+    },
+    {
+     "term": "Exposed server",
+     "meaning": "A computer left open on the internet with files that anyone could find."
+    },
+    {
+     "term": "Scanning",
+     "meaning": "Automated checking of many internet addresses to find systems with weaknesses."
+    },
+    {
+     "term": "n-day vulnerability",
+     "meaning": "A security flaw that has already been publicly disclosed, so fixes or attack methods are known."
+    },
+    {
+     "term": "Web shell",
+     "meaning": "A small hidden program placed on a web server that lets an attacker control it remotely."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "ai-just-stress-tested-post-quantum-cryptography-do-1b4830",
@@ -8785,64 +9159,280 @@
    "id": "the-changing-economics-of-agentic-ai-4edd05",
    "date": "2026-12-02",
    "area": "AI & Agentic",
-   "product": "",
-   "title": "The changing economics of agentic AI",
-   "summary": "As AI agents move from pilots to production, enterprises must rethink where workloads run and how infrastructure decisions impact the economics of AI at scale.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "product": "Cisco UCS, Cisco AI PODs, Cisco Unified Edge, NVIDIA Vera RTX PRO Server",
+   "title": "Cisco says agentic AI costs need per-step placement, with NVIDIA Vera RTX PRO Server coming",
+   "summary": "This opinion post argues that enterprises should place each step of an AI agent's workflow where it runs best, rather than choosing one location for the whole agent. It flags NVIDIA's new Vera RTX PRO Server, which Cisco says will appear in its global price list soon.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "NVIDIA Vera RTX PRO Server combines NVIDIA Vera CPUs with NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.",
+    "Designed for air-cooled, enterprise-class data centres, based on the NVIDIA MGX modular reference architecture.",
+    "NVIDIA's new Data Processing Reference Architecture, built on Vera RTX PRO Server, involves partners including Cloudera and Starburst.",
+    "Cisco says Vera RTX PRO Server configurations will appear in its global price list soon.",
+    "Cisco lists UCS, AI PODs, Unified Edge and a Supermicro partnership as its infrastructure options.",
+    "The article gives no prices, dates or performance figures."
+   ],
+   "compare": [
+    {
+     "aspect": "Where agent work runs",
+     "before": "Whole AI workloads were often assumed to need a large, purpose-built AI factory.",
+     "now": "Each step of an agent's workflow is placed where it best meets performance, security and cost needs."
+    },
+    {
+     "aspect": "Cost view",
+     "before": "Pilots looked inexpensive and were judged on that basis.",
+     "now": "Planning is based on production scale, with each step's compute cost counted."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "Tens of thousands",
+     "label": "beers bottled per hour in the brewery example"
+    }
+   ],
+   "talk": [
+    "Discovery question: Which AI or agent pilots are you planning to move into production, and do you know what each workflow step costs to run today?",
+    "Each step of an agent's work can run in a different place: the factory floor, your data centre or the cloud.",
+    "Cisco UCS, AI PODs and Unified Edge give you options to run each step on the right compute, rather than one large AI factory.",
+    "NVIDIA's Vera RTX PRO Server is coming to Cisco's price list soon, for air-cooled enterprise data centres."
+   ],
    "source": "Cisco Blogs: Data Center",
    "url": "https://blogs.cisco.com/datacenter/the-changing-economics-of-agentic-ai/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "The changing economics of agentic AI",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "AI agents are computer programs that do multi-step jobs on their own, such as spotting a fault, ordering a repair and booking a replacement. Each step uses computing power, so costs can grow quickly once a small test becomes a full rollout. This post says companies should decide where each step runs, such as on the factory floor, in a data centre or in the cloud, to keep costs and delays under control. It also mentions a new NVIDIA server that Cisco expects to sell soon.",
+   "problem": "AI agents run many steps, and each step uses computing power and money. A small pilot can look cheap, but running the same workflow across many sites can become a large, hard-to-control expense.",
+   "before": "Organisations often planned AI in terms of the whole system, and pilots were judged on how cheap they looked. Teams had less clarity on where each part of an agent's work should run.",
+   "now": "The post recommends splitting an agent's work into steps and placing each one where it fits best: quick checks on the production line, complex diagnosis in the cloud and routine tasks on smaller, cheaper models near enterprise data. NVIDIA's Vera RTX PRO Server, combining Vera CPUs with RTX PRO 6000 Blackwell GPUs, is presented as a platform for accelerating these agent workloads in standard enterprise data centres. Cisco says its configurations will appear in its global price list soon.",
+   "customer_impact": "IT leaders can plan agentic AI by placing each workflow step where it runs best, helping keep costs manageable as adoption grows. Enterprises can reuse existing data-centre environments rather than building a separate AI factory.",
+   "commercial": "This opens conversations about UCS, AI PODs and Unified Edge as places to run agent steps in existing data centres or at the edge. The forthcoming Vera RTX PRO Server price list entry gives SEs a new NVIDIA-based option to discuss once it is published. Use it to lead with cost-at-scale, not just hardware.",
+   "buyers": "Head of IT infrastructure, data centre managers, CIO or CTO offices, and AI or automation programme leads.",
+   "objection": "Customers may say they will just use cloud AI services. Answer that the post argues for placing each step where it fits best, which may include the cloud for complex tasks, while keeping routine and time-critical steps close to their data and on-site.",
+   "pitch": "Cisco's latest view is that AI agents need to be planned for production, not just pilots. Each step of an agent's work should run where it makes most sense, whether that is on the factory floor, in the data centre or in the cloud. Cisco UCS, AI PODs and Unified Edge give customers those options, and NVIDIA's new Vera RTX PRO Server will be added to Cisco's price list soon.",
+   "next": "Vera RTX PRO Server configurations are expected in Cisco's global price list soon, with no date given.",
+   "glossary": [
+    {
+     "term": "Agentic AI",
+     "meaning": "AI systems that can make decisions and carry out multi-step tasks across different software systems by themselves."
+    },
+    {
+     "term": "Compute",
+     "meaning": "The processing power that computers use to run software and AI models."
+    },
+    {
+     "term": "GPU",
+     "meaning": "A specialised processor that handles the heavy calculations AI models need."
+    },
+    {
+     "term": "AI PODs",
+     "meaning": "Cisco's pre-designed bundles of servers, networking and software for running AI workloads."
+    },
+    {
+     "term": "Cisco Unified Edge",
+     "meaning": "Cisco's compute platform for running applications close to where data is created, such as a factory floor."
+    },
+    {
+     "term": "Air-cooled data centre",
+     "meaning": "A data centre that uses fans and air rather than liquid to remove heat from its equipment."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "we-redesigned-cisco-offices-for-an-intelligent-wor-cf2a7a",
    "date": "2026-12-02",
    "area": "Collaboration",
-   "product": "",
-   "title": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
-   "summary": "The workplace is evolving and those organizations that get the redesign right will win the next decade of work. Hybrid […]",
+   "product": "Cisco Workplace devices, Catalyst 9500 and 9300X switches, Wi-Fi 7 access points, Cisco Spaces",
+   "title": "Cisco shares its office redesign blueprint, using one network and sensors for smarter spaces",
+   "summary": "Cisco describes how it redesigned its global offices around collaboration intent, video-enabled rooms and a single network fabric. The data from sensors, run through Cisco Spaces, now guides decisions on furniture, layouts and building systems.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
+   "impact": "Medium",
+   "details": [
+    "Cisco's global office portfolio is about 1.56 million square metres for 80,000 employees, costing around a billion dollars a year.",
+    "Penn 1 office in New York covers about 45,000 square feet on one floor with 19 types of collaboration space.",
+    "Current mix is roughly 10% focus space, 55% collaboration space and 35% flexible space.",
+    "Singapore office attendance rose once every space was video-enabled and the footprint was right-sized.",
+    "Newer offices run 100% of base building systems (lighting, shades, sensors, thermostats) on Power over Ethernet.",
+    "Cisco's net-zero goal is for 2040.",
+    "Hardware named: Catalyst 9500 and 9300X switches, Wi-Fi 7 access points and Cisco Collaboration Devices.",
+    "Cisco Spaces is used in redesigned offices including Austin and London."
+   ],
+   "compare": [
+    {
+     "aspect": "Room design",
+     "before": "Rooms built around headcount and fixed layouts",
+     "now": "Rooms designed by intended activity, such as brainstorming or decision-making"
+    },
+    {
+     "aspect": "Room equipment",
+     "before": "Dongles and third-party add-ons",
+     "now": "Single-cable devices carrying audio, video, network and power"
+    },
+    {
+     "aspect": "Space data",
+     "before": "Little visibility into how rooms were used",
+     "now": "Sensor data via Cisco Spaces shows which spaces people use and avoid"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1.56M m²",
+     "label": "Global office space for 80,000 employees"
+    },
+    {
+     "value": "~$1bn",
+     "label": "Approximate annual office cost"
+    },
+    {
+     "value": "19",
+     "label": "Collaboration space types on one floor in Penn 1"
+    }
+   ],
    "talk": [],
    "source": "Webex Blog",
    "url": "https://blog.webex.com/workspaces/we-redesigned-cisco-offices-for-an-intelligent-workplace-experience-here-is-our-blueprint/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Cisco has rebuilt its own offices for a world where people work partly from home. Instead of one type of room, it now designs each space for a specific job, such as brainstorming or quick calls. The office network also carries sensor data about how rooms are used, so managers can see which spaces people use and which they avoid. For customers, this is a real-world example of how an office can be planned around the people in it rather than the number of desks.",
+   "problem": "Hybrid working has changed how and when people use offices, so many buildings are now too large, poorly equipped or rarely used at full capacity. Organisations must decide how to spend large sums on property while still getting staff to come in.",
+   "before": "Offices were often built around desks and headcount, with many rooms lacking video and some large meeting rooms used only once or twice a month. Room equipment often relied on dongles and third-party add-ons, which made rooms hard to use.",
+   "now": "Cisco now designs each space by its intended use, with different furniture, technology and layout for each activity. Every room is video-enabled and right-sized, and newer devices use a single cable for audio, video, network and power. Sensors across the network capture occupancy and environmental data, which Cisco Spaces turns into insights for managing real estate.",
+   "customer_impact": "Customers facing high property costs and low office use can see how Cisco redesigned its own buildings and which devices and data tools it used. This gives a practical model for cutting wasted space and improving attendance.",
+   "commercial": "This supports conversations about meeting room devices, Wi-Fi 7 and switching refreshes, plus Cisco Spaces for occupancy analytics. Customers planning real estate changes may need a combined network, device and analytics package rather than single products.",
+   "buyers": "Workplace and real estate leaders, facilities managers, IT infrastructure leads and HR or employee experience teams.",
+   "objection": "\"This is Cisco's own office, so it doesn't apply to us.\" Answer: the same principles (intent-based design, video in every room, single-cable devices and occupancy data) apply to any organisation managing hybrid offices, and the customer's own data will shape the specifics.",
+   "pitch": "Cisco has redesigned its own offices for hybrid work, covering about 1.56 million square metres for 80,000 staff. Each room is now built for a specific task, every space has video, and one cable carries power, network and audio. Sensor data through Cisco Spaces shows how people use each room, helping customers cut wasted space.",
+   "next": "The on-demand webinar \"Your Blueprint for Building the Intelligent Workplace\" is available to watch.",
+   "glossary": [
+    {
+     "term": "Collaboration space",
+     "meaning": "A room or area designed for teams to work together, such as brainstorming or deciding things."
+    },
+    {
+     "term": "Power over Ethernet",
+     "meaning": "A method of sending electrical power to devices over the same network cable that carries data."
+    },
+    {
+     "term": "Catalyst 9500 and 9300X switches",
+     "meaning": "Cisco network switches, the devices that connect office equipment and send data between them."
+    },
+    {
+     "term": "Wi-Fi 7 access points",
+     "meaning": "Cisco wireless devices that provide fast, newer-generation Wi-Fi to people and devices in a building."
+    },
+    {
+     "term": "Cisco Spaces",
+     "meaning": "Cisco software that turns building and network data into insights about how space is used."
+    },
+    {
+     "term": "Return on commute",
+     "meaning": "Cisco's term for the balance between the pain of travelling to the office and the value people get once they arrive."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "augmenting-microsoft-with-flexible-security-for-th-0dd1fa",
    "date": "2026-12-02",
    "area": "Security",
-   "product": "",
-   "title": "Augmenting Microsoft with flexible security for the modern workforce",
-   "summary": "Your organization is on a hiring spree. A new fractional CMO needs to be onboarded.",
+   "product": "Cisco Duo, Cisco Identity Intelligence, Microsoft Entra",
+   "title": "Duo adds flexible identity security alongside Microsoft, avoiding costly licence upgrades for every user",
+   "summary": "Duo sits on top of existing Microsoft identity services to give security teams consolidated visibility and control over access paths Microsoft does not manage directly. Customers can upgrade only the accounts that need higher Microsoft licences and cover the rest with Duo.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Builds on existing Microsoft identity investments rather than replacing them",
+    "Covers access paths not managed directly by Microsoft Entra Conditional Access",
+    "Cisco Identity Intelligence consolidates identity context for security teams",
+    "Article example: upgrade about 20 percent of accounts to the higher Microsoft licence and use Duo for the rest",
+    "Article cites a Microsoft licence cost of $65 per user as the comparison point",
+    "Rollout can be phased, keeping existing Microsoft services in place"
+   ],
+   "compare": [
+    {
+     "aspect": "Licensing",
+     "before": "Upgrade every user to the higher Microsoft licence for advanced controls",
+     "now": "Upgrade only the accounts that need it and cover the rest with Duo"
+    },
+    {
+     "aspect": "Visibility",
+     "before": "Identities and access paths outside Microsoft were hard to see",
+     "now": "Cisco Identity Intelligence consolidates identity context across access paths"
+    },
+    {
+     "aspect": "Change approach",
+     "before": "Large-scale replacement or manual policy management",
+     "now": "Phased rollout on top of existing Microsoft services"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "$65",
+     "label": "Per-user Microsoft licence cost cited in the article"
+    },
+    {
+     "value": "20%",
+     "label": "Example share of users who might need the higher Microsoft licence"
+    }
+   ],
+   "talk": [
+    "Discovery question: how many contractors, partners and unmanaged access paths do you currently have outside Microsoft Entra?",
+    "Duo builds on your Microsoft investment rather than replacing it.",
+    "Cisco Identity Intelligence gives security teams one view of identity risk across access paths.",
+    "Phased rollout lets you target edge cases first while keeping existing Microsoft services."
+   ],
    "source": "Duo Blog",
    "url": "https://duo.com/blog/augmenting-microsoft-with-flexible-security-for-the-modern-workforce",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Augmenting Microsoft with flexible security for the modern workforce",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Companies keep adding new staff, contractors, devices and cloud tools, and it gets hard to know who can get into what. Duo is a Cisco product that checks who is logging in and what they can reach, without the company having to replace its Microsoft login system. The article argues this is cheaper than paying for the top Microsoft licence for everyone. It helps stop forgotten accounts and old permissions being used by attackers.",
+   "problem": "Workforces now include contractors, part-time staff, partners and many devices, so access rules are hard to track and keep current. Manual policy management cannot keep pace, and forgotten or over-permissioned accounts give attackers an entry point.",
+   "before": "Organisations relied mainly on Microsoft identity services and often had to buy the higher Microsoft licence for every user to get advanced access controls. Access paths outside Microsoft's direct management were hard to see and control consistently.",
+   "now": "Duo sits on top of existing Microsoft identity services and consolidates identity visibility and control across hybrid networks, varied devices, third-party users and other access paths Microsoft does not manage directly. Cisco Identity Intelligence brings this identity context together for security teams to inform risk and policy decisions. Organisations can roll out targeted changes in phases while keeping their current Microsoft services.",
+   "customer_impact": "Customers can tighten access for contractors, partners and unmanaged paths without a full identity platform change or a licence upgrade for every employee. This reduces the chance that forgotten credentials become an attack route.",
+   "commercial": "This is a clear cross-sell angle for Duo and Cisco Identity Intelligence into Microsoft-centric accounts. The cost argument (upgrade a minority of users, cover the rest with Duo) helps position Duo as a lower-cost complement. Use the article's example to size the conversation, but validate real licence numbers with the customer.</commercial>\n<parameter name=\"buyers\">Identity and access management leads, IT security managers, Microsoft infrastructure and licensing owners, CISOs.",
+   "objection": "Microsoft says we should just buy the higher licence for everyone. Answer: the article argues that only some accounts need it, so you can upgrade those and cover the wider workforce with Duo at a lower cost. Validate the pricing against the customer's actual licence mix.",
+   "pitch": "Your workforce keeps changing, and access rules are getting harder to keep right. Duo works alongside your existing Microsoft identity tools to give you one view of who can reach what, including the paths Microsoft doesn't manage. You only upgrade the accounts that need it, so you protect the whole workforce at a fraction of the cost.",
+   "next": "No specific date or release milestone is given in the article.",
+   "glossary": [
+    {
+     "term": "Duo",
+     "meaning": "A Cisco product that checks user identities and controls who can log in to business systems."
+    },
+    {
+     "term": "Identity and access management (IAM)",
+     "meaning": "The processes and tools that decide who someone is and what they are allowed to use."
+    },
+    {
+     "term": "Microsoft Entra",
+     "meaning": "Microsoft's cloud service for managing user logins and access."
+    },
+    {
+     "term": "Conditional Access",
+     "meaning": "A Microsoft rule set that allows or blocks a login depending on conditions such as location or device."
+    },
+    {
+     "term": "Cisco Identity Intelligence",
+     "meaning": "A Cisco tool that pulls together information about all identities so security teams can make better access decisions."
+    },
+    {
+     "term": "Policy drift",
+     "meaning": "When access rules slowly become out of date or inconsistent, leaving gaps that can be exploited."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "from-racked-to-ready-engineering-ai-factories-that-8e621a",
