@@ -276,13 +276,13 @@ def key(s):
 
 BRIEF_PROMPT = """You write briefings for Cisco Solution Engineers (SEs). Below is one new item from a Cisco-owned source, with the article text.
 Return ONLY one JSON object, no prose, with these keys:
-"relevant": true if the article tells an SE or customer something concrete about Cisco's own products, services or company: a new product, feature, release or version, platform support, availability or pricing/licensing change, a security advisory, a new capability or protection (e.g. "Cisco product X now detects/blocks Y"), Cisco research or an open-source tool, an analyst recognition or award (e.g. named a Leader in a Gartner/IDC/Forrester/Frost report), a partnership, acquisition or certification, a customer case study with results, or a study with hard numbers. If in doubt, true. false only for: event logistics, investor admin, recruiting/careers/culture/CSR posts, holiday or fun posts, tutorials and training series, predictions or opinion pieces that announce nothing about a Cisco product, and articles mainly about another vendor's products or patches (e.g. Microsoft Patch Tuesday round-ups).
+"relevant": always true. Every post from Cisco's own sites is shown on the site; you never leave one out. Instead, rate it with "impact" below.
 "area": one of {areas}.
 "product": the Cisco product(s), short.
 "title": a headline that states the article's main change and why it matters, max 14 words, accurate to what the article is mainly about (never headline a side mention) (e.g. "Live Protect now shields Secure Firewalls with no policy push or reboot"). Never a vague blog title.
 "summary": 2 sentences: what changed and the headline benefit.
 "status": one of {statuses}. Use "Advisory" only for a Cisco security advisory about Cisco products; research, threat reports and other vendors' patches are "Insight".
-"impact": "High" (big new capability, availability change on a major product, critical advisory, or something SEs will be asked about this week), "Medium", or "Low".
+"impact": "High" (big new capability, availability change on a major product, critical advisory, or something SEs will be asked about this week), "Medium" (a useful update, new capability, research, award, partnership, customer result or insight an SE could use), or "Low" (nothing new to sell or act on: opinion, predictions, tutorials and training series, culture, careers, events, holiday or fun posts, or a post mainly about another vendor). Low posts still appear; they just rank below the rest.
 "plain": 4-5 sentences explaining the update for someone with NO technical knowledge (e.g. a non-technical account manager): what it is, what problem it solves and why it matters, in everyday words. No jargon; if a technical word is unavoidable, explain it in the same sentence.
 "glossary": 4-6 objects {{"term","meaning"}} defining every technical term or product name used anywhere in this briefing, each meaning one plain-English sentence.
 "problem": 2-3 sentences: the customer problem this addresses.
@@ -468,9 +468,8 @@ def merge_story(target, name, url, text, api_key, model, budget):
     try:
         d = claude_brief(target, "several official Cisco pages (combine the best facts from all of them)",
                          "\n\n".join(parts), api_key, model, known="- (none)")
-        if d.get("relevant") is not False:
-            d.pop("same_as", None)
-            apply_brief(target, d)
+        d.pop("same_as", None)
+        apply_brief(target, d)
     except Exception as ex:  # noqa: BLE001
         print(f"[claude merge] {target.get('title', '')[:60]}: {ex}", file=sys.stderr)
     return budget - 1
@@ -531,11 +530,16 @@ def main():
         old_list = json.loads(REJECTED.read_text()) if REJECTED.exists() else {}
         keep_before = iso(now_utc() - timedelta(days=21))[:10]
         rejected = {k: {"d": v, "why": "earlier", "t": ""} for k, v in old_list.items() if isinstance(v, str) and v < keep_before}
-    if rejected.get("__v", {}).get("why") != "v2":
+    if rejected.get("__v", {}).get("why") not in ("v2", "v3"):
         # One-time (31 Dec 2026): the AI was judging Cisco Blogs posts from the wrong part of the page,
         # so every "not SE news" verdict so far gets a second look with the real article text.
         rejected = {k: v for k, v in rejected.items() if not (isinstance(v, dict) and v.get("why") == "AI judged it not SE news")}
         rejected["__v"] = {"d": "9999-12-31", "why": "v2", "t": ""}
+    if rejected.get("__v", {}).get("why") != "v3":
+        # One-time (1 Jan 2027): posts are no longer skipped as "not news"; bring back every one that was.
+        rejected = {k: v for k, v in rejected.items()
+                    if not (isinstance(v, dict) and (v.get("why", "").startswith("AI judged") or v.get("why", "").startswith("not news")))}
+        rejected["__v"] = {"d": "9999-12-31", "why": "v3", "t": ""}
     ALL[:] = items
     KNOWN[:] = [i.get("title", "") for i in items
                 if i.get("origin") != "auto" and (now_utc() - (parse_date(i.get("date")) or now_utc())).days <= 45]
@@ -574,9 +578,6 @@ def main():
             if key(e["url"]) in seen or key(e["title"]) in seen:
                 continue
             text0 = f"{e['title']} {e['summary']}"
-            if is_noise(e["url"], e["title"], e["summary"]):
-                reject(e["url"], "not news (careers, events, tutorials or similar)", e["title"])
-                continue
             kind = f.get("kind")
             try:
                 body = article_text(e["url"])
@@ -613,10 +614,6 @@ def main():
                 budget -= 1
                 try:
                     d = claude_brief(it, f["name"], body or e["summary"], api_key, model)
-                    if d.get("relevant") is False:
-                        reject(e["url"], "AI judged it not SE news", e["title"])
-                        print(f"  - skipped as not SE-relevant: {e['title'][:70]}")
-                        continue
                     target = find_known(new_items + items, d.get("same_as"), it.get("date"))
                     if target and target.get("source") != f["name"]:  # two posts on the same site are separate news
                         budget = merge_story(target, f["name"], e["url"], body or e["summary"], api_key, model, budget)
@@ -705,10 +702,6 @@ def main():
                 budget -= 1
                 try:
                     d = claude_brief(it, it.get("source", ""), article_text(it["url"]) or it.get("summary", ""), api_key, model)
-                    if d.get("relevant") is False:
-                        reject(it["url"], "AI judged it not SE news", it.get("raw_title") or it.get("title"))
-                        print(f"  - dropped as not SE-relevant: {it['title'][:70]}")
-                        continue
                     target = find_known([x for x in items if x is not it], d.get("same_as"), it.get("date"))
                     if target and target.get("source") != it.get("source"):
                         budget = merge_story(target, it.get("source", ""), it["url"], article_text(it["url"]), api_key, model, budget)
