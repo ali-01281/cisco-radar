@@ -1,6 +1,821 @@
 {
- "generated": "2026-12-31T23:25:41Z",
+ "generated": "2027-01-01T01:40:00Z",
  "items": [
+  {
+   "id": "day-11-build-an-mcp-server-to-manage-cisco-devices-f9ac6e",
+   "date": "2026-12-31",
+   "area": "AI & Agentic",
+   "product": "Cisco U. tutorial; Meraki, NetBox, Splunk (MCP), Python, FastMCP, Cisco Modeling Labs",
+   "title": "Day 11 tutorial: build a controlled AI assistant link to Cisco devices",
+   "summary": "Cisco Learning with Cisco published a hands-on tutorial on building a Python MCP server so AI assistants can query Cisco devices through defined tools. It is a training item, with guidance to start read-only, keep humans in the loop and work in a lab.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Cisco U. tutorial: Build an MCP Server to Manage Cisco Devices",
+    "Demo based on Cisco Live Amsterdam 2026 session",
+    "Live demo uses MCP with Claude Desktop across Meraki, NetBox and Splunk",
+    "Covers MCP architecture: clients, servers, transport layers and primitives",
+    "Recommends Cisco Modeling Labs for lab work",
+    "Related free course: Python Essentials 2 (Cisco Networking Academy)",
+    "Giveaway: 12 Cisco Associate-level exam vouchers, entry by 1 February 2027"
+   ],
+   "compare": [
+    {
+     "aspect": "Connecting AI to devices",
+     "before": "Pasting show output into a chat window or building custom integrations per tool",
+     "now": "One standard MCP connection with defined tools the AI can discover and use"
+    },
+    {
+     "aspect": "Control",
+     "before": "Unclear what an AI could access",
+     "now": "You decide which tools exist and what each can do"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "12",
+     "label": "Associate-level exam vouchers in giveaway"
+    },
+    {
+     "value": "1 Feb 2027",
+     "label": "Giveaway entry deadline"
+    }
+   ],
+   "talk": [
+    "Discovery question: Is your team already trying AI assistants on network data, and how are you controlling what they can change?",
+    "MCP gives AI one standard, controlled way to reach network tools instead of custom links for each one.",
+    "Cisco's guidance: start read-only, expose few narrow tools and keep a human approving device changes.",
+    "Cisco U. and Networking Academy offer free hands-on labs and Python courses to build these skills."
+   ],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-11",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Day 11: Build an MCP Server to Manage Cisco Devices, a Hands-On AI Automation Project",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This is a free learning lesson showing people how to connect an AI assistant to network equipment in a safe, controlled way. Think of a standard plug that lets the AI ask the network questions, such as which connections are down, using only the tasks someone has allowed it to do. The post is about skills training rather than a new product, and it stresses starting with read-only access and keeping a person in charge of any change.",
+   "problem": "Network teams want AI help, but connecting an AI assistant to live devices without clear limits could cause outages or security gaps. Each tool has often needed a custom integration, which is slow to build and hard to control.",
+   "before": "Engineers typically copied command output into a chat window to get AI help, or built one-off custom integrations for each tool.",
+   "now": "The tutorial shows how to build a Python MCP server using FastMCP, exposing only chosen tools such as reading an interface's status. The session demonstrates MCP-connected agents for Meraki, NetBox and Splunk detecting and fixing configuration drift. The guidance is to start read-only, keep tools narrow, keep a human approving device changes and test in a lab.",
+   "customer_impact": "Customer teams gain a safe starting point for trying AI-driven network checks, with read-only tools and human approval for changes. The value is mainly in skills and confidence rather than a new purchase.",
+   "commercial": "This is an enablement asset rather than a product launch, so there is little direct selling here. It can support conversations about certification and skills for customers building agentic network operations, and can be shared with Networking Academy contacts.",
+   "buyers": "Network engineers, NetDevOps and automation teams, and Networking Academy or training leads.",
+   "objection": "\"AI touching live network devices is too risky.\" Answer: the tutorial's approach is read-only first, narrow tools, lab testing and human sign-off for any change, which limits the blast radius.",
+   "pitch": "Cisco has published a free hands-on tutorial on connecting AI assistants to Cisco network devices safely. It uses a standard connection called MCP and starts with read-only access so people stay in control. It is a useful way for your teams to build skills before they try agentic network operations.",
+   "next": "Giveaway entries close, so check the official rules before the deadline.",
+   "next_date": "2027-02",
+   "glossary": [
+    {
+     "term": "MCP (Model Context Protocol)",
+     "meaning": "An open standard that lets AI applications connect to outside tools and data in one common way."
+    },
+    {
+     "term": "MCP server",
+     "meaning": "A small program that offers specific tools to an AI assistant, such as checking a device's status."
+    },
+    {
+     "term": "Meraki",
+     "meaning": "Cisco's cloud-managed networking brand for switches, wireless and security devices."
+    },
+    {
+     "term": "NetBox",
+     "meaning": "A tool for recording and organising network inventory and design details."
+    },
+    {
+     "term": "Splunk",
+     "meaning": "Cisco's platform for searching and analysing machine data such as logs and events."
+    },
+    {
+     "term": "Python",
+     "meaning": "A popular programming language used here to build the MCP server."
+    },
+    {
+     "term": "Large Language Model (LLM)",
+     "meaning": "An AI system trained on large amounts of text that can answer questions and write content."
+    },
+    {
+     "term": "Configuration drift",
+     "meaning": "When a device's live settings slowly move away from the approved settings."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "day-10-enforce-endpoint-compliance-at-the-network-202e1c",
+   "date": "2026-12-30",
+   "area": "Security",
+   "product": "Cisco ISE Posture",
+   "title": "Cisco U. tutorial shows how ISE posture checks limit non-compliant laptops",
+   "summary": "Cisco published a hands-on Cisco U. tutorial on building ISE posture checks that admit only compliant endpoints. It covers creating conditions, requirements and policies, and testing them before enforcing access restrictions.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Checks can cover required software, current patches and disk encryption",
+    "Compliant devices receive normal access; non-compliant devices are restricted to remediation",
+    "Advice: pilot with a small group and start with report-only checks before restricting access",
+    "Test in a lab first",
+    "Free Cisco Networking Academy course Endpoint Security is suggested as preparation",
+    "Giveaway: 12 Cisco Associate-level exam vouchers, entries by 1 February 2027"
+   ],
+   "compare": [
+    {
+     "aspect": "Access decision",
+     "before": "Based mainly on the user's username",
+     "now": "Based on the user's identity plus the device's health result"
+    },
+    {
+     "aspect": "Rollout",
+     "before": "Not described in the post",
+     "now": "Pilot group, report-only checks first, then enforcement"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "12",
+     "label": "Cisco Associate-level exam vouchers in the giveaway"
+    }
+   ],
+   "talk": [
+    "Discovery question: How do you currently check whether a laptop is patched and encrypted before it joins the network?",
+    "ISE posture checks device health and limits non-compliant devices to fixing the problem rather than blocking them outright.",
+    "Recommend starting in report-only mode with a pilot group to avoid locking out staff.",
+    "Point to the free Cisco U. tutorial and Endpoint Security course for the customer's own team."
+   ],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-10",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Day 10: Enforce Endpoint Compliance at the Network Edge with Cisco ISE Posture",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Companies want to be sure that the laptops and phones connecting to their networks are safe, up to date and set up properly. This post is a training tutorial that explains how Cisco's network access software can check each device's health and decide what it is allowed to reach. Devices that fail the check can be limited to just what they need to fix the problem. The post is mainly for learning, not a new product or price change.",
+   "problem": "A valid username shows who is connecting but not whether the device is healthy. Devices with missed patches or missing protection can still get onto the network and spread risk.",
+   "before": "Access was mainly decided by who the user was. Checking whether a device was healthy was not part of that decision in this tutorial's framing.",
+   "now": "The tutorial walks through three steps: review the existing ISE policy set and default posture policy, define custom posture conditions and requirements, then create a custom posture policy and test the results. A condition describes what to check, a requirement says what to do about it, and a policy decides who it applies to. Compliant devices get normal access, and non-compliant ones are limited to fixing the problem.",
+   "customer_impact": "Customers can stop non-compliant devices from getting full network access, but the post itself gives no new capability. SEs can use the tutorial to help customers' teams learn the setup.",
+   "commercial": "This is an enablement asset rather than a new product feature, so there is no direct licence change. It can support ISE posture conversations and help customers who already own ISE get value from it. It may also lead to Networking Academy or certification interest.",
+   "buyers": "Network security architects, NAC (network access control) administrators and IT security managers; also training leads who want staff skills.",
+   "objection": "Posture checks sound disruptive to users. Answer: start with report-only checks and a pilot group, so the policy can be tuned before any access is restricted.",
+   "pitch": "A valid login tells you who is connecting, but not whether their device is safe. Cisco ISE posture checks each device against your security rules, such as patches and encryption. Compliant devices get normal access, while others are limited until they are fixed.",
+   "next": "Day 11 of the series, an MCP server to manage Cisco devices, is due the following day. The giveaway closes on 1 February 2027.",
+   "next_date": "2027-02",
+   "glossary": [
+    {
+     "term": "ISE (Identity Services Engine)",
+     "meaning": "Cisco software that decides which users and devices can join a network and what they can access."
+    },
+    {
+     "term": "Posture",
+     "meaning": "A check of whether a device meets the organisation's security rules, such as having current patches or disk encryption."
+    },
+    {
+     "term": "Endpoint",
+     "meaning": "Any device that connects to a network, such as a laptop, phone or tablet."
+    },
+    {
+     "term": "Posture condition",
+     "meaning": "A single item the check looks for, such as a required piece of software."
+    },
+    {
+     "term": "Posture policy",
+     "meaning": "The rule that decides which users or devices the posture checks apply to."
+    },
+    {
+     "term": "Cisco U.",
+     "meaning": "Cisco's free online learning platform with hands-on tutorials."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "day-9-trace-and-filter-traffic-inside-the-linux-ke-36d721",
+   "date": "2026-12-29",
+   "area": "Networking",
+   "product": "Cisco U. tutorial, Cisco Networking Academy, eBPF (Linux)",
+   "title": "Day 9 of 12 Days of Learning: free eBPF tutorial on tracing Linux traffic",
+   "summary": "Cisco's Day 9 learning post points to a free Cisco U. tutorial on eBPF, a way to observe and filter traffic inside the Linux kernel. It is a training entry in the 12 Days of Learning series, with a giveaway open until February 2027.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Post is Day 9 of the 12 Days of Learning series, published 29 December 2026",
+    "Free Cisco U. tutorial: Introduction to eBPF; a follow-up Packet Filtering with eBPF tutorial is also recommended",
+    "Covers tracing system calls, filtering packets and the BPF Compiler Collection toolkit",
+    "Recommended starting point is free from Cisco Networking Academy (Linux Essentials, LPI exam prep)",
+    "Giveaway: 12 Cisco Associate-level (CCNA) exam vouchers, entry by 1 February 2027"
+   ],
+   "compare": [
+    {
+     "aspect": "Changing Linux traffic handling",
+     "before": "Rewrite kernel source code or load a custom kernel module",
+     "now": "Run small sandboxed eBPF programs triggered by events, with a verifier check first"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "12",
+     "label": "CCNA exam vouchers in the giveaway"
+    },
+    {
+     "value": "1 Feb 2027",
+     "label": "Giveaway entry deadline"
+    }
+   ],
+   "talk": [],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-9",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Day 9: Trace and Filter Traffic Inside the Linux Kernel with eBPF",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This is a training post from Cisco's learning team, not a new product. It points to a free online lesson about a technique that lets people watch and filter network traffic inside the core of the Linux operating system, which runs many servers. The lesson is aimed at engineers with solid Linux skills and is the most advanced topic in this holiday series so far. There is nothing new to buy or switch on.",
+   "problem": "Engineers often cannot see what is happening inside Linux systems that run applications and containers, and changing the core of the system is risky. This makes network traffic hard to understand on the servers that carry it.",
+   "before": "To change how the Linux core handled traffic, people usually had to rewrite kernel source code or load a custom kernel module, which is slow and risky.",
+   "now": "The post explains that eBPF lets users run small sandboxed programs triggered by events such as system calls or arriving packets. A verifier checks each program before it runs to help keep the kernel safe. A free Cisco U. tutorial walks through tracing system calls and filtering packets.",
+   "customer_impact": "Engineers gain a free way to learn how to see and filter traffic on Linux hosts. No change to any customer environment is required.",
+   "commercial": "There is no product or licence to sell from this post. It can support skills-building conversations with customers' network and platform teams, and may help with Networking Academy or CCNA enrolment.",
+   "buyers": "Not a sales item. Relevant for customer network engineers and Linux or platform teams who want upskilling, and for SEs supporting Networking Academy or certification discussions.",
+   "objection": "\"We have no time for training.\" Answer: the lessons are free and can be taken in short steps, and the post says none of it needs to happen in one sitting.",
+   "pitch": "Cisco's free learning series this week includes a tutorial on eBPF, a way to see and filter traffic inside Linux servers without rewriting their core software. It is aimed at engineers with solid Linux skills. It is a useful way to build skills that connect networking, observability and security on the same hosts.",
+   "next": "The giveaway closes on 1 February 2027. The series continues with daily posts.",
+   "next_date": "2027-02",
+   "glossary": [
+    {
+     "term": "eBPF",
+     "meaning": "A technology that runs small, safe programs inside the Linux operating system core to watch or act on events such as network packets."
+    },
+    {
+     "term": "Linux kernel",
+     "meaning": "The central core of the Linux operating system that controls the computer's hardware and traffic."
+    },
+    {
+     "term": "Cisco U.",
+     "meaning": "Cisco's free online learning platform that hosts tutorials and courses."
+    },
+    {
+     "term": "Cisco Networking Academy",
+     "meaning": "Cisco's programme offering free and paid networking and IT courses."
+    },
+    {
+     "term": "CCNA",
+     "meaning": "Cisco Certified Network Associate, an entry-level networking certification."
+    },
+    {
+     "term": "Packet",
+     "meaning": "A small chunk of data sent across a network."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "day-8-how-ssh-password-cracking-works-and-how-to-d-dec7c6",
+   "date": "2026-12-28",
+   "area": "Security",
+   "product": "Cisco Modeling Labs, Cisco IOS devices, Ethical Hacker course (Cisco Networking Academy)",
+   "title": "Day 8 tutorial shows how SSH password guessing works and how to block it",
+   "summary": "Cisco Learning has published a hands-on lab showing how automated password guessing attacks against SSH logins work, using the open-source Hydra tool in Cisco Modeling Labs. It also lists practical defences such as strong unique passwords, multifactor authentication, login limits and restricted management access.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Tutorial: SSH Password Cracking with Hydra for CCNA Learners, run in Cisco Modeling Labs (CML)",
+    "CML can be downloaded free, or a 4-hour block reserved on the DevNet Sandbox",
+    "Cisco IOS command 'login block-for' temporarily blocks logins after repeated failures",
+    "Giveaway: 12 Cisco Associate-level exam vouchers, entries by 1 February 2027",
+    "Free Ethical Hacker course from Cisco Networking Academy counts towards the Cisco Certificate in Ethical Hacking"
+   ],
+   "compare": [
+    {
+     "aspect": "Attack awareness",
+     "before": "Password weakness described in general terms",
+     "now": "Attack shown live in a safe lab environment"
+    },
+    {
+     "aspect": "Defence on Cisco IOS",
+     "before": "Not explicitly linked to a login block feature in this post",
+     "now": "login block-for suggested to pause logins after repeated failures"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "12",
+     "label": "Cisco Associate-level exam vouchers in the giveaway"
+    },
+    {
+     "value": "4 hours",
+     "label": "DevNet Sandbox reservation block"
+    }
+   ],
+   "talk": [
+    "Question: How do your teams currently manage passwords and multifactor login on network devices?",
+    "Weak, reused or default passwords are one of the simplest ways in, and automated tools can test them quickly.",
+    "Defences include strong unique passwords, SSH keys or multifactor authentication, login limits and restricting management access.",
+    "Cisco Modeling Labs lets teams practise these attacks safely, without touching live systems."
+   ],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-8",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Day 8: How SSH Password Cracking Works and How to Defend Against It",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This is a free learning post from Cisco's training team, part of its 12 Days of Learning series. It shows how attackers can break into a computer remote-access login by trying many common passwords automatically. It also lists simple ways to stop this, such as using strong passwords and extra verification steps. It is training content rather than a new product or sales update.",
+   "problem": "Weak, reused or default logins make it easy for attackers to get into network devices by simply guessing passwords. Many teams do not realise how quickly automated tools can try common combinations.",
+   "before": "Learners and engineers often knew that passwords should be strong but had not seen an attack run in practice. Defence advice was often abstract.",
+   "now": "The post adds a hands-on tutorial in Cisco Modeling Labs where learners run Hydra against a lab device to see the attack. It pairs this with a checklist of defences, including login blocking on Cisco IOS devices, restricting SSH access to trusted addresses, and monitoring bursts of failed logins.",
+   "customer_impact": "Customers can use the lab and checklist to train staff and tighten device login controls. It is mainly useful for learners and teams building security skills.",
+   "commercial": "This is learning content with little direct selling value. It can support conversations about certifications, Networking Academy courses and skills programmes with education or partner customers.",
+   "buyers": "Network training leads, Networking Academy instructors, CCNA students and security teams looking to build skills.",
+   "objection": "\"We already have strong passwords.\" Answer: Strong passwords still need to be unique and changed from defaults, and login limits plus restricted access add protection even when passwords are good.",
+   "pitch": "Cisco Learning has published a free hands-on lab that shows how automated password guessing attacks work against network logins. It also explains the simple controls that stop them, such as strong passwords, multifactor login and blocking repeated failures. It is a good way for your team to build practical security skills without risk to live systems.",
+   "next": "The giveaway entry closes on 1 February 2027; the series continues daily with Day 9.",
+   "next_date": "2027-02",
+   "glossary": [
+    {
+     "term": "SSH",
+     "meaning": "Secure Shell, a protected way to log in and manage network devices or servers remotely."
+    },
+    {
+     "term": "Brute force attack",
+     "meaning": "An attack that repeatedly tries many username and password combinations until one works."
+    },
+    {
+     "term": "Hydra",
+     "meaning": "An open-source tool that automates login attempts using lists of usernames and passwords."
+    },
+    {
+     "term": "Cisco Modeling Labs (CML)",
+     "meaning": "Cisco software for building and testing virtual network labs safely on a computer."
+    },
+    {
+     "term": "Multifactor authentication",
+     "meaning": "A login check that needs more than one proof of identity, such as a password plus a code on a phone."
+    },
+    {
+     "term": "ACL (Access Control List)",
+     "meaning": "A set of rules that decides which addresses are allowed to connect to a device."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "day-7-advanced-gpt-prompts-for-network-engineers-f-400df4",
+   "date": "2026-12-27",
+   "area": "Networking",
+   "product": "Cisco U. learning content; generative AI prompting (not a product)",
+   "title": "Day 7 of 12 Days of Learning: few-shot prompts make AI output more consistent",
+   "summary": "Part of the 12 Days of Learning series, this post explains why AI answers vary and how adding an example to a prompt makes output formats more predictable. It points to a free Cisco U. tutorial and video for hands-on practice.</summary>\n<parameter name=\"status\">Insight",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Zero-shot prompt: asks for JSON with no example, giving varying structures.",
+    "Few-shot prompt: adds a template showing the required JSON keys.",
+    "Results are more likely to be consistent but are not guaranteed.",
+    "Free resources: Cisco U. tutorial 'Hands-On ChatGPT: Leveling Up Your Network Engineering GPT Prompts' and an accompanying video.",
+    "Related: Day 6 prompt basics post and Prompt Like an Engineer course on Cisco Networking Academy.",
+    "Giveaway: 12 Cisco Associate-level exam vouchers, entry by 1 February 2027."
+   ],
+   "compare": [
+    {
+     "aspect": "Prompt style",
+     "before": "Open-ended request with no example",
+     "now": "Request plus a sample output template"
+    },
+    {
+     "aspect": "Output format",
+     "before": "Can change from one run or day to the next",
+     "now": "More likely to stay the same, though not guaranteed"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "12",
+     "label": "Cisco Associate-level exam vouchers in the giveaway"
+    }
+   ],
+   "talk": [
+    "Discovery question: Are your teams using AI tools to generate configuration or data that feeds other systems?",
+    "Open-ended AI prompts can return different formats each time, which can break imports.",
+    "Adding one example of the wanted output makes results more consistent, though not guaranteed.",
+    "Cisco U. offers free hands-on prompting tutorials and Networking Academy offers a structured course."
+   ],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-7",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Day 7: Advanced GPT Prompts for Network Engineers: From Zero-Shot to Few-Shot",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This is a learning post about how to ask AI tools for better results. AI chat tools do not give the same answer every time, which can cause trouble when the output feeds into other software. The post shows that giving the AI one example of the wanted format makes its answers more consistent. It also points to free training for people who want to practise.",
+   "problem": "AI tools often return data in slightly different formats each time, which breaks the tools that need to read that data. Engineers using AI in network operations need predictable output.",
+   "before": "Engineers asked AI open-ended questions, such as asking it to format data as JSON, and got a different structure each day. Imported data then failed in the next system.",
+   "now": "The post recommends adding a sample of the wanted output to the prompt, a technique called few-shot prompting. This makes the AI more likely to return the same format each time, though it is not guaranteed. The post also points to a free Cisco U. tutorial and video on both prompting approaches.",
+   "customer_impact": "Network engineers using AI to generate data for automation can reduce format errors by adding an example to their prompts. Engineers can learn this for free through Cisco U.",
+   "commercial": "This is an enablement post with no product or licence change to sell. It can support conversations about skills and certification, such as Cisco Networking Academy and Cisco U. courses, with engineers building AI automation skills.",
+   "buyers": "Network engineers, network automation teams and training or certification managers at customers.",
+   "objection": "\"AI is unreliable, so why use it for network work?\" Answer: the post says AI is still useful with the right approach, and examples reduce variation. Validation of outputs is still sensible.",
+   "pitch": "Generative AI does not give the same answer twice, which is a problem when its output feeds other tools. This Cisco post shows that including one example in your request makes the results far more predictable. Cisco U. offers free tutorials to practise it.",
+   "next": "The giveaway entry closes on 1 February 2027.",
+   "next_date": "2027-02",
+   "glossary": [
+    {
+     "term": "Zero-shot prompt",
+     "meaning": "A request to an AI tool that gives no example of the answer wanted."
+    },
+    {
+     "term": "Few-shot prompt",
+     "meaning": "A request to an AI tool that includes one or more examples of the answer wanted."
+    },
+    {
+     "term": "JSON",
+     "meaning": "A structured text format that software uses to exchange data."
+    },
+    {
+     "term": "Non-deterministic",
+     "meaning": "Producing different outputs from the same input each time it runs."
+    },
+    {
+     "term": "BGP",
+     "meaning": "Border Gateway Protocol, the routing protocol that directs traffic between networks."
+    },
+    {
+     "term": "Cisco U.",
+     "meaning": "Cisco's free and paid online learning platform with tutorials and courses."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "day-6-prompt-engineering-basics-how-to-get-better-bb68de",
+   "date": "2026-12-26",
+   "area": "AI & Agentic",
+   "product": "Cisco U., Cisco Networking Academy, AIBIZ, AITECH tutorial",
+   "title": "Day 6 of 12 Days of Learning: four-part prompt tips for better AI answers",
+   "summary": "Cisco's Day 6 learning post explains how to write clearer AI prompts using a role, task, context and format. It points to a free Cisco U. tutorial, a video on building certification study plans, and a giveaway of 12 Associate-level exam vouchers.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Free tutorial: AITECH Exam Success: Prompt Engineering Basics, on Cisco U.",
+    "Prompt parts: role, task, context, format",
+    "Example exam: CCST Networking, 30 minutes a day for four weeks",
+    "Prompts from the video are available on GitHub",
+    "Giveaway: 12 Cisco Associate-level exam vouchers, entry by 1 February 2027",
+    "Beginner course: AIBIZ: Core Generative AI Skills on Cisco Networking Academy"
+   ],
+   "compare": [
+    {
+     "aspect": "Prompt style",
+     "before": "Vague request such as 'Help me study for my exam'",
+     "now": "Specific prompt with role, task, context and format"
+    },
+    {
+     "aspect": "Answer quality",
+     "before": "Generic answers that often need rework",
+     "now": "Answers tailored to the user's goal and usable as-is"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "12",
+     "label": "Associate-level exam vouchers in the giveaway"
+    },
+    {
+     "value": "4",
+     "label": "parts in a useful prompt"
+    }
+   ],
+   "talk": [
+    "Which certifications or skills are your teams working towards this year?",
+    "Your staff may already use AI chat tools; are there guidelines on what they should not share?",
+    "Cisco U. and Networking Academy offer free courses that can support study plans.",
+    "Always check AI answers against official sources, especially for exam content."
+   ],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-6",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Day 6: Prompt Engineering Basics: How to Get Better Answers from Generative AI",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This is a training post from Cisco's learning team about getting better answers from AI chat tools. It explains that a clearer request, saying who the AI should act as, what to do, what it should know about you and how to lay out the answer, produces more useful results. It also links to a free course and a prize draw for exam vouchers. There is nothing new for customers to buy or switch on.",
+   "problem": "Many people get vague or unhelpful answers from AI tools because they ask in a vague way. This makes AI less useful for tasks such as exam study.",
+   "before": "Users typically typed short, general requests such as asking for help studying, and then had to rework answers that did not fit their needs.",
+   "now": "The post teaches a four-part structure for prompts: role, task, context and format. Adding these details helps the AI give a more specific answer, such as a weekly study plan in a table. The post also advises checking facts against official sources and keeping sensitive information out of public tools.",
+   "customer_impact": "Customers' staff who use AI tools for study or work may get more useful answers, but this is general learning content with no product change.",
+   "commercial": "This is a learning post with no product, licence or service change to sell. It could support interest in Cisco certifications and the Networking Academy courses, which can lead to training conversations.",
+   "buyers": "Learning and certification leads, and HR or training managers at customers and partners.",
+   "objection": "Why should we spend time on AI prompting training? Answer: it is free, short, and helps staff get more from the AI tools they already use, while keeping sensitive data out of public tools.",
+   "pitch": "Cisco's latest learning post shows how to write clearer AI prompts by giving the AI a role, a task, context and a format. It links to a free Cisco U. tutorial and a study-planning video for certification candidates. It is a useful training resource, though there is no product change to act on.",
+   "next": "A giveaway for 12 Cisco Associate-level exam vouchers closes on 1 February 2027. Day 7 of the series follows on from this post.",
+   "next_date": "2027-02",
+   "glossary": [
+    {
+     "term": "Generative AI",
+     "meaning": "Computer tools that create text, images or other content in response to a written request."
+    },
+    {
+     "term": "Prompt",
+     "meaning": "The written request or question you type to an AI tool."
+    },
+    {
+     "term": "CCST Networking",
+     "meaning": "An entry-level Cisco certification exam covering basic networking knowledge."
+    },
+    {
+     "term": "Cisco U.",
+     "meaning": "Cisco's free online learning platform with courses and tutorials."
+    },
+    {
+     "term": "Cisco Modeling Labs",
+     "meaning": "Cisco software that lets learners build virtual network labs for practice."
+    },
+    {
+     "term": "Exam voucher",
+     "meaning": "A code that pays for or covers the cost of sitting a certification exam."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "day-5-git-for-network-engineers-track-and-share-yo-4b3cc6",
+   "date": "2026-12-25",
+   "area": "Networking",
+   "product": "Cisco U. tutorial (Git for Network Engineers); Python Essentials 1 (Cisco Networking Academy)",
+   "title": "Day 5 of 12 Days of Learning: free Git tutorial for tracking network config changes",
+   "summary": "Cisco's Day 5 post promotes a free Cisco U. tutorial teaching network engineers to track, compare and share configuration files and scripts with Git. It also points to a live demo, a free Python course and a giveaway for an exam voucher.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Free Cisco U. tutorial: Git for Network Engineers – The Beginning",
+    "Core commands: git init, git add, git commit -m, git log, git diff",
+    "Live demo covers branches, merge conflicts and sharing via GitHub, aligned to the CCNA Automation blueprint",
+    "Python Essentials 1 is a free Cisco Networking Academy course with no prior experience needed",
+    "Giveaway: sign up by 1 February 2027 for one of 12 Associate-level exam vouchers"
+   ],
+   "compare": [
+    {
+     "aspect": "Tracking config changes",
+     "before": "Copies named by hand, such as final-v2",
+     "now": "Git records each change with a note and full history"
+    },
+    {
+     "aspect": "Restoring a working version",
+     "before": "Hunting for the right old file",
+     "now": "Review the log and revert to a known version"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "5",
+     "label": "core Git commands covered in the post"
+    },
+    {
+     "value": "12",
+     "label": "Associate-level exam vouchers in the giveaway"
+    }
+   ],
+   "talk": [
+    "Ask: how does your team currently track changes to router and switch configs?",
+    "Git gives a full history of who changed what and why, and a quick way back to a working version.",
+    "The free Cisco U. tutorial lets engineers practise on sample configs without risk to live devices.",
+    "Python Essentials 1 is a free starting point for engineers new to coding."
+   ],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-5",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Day 5: Git for Network Engineers: Track and Share Your Configs and Scripts",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This is a learning post, not a product launch. Git is a free tool that keeps a full history of text files, so an engineer can see what changed, who changed it and go back to an earlier working version. Cisco is offering a free online tutorial on it, plus a free beginner course in Python, a common programming language used to automate tasks. There is nothing new to buy or switch on.",
+   "problem": "Network engineers often keep configuration files in loose copies with names like final-v2, making it hard to know what changed, who changed it and how to restore a working version.",
+   "before": "Engineers typically saved multiple copies of files by hand, with no clear record of why changes were made or an easy way to roll back.",
+   "now": "The post recommends Git, a version control tool, and gives five core commands: init, add, commit, log and diff. Engineers can practise on sample configs, then learn branching, merge conflicts and sharing through GitHub in a live demo.",
+   "customer_impact": "Engineers and teams can learn a practical habit for safer change control and the foundations of network automation, at no cost.",
+   "commercial": "This is enablement content with no direct sales hook. It can support conversations about network automation skills, certification paths and Cisco Networking Academy programmes that help customers build in-house capability.",
+   "buyers": "Network engineers, network automation leads, and training or certification managers at customers and partners.",
+   "objection": "Our engineers don't code. Answer: the tutorials assume no development background, and Git's core commands are only five, so it fits a network team's day-to-day work.",
+   "pitch": "Cisco is offering a free tutorial that shows network engineers how to use Git, a tool that keeps a full history of configuration files. It makes changes traceable and easy to undo. It's a low-cost way to build the habits that network automation depends on.",
+   "next": "Day 11 will show how to build an MCP server to manage Cisco devices, and the giveaway closes on 1 February 2027.",
+   "next_date": "2027-02",
+   "glossary": [
+    {
+     "term": "Git",
+     "meaning": "A free tool that records every change made to a set of files so you can review or undo them."
+    },
+    {
+     "term": "Configuration (config) file",
+     "meaning": "A text file that holds the settings a network device such as a router uses."
+    },
+    {
+     "term": "Python",
+     "meaning": "A programming language widely used to automate repetitive tasks."
+    },
+    {
+     "term": "Network automation",
+     "meaning": "Using scripts and software to perform network tasks that would otherwise be done by hand."
+    },
+    {
+     "term": "Cisco U.",
+     "meaning": "Cisco's free online learning platform with tutorials and courses."
+    },
+    {
+     "term": "CCNA",
+     "meaning": "Cisco Certified Network Associate, an entry-level networking certification."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "day-4-configure-your-first-acl-a-hands-on-start-to-e543db",
+   "date": "2026-12-24",
+   "area": "Networking",
+   "product": "Cisco CCNA, Cisco Networking Academy, Cisco U.",
+   "title": "Day 4 of 12 Days of Learning: free hands-on tutorial on building your first ACL",
+   "summary": "Cisco's Day 4 learning post offers a free CCNA tutorial on configuring an access control list (ACL) that filters network traffic. It also includes a giveaway of 12 CCNA exam vouchers for entries by 1 February 2027.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Free CCNA tutorial: Configure Your First ACL",
+    "Example: extended ACL blocks guest network SSH access, permits everything else",
+    "Applied inbound on router GigabitEthernet 0/1 interface",
+    "Key rules: order matters, implicit deny drops unmatched traffic, wildcard 0 means must match and 1 means ignore",
+    "Giveaway: 12 Cisco Associate-level exam vouchers on 2 February 2027; sign up by 1 February 2027",
+    "Free Networking Basics course on Cisco Networking Academy recommended as a starting point for CCST preparation"
+   ],
+   "compare": [
+    {
+     "aspect": "Learning an ACL",
+     "before": "Concepts spread across separate material",
+     "now": "A free guided tutorial with a hands-on build and video"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "12",
+     "label": "CCNA exam vouchers in the giveaway"
+    },
+    {
+     "value": "1 Feb 2027",
+     "label": "Entry deadline for the giveaway"
+    }
+   ],
+   "talk": [
+    "Discovery question: How are you preparing your newer network engineers for security basics?",
+    "The free CCNA ACL tutorial gives a hands-on start without cost.",
+    "Networking Basics on Networking Academy is a free route before CCST.",
+    "The giveaway closes 1 February 2027 and is separate from calendar sign-up."
+   ],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-4",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Day 4: Configure Your First ACL: A Hands-On Start to Network Security",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "This is a free learning day from Cisco's 12 Days of Learning series, aimed at people new to computer networks. It explains a basic tool called an access control list, which is a set of rules that lets a network allow or block certain traffic. A free hands-on tutorial and a prize draw for certification exam vouchers are included. It is training content rather than a product update, so there is nothing new to sell.",
+   "problem": "New network engineers need to control which devices can reach each other, and a poorly set up filter can either leave systems open or block normal work. Learning how to write these rules safely is an early and important skill.",
+   "before": "Learners had to piece together ACL concepts from separate sources, without a guided, hands-on exercise to build a first rule set.",
+   "now": "The post points to a free CCNA tutorial and video covering standard and extended ACLs, numbered and named ACLs, and wildcard masks. It gives a worked example that blocks SSH access from a guest network and permits all other traffic.",
+   "customer_impact": "Customers' new engineers can learn basic traffic filtering at no cost. The post does not change any product or service.",
+   "commercial": "There is no direct product sale here. It can support conversations about certification pathways and skills development, which can lead to Networking Academy or training conversations with customers who are building their teams.",
+   "buyers": "Learning and certification leads, network engineering managers, and Networking Academy partners.",
+   "pitch": "Cisco's Day 4 learning post gives new network engineers a free, hands-on tutorial on access control lists, the rules that decide which traffic a network lets through. It also explains the basic concepts in plain terms. It's a useful resource to share with teams building their skills, with a chance to win CCNA exam vouchers by 1 February 2027.",
+   "next": "Giveaway entries close 1 February 2027; winners are drawn for exam vouchers on 2 February 2027.",
+   "next_date": "2027-02",
+   "glossary": [
+    {
+     "term": "Access control list (ACL)",
+     "meaning": "An ordered set of rules that a network device uses to allow or block traffic."
+    },
+    {
+     "term": "CCNA",
+     "meaning": "Cisco Certified Network Associate, an entry-level Cisco networking certification."
+    },
+    {
+     "term": "Exam voucher",
+     "meaning": "A prepaid code that pays for taking a certification exam."
+    },
+    {
+     "term": "Wildcard mask",
+     "meaning": "A pattern of numbers used in ACL rules to say which parts of an address must match."
+    },
+    {
+     "term": "Extended ACL",
+     "meaning": "A more detailed type of ACL that checks source and destination addresses, protocol and port."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "notestradamus-notes-to-predict-closed-llm-behavior-52d98e",
+   "date": "2026-12-23",
+   "area": "AI & Agentic",
+   "product": "Cisco AI research (NoteStradamus behaviour notes); no shipping product",
+   "title": "NoteStradamus writes plain-English notes predicting where closed AI models will fail",
+   "summary": "Cisco researchers show that an AI can write a readable note describing where a model tends to get questions wrong, without needing access to the model's internals. The notes predicted errors better than error rates alone, and a trained open-weight writer improved notes for the model it was trained on.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Work accepted at the SPF-LLM workshop at AAAI-27; full method is in a research paper on arXiv.",
+    "Tested eight OpenAI and Anthropic models across 17 subjects from MMLU and MMLU-Pro.",
+    "GPT-5.5 was used as the note writer and predictor in the main tests.",
+    "Agent-written notes gave the best results, helped more than optimising the writer's instructions.",
+    "Gemma 4 31B was trained on 24 subjects and tested on 17 unseen subjects.",
+    "Trained runs were for GPT-5.4-nano, GPT-4.1 and Claude Haiku 4.5.",
+    "Cross-model gain on the seven untrained models was +0.003 kappa on average."
+   ],
+   "compare": [
+    {
+     "aspect": "Judging a model",
+     "before": "Overall benchmark score, which shows how often a model fails but not where.",
+     "now": "A readable note describing which question types the model tends to get wrong, tested on unseen questions."
+    },
+    {
+     "aspect": "Access needed",
+     "before": "Internal weights or activations for most interpretability methods, which closed API models do not expose.",
+     "now": "Only the model's inputs and outputs, so it works with any model behind an API."
+    },
+    {
+     "aspect": "Prediction accuracy",
+     "before": "Error rate alone.",
+     "now": "Notes improve error prediction for all eight models tested; agent-written notes nearly triple agreement over error rate alone."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "8",
+     "label": "models tested"
+    },
+    {
+     "value": "17",
+     "label": "subjects tested"
+    },
+    {
+     "value": "+0.013",
+     "label": "average kappa gain for trained writer's own target model"
+    }
+   ],
+   "talk": [
+    "Discovery question: how does your team currently decide which AI model is safe for a given task?",
+    "Benchmark scores show how often a model fails, but not which questions it will fail on.",
+    "This research shows behaviour notes can predict errors on questions the writer never saw, even for closed models.",
+    "It is early research and not a product, so position it as direction rather than a sellable feature."
+   ],
+   "source": "Cisco Blogs",
+   "url": "https://blogs.cisco.com/ai/notestradamus-notes-to-predict-closed-llm-behavior",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "NoteStradamus: Notes to Predict Closed LLM Behavior",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Many of the most powerful AI models can only be used through a connection that hides how they work inside. This research looks at a way to understand such a model by studying its past answers, rather than its workings. An AI writes a short note saying which kinds of questions the model usually gets wrong, and that note was tested on questions it had never seen. This helps people decide where they can safely trust an AI and where they need a human to check its answers. It is research rather than a product, so there is nothing to buy yet.",
+   "problem": "Benchmark scores show how often an AI model fails but not which kinds of questions it will fail on. Many of the most capable models can only be accessed through APIs, which hide their internals and make standard interpretability methods impossible.",
+   "before": "Teams could only judge a model by its overall score or by examining its outputs. Methods that look inside a model needed access to its weights or activations, which closed API models do not provide.",
+   "now": "An LLM reads labelled examples of a model's answers and writes a short behaviour note describing the question types it tends to get wrong and how strong the evidence is. A separate predictor reads the note and tries to forecast errors on new questions it never saw. Notes improved prediction for all eight models tested, and agent-written notes nearly tripled agreement over the error rate alone. An open-weight writer, Gemma 4 31B, was also trained with reinforcement learning and improved notes for the model it was trained on by 0.013 kappa on average.",
+   "customer_impact": "Customers may eventually get a way to see where a given AI model is weak and route or review those questions, but this is early research with no product or feature available yet.",
+   "commercial": "This is research, so there is no licence, refresh or attach to sell yet. It is useful background for conversations with AI security and governance buyers who worry about trusting closed models, and it supports Cisco's message that AI systems need ongoing checks.",
+   "buyers": "No direct buyer yet. Relevant later to AI security, AI governance and data science teams who evaluate third-party models.",
+   "objection": "Why should we care about a research paper? Answer: it is early-stage work with no shipping product, so keep it as a sign of where Cisco AI security research is heading, and avoid overselling it.",
+   "pitch": "Cisco researchers have shown that an AI can study a closed model's track record and write a plain-English note on the kinds of questions it gets wrong. Those notes predicted errors better than a simple error rate, even for models we cannot look inside. It is research for now, but it points towards clearer ways to decide where AI can be trusted.",
+   "next": "Full method and results are in the research paper on arXiv; the authors say they are continuing to explore how notes can improve AI security. No product date is given.",
+   "glossary": [
+    {
+     "term": "LLM (large language model)",
+     "meaning": "An AI system trained on huge amounts of text to answer questions and write content."
+    },
+    {
+     "term": "Interpretability",
+     "meaning": "Methods for understanding why an AI system gives the answers it does."
+    },
+    {
+     "term": "API",
+     "meaning": "A connection that lets software send questions to a service and receive answers, without seeing how the service works inside."
+    },
+    {
+     "term": "Cohen's kappa",
+     "meaning": "A score that measures how well two sets of predictions agree, after removing agreement that would happen by chance."
+    },
+    {
+     "term": "Open-weight model",
+     "meaning": "An AI model whose trained internal settings are publicly available for anyone to use and adapt."
+    },
+    {
+     "term": "Reinforcement learning (GRPO)",
+     "meaning": "A training method where an AI improves by being rewarded for better results."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
   {
    "id": "project-quarry-expands-to-detecting-memory-poisoni-5ea688",
    "date": "2026-12-23",
@@ -95,6 +910,111 @@
     }
    ],
    "pv": 6
+  },
+  {
+   "id": "the-exploitation-gap-is-widening-what-2027-likely-6c8ce5",
+   "date": "2026-12-22",
+   "area": "Security",
+   "product": "Cisco Live Protect, SnortML, Cisco Secure Workload, Isovalent, Cisco Talos",
+   "title": "Known-exploited flaws rising fast: Cisco's view on why 2027 needs tighter containment",
+   "summary": "A Cisco Field CTO argues that attackers are turning known vulnerabilities into breaches faster, with CISA's exploited-flaw list heading for about 400 entries in 2026. He recommends prioritising exploited flaws, virtual patching and limiting access across campus, workloads and applications.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "CISA KEV catalogue: 366 entries added through mid-December 2026, projected to about 400 for the full year.",
+    "Comparison: 245 additions in 2025 and roughly 186-187 in 2023 and 2024.",
+    "Verizon 2026 DBIR: vulnerability exploitation was the top initial-access route at 31% of breaches (up from 20%); credential abuse fell to 13%.",
+    "Organisations fully remediated only 26% of the KEVs they faced (down from 38%); median time to fully patch a known-exploited flaw rose to 43 days.",
+    "As of 12 December 2026, 120,691 total CVEs were recorded, including 12,279 critical and 48,568 high severity.",
+    "IBM Cost of a Data Breach Report: AI-enabled malicious breaches up 56% year-over-year.",
+    "Author cites the NemesIIS Microsoft IIS zero-day (CVE-2026-142748) being combined with the ARTEX AI-powered offensive framework."
+   ],
+   "compare": [
+    {
+     "aspect": "Exploited flaws on CISA list",
+     "before": "About 186-187 a year in 2023 and 2024; 245 in 2025",
+     "now": "366 by mid-December 2026, heading for about 400"
+    },
+    {
+     "aspect": "Remediation",
+     "before": "38% of exploited flaws fully remediated",
+     "now": "26% fully remediated; median 43 days to patch"
+    },
+    {
+     "aspect": "Defence focus",
+     "before": "Mainly patching on cycles",
+     "now": "Patching plus virtual patching, runtime shielding and access limits"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "366",
+     "label": "CISA KEV additions through mid-December 2026"
+    },
+    {
+     "value": "31%",
+     "label": "Breaches starting with vulnerability exploitation (Verizon 2026)"
+    },
+    {
+     "value": "26%",
+     "label": "Known-exploited flaws fully remediated"
+    },
+    {
+     "value": "43 days",
+     "label": "Median time to fully patch a known-exploited flaw"
+    }
+   ],
+   "talk": [
+    "How long does it take your team to fully patch a known-exploited flaw today?",
+    "Which internet-facing systems could you not patch within days if a critical flaw appeared tomorrow?",
+    "Virtual patching and runtime shielding can buy time while patches are tested; where would that help most?",
+    "Limiting what an intruder can reach once inside is a containment layer alongside patching, not a replacement for it."
+   ],
+   "source": "Cisco Blogs: Security",
+   "url": "https://blogs.cisco.com/security/the-exploitation-gap-is-widening/",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "The Exploitation Gap Is Widening — What 2027 Likely Holds",
+   "kind": "blog",
+   "src_ok": true,
+   "plain": "Hackers are finding and using known security holes in software much faster than before. This post looks at public data showing that more of these holes are being used in attacks, and that many companies are too slow to fix them. The author's main advice is to assume attackers will get in, then limit how far they can move inside a network. He also suggests \"virtual patches\", which are temporary protections that block an attack without changing the underlying software.",
+   "problem": "Attackers are exploiting known software flaws faster than many organisations can patch them. Patch cycles that take weeks leave a long window for attacks, and security teams are stretched thin.",
+   "before": "Many organisations relied mainly on applying software patches on multi-week cycles. Attackers who got in could often move around the network with little resistance.",
+   "now": "The author argues that defenders should treat exploited-flaw prioritisation, internet-facing asset hygiene and continuous validation as baseline needs. He recommends virtual patching and runtime shielding to buy time. He also advises limiting access across campus, workload and application surfaces so that an intruder's movement becomes easier to spot and contain.",
+   "customer_impact": "Security leaders face more exploited flaws than they can patch quickly, so they need ways to contain attacks while patching catches up. Many will want to focus on exploited-flaw priorities and limiting access.",
+   "commercial": "This is a thought-leadership post rather than a product launch, but it gives SEs a framing for conversations about virtual patching, runtime protection and segmentation. It can support discussions about Live Protect, SnortML and Secure Workload, though the post itself names no prices or SKUs.",
+   "buyers": "CISOs, heads of security operations, vulnerability management leads, and infrastructure or application owners responsible for patch cycles.",
+   "objection": "\"We already patch quickly, so this does not apply to us.\" Answer: the article's own data shows the median full patch time for exploited flaws is 43 days, so even fast patching can leave a gap worth covering.",
+   "pitch": "Attackers are using known software flaws faster than many organisations can patch them, and the public data shows this trend rising sharply into 2027. Cisco's advice is to prioritise exploited flaws, use temporary protections such as virtual patching, and limit access across campus, workloads and applications. That buys time and makes an intruder easier to spot and contain.",
+   "next": "No specific next step is announced in the article.",
+   "glossary": [
+    {
+     "term": "Known Exploited Vulnerabilities (KEV) catalogue",
+     "meaning": "A public list, kept by the US cyber agency CISA, of security flaws that attackers are known to be using."
+    },
+    {
+     "term": "Zero-day",
+     "meaning": "A security flaw that is unknown to the software maker and has no fix yet when attackers first use it."
+    },
+    {
+     "term": "Virtual patching",
+     "meaning": "A protective rule that blocks an attack on a known flaw without changing the vulnerable software itself."
+    },
+    {
+     "term": "Initial access",
+     "meaning": "The first way an attacker gets into a network, such as a stolen password or an unpatched flaw."
+    },
+    {
+     "term": "Blast radius",
+     "meaning": "How much damage an attacker can cause once they are inside a network."
+    },
+    {
+     "term": "Micro-segmentation",
+     "meaning": "Splitting a network into small zones so that an intruder cannot easily move from one area to another."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "cisco-secure-access-post-quantum-cryptography-pqc-b9f037",
@@ -476,6 +1396,48 @@
     }
    ],
    "pv": 6
+  },
+  {
+   "id": "objects-at-rest-stay-at-rest-5-security-prediction-8c83c3",
+   "date": "2026-12-21",
+   "area": "Security",
+   "product": "",
+   "title": "Objects at Rest Stay at Rest: 5 Security Predictions for 2027",
+   "summary": "Most 2027 security predictions will be about force: frontier AI finding bugs at machine speed, agents everywhere, quantum around the corner. This is different.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Security",
+   "url": "https://blogs.cisco.com/security/objects-at-rest-stay-at-rest-5-security-predictions-for-2027/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Objects at Rest Stay at Rest: 5 Security Predictions for 2027",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "the-road-to-a-trusted-ai-security-workforce-visibl-59ca9b",
+   "date": "2026-12-21",
+   "area": "AI & Agentic",
+   "product": "",
+   "title": "The Road to a Trusted AI Security Workforce: Visible, Governed, and Continuously Validated",
+   "summary": "Splunk SecOps on AWS brings enterprise-grade CDR capabilities to organizations without the need for them to have highly specialized security and detection engineering talent.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Splunk Blog (splunk.com)",
+   "url": "https://www.splunk.com/en_us/blog/security/the-road-to-a-trusted-ai-security-workforce.html",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "The Road to a Trusted AI Security Workforce: Visible, Governed, and Continuously Validated",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "two-pressures-on-sase-edge-trust-ai-speed-exploits-d3fdfe",
@@ -865,6 +1827,27 @@
    "full_v": 1
   },
   {
+   "id": "your-eyes-can-deceive-you-scaling-multi-mcp-assura-59e2cd",
+   "date": "2026-12-18",
+   "area": "AI & Agentic",
+   "product": "",
+   "title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
+   "summary": "See how MSPs are mastering AgenticOps. By integrating ThousandEyes and Cisco IQ via MCP, your team can build a self-healing NOC and accelerate root cause identification, proving that success relies on smart integration rather than massive teams.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Partner",
+   "url": "https://blogs.cisco.com/partner/your-eyes-can-deceive-you-scaling-multi-mcp-assurance-with-thousandeyes-and-cisco-iq/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "the-agentic-security-operations-center-is-in-full-f6e4af",
    "date": "2026-12-18",
    "area": "AI & Agentic",
@@ -974,6 +1957,243 @@
      "url": "https://blogs.cisco.com/security/do-your-agents-mcp-servers-pass-the-new-cis-benchmark-test-them-with-our-open-source-prober/"
     }
    ]
+  },
+  {
+   "id": "what-do-asic-engineers-do-at-cisco-b07a44",
+   "date": "2026-12-17",
+   "area": "Partners & Company",
+   "product": "Cisco Silicon One",
+   "title": "Meet three Cisco ASIC engineers building Silicon One chips and tools",
+   "summary": "Cisco profiles three ASIC (chip design) engineers from Serbia, Armenia and the wider global team who work on Silicon One networking chips. It is a career and culture feature with no new product, availability or capability to sell.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Silicon One is a unified, programmable architecture with device families for switching, routing, access and AI networking.",
+    "Cisco designs its silicon together with its systems, software and optics.",
+    "Engineers cover chip verification, design flow tools (RTL to GDSII) and RTL coding.",
+    "The article is a People@Cisco career feature dated 17 December 2026.",
+    "It includes an invitation to explore ASIC openings on the Silicon One team."
+   ],
+   "compare": [],
+   "numbers": [],
+   "talk": [
+    "Ask the customer how much their network performance depends on the chips inside their equipment.",
+    "Silicon One is Cisco's own programmable chip family, designed together with its software and optics.",
+    "Use this as background if asked how Cisco engineers its silicon in-house."
+   ],
+   "source": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/what-do-asic-engineers-do-at-cisco.html",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "What Do ASIC Engineers Do at Cisco?",
+   "kind": "news",
+   "src_ok": true,
+   "plain": "Cisco builds its own computer chips for networking equipment, and these chips decide how fast and efficiently data moves. This article introduces three engineers who design and check those chips, and explains what their jobs involve. It is about people and careers rather than a new product. There is nothing new to sell or act on from it.",
+   "problem": "The article does not describe a customer problem. It explains the people behind Cisco's in-house chip work, which supports performance and efficiency for customers indirectly.",
+   "before": "The article gives no earlier state of the work or of any product. It describes the current roles of the engineers.",
+   "now": "Cisco describes Silicon One as a unified, programmable chip architecture spanning switching, routing, access and AI networking. Its ASIC engineers design chip logic, find problems before manufacture and build tools used across projects. Three engineers describe their roles in Serbia, Armenia and the global team.",
+   "customer_impact": "The article gives customers no new capability. It indirectly reflects Cisco's control over the performance and efficiency of its silicon.",
+   "commercial": "There is no product, licence or service to sell from this feature. It may help SEs talk about Cisco's in-house silicon strategy if a customer asks about Silicon One's engineering depth. It is otherwise a recruiting piece.",
+   "buyers": "No buyer audience. Relevant only to recruiting or talent teams.",
+   "pitch": "Cisco designs its own networking chips under the Silicon One name, and this article shows some of the engineers who build them. It is a career story, not a product launch. It is useful background if a customer asks how deep Cisco's chip expertise goes.",
+   "glossary": [
+    {
+     "term": "Silicon One",
+     "meaning": "Cisco's own family of networking chips that can be programmed and used across switching, routing and AI networking."
+    },
+    {
+     "term": "ASIC",
+     "meaning": "Application-specific integrated circuit, a chip designed for one particular job rather than general use."
+    },
+    {
+     "term": "RTL",
+     "meaning": "Register-Transfer Level, a written description of how a chip's logic works before it is manufactured."
+    },
+    {
+     "term": "GDSII",
+     "meaning": "A standard file format that holds the final physical layout of a chip, sent to the factory that makes it."
+    },
+    {
+     "term": "Foundry",
+     "meaning": "The factory that manufactures the chips from the final design files."
+    },
+    {
+     "term": "Optics",
+     "meaning": "Technology that carries data as light over fibre-optic cables."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "from-the-antarctic-peninsula-a-call-to-global-acti-6976ba",
+   "date": "2026-12-17",
+   "area": "Partners & Company",
+   "product": "Fault Managed Power (FMP), Panduit FMP switches, Cisco Engineering Sustainability Office",
+   "title": "Cisco and NTT DATA push Fault Managed Power as a safer, greener power option",
+   "summary": "Cisco's energy networking lead describes Fault Managed Power, a touch-safe power distribution approach being developed with NTT DATA and Panduit for buildings and data centres. The piece is mainly a sustainability interview from an Antarctic expedition, so it is a background story rather than a product launch.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Fault Managed Power is described as touch-safe power that removes multiple AC/DC conversions and distributed UPS systems.",
+    "Cisco is partnering with Panduit to offer FMP switches.",
+    "Cisco is still working on industry standards and regulations for FMP.",
+    "NTT has been a Cisco partner for 35 years and was an early proponent of FMP.",
+    "Cisco's Engineering Sustainability Office was founded five years ago and standardised five key energy metrics across the portfolio.",
+    "The expedition was on the research vessel Magellan Explorer with more than 70 participants."
+   ],
+   "compare": [
+    {
+     "aspect": "Power delivery",
+     "before": "Multiple AC/DC conversions and distributed UPS systems",
+     "now": "Touch-safe Fault Managed Power without multiple conversions or distributed UPS"
+    },
+    {
+     "aspect": "Energy measurement",
+     "before": "No common energy metrics across the portfolio",
+     "now": "Five key energy metrics standardised across Cisco's portfolio"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "35 years",
+     "label": "NTT partnership with Cisco"
+    },
+    {
+     "value": "5",
+     "label": "Standardised energy metrics across Cisco's portfolio"
+    },
+    {
+     "value": "70+",
+     "label": "Expedition participants from business, academia and industry"
+    }
+   ],
+   "talk": [],
+   "source": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/from-the-antarctic-peninsula-a-call-to-global-action.html",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "From the Antarctic Peninsula, a call to global action",
+   "kind": "news",
+   "src_ok": true,
+   "plain": "Cisco is working on a new way to deliver electricity to equipment in buildings and data centres, called Fault Managed Power. It sends power in a way that is safe to touch and needs fewer conversion steps, which can waste energy. This interview, recorded on an Antarctic expedition, explains the idea and Cisco's sustainability goals. There is no new product to buy or order in this article.",
+   "problem": "Power distribution in buildings, campuses and data centres uses a lot of energy, needs multiple conversion steps and often relies on distributed battery backups. As AI drives rapid data centre growth, this makes power systems harder to scale efficiently and safely.",
+   "before": "Power systems typically rely on several AC/DC conversions and distributed UPS units, which waste energy and add material and installation effort. Standard power distribution is not touch-safe in the same way.",
+   "now": "Cisco is building on its Power over Ethernet portfolio with Fault Managed Power, which is touch-safe and removes the need for multiple AC/DC conversions and distributed UPS systems. Cisco is partnering with Panduit to offer FMP switches while it works on industry standards and regulations. The article says the technology is still in development alongside standards work, with a planned documentary called A Better Way.",
+   "customer_impact": "Customers building or retrofitting buildings and data centres may eventually get more efficient, safer power options. Today this is early-stage and tied to standards work, so it is a conversation starter rather than a purchase.",
+   "commercial": "FMP is not yet a sellable product in this article, so SEs should not forecast it in deals. It can be used to open conversations about sustainability and data centre efficiency with facilities and sustainability leaders. Watch for FMP switch availability from the Panduit partnership.",
+   "buyers": "Sustainability leads, facilities and data centre infrastructure managers, and energy or building management teams.",
+   "objection": "Pushback: Is this available to buy now? Answer: No, the article describes ongoing development and standards work with Panduit, so position it as a future option and check with the product team before committing to timelines.",
+   "pitch": "Cisco is developing Fault Managed Power, a way to deliver touch-safe electricity that avoids several energy-wasting conversion steps. It is being built with Panduit for switches and aims to make buildings and data centres more efficient and safer. It is still in development alongside industry standards, so it is one to discuss as a future sustainability option.",
+   "next": "Cisco plans a documentary called A Better Way on FMP and sustainability; no release date is given in the article.",
+   "glossary": [
+    {
+     "term": "Fault Managed Power (FMP)",
+     "meaning": "A power distribution method that limits the electrical current so the cables are safe to touch, even if damaged."
+    },
+    {
+     "term": "Power over Ethernet (PoE)",
+     "meaning": "A method of sending electrical power to devices such as phones and access points over the same network cable as data."
+    },
+    {
+     "term": "Panduit",
+     "meaning": "A company that makes cabling and infrastructure products, and which partners with Cisco on FMP switches."
+    },
+    {
+     "term": "UPS (uninterruptible power supply)",
+     "meaning": "A battery backup unit that keeps equipment running during a power cut."
+    },
+    {
+     "term": "AC/DC conversion",
+     "meaning": "Changing electricity between alternating current (used by the grid) and direct current (used by electronics), which loses some energy each time."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "pour-one-out-for-our-incident-response-friends-f743e2",
+   "date": "2026-12-17",
+   "area": "Security",
+   "product": "",
+   "title": "Pour one out for our incident response friends",
+   "summary": "In this newsletter, Joe talks about our new reality of AOF-based attacks, what can we do for our responders, and how to stay sane.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/pour-one-out-for-our-incident-response-friends/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Pour one out for our incident response friends",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "announcing-splunk-cloud-platform-version-10-9-and-275a03",
+   "date": "2026-12-17",
+   "area": "Splunk & Observability",
+   "product": "",
+   "title": "Announcing Splunk Cloud Platform Version 10.9 and Splunk Enterprise Version 10.9",
+   "summary": "Security, IT, engineering, data, and observability teams can get more from their operational data with Splunk Cloud Platform 10.9 and Splunk Enterprise 10.9.",
+   "status": "Beta",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Splunk Blog (splunk.com)",
+   "url": "https://www.splunk.com/en_us/blog/platform/splunk-cloud-platform-version-10-9-and-splunk-enterprise-version-10-9.html",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Announcing Splunk Cloud Platform Version 10.9 and Splunk Enterprise Version 10.9",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "splunk-secops-on-aws-join-the-early-adopter-progra-ecc6b0",
+   "date": "2026-12-17",
+   "area": "Security",
+   "product": "",
+   "title": "Splunk SecOps on AWS: Join the Early Adopter Program",
+   "summary": "We’re looking for participants to join our early adopter program for Splunk SecOps on AWS.",
+   "status": "Beta",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Splunk Blog (splunk.com)",
+   "url": "https://www.splunk.com/en_us/blog/security/splunk-secops-on-aws-join-the-early-adopter-program.html",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Splunk SecOps on AWS: Join the Early Adopter Program",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "kubernetes-security-best-practices-a20957",
+   "date": "2026-12-17",
+   "area": "Security",
+   "product": "",
+   "title": "Kubernetes Security Best Practices",
+   "summary": "Kubernetes security best practices are a set of strategies and controls designed to protect containerized applications, workloads, and infrastructure from threats. In this blog we'll go over some things to keep in mind when securing Kubernetes.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/kubernetes-security-best-practices/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Kubernetes Security Best Practices",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "securing-self-hosted-ci-runners-with-shirudo-7beadb",
@@ -1578,6 +2798,125 @@
      "meaning": "Cisco experts paid to help a customer design and set something up."
     }
    ]
+  },
+  {
+   "id": "a-rising-young-golf-star-s-journey-to-the-pros-d90e37",
+   "date": "2026-12-16",
+   "area": "Partners & Company",
+   "product": "None (corporate sponsorship story)",
+   "title": "Cisco-sponsored video profiles rising golfer Evan Pena's path to the pros",
+   "summary": "Cisco's newsroom publishes a video about 18-year-old golfer Evan Pena, who is rising on Stephen Curry's UNDERRATED Golf Tour and the Cisco APGA Invitational. The piece is a sports story with no product, capability or availability change.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Golfer: Evan Pena, 18, from Puerto Rico",
+    "Events named: Stephen Curry's UNDERRATED Golf Tour and the Cisco APGA Invitational",
+    "Format: video feature, published 16 Dec 2026",
+    "No product, pricing, licence or availability change"
+   ],
+   "compare": [
+    {
+     "aspect": "Focus",
+     "before": "Not applicable",
+     "now": "Sports sponsorship and athlete story, not technology"
+    }
+   ],
+   "numbers": [],
+   "talk": [
+    "Do you run sponsorships or fan experiences where the network is part of the story?",
+    "Cisco supports several sports events, including the APGA Invitational; are you interested in how that kind of work is delivered?",
+    "Use this only as a light rapport point, not as a technical pitch."
+   ],
+   "source": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/a-rising-young-golf-star-journey-to-the-pros.html",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "A rising young golf star's journey to the pros",
+   "kind": "news",
+   "src_ok": true,
+   "plain": "This is a video story about a young golfer named Evan Pena, who is 18 and working his way toward a professional career. Cisco is linked to the golf events he plays in, so the post is about sport and sponsorship rather than technology. There is nothing new to sell or to act on. It is mainly useful as background if a customer brings up Cisco's sports sponsorships.",
+   "problem": "None stated in the article; it profiles a young golfer's career journey rather than a customer problem.",
+   "before": "Not applicable; the article does not describe a prior product or process.",
+   "now": "Cisco's newsroom publishes a video profile of Evan Pena, an 18-year-old golfer from Puerto Rico. The article notes his rise on the UNDERRATED Golf Tour and the Cisco APGA Invitational. No new product or service is announced.",
+   "customer_impact": "None for product decisions. Useful only as background on Cisco's sports sponsorships.",
+   "commercial": "There is no product to sell from this post. It could help an SE open a conversation with a sports, media or hospitality customer about Cisco's sponsorship work, but it does not support a deal on its own.",
+   "buyers": "Not applicable. Marketing or sponsorship teams may be the right contacts if a customer asks about Cisco's sports work.",
+   "pitch": "Cisco has shared a video about a young golfer named Evan Pena, who is working his way toward the pro game. It shows Cisco's links to sports events. It is a sponsorship story, not a product update, so it is mainly a conversation starter.",
+   "glossary": [
+    {
+     "term": "APGA Invitational",
+     "meaning": "A golf event that Cisco is linked to as a sponsor, in which young golfers compete."
+    },
+    {
+     "term": "UNDERRATED Golf Tour",
+     "meaning": "A golf tour backed by Stephen Curry that helps young players reach professional golf."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "bridging-pr-and-cyber-research-with-blake-thompson-25eedb",
+   "date": "2026-12-16",
+   "area": "Security",
+   "product": "",
+   "title": "Bridging PR and cyber research with Blake Thompson Heuer",
+   "summary": "PR Manager Blake Thompson Heuer explores the essential partnership between cybersecurity researchers and PR professionals, with the shared goal of bringing complex discoveries to a wider audience.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/bridging-pr-and-cyber-research-with-blake-thompson-heuer/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Bridging PR and cyber research with Blake Thompson Heuer",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "webex-customer-experience-2026-year-in-review-7bfaee",
+   "date": "2026-12-16",
+   "area": "AI & Agentic",
+   "product": "",
+   "title": "Webex Customer Experience: 2026 Year in Review",
+   "summary": "See how Webex advanced AI agents, hybrid workforce management, and Dialog in 2026 to create more connected customer experiences.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/customer-experience/webex-customer-experience-in-2026-ai-people-and-connected-context/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Webex Customer Experience: 2026 Year in Review",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "5-ways-to-uplevel-identity-compliance-in-2027-25569d",
+   "date": "2026-12-16",
+   "area": "Security",
+   "product": "",
+   "title": "5 ways to uplevel identity compliance in 2027",
+   "summary": "Advancements in AI capabilities over the past year are keeping the compliance community busy as they put guardrails around the breakthrough technology. As 2027 approaches, cybersecurity teams are already expecting change across AI-related laws, cybersecurity standards, and risk-management guidance.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Duo Blog",
+   "url": "https://duo.com/blog/5-ways-to-uplevel-identity-compliance-in-2027",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "5 ways to uplevel identity compliance in 2027",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "bringing-tabular-foundation-models-to-splunk-tunin-be2241",
@@ -2343,6 +3682,48 @@
    ]
   },
   {
+   "id": "gone-but-not-dead-revenant-bgp-zombies-4e8452",
+   "date": "2026-12-15",
+   "area": "Networking",
+   "product": "",
+   "title": "Gone, But Not Dead: Revenant BGP Zombies",
+   "summary": "We observed a withdrawn BGP route disappear from every RIPE RIS peer and reappear twice over 8.5 months, without another origin announcement. The case shows why a zombie's disappearance from monitors may conceal a route that remains stuck elsewhere.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "ThousandEyes Blog",
+   "url": "https://www.thousandeyes.com/blog/gone-but-not-dead-revenant-bgp-zombies",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Gone, But Not Dead: Revenant BGP Zombies",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "a-virtual-ebee-quest-for-the-winter-holiday-2026-2-d2881a",
+   "date": "2026-12-15",
+   "area": "Security",
+   "product": "",
+   "title": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
+   "summary": "Join our virtual ebee quest and spend the holiday 2026-2027 with education, learning, and maybe even win a price!",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/virtual-ebee-quest-winter-2026/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "splunk-and-aws-partner-to-deliver-ai-native-aws-cl-986482",
    "date": "2026-12-15",
    "area": "Splunk & Observability",
@@ -2542,6 +3923,27 @@
    ],
    "pv": 6,
    "next_date": "2026-12"
+  },
+  {
+   "id": "recognizing-and-rewarding-the-partner-ecosystem-4c2fbf",
+   "date": "2026-12-14",
+   "area": "Partners & Company",
+   "product": "",
+   "title": "Recognizing and Rewarding the Partner Ecosystem",
+   "summary": "Modern technology decisions are rarely made by one partner. Buying is collaborative, and value creation is distributed.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Partner",
+   "url": "https://blogs.cisco.com/partner/recognizing-and-rewarding-the-partner-ecosystem/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Recognizing and Rewarding the Partner Ecosystem",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "post-quantum-can-t-wait-5-moves-to-make-now-with-s-b224f2",
@@ -2818,6 +4220,48 @@
    ]
   },
   {
+   "id": "microsoft-releases-update-to-address-cve-2026-1055-4426a9",
+   "date": "2026-12-11",
+   "area": "Security",
+   "product": "",
+   "title": "Microsoft Releases Update to Address CVE-2026-105519",
+   "summary": "Cisco Talos is tracking the out-of-band (OOB) disclosure of CVE-2026-105519, affecting Microsoft IIS.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Microsoft Releases Update to Address CVE-2026-105519",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "patching-at-the-speed-of-risk-accelerating-securit-7ee26e",
+   "date": "2026-12-11",
+   "area": "Security",
+   "product": "",
+   "title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
+   "summary": "AI is accelerating cyber threats.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Splunk Blog (splunk.com)",
+   "url": "https://www.splunk.com/en_us/blog/security/accelerating-security-without-disrupting-the-business.html",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "this-is-the-way-how-msps-turn-cisco-iq-apis-and-mc-6ebf08",
    "date": "2026-12-11",
    "area": "AI & Agentic",
@@ -2911,6 +4355,69 @@
     }
    ],
    "pv": 6
+  },
+  {
+   "id": "small-business-cybersecurity-5-trends-to-watch-in-0f5719",
+   "date": "2026-12-10",
+   "area": "Security",
+   "product": "",
+   "title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
+   "summary": "AI is turbocharging cybercrime, making phishing and ransomware serious risks for SMBs. Don't face these threats alone.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Partner",
+   "url": "https://blogs.cisco.com/partner/small-business-cybersecurity-5-trends-to-watch-in-2027-and-how-to-prepare/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "planning-for-the-holidays-and-your-next-cybersecur-5b9b6a",
+   "date": "2026-12-10",
+   "area": "Security",
+   "product": "",
+   "title": "Planning for the holidays, and your next cybersecurity event",
+   "summary": "Pierre offers tips on staying ahead of new security threats while making sure to acknowledge your team's hard work during this busy season.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/planning-for-the-holidays-and-your-next-cybersecurity-event/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Planning for the holidays, and your next cybersecurity event",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "cve-2026-142748-nemesiis-and-cve-2026-145705-iis2b-151c95",
+   "date": "2026-12-10",
+   "area": "Security",
+   "product": "",
+   "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+   "summary": "Cisco Talos is tracking two of the vulnerabilities that were disclosed and patched by Microsoft on December 8th 2026.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "php2shell-take-two-mitigating-with-shirudo-6840e8",
@@ -3008,6 +4515,226 @@
     }
    ],
    "pv": 6
+  },
+  {
+   "id": "cisco-is-a-2026-inc-best-in-business-34a14a",
+   "date": "2026-12-09",
+   "area": "Partners & Company",
+   "product": "Cisco (company award)",
+   "title": "Cisco named a 2026 Inc. Best in Business award winner",
+   "summary": "Cisco has been named to the 2026 Inc. Best in Business list, an industry award recognising well-run companies. The article gives no product change, customer detail or new capability.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Award: 2026 Inc. Best in Business",
+    "Published 9 December 2026 on the Cisco Newsroom",
+    "No product, pricing or availability information in the article"
+   ],
+   "compare": [],
+   "numbers": [],
+   "talk": [
+    "Ask what the customer values most in a technology vendor: reliability, reputation or operational strength.",
+    "Mention that Cisco has been recognised in the 2026 Inc. Best in Business list.",
+    "Move quickly to product outcomes that matter to the customer."
+   ],
+   "source": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/cisco-is-a-2026-inc-best-in-business.html",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Cisco is a 2026 Inc. Best in Business",
+   "kind": "news",
+   "src_ok": false,
+   "plain": "Cisco has received an award from Inc. magazine, which recognises businesses for how well they are run. This is company news rather than a new product or service. Nothing in the post changes what Cisco sells or how customers use it. It is mainly useful as background when talking about Cisco's reputation.",
+   "problem": "None stated in the article. It is a company recognition announcement.",
+   "before": "Not applicable; the article does not describe a prior state or process.",
+   "now": "Cisco has been included in the 2026 Inc. Best in Business list. The article itself contains only the headline and links, with no further detail.",
+   "customer_impact": "None directly. Customers see no change in products or support.",
+   "commercial": "No direct selling point. The award may help as a credibility point in conversations with business leaders, but it should not be the lead message.",
+   "buyers": "Not applicable. Use only if a customer asks about Cisco's standing as a company.",
+   "objection": "Customer says awards do not prove product quality. Answer: agree, and point to independent customer and analyst results and the product evidence relevant to their needs.",
+   "pitch": "Cisco has been named to the 2026 Inc. Best in Business list, an award for well-run companies. It is good recognition but not a product change. For your needs, I would like to show you the results that matter most to your team.",
+   "next": "None stated in the article.",
+   "glossary": [
+    {
+     "term": "Inc. Best in Business",
+     "meaning": "An annual award from Inc. magazine that recognises businesses for strong performance and management."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "liz-named-an-inc-business-leader-45c227",
+   "date": "2026-12-09",
+   "area": "Partners & Company",
+   "product": "Cisco (company leadership recognition)",
+   "title": "Cisco's Liz named an Inc. Business Leader; no product or sales change",
+   "summary": "Cisco leader Liz has been recognised as an Inc. Business Leader, a US business media honour for leadership. The post is a people and recognition story with no new product, licence or availability change.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Recognition: Inc. Business Leader, from Inc. magazine",
+    "Published 9 December 2026 on the Cisco Newsroom",
+    "No product, licence, pricing or availability change mentioned"
+   ],
+   "compare": [
+    {
+     "aspect": "Product or service",
+     "before": "No change",
+     "now": "No change"
+    }
+   ],
+   "numbers": [],
+   "talk": [
+    "Ask the customer what they value most in a technology partner's leadership, to understand how they judge vendors.",
+    "If asked, note that Cisco has announced a leadership recognition, but focus the conversation on the customer's business problem.",
+    "Avoid presenting this as a product or capability claim."
+   ],
+   "source": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/liz-named-an-inc-business-leader.html",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Liz named an Inc. Business Leader",
+   "kind": "news",
+   "src_ok": false,
+   "plain": "Cisco has announced that one of its people, Liz, has been named to a list of business leaders by Inc. magazine, a well-known US business publication. Awards like this recognise individual leaders for their work and influence. This news does not change any Cisco product, price or service, so there is nothing new to sell or fix. It is mainly useful as background when talking about Cisco's leadership.",
+   "problem": "The article does not describe a customer problem. It reports a recognition for an individual leader.",
+   "before": "The article does not describe how anything worked before. It only covers the recognition itself.",
+   "now": "Cisco's newsroom has published that Liz has been named an Inc. Business Leader. The article text provided contains no further detail about her role or the award criteria.",
+   "customer_impact": "None directly. Customers will see no change to products, support or pricing.",
+   "commercial": "There is no product or licence to sell from this item. It may help SEs when talking about Cisco's leadership credentials in a customer conversation, but it should not be used as a selling point for a specific solution.",
+   "buyers": "No specific buyer. Relevant only to internal communications or account teams wanting background on Cisco leadership.",
+   "objection": "\"Does this change anything for us?\" Answer: No. This is a recognition of an individual leader and does not affect products, support or pricing.",
+   "pitch": "Cisco has announced that its leader Liz has been named an Inc. Business Leader, an honour from a well-known US business magazine. This is a recognition story and brings no change to products or services. It is useful background only, so keep the conversation focused on what your customer needs.",
+   "next": "No further action or milestone is stated in the article.",
+   "glossary": [
+    {
+     "term": "Inc. Business Leader",
+     "meaning": "An annual honour from Inc. magazine, a US business publication, that recognises leaders for their work."
+    },
+    {
+     "term": "Newsroom",
+     "meaning": "Cisco's official news site where it publishes press releases and announcements."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "stellar-talent-and-a-world-class-network-at-the-br-c765d8",
+   "date": "2026-12-09",
+   "area": "Partners & Company",
+   "product": "Wi-Fi 7, Cisco Spaces, Open Roaming",
+   "title": "Brooklyn Paramount shows Cisco Wi-Fi 7 and Spaces powering a historic venue's fan experience",
+   "summary": "Cisco describes how its Wi-Fi 7 network, Open Roaming and Cisco Spaces support a 10-year partnership with Live Nation at the Brooklyn Paramount. The story is a customer reference showing a seamless, secure network in a nearly 100-year-old building.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Venue: Brooklyn Paramount, built 1928, part of Live Nation's venue network",
+    "Partnership: 10 years between Live Nation and Cisco, covering more than 100 US venues",
+    "Cisco helped the Paramount become among the first venues of its kind to adopt Wi-Fi 7",
+    "Wi-Fi access points are hidden or blend into the architecture",
+    "Open Roaming and Cisco Spaces provide connectivity from the outside queue onwards",
+    "Production and front-of-house networks share one network but stay segmented for security"
+   ],
+   "compare": [
+    {
+     "aspect": "Production and front-of-house networks",
+     "before": "Ran like ships in the night, largely separate",
+     "now": "On the same network, still segmented for security"
+    },
+    {
+     "aspect": "Wi-Fi in historic building",
+     "before": "Thick walls interfered with wireless signals",
+     "now": "Wi-Fi 7 access points hidden or blended into the building"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "10 years",
+     "label": "Cisco and Live Nation partnership"
+    },
+    {
+     "value": "100+",
+     "label": "US venues with Cisco technology"
+    },
+    {
+     "value": "140+",
+     "label": "US venues overseen by Live Nation's venue services head"
+    }
+   ],
+   "talk": [
+    "Question: how does your current Wi-Fi handle peak crowds all uploading video at once?",
+    "Wi-Fi 7 helps venues serve dense crowds, and the Paramount shows it can be done in a historic building.",
+    "Open Roaming and Cisco Spaces can carry guests from the queue outside into the venue.",
+    "Production and guest traffic can share one network while staying segmented for security."
+   ],
+   "source": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/stellar-talent-and-a-world-class-network-at-the-brooklyn-paramount.html",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Stellar talent and a world-class network at the Brooklyn Paramount",
+   "kind": "news",
+   "src_ok": true,
+   "plain": "This is a customer story about a famous New York concert hall that upgraded its internet connection so fans can get online easily. The venue is old, so the new wireless equipment had to be hidden or blended into the walls. Fans can buy tickets, food and merchandise without cash and share videos during shows. It is a useful example of what a modern network can do, but it does not announce anything new to buy.",
+   "problem": "Large venues must handle huge crowds all uploading photos and videos at the same time. Historic buildings with thick walls also make wireless signals weak and wiring difficult.",
+   "before": "The article does not describe the earlier setup in detail. It notes that the venue's thick iron and steel walls interfered with wireless signals, and that production and front-of-house networks ran separately.",
+   "now": "The venue adopted Wi-Fi 7, among the first venues of its kind to do so. Production and front-of-house networks now share one network but remain segmented for security. Open Roaming and Cisco Spaces carry connectivity from the queue outside into the venue.",
+   "customer_impact": "Live Nation's fans get fast, cashless entry and connectivity, and venue teams can run production and guest networks on one platform without compromising security.",
+   "commercial": "This is a reference story rather than a product launch, but it is useful for prospects in venues, stadiums and hospitality. It supports conversations about Wi-Fi 7 refreshes and Cisco Spaces for guest engagement and analytics. Use it to show a long-term partnership model.",
+   "buyers": "Venue operations and facilities leaders, sponsorship or guest experience teams, and IT leads for large venues and events.",
+   "objection": "Historic buildings are too hard to cable and cover. The Paramount answer: access points were hidden or blended into the surroundings, showing that discreet deployment is possible.",
+   "pitch": "Cisco helped the Brooklyn Paramount, a 1928 New York venue, run a modern Wi-Fi 7 network that fans use without thinking. Open Roaming and Cisco Spaces keep guests connected from the queue outside to their seats. The same setup lets production and guest networks share infrastructure while staying secure.",
+   "next": "No date or next step is stated in the article.",
+   "glossary": [
+    {
+     "term": "Wi-Fi 7",
+     "meaning": "The newest generation of wireless internet, able to carry more data to more devices at once."
+    },
+    {
+     "term": "Open Roaming",
+     "meaning": "A Cisco service that lets devices join compatible Wi-Fi networks automatically without separate logins."
+    },
+    {
+     "term": "Cisco Spaces",
+     "meaning": "A Cisco cloud platform that uses the Wi-Fi network to understand how people move and use a venue."
+    },
+    {
+     "term": "Network observability",
+     "meaning": "The ability to see what is happening across a network in real time so problems can be spotted early."
+    },
+    {
+     "term": "Access points",
+     "meaning": "The wireless devices on the ceiling or walls that give phones and laptops a Wi-Fi connection."
+    },
+    {
+     "term": "Network segmentation",
+     "meaning": "Splitting one network into separate sections so that traffic from one area cannot freely reach another."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "the-agentic-enterprise-is-here-is-your-infrastruct-d0dde7",
+   "date": "2026-12-09",
+   "area": "AI & Agentic",
+   "product": "",
+   "title": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?",
+   "summary": "Scaling AI agents requires unified infrastructure. Learn how to secure your workforce, control token costs, and prove ROI through an integrated system.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Data Center",
+   "url": "https://blogs.cisco.com/datacenter/the-agentic-enterprise-is-here-is-your-infrastructure-ready-to-keep-up/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "understanding-quantum-risk-and-the-role-of-pqc-in-1f6d2f",
@@ -3500,6 +5227,48 @@
      "meaning": "Amazon's online shop for software, where companies can pay using their existing AWS budget."
     }
    ]
+  },
+  {
+   "id": "bridging-the-timing-gap-how-cisco-capital-powers-a-655421",
+   "date": "2026-12-08",
+   "area": "Security",
+   "product": "",
+   "title": "Bridging the Timing Gap: How Cisco Capital Powers AI-Era Cyber Defense",
+   "summary": "Don't let budget constraints stall your AI-era modernization. Cisco Capital helps navigate tech debt and budget shocks with flexible, strategic financing solutions designed to keep your business moving at the speed of today’s market.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Partner",
+   "url": "https://blogs.cisco.com/partner/bridging-the-timing-gap-how-cisco-capital-powers-ai-era-cyber-defense/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Bridging the Timing Gap: How Cisco Capital Powers AI-Era Cyber Defense",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "microsoft-patch-tuesday-for-december-2026-snort-ru-69d7bd",
+   "date": "2026-12-08",
+   "area": "Security",
+   "product": "",
+   "title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
+   "summary": "Microsoft has released its monthly security update for December 2026, which includes 1330 vulnerabilities affecting a range of products, including 108 that Microsoft marked as \"critical.\" Microsoft notes that 2 of the vulnerabilities disclosed this month have been exploited in the wild.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "drive-netops-efficiency-with-the-cisco-agentic-wor-dcf466",
@@ -4306,6 +6075,75 @@
    ]
   },
   {
+   "id": "the-switch-ep-2-optics-connecting-at-the-speed-of-fefbc3",
+   "date": "2026-12-07",
+   "area": "Networking",
+   "product": "Optics (pluggable transceivers)",
+   "title": "The Switch Ep. 2 explores optics, the light-based links that connect data centres",
+   "summary": "Episode 2 of Cisco's The Switch video series covers optics, the components that carry data as light. The article text gives no product, launch or performance details, so it is a general explainer rather than news.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Series: The Switch, Episode 2",
+    "Topic: optics, connecting at the speed of light",
+    "Format: video series page; no figures, models or dates in the text",
+    "Published 2026-12-07 on Cisco Newsroom"
+   ],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/the-switch-ep-2-optics-connecting-at-the-speed-of-light.html",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "The Switch Ep. 2: Optics - Connecting at the Speed of Light",
+   "kind": "news",
+   "src_ok": true,
+   "plain": "This is a video episode from Cisco's explainer series about the technology behind modern life. This episode looks at optics, which are the parts that send information along cables as pulses of light. The page itself contains only the title, a short description and sign-up prompts, so there is no new product or offer to act on. It is useful background at most.",
+   "problem": "The article does not state a customer problem. It is a general explainer about how data is carried over light.",
+   "before": "The article does not describe a prior way of working or any change from it.",
+   "now": "Cisco has published episode 2 of The Switch, titled \"Optics: Connecting at the Speed of Light\". The series explores the technology and systems behind modern life. The page text contains no specifics beyond this.",
+   "customer_impact": "No direct customer impact is stated. It may help customers understand optical connectivity as background.",
+   "commercial": "There is nothing new to sell from this item. It could be shared as education content in conversations about data centre networking, but it does not create a sales trigger.",
+   "buyers": "Not applicable. Share with data centre or networking teams who want background.",
+   "objection": "\"Is there anything new here?\" Answer: No specific product or launch is stated; it is an explainer episode.",
+   "pitch": "Cisco has released episode 2 of its video series The Switch, which covers optics, the light-based parts that carry data between equipment. It is background content rather than a product launch. Use it as a conversation starter about high-speed connectivity.",
+   "next": "None stated.",
+   "glossary": [
+    {
+     "term": "Optics",
+     "meaning": "Parts that turn electrical signals into light pulses so data can travel along fibre-optic cables."
+    },
+    {
+     "term": "The Switch",
+     "meaning": "Cisco's video series that explains the technology behind modern systems."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "enforcing-post-quantum-safe-crypto-with-shirudo-afeb32",
+   "date": "2026-12-07",
+   "area": "Security",
+   "product": "",
+   "title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
+   "summary": "How do you enfore your post-quantum crypto usage? With Shirudo!",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Isovalent Blog",
+   "url": "https://isovalent.com/blog/post/enforcing-post-quantum-safe-crypto-with-shirudo/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "agents-prepared-humans-decided-inside-the-cisco-li-171f35",
    "date": "2026-12-07",
    "area": "Security",
@@ -4661,6 +6499,27 @@
    ],
    "pv": 6,
    "full_v": 1
+  },
+  {
+   "id": "contact-center-ai-and-the-case-for-human-partnersh-01116f",
+   "date": "2026-12-04",
+   "area": "AI & Agentic",
+   "product": "",
+   "title": "Contact center AI and the case for human partnership | Webex Blog",
+   "summary": "Explore how pairing AI’s speed and context with human judgment, empathy, and follow-through can strengthen contact center CX.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/customer-experience/why-the-contact-center-needs-both-humans-and-an-ai-wingman/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Contact center AI and the case for human partnership | Webex Blog",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "a-force-multiplier-for-the-noc-how-msps-can-unlock-372fb6",
@@ -5059,6 +6918,116 @@
    ]
   },
   {
+   "id": "the-journey-from-active-military-service-to-cisco-a5016d",
+   "date": "2026-12-03",
+   "area": "Partners & Company",
+   "product": "Cisco SkillBridge (MISL) programme",
+   "title": "Cisco's SkillBridge programme helps US service members move into tech careers",
+   "summary": "Three Cisco employees who joined through the Military in Sales and Leadership (MISL) SkillBridge programme share their transition stories. It shows how Cisco supports US veterans and service members leaving active duty.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Available in the US under the Military in Sales and Leadership (MISL) SkillBridge programme",
+    "Covers the last 180 days of active military service",
+    "Spans every Cisco department",
+    "Offers industry training, apprenticeships or internships",
+    "Alumni now work in US Public Sector sales, talent acquisition and sales operations"
+   ],
+   "compare": [
+    {
+     "aspect": "Route into Cisco",
+     "before": "Veterans applied through general hiring channels",
+     "now": "A structured SkillBridge programme starting in the last 180 days of service"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "180 days",
+     "label": "Length of the pre-separation window covered by the programme"
+    }
+   ],
+   "talk": [],
+   "source": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/the-journey-from-active-military-service-to-cisco.html",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "The Journey from Active Military Service to Cisco",
+   "kind": "news",
+   "src_ok": true,
+   "plain": "This is a personal story about people leaving the armed forces and starting careers at Cisco. Cisco runs a programme that lets service members train and work with the company during their final months of military service. Three former participants describe how it helped them settle into civilian work. There is no new product or sales change in this article.",
+   "problem": "Service members leaving the military often find it hard to move into private-sector jobs. They need mentoring, training and a route into a new career.",
+   "before": "Transitioning service members had to find their own way into civilian employers. Cisco's SkillBridge route was not available as a structured path into technology roles.",
+   "now": "Cisco's MISL programme spans every department and offers training, apprenticeships or internships during the last 180 days of active service. Alumni say it gave them mentoring, portfolio support and a route into full-time roles. Three alumni now work in public sector sales, recruiting and sales operations.",
+   "customer_impact": "There is no direct customer impact. The article concerns Cisco's hiring and veteran-support practices.",
+   "commercial": "There is no product or licence angle. For SEs, this is useful background when talking to public sector customers about Cisco's commitment to veterans and defence-sector talent.",
+   "buyers": "Not applicable. Relevant to Cisco's US Public Sector HR and talent teams.",
+   "objection": "\"Is this relevant to my technology purchase?\" Answer: it is not a product update. It is useful context on Cisco's public sector culture and talent pipeline.",
+   "pitch": "Cisco's MISL SkillBridge programme lets service members train and work with us in their final 180 days of service. Three alumni now work in US public sector sales, recruiting and operations. It is a good example of how Cisco supports veterans entering tech.",
+   "next": "Not stated in the article.",
+   "glossary": [
+    {
+     "term": "SkillBridge",
+     "meaning": "A US military scheme that lets service members spend their last months of service training or working with a private employer."
+    },
+    {
+     "term": "MISL",
+     "meaning": "Military in Sales and Leadership, Cisco's own SkillBridge programme for service members."
+    },
+    {
+     "term": "Account Executive",
+     "meaning": "A salesperson who manages and grows relationships with a customer."
+    },
+    {
+     "term": "Smart Account",
+     "meaning": "A Cisco licensing account that groups a customer's licences and devices in one place."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "the-good-chocolate-3630b5",
+   "date": "2026-12-03",
+   "area": "Security",
+   "product": "",
+   "title": "The Good Chocolate",
+   "summary": "Who can resist skipping straight to the \"Good Chocolate\" in an advent calendar? Hazel and Nick Biasini show you how to do the same with agentic defense, finding the most practical guardrails and deception tactics that move the needle.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/the-good-chocolate/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "The Good Chocolate",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "countering-ai-with-ai-reconstructing-uat-10147-s-o-82c6ef",
+   "date": "2026-12-03",
+   "area": "Security",
+   "product": "",
+   "title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
+   "summary": "Talos reconstructed a UAT-10147 operation against a Vietnamese government server, tracing the actor’s reconnaissance, credential attacks, and attempts to exploit web applications and ArcGIS services.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Talos Intelligence Blog",
+   "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
    "id": "ai-just-stress-tested-post-quantum-cryptography-do-1b4830",
    "date": "2026-12-03",
    "area": "Security",
@@ -5350,6 +7319,240 @@
    ],
    "pv": 6,
    "buyers": "Contact-centre IT managers, UC or CX platform owners, security teams and Cisco Customer Success or TAC contacts."
+  },
+  {
+   "id": "cisco-agrees-with-f-a-a-s-conclusion-on-groundstop-96c8cc",
+   "date": "2026-12-02",
+   "area": "Partners & Company",
+   "product": "Cisco (FAA air traffic systems)",
+   "title": "Cisco agrees FAA groundstop was caused by an operational setup issue, not software",
+   "summary": "Cisco says it agrees with the US Federal Aviation Administration that a groundstop was caused by an operational setup issue rather than a software fault. The article says the problem could not be resolved through a software modification.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Cisco agrees with the FAA's conclusion on the groundstop.",
+    "The FAA attributed the problem to an operational setup issue.",
+    "Cisco says the problem could not be resolved through a software modification.",
+    "The article gives no product names, affected airports, dates or fixes."
+   ],
+   "compare": [
+    {
+     "aspect": "Cause of the groundstop",
+     "before": "Not stated in the article.",
+     "now": "Operational setup issue, per the FAA, which Cisco agrees with."
+    }
+   ],
+   "numbers": [],
+   "talk": [
+    "Ask the customer whether they have seen the news and what questions it raised for their own operations.",
+    "Cisco's position is that the cause was an operational setup issue, not a software defect.",
+    "Do not speculate beyond the published statement."
+   ],
+   "source": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/cisco-agrees-with-f-a-a-conclusion-on-groundstop.html",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Cisco agrees with F.A.A.'s conclusion on groundstop",
+   "kind": "news",
+   "src_ok": false,
+   "plain": "The US aviation regulator briefly halted flights at some airports, and it concluded the cause was how the system had been set up, not a bug in the software. Cisco is confirming that view publicly. The article is short and gives no details of the equipment, the fix, or the customers involved. For a sales conversation it is mainly a reputation statement rather than something to sell or act on.",
+   "problem": "A groundstop halts flights, which disrupts travellers and airlines. The article indicates the cause was a configuration issue that a software change could not fix.",
+   "before": "The article does not describe how the system operated or what was required before the incident.",
+   "now": "Cisco has publicly agreed with the FAA's conclusion that the groundstop came from an operational setup issue. Cisco states the problem could not be resolved through a software modification.",
+   "customer_impact": "The article gives no direct customer action. Customers with similar systems may want to review their configuration rather than wait for a software fix, but the article does not say this.",
+   "commercial": "There is no product, licence or service to sell from this article. It is a reputational statement and should not be used as a sales hook. If a customer raises it, refer them to Cisco's official statement and the account team.",
+   "buyers": "Not applicable. Route any customer questions to account leadership and Cisco communications.",
+   "objection": "\"Does this mean Cisco software failed?\" Answer: Cisco's stated position, as the article reports, is that the FAA found an operational setup issue and that a software change could not fix it. Point to the official statement for detail.",
+   "pitch": "Cisco has publicly agreed with the US aviation regulator that a recent groundstop was caused by how a system was set up, not by a software fault. The article gives no further technical detail. There is no product or offer to sell from it, so refer any questions to the account team.",
+   "next": "No further milestones are stated in the article.",
+   "glossary": [
+    {
+     "term": "Groundstop",
+     "meaning": "An order that halts all departing flights at an airport or group of airports for a period."
+    },
+    {
+     "term": "FAA",
+     "meaning": "The Federal Aviation Administration, the US government agency that regulates civil aviation."
+    },
+    {
+     "term": "Operational setup issue",
+     "meaning": "A problem caused by how a system was configured or run day to day, rather than by faulty code."
+    },
+    {
+     "term": "Software modification",
+     "meaning": "A change to a program's code, such as an update or patch, made to fix a problem."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "an-ai-super-agent-for-90-000-employees-cisco-s-doi-fc615e",
+   "date": "2026-12-02",
+   "area": "Partners & Company",
+   "product": "Cisco MyAgent (internal AI super-agent); Circuit; Webex, Splunk",
+   "title": "Cisco rolls out MyAgent internally to 90,000 staff as its own AI \"customer zero\"",
+   "summary": "This Newsroom feature describes how Cisco employees use MyAgent, an internal AI super-agent launched in August that works across workplace apps. It is a company-culture and internal-adoption story with anecdotes, not a new product release or sales change.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [
+    "Launched August 2026 as an internal AI super-agent for Cisco's 90,000 employees",
+    "Connects to Webex, Outlook, SharePoint, Workday, Salesforce and other workplace apps",
+    "Orchestrates hundreds of specialised enterprise agents and apps",
+    "Uploaded files remain in each user's private space, per Thimaya Subaiya",
+    "Circuit remains Cisco's core AI platform and governance foundation",
+    "Cisco has set aside meeting-free 'Time to Grow' periods each month for learning and exploring MyAgent",
+    "Jeetu Patel predicts a revolution in the future of work; Austin Roth-Eagle predicts 10x productivity over the next few years"
+   ],
+   "compare": [
+    {
+     "aspect": "Internal AI tool",
+     "before": "Circuit, an internal chatbot used for AI assistance",
+     "now": "MyAgent, a personal super-agent that acts autonomously across workplace apps"
+    },
+    {
+     "aspect": "Sales preparation",
+     "before": "Sellers pulled information from several systems manually to analyse pipeline data",
+     "now": "MyAgent surfaces pipeline blind spots, deal risks and tailored discovery questions"
+    },
+    {
+     "aspect": "Security advisory customer emails",
+     "before": "Roughly hours of work to produce customer advisory information",
+     "now": "A skill-enabled MyAgent drafts individual customer emails in about 10 minutes, reviewed by the team before sending"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "90,000",
+     "label": "Cisco employees with access to MyAgent"
+    },
+    {
+     "value": "10 minutes",
+     "label": "Time to draft customer advisory emails, per a security consulting engineer (previously hours)"
+    },
+    {
+     "value": "10x",
+     "label": "Productivity gain predicted over the next few years by Austin Roth-Eagle"
+    }
+   ],
+   "talk": [
+    "Discovery question: How are your teams using AI today, and where do they still copy data between systems by hand?",
+    "Cisco has run its own AI super-agent, MyAgent, across 90,000 staff, with human oversight and private file storage.",
+    "Cisco's internal experience can help you set guardrails and measure ROI before you scale agentic AI.",
+    "Lead with the governance story, not the productivity claims, which are Cisco's own internal views."
+   ],
+   "source": "Cisco Newsroom",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/an-ai-super-agent-for-90-000-employees-cisco-doing-it.html",
+   "origin": "auto+ai",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "An AI super-agent for 90,000 employees? Cisco’s doing it.",
+   "kind": "news",
+   "src_ok": true,
+   "plain": "Cisco has built an AI helper called MyAgent that it now uses internally across its 90,000 staff. It acts like a personal assistant that can read calendars and files, remember preferences and take actions on its own when asked. This article is mainly a set of staff stories about how people are using it, not a new product for customers to buy. It shows how Cisco is trying its own AI tools first before suggesting them to others.",
+   "problem": "Employees spend a lot of time gathering information from many systems and repeating routine tasks. Large companies also need AI that is secure and governed before it is used at scale.",
+   "before": "Cisco staff used Circuit, its internal chatbot, for AI help, which the article describes as the earlier stage of its AI adoption. Staff had to pull data from several systems by hand to prepare deals and meetings.",
+   "now": "Cisco launched MyAgent in August as an internal super-agent for each of its 90,000 employees. It connects to apps such as Webex, Outlook, SharePoint, Workday and Salesforce, learns each person's priorities and working style, and can act autonomously once given prompts. Cisco says uploaded files stay in each user's private space, and the company pairs it with governance and human oversight.",
+   "customer_impact": "There is no new product or feature for customers to buy or deploy in this article. It does give SEs an example of how Cisco runs agentic AI internally, which can inform customer conversations about governance and AI adoption.",
+   "commercial": "There is no licence, price or product change here, so there is nothing to attach or refresh directly. SEs can use the internal case study as a credible reference when customers ask how Cisco governs AI agents at scale. Treat the productivity claims as Cisco's own internal views rather than measured customer results.",
+   "buyers": "Not applicable for selling. Useful context for CIOs, chief digital or AI officers and IT leaders who are planning internal AI agent rollouts.",
+   "objection": "Customers may say Cisco's internal story is marketing and not relevant to their own environment. Answer by pointing to the specific governance steps described (private file spaces, human review of outputs) and offer to map them to the customer's own AI policy.",
+   "pitch": "Cisco has rolled out MyAgent, an AI super-agent, to all 90,000 of its own employees and uses it across sales, engineering and security work. It connects to everyday tools like email, calendars and CRM, with files kept private and humans still reviewing the output. That gives us a real, internal example of running agentic AI safely that we can share with your team.",
+   "next": "No next step or date is given in the article.",
+   "glossary": [
+    {
+     "term": "AI super-agent",
+     "meaning": "A single AI assistant that works on a person's behalf across many apps and can take actions on its own."
+    },
+    {
+     "term": "Agent",
+     "meaning": "An AI program that can carry out tasks and take actions, not just answer questions."
+    },
+    {
+     "term": "Circuit",
+     "meaning": "Cisco's internal AI chatbot platform, which the company uses as its core AI foundation."
+    },
+    {
+     "term": "Webex",
+     "meaning": "Cisco's collaboration software for meetings, messaging and calling."
+    },
+    {
+     "term": "Splunk",
+     "meaning": "A Cisco company that provides data analytics and security monitoring software."
+    },
+    {
+     "term": "ThousandEyes",
+     "meaning": "A Cisco tool that monitors network and internet performance from the user's point of view."
+    },
+    {
+     "term": "Cloud Control",
+     "meaning": "A Cisco cloud-based service for managing and securing network access for customers."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
+  },
+  {
+   "id": "the-changing-economics-of-agentic-ai-4edd05",
+   "date": "2026-12-02",
+   "area": "AI & Agentic",
+   "product": "",
+   "title": "The changing economics of agentic AI",
+   "summary": "As AI agents move from pilots to production, enterprises must rethink where workloads run and how infrastructure decisions impact the economics of AI at scale.",
+   "status": "Announced",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Cisco Blogs: Data Center",
+   "url": "https://blogs.cisco.com/datacenter/the-changing-economics-of-agentic-ai/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "The changing economics of agentic AI",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "we-redesigned-cisco-offices-for-an-intelligent-wor-cf2a7a",
+   "date": "2026-12-02",
+   "area": "Collaboration",
+   "product": "",
+   "title": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
+   "summary": "The workplace is evolving and those organizations that get the redesign right will win the next decade of work. Hybrid […]",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Webex Blog",
+   "url": "https://blog.webex.com/workspaces/we-redesigned-cisco-offices-for-an-intelligent-workplace-experience-here-is-our-blueprint/",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
+   "kind": "blog",
+   "src_ok": true
+  },
+  {
+   "id": "augmenting-microsoft-with-flexible-security-for-th-0dd1fa",
+   "date": "2026-12-02",
+   "area": "Security",
+   "product": "",
+   "title": "Augmenting Microsoft with flexible security for the modern workforce",
+   "summary": "Your organization is on a hiring spree. A new fractional CMO needs to be onboarded.",
+   "status": "Insight",
+   "impact": "Low",
+   "details": [],
+   "compare": [],
+   "numbers": [],
+   "talk": [],
+   "source": "Duo Blog",
+   "url": "https://duo.com/blog/augmenting-microsoft-with-flexible-security-for-the-modern-workforce",
+   "origin": "auto",
+   "added": "2027-01-01T01:40:00Z",
+   "raw_title": "Augmenting Microsoft with flexible security for the modern workforce",
+   "kind": "blog",
+   "src_ok": true
   },
   {
    "id": "from-racked-to-ready-engineering-ai-factories-that-8e621a",

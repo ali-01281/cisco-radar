@@ -2,137 +2,7 @@
 "__v": {
 "d": "9999-12-31",
 "t": "",
-"why": "v2"
-},
-"httpsblogsciscocomainotestradamusnotestopredictclosedllmbehavior": {
-"d": "2026-12-31",
-"t": "NoteStradamus: Notes to Predict Closed LLM Behavior",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomdatacentertheagenticenterpriseishereisyourinfrastructurereadytokeepup": {
-"d": "2026-12-31",
-"t": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomdatacenterthechangingeconomicsofagenticai": {
-"d": "2026-12-31",
-"t": "The changing economics of agentic AI",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomlearning12daysoflearning2026day10": {
-"d": "2026-12-31",
-"t": "Day 10: Enforce Endpoint Compliance at the Network Edge with Cisco ISE Posture",
-"why": "not news (careers, events, tutorials or similar)"
-},
-"httpsblogsciscocomlearning12daysoflearning2026day11": {
-"d": "2026-12-31",
-"t": "Day 11: Build an MCP Server to Manage Cisco Devices, a Hands-On AI Automation Project",
-"why": "not news (careers, events, tutorials or similar)"
-},
-"httpsblogsciscocomlearning12daysoflearning2026day4": {
-"d": "2026-12-31",
-"t": "Day 4: Configure Your First ACL: A Hands-On Start to Network Security",
-"why": "not news (careers, events, tutorials or similar)"
-},
-"httpsblogsciscocomlearning12daysoflearning2026day5": {
-"d": "2026-12-31",
-"t": "Day 5: Git for Network Engineers: Track and Share Your Configs and Scripts",
-"why": "not news (careers, events, tutorials or similar)"
-},
-"httpsblogsciscocomlearning12daysoflearning2026day6": {
-"d": "2026-12-31",
-"t": "Day 6: Prompt Engineering Basics: How to Get Better Answers from Generative AI",
-"why": "not news (careers, events, tutorials or similar)"
-},
-"httpsblogsciscocomlearning12daysoflearning2026day7": {
-"d": "2026-12-31",
-"t": "Day 7: Advanced GPT Prompts for Network Engineers: From Zero-Shot to Few-Shot",
-"why": "not news (careers, events, tutorials or similar)"
-},
-"httpsblogsciscocomlearning12daysoflearning2026day8": {
-"d": "2026-12-31",
-"t": "Day 8: How SSH Password Cracking Works and How to Defend Against It",
-"why": "not news (careers, events, tutorials or similar)"
-},
-"httpsblogsciscocomlearning12daysoflearning2026day9": {
-"d": "2026-12-31",
-"t": "Day 9: Trace and Filter Traffic Inside the Linux Kernel with eBPF",
-"why": "not news (careers, events, tutorials or similar)"
-},
-"httpsblogsciscocompartnerbridgingthetiminggaphowciscocapitalpowersaieracyberdefense": {
-"d": "2026-12-31",
-"t": "Bridging the Timing Gap: How Cisco Capital Powers AI-Era Cyber Defense",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocompartnerrecognizingandrewardingthepartnerecosystem": {
-"d": "2026-12-31",
-"t": "Recognizing and Rewarding the Partner Ecosystem",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocompartnersmallbusinesscybersecurity5trendstowatchin2027andhowtoprepare": {
-"d": "2026-12-31",
-"t": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocompartneryoureyescandeceiveyouscalingmultimcpassurancewiththousandeyesandciscoiq": {
-"d": "2026-12-31",
-"t": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomsecurityobjectsatreststayatrest5securitypredictionsfor2027": {
-"d": "2026-12-31",
-"t": "Objects at Rest Stay at Rest: 5 Security Predictions for 2027",
-"why": "AI judged it not SE news"
-},
-"httpsblogsciscocomsecuritytheexploitationgapiswidening": {
-"d": "2026-12-31",
-"t": "The Exploitation Gap Is Widening \u2014 What 2027 Likely Holds",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecombridgingprandcyberresearchwithblakethompsonheuer": {
-"d": "2026-12-31",
-"t": "Bridging PR and cyber research with Blake Thompson Heuer",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecomcounteringaiwithaireconstructinguat10147sobservedoperationalattackchain": {
-"d": "2026-12-31",
-"t": "Countering AI with AI: Reconstructing UAT-10147\u2019s observed operational attack chain",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecomcve2026142748nemesiisexploitation": {
-"d": "2026-12-31",
-"t": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecommicrosoftoobcve2026105519": {
-"d": "2026-12-31",
-"t": "Microsoft Releases Update to Address CVE-2026-105519",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecommicrosoftpatchtuesdayfordecember2026": {
-"d": "2026-12-31",
-"t": "Microsoft Patch Tuesday for December 2026 \u2014 Snort rules and prominent vulnerabilities",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecomplanningfortheholidaysandyournextcybersecurityevent": {
-"d": "2026-12-31",
-"t": "Planning for the holidays, and your next cybersecurity event",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecompouroneoutforourincidentresponsefriends": {
-"d": "2026-12-31",
-"t": "Pour one out for our incident response friends",
-"why": "not news (careers, events, tutorials or similar)"
-},
-"httpsblogtalosintelligencecomthegoodchocolate": {
-"d": "2026-12-31",
-"t": "The Good Chocolate",
-"why": "AI judged it not SE news"
-},
-"httpsblogtalosintelligencecomthetimestheyareachangingalookatevolvingthirdpartytestingintheagenticaiera": {
-"d": "2026-12-31",
-"t": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
-"why": "AI judged it not SE news"
+"why": "v3"
 },
 "httpsblogwebexcomcollaborationbuildingtomorrowsworkplacetodayeraconnectedintelligence": {
 "d": "2026-12-31",
@@ -168,16 +38,6 @@
 "d": "2026-12-31",
 "t": "New Castle County Cuts Waits 71% with Webex AI Agent",
 "why": "older than 30 days"
-},
-"httpsblogwebexcomcustomerexperiencewebexcustomerexperiencein2026aipeopleandconnectedcontext": {
-"d": "2026-12-31",
-"t": "Webex Customer Experience: 2026 Year in Review",
-"why": "not news (careers, events, tutorials or similar)"
-},
-"httpsblogwebexcomcustomerexperiencewhythecontactcenterneedsbothhumansandanaiwingman": {
-"d": "2026-12-31",
-"t": "Contact center AI and the case for human partnership | Webex Blog",
-"why": "AI judged it not SE news"
 },
 "httpsblogwebexcomengineeringbuildingvoiceaithatcankeepupwithrealconversations": {
 "d": "2026-12-31",
@@ -229,80 +89,15 @@
 "t": "Cisco\u2019s Latest Collaboration Devices: Room Kit Pro G2, Desk Pro G2 & Wireless Phone 9821",
 "why": "older than 30 days"
 },
-"httpsblogwebexcomworkspacesweredesignedciscoofficesforanintelligentworkplaceexperiencehereisourblueprint": {
-"d": "2026-12-31",
-"t": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
-"why": "AI judged it not SE news"
-},
-"httpsduocomblog5waystouplevelidentitycompliancein2027": {
-"d": "2026-12-31",
-"t": "5 ways to uplevel identity compliance in 2027",
-"why": "AI judged it not SE news"
-},
-"httpsduocomblogaugmentingmicrosoftwithflexiblesecurityforthemodernworkforce": {
-"d": "2026-12-31",
-"t": "Augmenting Microsoft with flexible security for the modern workforce",
-"why": "AI judged it not SE news"
-},
-"httpsisovalentcomblogpostenforcingpostquantumsafecryptowithshirudo": {
-"d": "2026-12-31",
-"t": "Enforcing Post-Quantum Safe Crypto With Shirudo",
-"why": "AI judged it not SE news"
-},
-"httpsisovalentcomblogpostkubernetessecuritybestpractices": {
-"d": "2026-12-31",
-"t": "Kubernetes Security Best Practices",
-"why": "AI judged it not SE news"
-},
-"httpsisovalentcomblogpostvirtualebeequestwinter2026": {
-"d": "2026-12-31",
-"t": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
-"why": "AI judged it not SE news"
-},
-"httpsnewsroomciscocomcrnewsroomenusay2026m12anaisuperagentfor90000employeesciscodoingithtml": {
-"d": "2026-12-31",
-"t": "An AI super-agent for 90,000 employees? Cisco\u2019s doing it.",
-"why": "AI judged it not SE news"
-},
-"httpsnewsroomciscocomcrnewsroomenusay2026m12arisingyounggolfstarjourneytotheproshtml": {
-"d": "2026-12-31",
-"t": "A rising young golf star's journey to the pros",
-"why": "AI judged it not SE news"
-},
 "httpsnewsroomciscocomcrnewsroomenusay2026m12ciscoacquiresstartupcrimsonrayhtml": {
 "d": "2026-12-31",
 "t": "Cisco acquires startup Crimson Ray",
 "why": "link leads off Cisco's sites"
 },
-"httpsnewsroomciscocomcrnewsroomenusay2026m12ciscoagreeswithfaaconclusionongroundstophtml": {
-"d": "2026-12-31",
-"t": "Cisco agrees with F.A.A.'s conclusion on groundstop",
-"why": "AI judged it not SE news"
-},
-"httpsnewsroomciscocomcrnewsroomenusay2026m12ciscoisa2026incbestinbusinesshtml": {
-"d": "2026-12-31",
-"t": "Cisco is a 2026 Inc. Best in Business",
-"why": "AI judged it not SE news"
-},
 "httpsnewsroomciscocomcrnewsroomenusay2026m12conversationswithciscohtml": {
 "d": "2026-12-31",
 "t": "Conversations with Cisco leaders",
 "why": "link leads off Cisco's sites"
-},
-"httpsnewsroomciscocomcrnewsroomenusay2026m12fromtheantarcticpeninsulaacalltoglobalactionhtml": {
-"d": "2026-12-31",
-"t": "From the Antarctic Peninsula, a call to global action",
-"why": "not news (careers, events, tutorials or similar)"
-},
-"httpsnewsroomciscocomcrnewsroomenusay2026m12liznamedanincbusinessleaderhtml": {
-"d": "2026-12-31",
-"t": "Liz named an Inc. Business Leader",
-"why": "AI judged it not SE news"
-},
-"httpsnewsroomciscocomcrnewsroomenusay2026m12stellartalentandaworldclassnetworkatthebrooklynparamounthtml": {
-"d": "2026-12-31",
-"t": "Stellar talent and a world-class network at the Brooklyn Paramount",
-"why": "AI judged it not SE news"
 },
 "httpsnewsroomciscocomcrnewsroomenusay2026m12talkingdigitalresiliencescalingaiandthepowerofoneciscowitholivertuszikhtml": {
 "d": "2026-12-31",
@@ -314,25 +109,10 @@
 "t": "Talking legacy debt, agentic SOCs, and diversity of thought with Jacqui Guichelaar",
 "why": "link leads off Cisco's sites"
 },
-"httpsnewsroomciscocomcrnewsroomenusay2026m12thejourneyfromactivemilitaryservicetociscohtml": {
-"d": "2026-12-31",
-"t": "The Journey from Active Military Service to Cisco",
-"why": "AI judged it not SE news"
-},
-"httpsnewsroomciscocomcrnewsroomenusay2026m12theswitchep2opticsconnectingatthespeedoflighthtml": {
-"d": "2026-12-31",
-"t": "The Switch Ep. 2: Optics - Connecting at the Speed of Light",
-"why": "AI judged it not SE news"
-},
 "httpsnewsroomciscocomcrnewsroomenusay2026m12washingtondccapitalonearenascoreswithfansassistedbynewtechnologyhtml": {
 "d": "2026-12-31",
 "t": "Washington, D.C.\u2019s Capital One Arena Scores With Fans, Assisted by New Technology",
 "why": "link leads off Cisco's sites"
-},
-"httpsnewsroomciscocomcrnewsroomenusay2026m12whatdoasicengineersdoatciscohtml": {
-"d": "2026-12-31",
-"t": "What Do ASIC Engineers Do at Cisco?",
-"why": "not news (careers, events, tutorials or similar)"
 },
 "httpsseccloudappsciscocomsecuritycentercontentciscosecurityadvisoryciscosaemudhrainfoscs22a1r": {
 "d": "2026-12-31",
@@ -423,15 +203,5 @@
 "d": "2026-12-31",
 "t": "From Vision to Value: New Splunk Platform Innovations Supporting Cisco Data Fabric Are Generally Available",
 "why": "older than 30 days"
-},
-"httpswwwsplunkcomenusblogsecurityacceleratingsecuritywithoutdisruptingthebusinesshtml": {
-"d": "2026-12-31",
-"t": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
-"why": "AI judged it not SE news"
-},
-"httpswwwthousandeyescombloggonebutnotdeadrevenantbgpzombies": {
-"d": "2026-12-31",
-"t": "Gone, But Not Dead: Revenant BGP Zombies",
-"why": "AI judged it not SE news"
 }
 }
