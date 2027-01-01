@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T01:40:00Z",
+ "generated": "2027-01-01T01:43:39Z",
  "items": [
   {
    "id": "day-11-build-an-mcp-server-to-manage-cisco-devices-f9ac6e",
@@ -1401,43 +1401,208 @@
    "id": "objects-at-rest-stay-at-rest-5-security-prediction-8c83c3",
    "date": "2026-12-21",
    "area": "Security",
-   "product": "",
-   "title": "Objects at Rest Stay at Rest: 5 Security Predictions for 2027",
-   "summary": "Most 2027 security predictions will be about force: frontier AI finding bugs at machine speed, agents everywhere, quantum around the corner. This is different.",
+   "product": "Cisco Live Protect, Splunk Enterprise Security, Cisco Duo, Cisco Secure Access, Cisco AI Defense, Hybrid Mesh Firewall",
+   "title": "Five 2027 security predictions: old gear and agent trust will lag the threat",
+   "summary": "Cisco's Anton Chuvakin predicts 2027 security will be held back by slow change rather than new capability, scoring five bets with confidence levels. The post argues for fencing what cannot be patched, keeping humans in the loop for agent actions, and giving agents short-lived credentials.",
    "status": "Insight",
    "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "details": [
+    "Prediction 1 (85%): internet-exposed end-of-life systems fall by less than 5 points during 2027.",
+    "Prediction 2 (80%): fewer than 1 in 5 organisations allow AI agents to contain threats unsupervised.",
+    "Prediction 3 (75%): fewer than 25% of production agents use task-scoped, expiring credentials.",
+    "Prediction 4 (60%): a named enterprise confirms a breach caused by a malicious or compromised agent tool.",
+    "Prediction 5 (55%): open-weight share of enterprise AI tokens rises from 34% to 45% or more by September 2027.",
+    "Scoring is public, with a review in December 2027.",
+    "Cisco products mentioned: Live Protect, Splunk Enterprise Security, Duo, Secure Access, AI Defense, Hybrid Mesh Firewall."
+   ],
+   "compare": [
+    {
+     "aspect": "Finding vulnerabilities",
+     "before": "Hard and slow for most teams",
+     "now": "Cheap, thanks to AI, but fixing them has not become cheaper"
+    },
+    {
+     "aspect": "Agent containment",
+     "before": "Automated rules acted on their own",
+     "now": "AI agents recommend actions, with humans approving irreversible ones"
+    },
+    {
+     "aspect": "Agent access",
+     "before": "Agents used human or broad workload access",
+     "now": "Recommended practice is single-task credentials that expire"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "85%",
+     "label": "Confidence that old internet-exposed systems stay exposed in 2027"
+    },
+    {
+     "value": "34% to 45%+",
+     "label": "Open-weight share of enterprise AI tokens forecast for September 2027"
+    },
+    {
+     "value": "Under 25%",
+     "label": "Share of production agents expected to use expiring task-scoped credentials"
+    }
+   ],
+   "talk": [
+    "Discovery question: how many internet-facing devices in your estate are past end of life, and how long does a change take to approve?",
+    "Prediction 1 suggests fencing what cannot be patched with segmentation and runtime shielding, which is where Live Protect fits.",
+    "Prediction 3 says AI agents often inherit broad access; ask how your agents get and expire credentials, linking to Duo and Secure Access.",
+    "Prediction 2 argues for reversible actions automated first and human approval for big ones, which Splunk Enterprise Security supports."
+   ],
    "source": "Cisco Blogs: Security",
    "url": "https://blogs.cisco.com/security/objects-at-rest-stay-at-rest-5-security-predictions-for-2027/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Objects at Rest Stay at Rest: 5 Security Predictions for 2027",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "This is an opinion piece with five forecasts for security in 2027. The main idea is that AI has made it cheap to find security weaknesses, but organisations are still slow to fix them and slow to trust automated helpers. The author suggests that outdated equipment will stay exposed, companies will keep humans approving big actions taken by AI, and AI helpers will often have too much access. There is no new product launch here, but it gives useful talking points about where customers' real risks sit.",
+   "problem": "Organisations can now find security flaws faster than they can safely change their systems. Old equipment, AI helpers with broad access and slow approval processes leave a growing gap that attackers can use.",
+   "before": "Security teams treated finding and fixing weaknesses as roughly the same effort. Patching was slow, and automated response often needed rigid rules rather than AI judgement.",
+   "now": "The author says finding problems has become cheap, but changing systems has not. He expects old equipment to stay exposed, SOC AI agents to need human approval for major actions, and agents to often keep broad standing access. He also expects a named breach via a malicious agent tool and more use of open-weight AI models.",
+   "customer_impact": "Customers should expect their biggest risks to come from slow change, such as outdated devices and agents with too much access, rather than from missing tools. This gives SEs a framing for compensating controls and identity work.",
+   "commercial": "This supports conversations about shielding unpatchable devices, agent identity and credential control, and human-gated SOC automation. It can open doors for Live Protect, Duo, Secure Access, Splunk Enterprise Security and AI Defense, though it is a forecast rather than a product update.",
+   "buyers": "CISOs, SOC managers, identity and access management leads, network and infrastructure owners, and AI platform teams.",
+   "objection": "Customers may say these are just vendor predictions. Answer that the post itself says each bet is scored publicly in December 2027, and use them as a prompt to check their own exposure rather than as a forecast to accept.",
+   "pitch": "Cisco's security team says the hard part in 2027 will not be finding problems, it will be changing systems safely. Their forecasts point to old equipment, AI agents with too much access and slow approvals as the real risks. We can help you fence what you cannot patch, and give your AI agents short-lived, narrow access.",
+   "next": "The predictions will be scored publicly in December 2027.",
+   "next_date": "2027-12",
+   "glossary": [
+    {
+     "term": "Predictions",
+     "meaning": "Forecasts about what will happen, which the author says will be checked publicly in December 2027."
+    },
+    {
+     "term": "End-of-life software",
+     "meaning": "Software or hardware that its maker no longer updates or supports, so known flaws stay unfixed."
+    },
+    {
+     "term": "SOC",
+     "meaning": "Security Operations Centre, the team that watches for and responds to security threats."
+    },
+    {
+     "term": "AI agent",
+     "meaning": "An AI programme that can take actions on its own, such as changing settings or sending messages, rather than just answering questions."
+    },
+    {
+     "term": "Standing privilege",
+     "meaning": "Permanent access rights that stay in place whether or not they are needed right now."
+    },
+    {
+     "term": "MCP server",
+     "meaning": "A add-on service that lets AI tools connect to other apps and data sources."
+    },
+    {
+     "term": "Open-weight AI model",
+     "meaning": "An AI model whose underlying settings are publicly available so organisations can run it themselves."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "the-road-to-a-trusted-ai-security-workforce-visibl-59ca9b",
    "date": "2026-12-21",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "The Road to a Trusted AI Security Workforce: Visible, Governed, and Continuously Validated",
-   "summary": "Splunk SecOps on AWS brings enterprise-grade CDR capabilities to organizations without the need for them to have highly specialized security and detection engineering talent.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "area": "Security",
+   "product": "Splunk SecOps on AWS",
+   "title": "Splunk SecOps on AWS adds visible, testable AI agents that keep humans in control",
+   "summary": "Splunk SecOps on AWS is a new AWS-native agentic security operations offering built so that AI agents' steps are visible and human analysts keep decision authority. It adds built-in live agent testing, letting new agents run alongside existing ones before full deployment.",
+   "status": "Announced",
+   "impact": "Medium",
+   "details": [
+    "Splunk SecOps on AWS is a new, AWS-native agentic SecOps solution, announced by Cisco with Amazon Web Services",
+    "Built agent-first so agents, skills, tools and orchestration are visible to users",
+    "Built-in limited live testing: new or custom agents run in parallel with existing agents on a share of live work",
+    "Agent tests can be repeated when an agent moves to a new model",
+    "Shows evidence, data path and where human approval was required, to support audits",
+    "Article cites Omdia research: 68% of SecOps teams already use agentic AI; 52% say transparency, auditability and explainability matter most for more automation",
+    "Article is a guest blog by Dave Gruber, Chief Analyst at Omdia; no pricing or availability date given"
+   ],
+   "compare": [
+    {
+     "aspect": "AI role in SecOps",
+     "before": "AI mostly assists, with humans performing most actions",
+     "now": "Agents visibly integrated, with AI doing heavy lifting on investigations while humans approve decisions"
+    },
+    {
+     "aspect": "Testing new agents",
+     "before": "Not described in the article",
+     "now": "New or custom agents can be trialled on a share of live work alongside existing agents"
+    },
+    {
+     "aspect": "Transparency",
+     "before": "Agents often implemented behind the scenes",
+     "now": "Reasoning, data path and approval points visible to analysts"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "68%",
+     "label": "of SecOps teams already using agentic AI (Omdia research)"
+    },
+    {
+     "value": "52%",
+     "label": "cite transparency, auditability and explainability as the top confidence factor"
+    },
+    {
+     "value": "71%",
+     "label": "of agentic AI users say impact exceeded expectations"
+    }
+   ],
+   "talk": [
+    "Question to open with: how much of your alert investigation time goes on work that could be automated, and who signs off on those decisions today?",
+    "Splunk SecOps on AWS shows agent reasoning and data paths, so analysts can verify AI advice before acting.",
+    "Built-in live testing lets you trial a new or updated AI agent on part of real work and compare results before full rollout.",
+    "Audit evidence of where human approval was needed supports regulatory requirements."
+   ],
    "source": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog/security/the-road-to-a-trusted-ai-security-workforce.html",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "The Road to a Trusted AI Security Workforce: Visible, Governed, and Continuously Validated",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Security teams are using AI helpers to sort through alerts, but many do not trust them yet because they cannot see how the AI reached its answers. Splunk SecOps on AWS is a new security package, built to run on Amazon's cloud, where the AI's steps are shown openly to the team. It also lets a new or changed AI helper be tried on a small share of real work, alongside the current one, before it is fully switched on. The aim is to let teams adopt AI faster while keeping people in charge of important decisions.",
+   "problem": "Security teams want AI to speed up investigations, but many hold back because they cannot see why the AI made a decision, cannot audit it, or face regulatory limits. Smaller teams also often lack specialist detection engineers to build and tune tools themselves.",
+   "before": "Per the article, many organisations use AI mainly to assist people, with humans making most actions. Trust was limited by lack of transparency and auditability, and AI agents were often implemented behind the scenes where teams could not inspect them.",
+   "now": "Splunk SecOps on AWS is described as agentic-first and AWS-native, with agents, skills, tools and their orchestration shown openly in the user experience. It includes built-in agent testing: new or custom agents can run in parallel with existing agents on a share of live work, and results are compared before full deployment. Teams can also check the evidence and data path behind AI recommendations, see where human approval was needed, and gather audit records.",
+   "customer_impact": "Security teams can adopt AI-driven investigations with visible reasoning and audit trails, without needing large specialist detection teams. Teams can also test AI changes on live work before relying on them.",
+   "commercial": "This positions Splunk SecOps on AWS as a way to sell agentic security into AWS-based customers, especially those with lean security staff. Its audit and testing features support sales conversations on governance and regulatory readiness. Pricing and packaging are not stated in the article, so check with the product team before quoting.",
+   "buyers": "CISOs, SOC managers and security operations leads; cloud and AWS platform teams; compliance and audit owners.",
+   "objection": "Pushback: \"We don't trust AI to act on security alerts.\" Answer: Agents act only through approved tools and policies, humans keep decision authority, and every step and piece of evidence is visible, so the AI can be used in an assist role first and given more autonomy as confidence grows.",
+   "pitch": "Splunk SecOps on AWS is a new security package for AWS customers that uses AI agents to speed up investigations. Unlike black-box tools, the AI's reasoning and evidence are shown to your team, and humans keep control of key decisions. It also lets you test new AI agents on live work before you fully trust them.",
+   "next": "The article gives no launch date or availability details; it links to more information on the Splunk SecOps on AWS offering.",
+   "glossary": [
+    {
+     "term": "Agentic AI",
+     "meaning": "AI software that can carry out multi-step tasks on its own, such as investigating an alert and suggesting or taking actions."
+    },
+    {
+     "term": "SecOps",
+     "meaning": "Security operations, the day-to-day work of spotting, investigating and responding to cyber threats."
+    },
+    {
+     "term": "AWS",
+     "meaning": "Amazon Web Services, Amazon's cloud computing platform."
+    },
+    {
+     "term": "Splunk SecOps on AWS",
+     "meaning": "A new Splunk security solution that runs natively on Amazon's cloud and uses AI agents for security work."
+    },
+    {
+     "term": "CDR",
+     "meaning": "Cloud detection and response, security tools that spot and react to threats in cloud environments."
+    },
+    {
+     "term": "Audit",
+     "meaning": "A formal check of records and decisions, often needed to prove compliance with rules."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "two-pressures-on-sase-edge-trust-ai-speed-exploits-d3fdfe",
@@ -1830,22 +1995,72 @@
    "id": "your-eyes-can-deceive-you-scaling-multi-mcp-assura-59e2cd",
    "date": "2026-12-18",
    "area": "AI & Agentic",
-   "product": "",
-   "title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
-   "summary": "See how MSPs are mastering AgenticOps. By integrating ThousandEyes and Cisco IQ via MCP, your team can build a self-healing NOC and accelerate root cause identification, proving that success relies on smart integration rather than massive teams.",
+   "product": "ThousandEyes, Cisco IQ, MCP servers",
+   "title": "MSPs can pair ThousandEyes and Cisco IQ via MCP to diagnose outages read-only",
+   "summary": "This partner post shows how managed service providers can combine ThousandEyes internet-path data with Cisco IQ device health through MCP servers, so AI agents can diagnose problems without changing configurations. It stresses read-only checks and before-and-after tests to confirm that changes keep applications reachable.",
    "status": "Insight",
    "impact": "Low",
-   "details": [],
+   "details": [
+    "Pairs outside-in path telemetry (ThousandEyes) with inside-out device posture (Cisco IQ)",
+    "ThousandEyes MCP and Cisco IQ MCP operate in read-only mode",
+    "Article claims over 65% of enterprise network tickets originate outside local infrastructure (industry telemetry cited)",
+    "Pre-change baselines cover latency, jitter, packet loss and BGP stability",
+    "Suggested steps: get API credentials from Cisco Developer Portal, pilot read-only triage, enter the $1M Cisco Builders Challenge, join MS VoE webinars",
+    "Part of a series; Parts 1 and 2 are referenced"
+   ],
    "compare": [],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Discovery: How often do your teams get tickets where every device looks healthy but users still cannot reach an app?",
+    "ThousandEyes shows the internet path and app experience from outside your network, which device dashboards cannot.",
+    "Cisco IQ adds device health, lifecycle and advisory checks across many customer accounts.",
+    "Read-only MCP agents diagnose first, so engineers avoid risky changes to healthy equipment."
+   ],
    "source": "Cisco Blogs: Partner",
    "url": "https://blogs.cisco.com/partner/your-eyes-can-deceive-you-scaling-multi-mcp-assurance-with-thousandeyes-and-cisco-iq/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Your Eyes Can Deceive You: Scaling Multi-MCP Assurance with ThousandEyes and Cisco IQ",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Network devices can look healthy while a business app is still unreachable for users, because the problem sits on the public internet. This article explains how a managed service provider (a company that runs networks for other businesses) can pair two Cisco tools: one that checks the internet route and app experience, and one that checks the health of the devices. Together, an AI helper can look at both and point to the real cause without making any changes. The goal is fewer wrong fixes and faster, safer problem solving.",
+   "problem": "Device dashboards can show all green while customers cannot reach cloud applications. Teams then waste time and sometimes make unnecessary changes to healthy equipment.",
+   "before": "Operators looked at device status and reacted to tickets, often rebooting or changing healthy hardware. Diagnosis relied on manual checks across separate tools.",
+   "now": "The article describes chaining ThousandEyes and Cisco IQ MCP servers under an AI orchestration layer. Agents run read-only diagnostics across many devices and synthetic paths, then confirm after a change that reachability is comparable or better.",
+   "customer_impact": "MSPs can spend less time on false escalations and unnecessary hardware changes. Customers get faster root-cause answers and fewer unplanned changes.",
+   "commercial": "This is a partner enablement post rather than a new product launch. It supports selling ThousandEyes and Cisco IQ as part of managed service offers and AgenticOps practices. SEs can use it to open conversations with MSPs about read-only AI operations.",
+   "buyers": "MSP technical leaders, NOC managers, network architects and managed services engineers.",
+   "objection": "Our NOC already has monitoring tools. Answer: the value is in correlating outside-in path data with inside-out device posture, which separate tools do not join up. Start with a read-only pilot in the Tier-1 queue so there is no production risk.",
+   "pitch": "Healthy-looking devices do not always mean users can get to their apps. Cisco ThousandEyes measures the internet path from the outside, and Cisco IQ checks device health from the inside. Connected through MCP, AI helpers can find the real cause safely, without making changes.",
+   "next": "Monthly MS VoE webinars are offered for managed service teams. No product release date is given.",
+   "glossary": [
+    {
+     "term": "ThousandEyes",
+     "meaning": "A Cisco tool that measures how well applications and internet paths perform from the user's point of view."
+    },
+    {
+     "term": "Cisco IQ",
+     "meaning": "A Cisco service that gathers device health, lifecycle and security advisory information across many customer networks."
+    },
+    {
+     "term": "MCP (Model Context Protocol)",
+     "meaning": "A standard that lets AI assistants safely connect to and read data from other tools."
+    },
+    {
+     "term": "MSP",
+     "meaning": "Managed Service Provider, a company that runs IT and networks on behalf of other businesses."
+    },
+    {
+     "term": "NOC",
+     "meaning": "Network Operations Centre, the team that watches and fixes a network around the clock."
+    },
+    {
+     "term": "Synthetic test",
+     "meaning": "An automated test that simulates user traffic to measure speed and reachability before real users are affected."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "the-agentic-security-operations-center-is-in-full-f6e4af",
@@ -2112,88 +2327,308 @@
    "full_v": 1
   },
   {
-   "id": "pour-one-out-for-our-incident-response-friends-f743e2",
-   "date": "2026-12-17",
-   "area": "Security",
-   "product": "",
-   "title": "Pour one out for our incident response friends",
-   "summary": "In this newsletter, Joe talks about our new reality of AOF-based attacks, what can we do for our responders, and how to stay sane.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Talos Intelligence Blog",
-   "url": "https://blog.talosintelligence.com/pour-one-out-for-our-incident-response-friends/",
-   "origin": "auto",
-   "added": "2027-01-01T01:40:00Z",
-   "raw_title": "Pour one out for our incident response friends",
-   "kind": "blog",
-   "src_ok": true
-  },
-  {
    "id": "announcing-splunk-cloud-platform-version-10-9-and-275a03",
    "date": "2026-12-17",
    "area": "Splunk & Observability",
-   "product": "",
-   "title": "Announcing Splunk Cloud Platform Version 10.9 and Splunk Enterprise Version 10.9",
-   "summary": "Security, IT, engineering, data, and observability teams can get more from their operational data with Splunk Cloud Platform 10.9 and Splunk Enterprise 10.9.",
-   "status": "Beta",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "product": "Splunk Cloud Platform 10.9, Splunk Enterprise 10.9",
+   "title": "Splunk 10.9 adds Databricks federated search, Catalog data management and custom alert email",
+   "summary": "Splunk Cloud Platform and Splunk Enterprise 10.9 extend federated search to Databricks data, with familiar analyst tools. They also add a single Catalog for managing data sets, custom SMTP for alert emails and clearer usage insights.",
+   "status": "Available now",
+   "impact": "Medium",
+   "details": [
+    "Federated Search for Databricks expands across supported deployments, keeping data in its existing environment.",
+    "Events tab, field summary sidebar and timeline are available for federated searches.",
+    "Provider names are now case-insensitive across Splunk Web, REST endpoints and configuration files.",
+    "Admission rules in workload management can prioritise or restrict federated searches on remote search heads.",
+    "Catalog manages federated and Machine Data Lake data sets and connections; continuous promotion into Analytics Tables is supported.",
+    "Custom SMTP supports username/password or OAuth 2.0 with SSL or TLS, for standard search head instances only.",
+    "If custom SMTP delivery fails, the system does not automatically fall back to the default service.",
+    "Splunk SOAR instances continue to use the default mail service."
+   ],
+   "compare": [
+    {
+     "aspect": "Searching Databricks data",
+     "before": "Limited federated access with fewer analyst tools",
+     "now": "Federated Search for Databricks with Events tab, field sidebar and timeline"
+    },
+    {
+     "aspect": "Managing data sets",
+     "before": "Federated and Machine Data Lake data managed separately",
+     "now": "Catalog manages both in one experience"
+    },
+    {
+     "aspect": "Alert and report emails",
+     "before": "Default Splunk mail service only",
+     "now": "Custom SMTP from a company-owned domain (standard search heads)"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "10.9",
+     "label": "Splunk Cloud Platform and Splunk Enterprise version"
+    },
+    {
+     "value": "3",
+     "label": "Key takeaways focus areas: federated data, data promotions, usage insights"
+    }
+   ],
+   "talk": [
+    "Which data sources do your analysts search today, and how many tools do they switch between during an investigation?",
+    "Do you currently copy data from Databricks into Splunk, and what does that cost in storage and time?",
+    "Custom SMTP lets alert emails come from your own domain; does your compliance policy require this?",
+    "Check federated provider names for capitalisation differences before upgrading to 10.9."
+   ],
    "source": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog/platform/splunk-cloud-platform-version-10-9-and-splunk-enterprise-version-10-9.html",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Announcing Splunk Cloud Platform Version 10.9 and Splunk Enterprise Version 10.9",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Splunk is a tool that collects and searches the computer records a business produces, so its security and IT teams can spot problems. This update lets teams search data that stays in another company system, such as Databricks, without copying it into Splunk. It also gives administrators one place to manage those data links and gives managers a clearer view of how Splunk is being used. Together these make the day-to-day work of finding answers and looking after the system less fiddly.",
+   "problem": "Security and IT teams often hold data in several places, and searching across them means copying data or switching tools. Administrators also struggle to manage data links, notification emails and to show leaders how the platform is being used.",
+   "before": "Analysts could search Databricks data only with extra work, and investigations required switching to different views for events and fields. Administrators managed federated and Machine Data Lake data sets in separate places, and alert and report emails went through Splunk's default mail service.",
+   "now": "Federated Search for Databricks now works across supported deployments, with the Events tab, field summary sidebar and timeline available. Splunk AI Assistant can use real field names and types from external catalogues to draft queries. Catalog puts federated and Machine Data Lake data sets and connections in one place, and custom SMTP lets alert emails be sent from a company's own domain.",
+   "customer_impact": "Customers can investigate data held in Databricks from Splunk without moving it, and administrators get one place to manage data sets. Security teams can also send alert emails from their own domain to meet compliance needs.",
+   "commercial": "This is a release update for existing Splunk customers, so it supports upgrade conversations and helps show value of the current investment. Value Insights gives a ready-made way to prove adoption to executives, which can support renewals. Federated search for Databricks may open discussions with customers already using Databricks.",
+   "buyers": "Splunk platform administrators, security operations leads, data and analytics teams already using Databricks, and IT leaders who review Splunk value.",
+   "objection": "\"We'll have to upgrade and retest everything.\" Answer: the release notes and compatibility guidance should be reviewed first, and the upgrade readiness checks are a short list; the upgrade is planned work rather than a forced change.",
+   "pitch": "Splunk 10.9 lets security and IT teams search data held in Databricks without copying it into Splunk, and keeps the familiar investigation tools. It also gives administrators one place to manage data sets and lets alert emails come from the company's own domain. For customers, it means faster answers and less manual work.",
+   "next": "Splunk Cloud Platform and Splunk Enterprise 10.9 are available now; review the release notes before upgrading.",
+   "next_date": "2026-12",
+   "glossary": [
+    {
+     "term": "Splunk Cloud Platform / Splunk Enterprise",
+     "meaning": "Splunk's software for collecting and searching machine records, sold as a cloud service or as software run on a customer's own servers."
+    },
+    {
+     "term": "Federated search",
+     "meaning": "A way to search data where it lives in another system, without copying it into Splunk first."
+    },
+    {
+     "term": "Databricks",
+     "meaning": "A third-party data platform where companies store and analyse large amounts of data."
+    },
+    {
+     "term": "Machine Data Lake",
+     "meaning": "Splunk's large storage area for machine-generated records, kept for long-term searching."
+    },
+    {
+     "term": "SMTP",
+     "meaning": "The standard protocol computers use to send email."
+    },
+    {
+     "term": "OAuth 2.0 / SSL / TLS",
+     "meaning": "Security methods for proving who is logging in and for encrypting connections so data cannot be easily read in transit."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "splunk-secops-on-aws-join-the-early-adopter-progra-ecc6b0",
    "date": "2026-12-17",
-   "area": "Security",
-   "product": "",
-   "title": "Splunk SecOps on AWS: Join the Early Adopter Program",
-   "summary": "We’re looking for participants to join our early adopter program for Splunk SecOps on AWS.",
+   "area": "Splunk & Observability",
+   "product": "Splunk SecOps on AWS",
+   "title": "Splunk SecOps on AWS opens Beta early adopter sign-ups for agentic security operations",
+   "summary": "Splunk SecOps on AWS, a cloud security operations platform built with AWS, is now in Beta preview and is recruiting early adopters. Early adopters get guided setup and hands-on help to test it against their own real-world security use case.",
    "status": "Beta",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "impact": "Medium",
+   "details": [
+    "Status: Beta preview, with an early adopter programme open for registration",
+    "Built in partnership with AWS, following a 14-year engineering partnership",
+    "Pre-built integrations with Amazon GuardDuty, AWS Security Hub and Amazon CloudWatch",
+    "Claimed time to value from days to minutes",
+    "Draws on 20+ years of Splunk security expertise and Splunk Threat Research analytics",
+    "High-risk actions require team approval"
+   ],
+   "compare": [
+    {
+     "aspect": "Setup",
+     "before": "Manual, often slow integration of security tools",
+     "now": "Guided setup with pre-built AWS integrations, claimed in minutes"
+    },
+    {
+     "aspect": "Alert handling",
+     "before": "Analysts sort and investigate alerts manually",
+     "now": "AI agents triage and recommend actions, with humans approving risky steps"
+    },
+    {
+     "aspect": "Availability",
+     "before": "Not available",
+     "now": "Beta preview with early adopter programme"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "14 years",
+     "label": "Splunk and AWS engineering partnership"
+    },
+    {
+     "value": "20+ years",
+     "label": "Splunk security expertise behind the analytics"
+    },
+    {
+     "value": "Days to minutes",
+     "label": "Claimed time to value"
+    }
+   ],
+   "talk": [
+    "How many people does your security team have to cover alerts across your cloud accounts today?",
+    "Which AWS security services, such as GuardDuty or Security Hub, do you already rely on?",
+    "Would you trust AI agents to triage alerts if a person had to approve any high-risk response?",
+    "Register a good-fit account for the early adopter programme and bring your toughest real-world use case."
+   ],
    "source": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog/security/splunk-secops-on-aws-join-the-early-adopter-program.html",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Splunk SecOps on AWS: Join the Early Adopter Program",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Splunk and Amazon Web Services (AWS) have built a new security product that helps companies watch for and respond to cyber attacks using cloud computing. It uses AI helpers that sort through alerts and suggest what to do, while people still approve any high-risk action. It is a good fit for small security teams that are overwhelmed by growing amounts of data. Right now it is in a trial stage, and companies can sign up to test it with their own security problems.",
+   "problem": "Cyber attacks are getting faster and more numerous with AI, and data volumes are growing sharply. Small security teams struggle to keep up and cannot easily expand coverage without more staff.",
+   "before": "Security teams had to manage detection, triage and response largely by hand, with setup often taking a long time. Scaling coverage meant adding people or tools.",
+   "now": "Splunk SecOps on AWS is a cloud-native platform built with AWS as a first-party AWS experience. Specialist Splunk and AWS AI agents triage alerts, organise evidence and recommend response actions, while high-risk actions wait for a human's approval. It offers guided setup and ready-to-use detections, and is now in Beta preview.",
+   "customer_impact": "Lean security teams could scale threat coverage and speed up investigations without hiring more staff. Early adopters will shape the product with their own real-world use cases.",
+   "commercial": "This gives SEs an early conversation with security teams at AWS-heavy customers who struggle with staffing. It is a Beta, so there is no booking or licence to sell yet, but SEs can register interested accounts for the early adopter programme. It also supports the wider Splunk SecOps story alongside Enterprise Security.",
+   "buyers": "Security operations managers and SOC leads at AWS customers, plus cloud platform and AWS account teams.",
+   "objection": "It is only in Beta, so it is too early to rely on. Answer: that is exactly why the early adopter programme exists; customers can test it against their own use case and shape the product before general release.",
+   "pitch": "Splunk SecOps on AWS is a new security platform built with AWS that helps small teams spot and respond to threats faster. AI agents sort through alerts and suggest actions, but your people make the final call on anything risky. It is in beta now, and we can get your team into the early adopter programme to test it on your own problems.",
+   "next": "Organisations register interest for the early adopter programme; Splunk then connects their environment and defines success criteria. No general availability date is given in the article.",
+   "glossary": [
+    {
+     "term": "Beta preview",
+     "meaning": "An early test version of a product that is not yet fully released to everyone."
+    },
+    {
+     "term": "Agentic",
+     "meaning": "Describes AI software that can carry out multi-step tasks on its own, within limits."
+    },
+    {
+     "term": "SecOps",
+     "meaning": "Security operations, the day-to-day work of detecting and responding to cyber threats."
+    },
+    {
+     "term": "Amazon GuardDuty",
+     "meaning": "An AWS service that monitors cloud accounts for suspicious activity."
+    },
+    {
+     "term": "AWS Security Hub",
+     "meaning": "An AWS dashboard that gathers security alerts from several tools in one place."
+    },
+    {
+     "term": "Amazon CloudWatch",
+     "meaning": "An AWS service that collects logs and performance data from cloud systems."
+    },
+    {
+     "term": "Threat coverage",
+     "meaning": "How much of the range of possible attacks a security team is able to detect."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "kubernetes-security-best-practices-a20957",
    "date": "2026-12-17",
    "area": "Security",
-   "product": "",
-   "title": "Kubernetes Security Best Practices",
-   "summary": "Kubernetes security best practices are a set of strategies and controls designed to protect containerized applications, workloads, and infrastructure from threats. In this blog we'll go over some things to keep in mind when securing Kubernetes.",
+   "product": "Isovalent, Cilium, Hubble, Tetragon",
+   "title": "Kubernetes security guide: layered controls, from network policies to runtime checks",
+   "summary": "This evergreen guide sets out eight Kubernetes security practices, from network segmentation and zero trust to API hardening and patching. It shows how Cilium, Hubble and Tetragon help teams enforce, observe and detect threats inside clusters.",
    "status": "Insight",
    "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "details": [
+    "Eight recommended practices: network segmentation, zero trust, API server security, RBAC, workload protection, traffic observability, encryption in transit, and regular auditing and patching",
+    "Default-deny policy per namespace recommended as a starting point",
+    "Kubernetes project maintains release branches for only the three most recent minor versions",
+    "Cilium supports transparent encryption with WireGuard or IPsec",
+    "Istio ambient mode needs a waypoint proxy for Layer 7 policy",
+    "Tetragon uses eBPF for runtime detection",
+    "Hubble shows flows, verdicts and protocol details without application changes"
+   ],
+   "compare": [
+    {
+     "aspect": "Network access",
+     "before": "Every pod can talk to every other pod by default",
+     "now": "Default-deny policies allow only the traffic each application needs"
+    },
+    {
+     "aspect": "Workload identity",
+     "before": "IP addresses used to identify workloads, though they change as pods come and go",
+     "now": "Cilium assigns stable identities from labels, namespaces and service accounts"
+    },
+    {
+     "aspect": "Visibility",
+     "before": "Traditional monitoring sees IP addresses only",
+     "now": "Hubble shows which workload sent each flow and whether policy dropped it"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "8",
+     "label": "recommended security practices"
+    },
+    {
+     "value": "3",
+     "label": "Kubernetes minor versions receiving security fixes"
+    }
+   ],
+   "talk": [
+    "How many Kubernetes clusters do you run, and do you know which services talk to each other?",
+    "Are your namespaces default-deny today, or does every pod reach every other pod?",
+    "Could your team see which workload sent a suspicious connection, or only an IP address?",
+    "Isovalent Networking for Kubernetes pairs policy enforcement with Hubble visibility in one platform."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/kubernetes-security-best-practices/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Kubernetes Security Best Practices",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Kubernetes is a system that runs many small software programs, called containers, across lots of computers at once. These programs move around and change all the time, which makes them hard to protect with old-style security. This guide explains a set of good habits for keeping them safe, such as limiting which programs can talk to each other. It also describes how Isovalent's Cilium tools can help teams see and control that traffic.",
+   "problem": "Kubernetes environments change constantly, with programs created and removed and IP addresses shifting. Traffic between programs inside a cluster often goes unseen, and simple mistakes in settings can open the door to attackers.",
+   "before": "Teams often relied on perimeter firewalls and point-in-time scans designed for fixed servers. Many clusters allowed every program to talk to every other program by default.",
+   "now": "The article recommends layered controls: default-deny network policies per namespace, identity-based zero trust rules, locked-down API access, least-privilege RBAC, workload hardening, traffic observation with Hubble, encryption in transit and regular patching. It shows example policy files for Cilium and Istio and explains how eBPF, a Linux kernel technology, enforces these rules efficiently.",
+   "customer_impact": "Platform and security teams get a checklist for hardening clusters, and they can see where Cilium and Hubble fit. It is general guidance rather than a new product release.",
+   "commercial": "This is educational content with no new SKU or licence. It can still open conversations about Isovalent Networking for Kubernetes and Cilium-based visibility, especially where customers run many clusters.",
+   "buyers": "Platform engineering leads, Kubernetes platform teams and cloud security architects.",
+   "objection": "Open-source Cilium is free, so why pay? Answer: Isovalent Networking adds enterprise support for teams running Cilium in production, and the article notes it builds on the open-source project.",
+   "pitch": "Kubernetes clusters are hard to secure because workloads constantly change and much of their traffic is invisible. This guide from Isovalent lays out eight practical steps, from default-deny network rules to encryption and visibility. It is a useful conversation starter for platform teams looking at Cilium and Hubble.",
+   "next": "No dated next step is stated in the article.",
+   "glossary": [
+    {
+     "term": "Kubernetes",
+     "meaning": "A system that automatically runs and manages many containers across a group of computers."
+    },
+    {
+     "term": "Container",
+     "meaning": "A packaged piece of software that runs on its own in a standard way."
+    },
+    {
+     "term": "Cilium",
+     "meaning": "Open-source networking and security software for Kubernetes, made by Isovalent."
+    },
+    {
+     "term": "Network policy",
+     "meaning": "A rule that decides which programs in a cluster are allowed to talk to each other."
+    },
+    {
+     "term": "Zero trust",
+     "meaning": "A security approach where nothing is trusted by default and every request must be checked."
+    },
+    {
+     "term": "Hubble",
+     "meaning": "Cilium's tool for watching and recording network traffic inside a cluster."
+    },
+    {
+     "term": "Tetragon",
+     "meaning": "A Cilium-based tool that watches and can stop suspicious activity inside running programs."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "securing-self-hosted-ci-runners-with-shirudo-7beadb",
@@ -2858,65 +3293,146 @@
   {
    "id": "bridging-pr-and-cyber-research-with-blake-thompson-25eedb",
    "date": "2026-12-16",
-   "area": "Security",
-   "product": "",
-   "title": "Bridging PR and cyber research with Blake Thompson Heuer",
-   "summary": "PR Manager Blake Thompson Heuer explores the essential partnership between cybersecurity researchers and PR professionals, with the shared goal of bringing complex discoveries to a wider audience.",
+   "area": "Partners & Company",
+   "product": "Cisco Talos",
+   "title": "Talos PR lead explains why trust and plain language matter for threat research",
+   "summary": "An interview in the Humans of Talos series profiles Blake Thompson Heuer, who runs public relations for Cisco Talos. He explains how he moved from journalism into security PR and why translating technical research for non-specialists is the hard part.",
    "status": "Insight",
    "impact": "Low",
-   "details": [],
+   "details": [
+    "Published 16 December 2026 in the Humans of Talos series",
+    "Speaker joined Cisco's security PR team about a year before the interview",
+    "Earlier career included journalism at the Associated Press and Politico, and penetration testing firm Synack",
+    "Full video interview and a YouTube channel are referenced"
+   ],
    "compare": [],
    "numbers": [],
    "talk": [],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/bridging-pr-and-cyber-research-with-blake-thompson-heuer/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Bridging PR and cyber research with Blake Thompson Heuer",
    "kind": "blog",
-   "src_ok": true
-  },
-  {
-   "id": "webex-customer-experience-2026-year-in-review-7bfaee",
-   "date": "2026-12-16",
-   "area": "AI & Agentic",
-   "product": "",
-   "title": "Webex Customer Experience: 2026 Year in Review",
-   "summary": "See how Webex advanced AI agents, hybrid workforce management, and Dialog in 2026 to create more connected customer experiences.",
-   "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
-   "source": "Webex Blog",
-   "url": "https://blog.webex.com/customer-experience/webex-customer-experience-in-2026-ai-people-and-connected-context/",
-   "origin": "auto",
-   "added": "2027-01-01T01:40:00Z",
-   "raw_title": "Webex Customer Experience: 2026 Year in Review",
-   "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "This is a career and culture interview with the person who handles public relations for Cisco's Talos threat research team. It contains no new product, price or capability. The main message is that trust is hard to earn in security and that explaining technical findings clearly to ordinary people is difficult. There is nothing here for a customer to buy or act on.",
+   "problem": "Cyber research is often highly technical, so its value can be lost when it is explained to journalists, executives and the public. Trust in security vendors is also easily damaged.",
+   "before": "The article does not describe a prior process or product change. It covers the speaker's career path from journalism to security PR.",
+   "now": "The interview shares the speaker's career background, from early reporting on critical infrastructure security to joining Cisco's security PR team about a year before the interview. It also sets out his view that clear translation of technical research is central to PR work.",
+   "customer_impact": "None directly. This is background on the people behind Talos research and may help customers understand Talos as a trusted source.",
+   "commercial": "There is no sales motion in this post. It could be useful as a conversation starter about Talos research with security leaders, but it does not support a deal on its own.",
+   "buyers": "Not applicable. Could be shared with marketing or communications teams who want to understand Talos publicity.",
+   "pitch": "This Talos interview features the person who leads public relations for Cisco's threat research team. He talks about why trust is the most valuable asset in security and how hard it is to explain technical findings to non-specialists. It is a good read for anyone who wants to understand how Talos communicates its research.",
+   "glossary": [
+    {
+     "term": "Talos",
+     "meaning": "Cisco's threat intelligence team that researches cyber attacks and publishes findings."
+    },
+    {
+     "term": "Public relations (PR)",
+     "meaning": "The work of managing how a company and its experts are presented to the media and the public."
+    },
+    {
+     "term": "Snort rule",
+     "meaning": "A short written instruction that tells a security tool how to spot and block a particular kind of network attack."
+    },
+    {
+     "term": "Threat intelligence",
+     "meaning": "Information about current cyber threats and attackers, used to help organisations defend themselves."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "5-ways-to-uplevel-identity-compliance-in-2027-25569d",
    "date": "2026-12-16",
    "area": "Security",
-   "product": "",
-   "title": "5 ways to uplevel identity compliance in 2027",
-   "summary": "Advancements in AI capabilities over the past year are keeping the compliance community busy as they put guardrails around the breakthrough technology. As 2027 approaches, cybersecurity teams are already expecting change across AI-related laws, cybersecurity standards, and risk-management guidance.",
-   "status": "Announced",
+   "product": "Cisco Duo",
+   "title": "Five steps to prepare identity compliance for 2027 AI rules and standards",
+   "summary": "The Duo blog sets out five practical steps organisations can take now to meet expected 2027 changes in AI, security and risk rules. It centres on knowing who or what accesses systems, and keeping records of that access.",
+   "status": "Insight",
    "impact": "Low",
-   "details": [],
-   "compare": [],
+   "details": [
+    "Roughly 80% of breaches involve identity, according to the article.",
+    "Cited guidance includes NIST's voluntary AI Risk Management Framework and its 2026 draft on adversarial machine learning.",
+    "The EU AI Act requires human oversight, documentation and logging for certain high-risk systems.",
+    "A proposed US HHS HIPAA Security Rule update would add asset inventories, risk analysis and multi-factor authentication for healthcare.",
+    "Recommended actions: AI agent inventory, human ownership of non-human identities, continuous risk monitoring, privileged session recording, and linking outcomes to resilience."
+   ],
+   "compare": [
+    {
+     "aspect": "Ownership of AI agents",
+     "before": "Agents often ran with delegated access and no clearly mapped owner",
+     "now": "Each agent should map to a traceable human owner across its lifecycle"
+    },
+    {
+     "aspect": "Evidence of activity",
+     "before": "Records of changes and privileged actions were often incomplete",
+     "now": "Privileged access should be recorded to support audits and incident response"
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "How many AI agents or automated accounts do you know are accessing your systems today?",
+    "Who is the named human owner for each of those non-human identities?",
+    "Can you show an auditor a record of what privileged accounts did during an incident last quarter?",
+    "Duo can help you map identities and control access as part of your 2027 compliance plan."
+   ],
    "source": "Duo Blog",
    "url": "https://duo.com/blog/5-ways-to-uplevel-identity-compliance-in-2027",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "5 ways to uplevel identity compliance in 2027",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Governments and standards bodies are writing new rules for how businesses use AI and protect their systems. This article gives advice on getting ready: know which AI programs and automated helpers are using company systems, make sure a named person is responsible for each one, and keep records of what they do. It is general guidance rather than a new product, and it ends by pointing to Cisco Duo as one way to do this.",
+   "problem": "Organisations are facing new AI-related laws, security standards and risk guidance in 2027 but may not know which apply to them. Many cannot see all the AI agents and accounts that access their systems.",
+   "before": "Companies managed human logins well but often had no clear inventory of AI agents, their owners or what they could reach. Compliance was often handled in parts rather than as one identity-focused plan.",
+   "now": "The article recommends five actions: keep a full inventory of AI agents and their dependencies, extend human governance to non-human identities, monitor risk continuously, preserve defensible evidence with privileged session recording, and link outcomes to operational resilience. Each action aims to give security teams visibility, ownership and a record of activity. Cisco Duo is presented as a way to implement this strategy.",
+   "customer_impact": "Security and compliance teams get a practical checklist for preparing for 2027 AI and security rules. It helps them decide where identity controls need work before the rules take effect.",
+   "commercial": "This is a conversation starter for compliance-driven Duo and identity conversations heading into 2027 budgets. SEs can link it to Duo access controls, privileged access and non-human identity governance as part of a wider AI security programme. It is thought leadership, so it does not itself sell a new licence.",
+   "buyers": "CISOs, identity and access management leads, compliance and risk officers, and healthcare IT leaders for HIPAA-related work.",
+   "objection": "We already have strong human identity controls, so we are covered. Answer: the article notes most organisations handle human identities well but need to extend that governance to AI agents and other non-human accounts, which is where the gap is.",
+   "pitch": "New AI rules are coming in 2027, and they will ask who or what is using your systems. This Duo guidance shows five steps to get ready, starting with an inventory of AI agents and a named owner for each. Duo can help you put that identity control in place.",
+   "next": "No specific date or product release is stated in the article. The regulatory changes it mentions are expected during 2027.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "Duo",
+     "meaning": "Cisco's identity security product that checks who is logging in and whether their device is trustworthy."
+    },
+    {
+     "term": "Identity sprawl",
+     "meaning": "The growing number of user accounts, logins and access rights that becomes hard to track across a company."
+    },
+    {
+     "term": "AI agent",
+     "meaning": "An automated AI program that can carry out tasks on its own, often using a person's permissions."
+    },
+    {
+     "term": "Non-human identity",
+     "meaning": "An account used by a machine, program or AI agent rather than a person."
+    },
+    {
+     "term": "Privileged access management",
+     "meaning": "Tools that control and watch accounts with powerful permissions, such as administrator accounts."
+    },
+    {
+     "term": "Session recording",
+     "meaning": "Keeping a video-like or text log of what someone did during a privileged login."
+    },
+    {
+     "term": "NIST AI Risk Management Framework",
+     "meaning": "A voluntary US government guide for managing the risks of using AI."
+    },
+    {
+     "term": "EU AI Act",
+     "meaning": "European Union law that sets rules for AI systems, especially higher-risk ones."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "bringing-tabular-foundation-models-to-splunk-tunin-be2241",
@@ -3685,43 +4201,150 @@
    "id": "gone-but-not-dead-revenant-bgp-zombies-4e8452",
    "date": "2026-12-15",
    "area": "Networking",
-   "product": "",
-   "title": "Gone, But Not Dead: Revenant BGP Zombies",
-   "summary": "We observed a withdrawn BGP route disappear from every RIPE RIS peer and reappear twice over 8.5 months, without another origin announcement. The case shows why a zombie's disappearance from monitors may conceal a route that remains stuck elsewhere.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
+   "product": "Cisco ThousandEyes (BGP Stuck Route Observatory)",
+   "title": "Research shows BGP zombie routes can vanish from monitors and return with no new announcement",
+   "summary": "ThousandEyes research documents \"revenant zombies\": withdrawn internet routes that disappeared from every monitor and then reappeared twice over 8.5 months. It shows monitors can miss routes still held inside routers, so lifetimes measured are only a lower bound.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Prefix 2a0d:3dc1:1851::/48 was announced for 15 minutes on 21 June 2024 and then withdrawn.",
+    "It reappeared on 29 June 2024, vanished in early October 2024, and returned on 29 November 2024 until 11 March 2025.",
+    "Total estimated lifetime was about 8.5 months.",
+    "Outbreaks lasting 35 to 37 days were first seen by RIS peers about a month after the last beacon withdrawal.",
+    "Source research: IMC 2025 paper 'A First Look into Long-lived BGP Zombies'.",
+    "Cisco ThousandEyes runs a public BGP Stuck Route Observatory."
+   ],
    "compare": [],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Discovery: how do you currently confirm that a withdrawn route has really gone from your network and the wider internet?",
+    "Zombie routes can hide inside routers that monitors cannot see, so outside views alone give an incomplete picture.",
+    "ThousandEyes BGP monitoring helps show the control-plane routing view alongside actual traffic paths.",
+    "The public BGP Stuck Route Observatory shows Cisco's ongoing work in this area."
+   ],
    "source": "ThousandEyes Blog",
    "url": "https://www.thousandeyes.com/blog/gone-but-not-dead-revenant-bgp-zombies",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Gone, But Not Dead: Revenant BGP Zombies",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "The internet works by routers telling each other which addresses can be reached, and sometimes a router that should forget an address keeps remembering it. This post describes a case where an address that had been switched off disappeared from all the monitoring points, then came back twice, even though nobody switched it on again. The researchers say monitors can only see part of the picture, so a problem may be hiding inside a router even when it looks gone from outside. This matters because old, forgotten routes can send traffic to the wrong place or quietly block addresses that are meant to be reused.",
+   "problem": "Withdrawn internet routes sometimes stay alive inside routers after they should have been removed. These stale routes can misdirect or silently drop traffic and occupy space in routing tables. Operators also cannot easily tell how long the problem lasts, so it is unclear when an address is safe to reuse.",
+   "before": "Operators and researchers mainly looked at when zombies first appeared. Measurements from public route collectors could show a route vanish, but not whether it was truly gone from every router.",
+   "now": "The authors tracked beacon prefixes they had withdrawn themselves and found zombies that lasted months. One prefix disappeared from all RIPE RIS peers, then reappeared in June and November 2024 with no new announcement from its origin. They conclude the route was most likely still held by a router out of view, and they call for long-term observation. ThousandEyes has a public BGP Stuck Route Observatory to support this work.",
+   "customer_impact": "Network operators gain a clearer view of how long stale internet routes can linger, which helps them judge when an address block is safe to reuse. Monitoring that only looks from outside may miss problems still sitting inside routers.",
+   "commercial": "This is thought-leadership research rather than a product launch, so it does not directly sell a licence. It supports ThousandEyes conversations about internet routing visibility and the public Stuck Route Observatory. It can open discussions with network teams about routing risk and monitoring gaps.",
+   "buyers": "Network engineering and routing teams, NOC leads, and service provider internet operations teams.",
+   "objection": "\"This is academic research with no product.\" Answer: It explains a real blind spot in routing monitoring; ThousandEyes applies BGP visibility in customer networks, so the research is a good starting point for a monitoring conversation.",
+   "pitch": "Routes that should be removed from the internet can sometimes stay alive inside routers and come back later. Cisco ThousandEyes research shows that outside monitors can miss these zombies, so lifetimes are often underestimated. ThousandEyes gives network teams a clearer view of routing behaviour to spot these gaps sooner.",
+   "next": "Cisco invites network operators to share sightings of routes that come back from the dead, and the research programme continues with long-term observation.",
+   "glossary": [
+    {
+     "term": "BGP",
+     "meaning": "Border Gateway Protocol, the system routers use to tell each other which internet addresses they can reach."
+    },
+    {
+     "term": "BGP zombie",
+     "meaning": "A leftover route for an address that should have been removed but is still held by some router."
+    },
+    {
+     "term": "Revenant zombie",
+     "meaning": "A zombie route that disappears from monitors and later reappears without any new announcement from its owner."
+    },
+    {
+     "term": "RIPE RIS",
+     "meaning": "A public set of internet monitoring points run by RIPE that collect routing data from networks."
+    },
+    {
+     "term": "RIB",
+     "meaning": "Routing Information Base, the table in a router that stores the routes it knows about."
+    },
+    {
+     "term": "RPKI",
+     "meaning": "Resource Public Key Infrastructure, a system for checking that a network is allowed to announce a given address block."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "a-virtual-ebee-quest-for-the-winter-holiday-2026-2-d2881a",
    "date": "2026-12-15",
    "area": "Security",
-   "product": "",
-   "title": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
-   "summary": "Join our virtual ebee quest and spend the holiday 2026-2027 with education, learning, and maybe even win a price!",
-   "status": "Insight",
+   "product": "Isovalent Universe labs, Cilium, eBPF, Tetragon, Shirudo",
+   "title": "eBee winter quest runs December 15 to January 27 with leaderboard and prizes",
+   "summary": "Isovalent is running a free holiday lab competition from December 15 to January 27, with a leaderboard and prizes for the top places. Winners will be announced at the free virtual eBPF Summit 2027, which focuses on security.",
+   "status": "Announced",
    "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
+   "details": [
+    "Quest runs December 15 to January 27",
+    "Winners announced at the eBPF Summit 2027 on January 27",
+    "eBPF Summit 2027 is a free virtual conference focused on security",
+    "Prizes: branded hoodies and eBPF Explained copies for top of leaderboard",
+    "Isovalent Universe has seven worlds, covering Cilium, eBPF, Tetragon, Shirudo and more",
+    "Slack support via the Cilium Slack workspace"
+   ],
+   "compare": [
+    {
+     "aspect": "Learning approach",
+     "before": "Self-directed study with no common goal",
+     "now": "Gamified quest with badges, leaderboard and prizes"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "7",
+     "label": "Worlds in the Isovalent Universe"
+    },
+    {
+     "value": "Dec 15 - Jan 27",
+     "label": "Quest dates"
+    }
+   ],
    "talk": [],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/virtual-ebee-quest-winter-2026/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Isovalent, a Cisco company, is running a free game-style challenge over the winter holidays. People work through hands-on online exercises, earn badges and compete on a public scoreboard for prizes. The exercises teach how modern cloud computer systems are kept secure and observable. It is mainly a learning and engagement event rather than a new product.",
+   "problem": "Security threats and new vulnerabilities appear almost every day, and IT teams need hands-on skills to keep up. Many people want practical training but struggle to find time or a safe place to practise.",
+   "before": "Learners had to find their own courses or labs and work through them without a common goal or recognition. Hands-on practice often meant setting up test environments themselves.",
+   "now": "Isovalent's eBee quest runs from December 15 to January 27 in its Isovalent Universe lab platform. Participants pick a themed world, complete labs in a real working environment, earn badges and compete on a leaderboard. The winners will be announced at the eBPF Summit 2027.",
+   "customer_impact": "Engineers and security staff can build hands-on skills over the holidays at no cost. It is a low-pressure way to learn the security side of cloud and container systems.",
+   "commercial": "This is a free enablement tool rather than a sales offer. SEs can use it to build Isovalent and Cilium skills in their team and to warm up prospects interested in eBPF security. It gives a natural reason to reconnect with technical contacts over the holidays.",
+   "buyers": "Platform engineers, DevOps and security teams, and SEs who want to build technical skills.",
+   "objection": "Why would we spend time on a holiday game? Answer: it is free, self-paced, and the labs are hands-on practice on real environments that can be done in short sessions.",
+   "pitch": "Isovalent is running a free holiday lab challenge from December 15 to January 27. Engineers work through hands-on security and networking labs, earn badges and compete for prizes. It is a free way for your team to build cloud security skills over the holidays.",
+   "next": "Winners will be announced during the eBPF Summit 2027 on January 27.",
+   "next_date": "2027-01",
+   "glossary": [
+    {
+     "term": "eBPF",
+     "meaning": "A technology that lets software safely watch and control what happens inside a computer's operating system, in real time."
+    },
+    {
+     "term": "Cilium",
+     "meaning": "An open-source networking and security tool used to connect and protect container-based applications."
+    },
+    {
+     "term": "Tetragon",
+     "meaning": "A tool that monitors security-relevant activity on systems in real time, built on eBPF."
+    },
+    {
+     "term": "Shirudo",
+     "meaning": "A Cisco-linked security product and lab theme focused on sandboxing and shielding workloads."
+    },
+    {
+     "term": "Kubernetes",
+     "meaning": "A system for automatically running and managing large numbers of containerised applications."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "splunk-and-aws-partner-to-deliver-ai-native-aws-cl-986482",
@@ -3928,22 +4551,74 @@
    "id": "recognizing-and-rewarding-the-partner-ecosystem-4c2fbf",
    "date": "2026-12-14",
    "area": "Partners & Company",
-   "product": "",
-   "title": "Recognizing and Rewarding the Partner Ecosystem",
-   "summary": "Modern technology decisions are rarely made by one partner. Buying is collaborative, and value creation is distributed.",
+   "product": "Cisco 360, Partner Value Index (PVI), Ecosystem Deal Registration, Partner Experience Platform (PXP)",
+   "title": "Ecosystem Deal Registration now credits partners who shape deals, not just those on the PO",
+   "summary": "Cisco has made Ecosystem Deal Registration live in its Partner Experience Platform, letting partners document their influence across the whole customer journey. Registered impact feeds the Performance category of the Partner Value Index, which unlocks tiered partner benefits.</summary>\n<parameter name=\"status\">Announced",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
+   "impact": "Medium",
+   "details": [
+    "Ecosystem Deal Registration is now live in the Partner Experience Platform (PXP).",
+    "Cisco validates registrations with its sales team against standard proof of performance artefacts.",
+    "Registered impact feeds the Performance category of the Partner Value Index (PVI) via Influence ACV Growth and Influence TCV Growth.",
+    "PVI has four categories: Foundational, Capabilities, Performance and Engagement; scores run from 0 to 10.",
+    "0 to 4.9 earns Cisco Partner designation; 5.0 to 7.4 earns Cisco Advisor or Developer Partner; 7.5 to 10.0 earns Cisco Preferred Advisor or Developer Partner.",
+    "Partners can preview their PVI from 10 August 2026 to 24 January 2027.",
+    "Qualification period runs February to 31 July 2027; first eligibility period begins August 2027.",
+    "Partners enrolled before 10 August 2026 keep existing benefits until 31 July 2027."
+   ],
    "compare": [],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Which partners are involved in your current project, even if they are not the ones issuing the purchase order?",
+    "Ecosystem Deal Registration lets partners formally record their influence, so early advisers and developers can be recognised.",
+    "Registering impact now can contribute to a partner's PVI score, and partners who showed impact in the past 12 months get 5 of 10 Performance points while data builds up.",
+    "Partners enrolled before 10 August 2026 keep existing benefits until 31 July 2027."
+   ],
    "source": "Cisco Blogs: Partner",
    "url": "https://blogs.cisco.com/partner/recognizing-and-rewarding-the-partner-ecosystem/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Recognizing and Rewarding the Partner Ecosystem",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Cisco works with many partner companies, and often several of them help a customer before a purchase is made. Until now, the company that processed the sale was the main one rewarded, even if others did much of the groundwork. Cisco has now added a way for partners to formally record the part they played in a deal, and Cisco checks those records. Partners who do this can earn recognition and better benefits, and that encourages them to keep helping customers.",
+   "problem": "Cisco's incentive schemes have mostly rewarded the partner whose name is on the purchase order. Many other partners, such as advisers, developers and service providers, shape the outcome of a deal without being credited, so they have little reason to invest early.",
+   "before": "Partner rewards were mainly tied to the transaction, meaning the partner that processed the sale. Partners who helped define requirements, build solutions or drive adoption had no formal way to be recognised for that work.",
+   "now": "Cisco has made Ecosystem Deal Registration live in the Partner Experience Platform. Partners record their involvement in software and hardware opportunities, and Cisco validates it with its sales team using standard proof of performance across value discovery, value definition and value realisation. Validated impact feeds the Performance category of the Partner Value Index, which unlocks tiered benefits as scores rise.",
+   "customer_impact": "Customers are not directly affected, but they may see more partners involved in their projects, from advisers to developers, because those partners now have a clearer reward for helping. This can lead to better-fitting solutions and stronger adoption after the sale.",
+   "commercial": "This gives SEs a reason to bring partners such as advisers, systems integrators and developers into early conversations, before a purchase order exists. Registering partner involvement early can lift a partner's PVI score and benefits, so SEs can encourage partners to record impact now. The article also says the real test will be whether it pays off in revenue, deal progress and renewals.",
+   "buyers": "Cisco partner managers and channel account managers; partner principals at advisory firms, systems integrators, developer partners and managed service providers.",
+   "objection": "Partners may worry that this is more paperwork with little payoff. Answer: Cisco validates registrations against proof of performance, and the article says the programme will be judged on tangible returns, so SEs should track whether registered deals actually progress.",
+   "next": "Partners can preview their PVI until 24 January 2027; the qualification period then runs to 31 July 2027, with the first eligibility period starting August 2027.",
+   "next_date": "2027-08",
+   "glossary": [
+    {
+     "term": "Ecosystem Deal Registration",
+     "meaning": "A formal way for partners to record the part they played in a customer deal so Cisco can recognise it."
+    },
+    {
+     "term": "Partner Experience Platform (PXP)",
+     "meaning": "Cisco's online system where partners manage their relationship with Cisco, including deal registration."
+    },
+    {
+     "term": "Partner Value Index (PVI)",
+     "meaning": "A score from 0 to 10 that Cisco uses to rate partners and decide which benefits they receive."
+    },
+    {
+     "term": "Purchase order",
+     "meaning": "A formal document a customer sends to a supplier to buy products or services."
+    },
+    {
+     "term": "Managed service provider",
+     "meaning": "A company that runs and looks after a customer's IT systems for them, usually for a monthly fee."
+    },
+    {
+     "term": "Proof of concept",
+     "meaning": "A small trial that shows whether a technology works for a customer before they commit to buying it."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "post-quantum-can-t-wait-5-moves-to-make-now-with-s-b224f2",
@@ -4223,43 +4898,184 @@
    "id": "microsoft-releases-update-to-address-cve-2026-1055-4426a9",
    "date": "2026-12-11",
    "area": "Security",
-   "product": "",
-   "title": "Microsoft Releases Update to Address CVE-2026-105519",
-   "summary": "Cisco Talos is tracking the out-of-band (OOB) disclosure of CVE-2026-105519, affecting Microsoft IIS.",
+   "product": "Snort (IPS signatures); Cisco Talos",
+   "title": "Critical Microsoft IIS flaw is under attack; Snort rules cover it now",
+   "summary": "Talos is tracking CVE-2026-105519, a critical remote code execution flaw in Microsoft IIS web server that attackers are already exploiting. Microsoft's out-of-band patch should be applied immediately, and Snort intrusion rules have been updated to detect it.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
+   "impact": "High",
+   "details": [
+    "CVE-2026-105519, CVSS 3.1 score 8.1, critical RCE in Microsoft IIS",
+    "Already exploited in the wild and added to CISA KEV list",
+    "Exploit needs ASP.NET Forms authentication and configuration-based access restrictions on a protected host, so complexity is high",
+    "Related to CVE-2026-142748 (NemesIIS); the patch is cumulative",
+    "Snort2 SIDs: 67595, 67594, 67593",
+    "Snort3 SIDs: 301787, 301786, 67594, 67593",
+    "Talos published on 10 December 2026 at 20:30"
+   ],
+   "compare": [
+    {
+     "aspect": "Detection",
+     "before": "Existing Snort coverage for NemesIIS only",
+     "now": "Snort coverage modified to cover both CVE-2026-105519 and NemesIIS"
+    },
+    {
+     "aspect": "Patching",
+     "before": "Earlier Microsoft patch for related flaws from 8 December",
+     "now": "Cumulative out-of-band patch to apply immediately"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "8.1",
+     "label": "CVSS 3.1 severity score (critical)"
+    },
+    {
+     "value": "7",
+     "label": "Snort SIDs updated across Snort2 and Snort3"
+    }
+   ],
    "talk": [],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Microsoft Releases Update to Address CVE-2026-105519",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "A flaw has been found in Microsoft's IIS, a web server software that many businesses use to run websites and web applications. Attackers can send a specially crafted request over the network and take control of the server without logging in. The flaw is already being used in real attacks, and it is on the government list of actively exploited weaknesses. Microsoft has released an emergency update, and Cisco has updated its security rules so that its monitoring tools can spot attempts to use it.",
+   "problem": "Web servers that run public-facing applications can be taken over by attackers who need no password. The flaw is already being exploited, so organisations face immediate risk of data theft or disruption.",
+   "before": "Organisations relied on Microsoft's earlier patches and related monitoring. Talos had been tracking the related NemesIIS and IIS2Bleed flaws, which Microsoft patched on 8 December 2026.",
+   "now": "Microsoft has released an out-of-band patch that is designed to be cumulative, meaning it covers the related issue too. Talos has updated existing Snort coverage to detect both this flaw and CVE-2026-142748 (NemesIIS). Microsoft has also published extra guidance and mitigations.",
+   "customer_impact": "Any customer running Microsoft IIS with the affected configuration is at risk and should patch now. Customers with Snort-based intrusion prevention can gain detection coverage without waiting for a patch.",
+   "commercial": "This is a reason to raise urgent vulnerability and patch services, and to check whether Snort-based IPS is deployed on networks in front of IIS servers. Secure Firewall customers with Snort rules enabled can gain coverage through rule updates, which supports conversations about subscription and managed security services.",
+   "buyers": "Security operations leads, IT infrastructure and web server owners, and CISOs in organisations running Microsoft IIS.",
+   "objection": "We already patched the NemesIIS issue, so we are covered. Answer: this is a separate critical flaw, and Microsoft's new patch is cumulative but must still be applied. Check the patch level and confirm the Snort rules are updated.",
+   "pitch": "Microsoft IIS has a critical flaw that attackers are already using to take over web servers. Microsoft has released an emergency patch, and Cisco Snort rules now detect attempts to exploit it. We recommend patching now and confirming your Snort rules are up to date.",
+   "next": "Customers should apply the Microsoft out-of-band patch immediately. No further date is given in the article.",
+   "glossary": [
+    {
+     "term": "IIS",
+     "meaning": "Internet Information Services, Microsoft's web server software for hosting websites and applications."
+    },
+    {
+     "term": "Remote code execution (RCE)",
+     "meaning": "A flaw that lets an attacker run their own commands on a system from a distance."
+    },
+    {
+     "term": "Out-of-band (OOB) patch",
+     "meaning": "An urgent fix released outside the normal scheduled update cycle."
+    },
+    {
+     "term": "CISA KEV list",
+     "meaning": "The US government's catalogue of security flaws known to be actively exploited, which organisations are urged to fix first."
+    },
+    {
+     "term": "Snort",
+     "meaning": "Cisco's intrusion prevention rule engine that spots and can block malicious network traffic."
+    },
+    {
+     "term": "CVSS",
+     "meaning": "A standard 0 to 10 score showing how severe a security flaw is."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "patching-at-the-speed-of-risk-accelerating-securit-7ee26e",
    "date": "2026-12-11",
-   "area": "Security",
-   "product": "",
-   "title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
-   "summary": "AI is accelerating cyber threats.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "area": "Splunk & Observability",
+   "product": "Splunk Enterprise Security, Splunk Observability Cloud",
+   "title": "Pair Splunk security risk data with observability to patch faster without outages",
+   "summary": "This Splunk blog argues that patching should be risk-based and checked for business impact, using progressive rollouts and automated release gates. It shows how Splunk Enterprise Security (risk prioritisation) and Splunk Observability Cloud (health checks) can work together to do this.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Mandiant M-Trends 2026 estimates mean time to exploit reached negative seven days, meaning exploitation sometimes happened before patches were available.",
+    "CISA Binding Operational Directive 26-04 (June 2026) promotes risk-based remediation for federal agencies.",
+    "Illustrative rollout waves: 1%, then 5%, then 25%, then enterprise-wide.",
+    "Splunk Enterprise Security covers risk-based alerting, Exposure Analytics and SOAR workflows.",
+    "Splunk Observability Cloud covers APM, Infrastructure Monitoring, Synthetic Monitoring and Real User Monitoring.",
+    "Suggested 30-day plan split into three 10-day phases."
+   ],
+   "compare": [
+    {
+     "aspect": "Prioritisation",
+     "before": "Patches scheduled by traditional cycles and severity",
+     "now": "Ranked by active exploitation, exposure and business criticality"
+    },
+    {
+     "aspect": "Deployment",
+     "before": "Broad rollout with testing as a gate",
+     "now": "Progressive waves with automated release gates"
+    },
+    {
+     "aspect": "Success measure",
+     "before": "Percentage of systems patched",
+     "now": "Verified risk reduction and service stability"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "-7 days",
+     "label": "Mandiant M-Trends 2026 mean time to exploit"
+    },
+    {
+     "value": "1% / 5% / 25%",
+     "label": "Illustrative progressive rollout waves"
+    }
+   ],
+   "talk": [
+    "Discovery question: How long does it take your team to go from a critical vulnerability being published to it being patched in production?",
+    "Risk before severity: prioritise by whether a flaw is being actively exploited and how critical the affected service is, not just by its CVSS score.",
+    "Progressive rollouts with release gates stop a bad patch after 1% of systems instead of all 20,000.",
+    "Splunk Enterprise Security shows which exposed assets matter most; Observability Cloud shows whether the patch hurt customers."
+   ],
    "source": "Splunk Blog (splunk.com)",
    "url": "https://www.splunk.com/en_us/blog/security/accelerating-security-without-disrupting-the-business.html",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Patching at the Speed of Risk: Accelerating Security Without Disrupting the Business",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Software fixes for security holes need to be installed quickly, because attackers are now exploiting flaws faster than before. But a rushed update can also break the applications that a business relies on. This article describes a way to do both: focus on the most dangerous flaws first, roll updates out in small groups, and automatically pause if something goes wrong. Splunk's tools are presented as the way to see both the security risk and the health of the business during that process.",
+   "problem": "Attackers are exploiting security flaws faster, sometimes before patches exist, while slow change processes leave systems exposed. Rushing patches without testing can cause outages, so organisations need both speed and safety.",
+   "before": "Patch programmes followed a slow, periodic process: assess, test, schedule a maintenance window and deploy. Success was often measured by the percentage of systems patched within a set timeframe.",
+   "now": "The article recommends a continuous, risk-based approach. Teams prioritise by active exploitation, business criticality and exposure, test automatically, deploy in waves (for example 1%, 5%, 25%, then everyone), and use release gates to halt bad rollouts. Splunk Enterprise Security supplies risk context, while Splunk Observability Cloud checks whether the patch has disrupted the business.",
+   "customer_impact": "Security and IT leaders can patch actively exploited flaws faster while catching compatibility problems early, before they affect many users. The article frames success around reduced exposure and fewer deployment-related outages.",
+   "commercial": "This is a conversation starter for Splunk Enterprise Security and Splunk Observability Cloud, especially with CISOs and CIOs who already run change management. It supports selling the two products together, since the article positions them as complementary. Note it is a thought-leadership post, not a new product release.",
+   "buyers": "CISO, CIO, CTO, vulnerability management leads, and IT operations or change management managers.",
+   "objection": "\"We already have a patch process that works.\" Answer: the article's point is that attacker timelines have shrunk; ask how long your current cycle takes against the exploitation window for your most critical services.",
+   "pitch": "Attackers are now exploiting flaws faster, and rushed patches can break the business. Splunk Enterprise Security helps teams decide which flaws matter most, while Splunk Observability Cloud checks each rollout and pauses it if something goes wrong. Together they let customers patch quickly and safely.",
+   "next": "No dated milestone is stated in the article.",
+   "glossary": [
+    {
+     "term": "Patch",
+     "meaning": "A software update that fixes a security flaw or bug."
+    },
+    {
+     "term": "Progressive deployment",
+     "meaning": "Rolling out an update to a small group of systems first, then to larger groups once it is proven safe."
+    },
+    {
+     "term": "Release gate",
+     "meaning": "An automatic checkpoint that pauses a rollout if health measures move outside normal levels."
+    },
+    {
+     "term": "Observability",
+     "meaning": "Monitoring that shows how applications and systems are behaving in real time."
+    },
+    {
+     "term": "CVSS score",
+     "meaning": "A standard 0-10 rating of how severe a software flaw is."
+    },
+    {
+     "term": "SOAR",
+     "meaning": "Software that automates security response steps such as approvals and fixes."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "this-is-the-way-how-msps-turn-cisco-iq-apis-and-mc-6ebf08",
@@ -4360,64 +5176,255 @@
    "id": "small-business-cybersecurity-5-trends-to-watch-in-0f5719",
    "date": "2026-12-10",
    "area": "Security",
-   "product": "",
-   "title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
-   "summary": "AI is turbocharging cybercrime, making phishing and ransomware serious risks for SMBs. Don't face these threats alone.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
+   "product": "Cisco Secure Email Threat Defense, Cisco Duo, Cisco Talos, Cisco Meraki, Cisco Firewall",
+   "title": "Five SMB security trends for 2027: AI phishing, AI risk, ransomware, connectivity",
+   "summary": "Cisco's cybersecurity experts outline five trends small and medium businesses should prepare for in 2027, led by harder-to-spot AI phishing. The post gives practical steps for each, such as verifying payment requests and testing backups, and points to Cisco tools that help.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Cisco 2025 Cybersecurity Readiness Index: 42% of surveyed organisations had AI-enhanced social engineering incidents.",
+    "Cisco 2026 State of AI Security: 83% planned to deploy agentic AI, but only 29% felt prepared to do so securely.",
+    "Cisco Talos: ransomware and pre-ransomware activity made up 27% of its incident response engagements in Q3 2026.",
+    "Cisco Secure Email Threat Defense identifies malicious messages and impersonation attempts.",
+    "Cisco Duo supports phishing-resistant MFA.",
+    "Cisco Meraki simplifies network administration and multi-site management.",
+    "Article also points to the 404 Script Not Found podcast episodes on cybersecurity."
+   ],
+   "compare": [
+    {
+     "aspect": "Spotting phishing",
+     "before": "Typos and poor grammar gave scams away",
+     "now": "AI-written emails look like trusted vendors, so checks must be procedural"
+    },
+    {
+     "aspect": "AI tool access",
+     "before": "AI tools were adopted with little access control",
+     "now": "Treat AI tools like new hires with only the permissions they need"
+    },
+    {
+     "aspect": "Security approach",
+     "before": "Patched old defences and fixed issues one at a time",
+     "now": "Partner with trusted security teams and use integrated, well-tested tools"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "42%",
+     "label": "Organisations with AI-enhanced social engineering incidents (2025 index)"
+    },
+    {
+     "value": "83% vs 29%",
+     "label": "Planned agentic AI deployment vs felt prepared to deploy securely"
+    },
+    {
+     "value": "27%",
+     "label": "Share of Talos incident response work that was ransomware or pre-ransomware, Q3 2026"
+    }
+   ],
    "talk": [],
    "source": "Cisco Blogs: Partner",
    "url": "https://blogs.cisco.com/partner/small-business-cybersecurity-5-trends-to-watch-in-2027-and-how-to-prepare/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "This is an advice article from Cisco about the cyber threats that small and medium businesses are likely to face in 2027. It says criminals are using AI to write very convincing fake emails and invoices, so businesses need to be more careful about who they trust. It also covers the risk of giving AI tools too much access to company data, ransomware (software that locks a company out of its files), and the need for reliable internet. Cisco names a few of its products that help with these problems.",
+   "problem": "Small and medium businesses face more convincing scams, new risks from AI tools, and ransomware, but often lack dedicated security staff. Many rely on patchy or outdated tools. Connectivity outages can also stop daily sales.",
+   "before": "SMBs often relied on a patchwork of older security tools and quick fixes, and owners had to learn to spot threats themselves. Suspicious emails were once easy to spot because of typos and poor grammar.",
+   "now": "The article sets out five 2027 trends and a practical response to each. It recommends verifying unexpected payment requests by calling the vendor on a known number, limiting AI tools to the access they need, and regularly testing backups. It also suggests planning for connectivity outages, such as a backup internet link. Cisco tools named are Secure Email Threat Defense for suspicious messages and Duo for phishing-resistant MFA.",
+   "customer_impact": "SMB owners get a clear checklist of likely 2027 threats and practical habits to adopt now. They can also see where Cisco tools fit in for email, identity, networks and connectivity.",
+   "commercial": "This gives SEs a conversation starter with SMB customers and channel partners about bundling email security, MFA and managed networking. Duo and Secure Email Threat Defense are natural attach points for customers who have already had phishing incidents. Meraki fits the connectivity and continuity angle for multi-site businesses such as cafés and retailers.",
+   "buyers": "SMB owners and office managers, channel partners serving SMBs, and IT leads at multi-site small businesses.",
+   "objection": "\"We're too small to be targeted.\" Answer: the article notes attackers do not need a company to be large to target it, and Talos data shows ransomware remains a major share of incidents.",
+   "pitch": "Small businesses face AI-written scams, risks from new AI tools and ransomware, and they rarely have security staff to cope. Cisco's advice is to pair simple habits, like verifying payment requests and testing backups, with trusted tools such as Secure Email Threat Defense and Duo. We can help you set that up without needing in-house experts.",
+   "next": "No dated milestone in the article.",
+   "glossary": [
+    {
+     "term": "Phishing",
+     "meaning": "Fake messages designed to trick people into sending money or revealing passwords."
+    },
+    {
+     "term": "Ransomware",
+     "meaning": "Malicious software that locks a company's files or systems until a ransom is paid."
+    },
+    {
+     "term": "MFA (multifactor authentication)",
+     "meaning": "A login check that needs a second proof of identity, such as a code or device approval, besides a password."
+    },
+    {
+     "term": "Agentic AI",
+     "meaning": "AI systems that can take actions on their own, such as reading email or using business apps."
+    },
+    {
+     "term": "Talos",
+     "meaning": "Cisco's threat research team that tracks cyber attacks and publishes findings."
+    },
+    {
+     "term": "Meraki",
+     "meaning": "Cisco's cloud-managed networking brand for Wi-Fi, switches and security devices, run from a web dashboard."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "planning-for-the-holidays-and-your-next-cybersecur-5b9b6a",
    "date": "2026-12-10",
    "area": "Security",
-   "product": "",
-   "title": "Planning for the holidays, and your next cybersecurity event",
-   "summary": "Pierre offers tips on staying ahead of new security threats while making sure to acknowledge your team's hard work during this busy season.",
+   "product": "Microsoft Exchange Server, Azure API Management, Windows IIS (Microsoft products); Snort",
+   "title": "Microsoft's December patch covers 1,330 flaws, two already exploited in the wild",
+   "summary": "Talos breaks down Microsoft's December 2026 security update, which fixes 1,330 vulnerabilities, 108 rated critical. Two flaws, in Exchange Server and Azure API Management, are already being actively exploited, so they should be patched first.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
+   "impact": "Medium",
+   "details": [
+    "Microsoft December 2026 update: 1,330 vulnerabilities in total",
+    "108 rated critical; 79 are remote code execution flaws",
+    "Actively exploited: CVE-2026-145693 (Exchange Server) and CVE-2026-139934 (Azure API Management)",
+    "Affected products include Windows Hyper-V, SharePoint and Microsoft Office",
+    "Apply Microsoft Exchange Team interim mitigation until the official update is deployed",
+    "Talos has published Snort rules to detect exploitation of these vulnerabilities"
+   ],
    "compare": [],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "How many Microsoft servers in your environment are internet-facing, and how quickly can you patch them?",
+    "Are you currently patching Exchange Server for CVE-2026-145693 and applying Microsoft's interim mitigation?",
+    "Talos has published Snort rules for these flaws; do your intrusion prevention tools already use them?",
+    "A monthly update this size needs prioritisation, so which critical systems would you patch first?"
+   ],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/planning-for-the-holidays-and-your-next-cybersecurity-event/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Planning for the holidays, and your next cybersecurity event",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Microsoft has released its monthly batch of security fixes for its software, covering over a thousand weak spots. Some of these weak spots are already being used by criminals to break into systems. Security teams need to decide which fixes to install first, and this post explains where to start. Cisco's Talos research team also points to Snort detection rules that can spot attempts to use these flaws.",
+   "problem": "Monthly vendor updates can contain more flaws than security teams can patch at once. Without clear priorities, the most dangerous ones may wait while less urgent fixes get attention.",
+   "before": "Security teams had to work through long lists of Microsoft fixes and judge the risk themselves. Patching was often ordered by date rather than by real-world attack activity.",
+   "now": "Microsoft's December 2026 update addresses 1,330 vulnerabilities, with 108 critical and 79 remote code execution flaws. Two flaws are already being exploited: an Exchange Server cross-site scripting flaw (CVE-2026-145693) and an Azure API Management privilege escalation flaw (CVE-2026-139934). Talos recommends patching these two first, along with critical flaws on internet-facing or business-critical systems, and applying Microsoft's interim Exchange mitigation until the full fix is deployed.",
+   "customer_impact": "Customers running Exchange Server or Azure API Management face an immediate risk and should prioritise those patches. Teams running other affected Microsoft products should schedule updates for critical flaws on exposed systems.",
+   "commercial": "This is a good moment to open a conversation about vulnerability prioritisation and threat detection, where Snort-based intrusion prevention on Cisco Secure Firewall can add a layer while patches roll out. Customers without current detection coverage for these flaws are natural candidates for a security review.",
+   "buyers": "Security operations managers, vulnerability management leads, and IT infrastructure teams who run Exchange or Azure services.",
+   "objection": "\"We already patch monthly, so we are covered.\" Answer: monthly patching still leaves a window when flaws are being exploited. Detection rules can cover that gap while the patch is rolled out.",
+   "pitch": "Microsoft has just released fixes for over a thousand security weaknesses, and two are already being used by attackers. Talos is telling customers to patch the Exchange Server and Azure API Management flaws first. Talos has also published detection rules so customers can spot attempts while patches roll out.",
+   "next": "Microsoft's official security update for the Exchange flaw is still pending, so customers should apply interim mitigation until it is deployed.",
+   "next_date": "2026-12",
+   "glossary": [
+    {
+     "term": "Vulnerability",
+     "meaning": "A weakness in software that someone could use to gain access they should not have."
+    },
+    {
+     "term": "Exploited in the wild",
+     "meaning": "Attackers are already using the weakness against real targets, not just in tests."
+    },
+    {
+     "term": "RCE (remote code execution)",
+     "meaning": "A flaw that lets an attacker run their own commands on a system from another location."
+    },
+    {
+     "term": "Exchange Server",
+     "meaning": "Microsoft's email server software used by many organisations."
+    },
+    {
+     "term": "Azure API Management",
+     "meaning": "A Microsoft cloud service that manages how other software connects through programming interfaces."
+    },
+    {
+     "term": "Snort rules",
+     "meaning": "Sets of detection instructions used by security tools to spot known attacks on networks."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "cve-2026-142748-nemesiis-and-cve-2026-145705-iis2b-151c95",
    "date": "2026-12-10",
    "area": "Security",
-   "product": "",
-   "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
-   "summary": "Cisco Talos is tracking two of the vulnerabilities that were disclosed and patched by Microsoft on December 8th 2026.",
+   "product": "Cisco Talos threat intelligence, Snort, Splunk ESCU; Microsoft IIS (NemesIIS, IIS2Bleed)",
+   "title": "Microsoft IIS flaws under attack: patch now, and Snort rules cover them",
+   "summary": "Talos reports wide-spread attacks on two Microsoft IIS web server flaws, NemesIIS (critical, CVSS 9.8) and IIS2Bleed, with active exploitation observed since December 9. Microsoft's patches are the fix, and Cisco Snort rules provide detection coverage while customers update.",
    "status": "Insight",
-   "impact": "Low",
-   "details": [],
+   "impact": "High",
+   "details": [
+    "NemesIIS (CVE-2026-142748): critical pre-authentication RCE in ASP.NET on .NET Framework, CVSS v3.1 score 9.8.",
+    "IIS2Bleed (CVE-2026-145705): information disclosure and denial-of-service flaw in HTTP.sys, CVSS v3.1 score 7.5, rated Important by Microsoft.",
+    "NemesIIS exploitation was observed from December 9, 2026, deploying GodPotato, Mimikatz, CoinMiners and webshells.",
+    "Talos has not yet observed in-the-wild exploitation of IIS2Bleed.",
+    ".NET Core and .NET 5 or later are not affected by NemesIIS.",
+    "Talos recommends applying both Microsoft updates; installing one does not fix the other.",
+    "For IIS2Bleed, CERT-EU advises disabling HTTP/2 and HTTP/3 in HTTP.sys as a temporary measure.",
+    "Snort 2 SIDs for NemesIIS: 67595, 67594, 67593. Snort 3 SIDs: 301787, 301786, 67594, 67593 (NemesIIS) and 301788 (IIS2Bleed)."
+   ],
    "compare": [],
-   "numbers": [],
-   "talk": [],
+   "numbers": [
+    {
+     "value": "9.8",
+     "label": "CVSS score for NemesIIS (critical)"
+    },
+    {
+     "value": "7.5",
+     "label": "CVSS score for IIS2Bleed"
+    },
+    {
+     "value": "Dec 9",
+     "label": "Start of observed NemesIIS exploitation"
+    }
+   ],
+   "talk": [
+    "Do you run any internet-facing IIS servers or ASP.NET portals, such as Exchange, SharePoint or RD Web Access?",
+    "Have you confirmed the Microsoft updates for both NemesIIS and IIS2Bleed are installed, since one does not fix the other?",
+    "Snort 3 rules 301787, 301786 and 301788 cover these flaws, so check your sensors are loading them.",
+    "Splunk ESCU content flags web servers spawning shells and suspicious command execution, useful for hunting for compromise."
+   ],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Microsoft's web server software, used to run websites and internal web portals, has two serious security holes. One of them, NemesIIS, lets an outsider run commands on the server without logging in, and attackers are already using it. Microsoft has released patches, and Cisco's Talos research team says customers should install them straight away. Cisco's detection rules can also spot these attacks while the updates are being applied.",
+   "problem": "Public web servers and internal portals running Microsoft IIS can be taken over by attackers who send a single crafted web request, with no password needed. Attackers are moving quickly once proof-of-concept code appears, so delay gives them a window to install malware and steal secrets.",
+   "before": "x",
+   "now": "x",
+   "customer_impact": "Any organisation running internet-facing Windows IIS servers could be compromised by an unauthenticated attacker, so patching and checking for signs of compromise are urgent. Cisco Snort rules give a detection layer while updates are rolled out.",
+   "commercial": "This is a timely reason to talk about Snort and Splunk detections as a stop-gap and for investigation, not as a replacement for patching. Customers without a SOC or monitoring may be open to Splunk or managed detection services to check for compromise. Position Snort 3 and Splunk ESCU content as existing entitlements to activate.",
+   "buyers": "Security operations and incident response leads, Windows server and web infrastructure admins, CISOs for organisations with public web portals.",
+   "objection": "\"We already have a firewall, so we are safe.\" Answer: a WAF or firewall rule may miss variants, and Talos says only patching plus checking for compromise is reliable; Snort and Splunk add detection on top.",
+   "pitch": "Microsoft's IIS web server has a critical flaw, NemesIIS, that attackers are already using to take over servers without a password. Microsoft has patches, and Cisco Talos is urging customers to install them now and check for compromise. Cisco Snort rules and Splunk detections can help you spot attacks while you patch.</pitch>\n<parameter name=\"next\">Talos is updating the post as exploitation is tracked; Microsoft has also issued an out-of-band IIS update (CVE-2026-105519) on December 10, 2026.",
+   "next_date": "2026-12",
+   "glossary": [
+    {
+     "term": "IIS",
+     "meaning": "Internet Information Services, Microsoft's software for running websites and web applications on Windows servers."
+    },
+    {
+     "term": "Remote code execution (RCE)",
+     "meaning": "A flaw that lets an attacker run their own commands on a computer they do not control."
+    },
+    {
+     "term": "CVSS",
+     "meaning": "A standard 0-10 score for how severe a security flaw is, where higher means more serious."
+    },
+    {
+     "term": "Snort",
+     "meaning": "Cisco's widely used intrusion detection tool that recognises and blocks known attack patterns in network traffic."
+    },
+    {
+     "term": "Webshell",
+     "meaning": "A small malicious web page that lets an attacker remotely control a server through a browser."
+    },
+    {
+     "term": "Patch",
+     "meaning": "A software update from the vendor that fixes a security flaw."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "php2shell-take-two-mitigating-with-shirudo-6840e8",
@@ -4719,22 +5726,97 @@
    "id": "the-agentic-enterprise-is-here-is-your-infrastruct-d0dde7",
    "date": "2026-12-09",
    "area": "AI & Agentic",
-   "product": "",
-   "title": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?",
-   "summary": "Scaling AI agents requires unified infrastructure. Learn how to secure your workforce, control token costs, and prove ROI through an integrated system.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "product": "Cisco Secure AI Factory with NVIDIA, Cisco Cloud Control, Cisco AI Defense, Cisco IQ, Splunk Observability, Splunk Agent Observability",
+   "title": "Cisco says AI agents need unified infrastructure, security and cost tracking to scale",
+   "summary": "Cisco's data center leader sets out four forces testing infrastructure as enterprises adopt AI agents, and how to answer them. The post points to Cisco's combined AI infrastructure, security and observability tools, plus new Splunk tokenomics features that link AI cost to outcomes.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Cisco research: an agent can generate up to 450% more network traffic than a human doing the same task manually.",
+    "The world consumes around 440 trillion tokens a day, according to the post.",
+    "Splunk State of Observability 2026 report: 55% of organisations cannot accurately control AI costs.",
+    "Cisco Secure AI Factory with NVIDIA starts with a single AI POD and scales; extended to rack scale through a Supermicro partnership.",
+    "Cisco AI Defense adaptive red teaming adds Anthropic's Claude Mythos.",
+    "Cisco IQ brings vulnerability and exposure data into the Splunk Platform through Cisco Data Fabric.",
+    "New tokenomics capabilities in Splunk Agent Observability pair agent cost with quality evaluations.",
+    "Post is by Tim Shanahan, SVP Global Sales, Cisco AI Infrastructure & Connectivity, and cites Chief Product Officer Jeetu Patel's four forces."
+   ],
+   "compare": [
+    {
+     "aspect": "Operating model",
+     "before": "Separate tools and teams for each environment",
+     "now": "One unified operating model across compute, networking, security and observability"
+    },
+    {
+     "aspect": "AI cost measurement",
+     "before": "Token spend tracked on its own",
+     "now": "Agent cost paired with quality evaluations to show cost per successful outcome"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "450%",
+     "label": "More network traffic an agent can generate versus a human doing the same task"
+    },
+    {
+     "value": "440 trillion",
+     "label": "Tokens consumed worldwide per day"
+    },
+    {
+     "value": "55%",
+     "label": "Organisations that cannot accurately control AI costs (Splunk 2026)"
+    }
+   ],
+   "talk": [
+    "Question: how many AI agents do you expect to run in production within the next year, and who owns them today?",
+    "Agents need identity, permissions and guardrails, much like staff do. Ask how they are governed now.",
+    "Token costs are a boardroom topic. Ask whether the business can tie AI spend to a measurable outcome.",
+    "Position Cisco as one unified operating model across compute, network, security and observability, rather than separate tools per team."
+   ],
    "source": "Cisco Blogs: Data Center",
    "url": "https://blogs.cisco.com/datacenter/the-agentic-enterprise-is-here-is-your-infrastructure-ready-to-keep-up/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "The Agentic Enterprise is Here. Is Your Infrastructure Ready to Keep Up?",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "AI \"agents\" are computer programs that carry out tasks for a business, such as processing claims, without a person doing each step. This post argues that a company needs its underlying computers, networks, security and monitoring tools to run them reliably, safely and at a cost it can track. It also says AI costs are now a board-level worry, and that firms need to link spending to real results. The post is mainly a viewpoint piece, with some product references woven in.",
+   "problem": "Businesses are deploying AI agents at scale, but the infrastructure, security and cost controls needed to run them are often split across separate teams and tools. AI costs are hard to control, with the post citing Splunk research that 55% of organisations cannot accurately control them.",
+   "before": "Teams often built AI projects in isolated environments with different toolsets for each site, and measured AI spend without linking it to business results.",
+   "now": "The post positions Cisco's combined approach: Cisco Secure AI Factory with NVIDIA bundles compute, networking, storage, security and software on validated designs, and Cisco Cloud Control offers one place to manage them. Splunk Agent Observability's new tokenomics capabilities pair each agent's cost with quality evaluations of its work, giving a single view of AI return on investment.",
+   "customer_impact": "Customers can use the post's framework to plan AI infrastructure that scales, and to show the business value of their AI spend.",
+   "commercial": "This is a useful conversation starter for AI infrastructure, security and observability deals, linking Secure AI Factory, Cloud Control, AI Defense and Splunk. Use it to open discussions with customers who are scaling agents and need cost visibility. Cisco Validated Infrastructure Services and Splunk tokenomics may support services and licence attach.",
+   "buyers": "Chief Information Officers, heads of data centre and infrastructure, AI platform leads, security operations leaders, and finance or FinOps teams tracking AI spend.",
+   "objection": "Customers may say they already have AI tooling from a hyperscaler or a specialist vendor. Answer that Cisco's pitch is about consistent policy and visibility across all those environments, and that the aim is to keep control while changing providers or models when needed.",
+   "next": "No specific date is given in the post. The post points readers to an eBook on Cisco's agentic data centre.",
+   "glossary": [
+    {
+     "term": "AI agent",
+     "meaning": "A software program that takes actions on its own to complete a task, such as handling a request or an insurance claim."
+    },
+    {
+     "term": "Inference",
+     "meaning": "The step where a trained AI model is actually used to produce answers or actions."
+    },
+    {
+     "term": "Tokens",
+     "meaning": "The small chunks of text that AI models read and write, which are what AI usage is billed and measured by."
+    },
+    {
+     "term": "Observability",
+     "meaning": "Tools that show what is happening inside systems so teams can spot and fix problems quickly."
+    },
+    {
+     "term": "Tokenomics",
+     "meaning": "The study of how much AI token usage costs and what value it produces."
+    },
+    {
+     "term": "Red teaming",
+     "meaning": "Testing a system by deliberately attacking it to find weaknesses before real attackers do."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "understanding-quantum-risk-and-the-role-of-pqc-in-1f6d2f",
@@ -5231,44 +6313,191 @@
   {
    "id": "bridging-the-timing-gap-how-cisco-capital-powers-a-655421",
    "date": "2026-12-08",
-   "area": "Security",
-   "product": "",
-   "title": "Bridging the Timing Gap: How Cisco Capital Powers AI-Era Cyber Defense",
-   "summary": "Don't let budget constraints stall your AI-era modernization. Cisco Capital helps navigate tech debt and budget shocks with flexible, strategic financing solutions designed to keep your business moving at the speed of today’s market.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
-   "talk": [],
+   "area": "Partners & Company",
+   "product": "Cisco Capital, Cisco Refresh",
+   "title": "Cisco Capital's flexible payment options help partners close budget-delayed deals faster",
+   "summary": "Cisco Capital offers financing structures such as residual-based terms, step payments and deferrals to ease budget timing problems. Cisco Refresh adds remanufactured Cisco components to help customers stretch budgets and lower project costs.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Residual-based financing: lower regular payments based on forecast future residual value",
+    "Step payments: start lower and scale up on a pre-agreed schedule",
+    "Deferrals: push payments out so infrastructure can be deployed now",
+    "Cisco Refresh: blend remanufactured Cisco components to stretch budgets or lower project cost",
+    "Partners can receive an upfront margin payment through Cisco Capital",
+    "Example: a global enterprise's 12 to 18 month approval hurdle was compressed into a single quarter",
+    "Financing is offered to qualified commercial customers, subject to credit approval; terms vary by country"
+   ],
+   "compare": [
+    {
+     "aspect": "Funding approach",
+     "before": "Traditional capital budget approval needed before buying",
+     "now": "Flexible financing with payments matched to cash flow"
+    },
+    {
+     "aspect": "Deal timeline",
+     "before": "Multi-year rollouts could wait 12 to 18 months for approval",
+     "now": "Example deal compressed into a single quarter"
+    },
+    {
+     "aspect": "Scope",
+     "before": "Customers phased or cut projects to fit budgets",
+     "now": "Bundled hardware, software and services in one deal"
+    }
+   ],
+   "numbers": [
+    {
+     "value": "12-18 months",
+     "label": "Budget approval delay in the example, now compressed to one quarter"
+    },
+    {
+     "value": "4",
+     "label": "Financing mechanisms described: residual-based, step payments, deferrals, Cisco Refresh"
+    }
+   ],
+   "talk": [
+    "Discovery question: What upgrade have you had to delay because of budget approval, and what did that cost you?",
+    "Residual-based and step payments can match payments to when the technology delivers value.",
+    "Bundling hardware, software and services in one financed deal can avoid cutting scope.",
+    "Cisco Refresh can lower the total project cost while keeping the architecture you need."
+   ],
    "source": "Cisco Blogs: Partner",
    "url": "https://blogs.cisco.com/partner/bridging-the-timing-gap-how-cisco-capital-powers-ai-era-cyber-defense/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Bridging the Timing Gap: How Cisco Capital Powers AI-Era Cyber Defense",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Many businesses want new technology to protect themselves, but their yearly budgets often cannot cover large upfront costs. Cisco Capital is Cisco's financing arm, and it can spread those costs over time so customers can buy now instead of waiting. Cisco Refresh offers used-but-restored Cisco equipment that can cost less. For partners, this means more deals can move forward instead of stalling.",
+   "problem": "Customers want to buy AI, security and network upgrades, but annual budgets are tight and old systems still tie up money. Large upfront costs can cause long approval delays, and threats can move faster than those approvals.",
+   "before": "Customers typically needed a full capital budget approval before buying new infrastructure. Multi-year projects could face a 12 to 18 month wait for approval, and deals often stalled or were cut back in scope.",
+   "now": "Cisco Capital offers residual-based financing, step payments and deferrals to align payments with cash flow and defer costs. Cisco Refresh lets customers blend remanufactured Cisco components into their infrastructure to lower the total cost. Partners can bundle hardware, software and services into one financed deal.",
+   "customer_impact": "Customers can fund security and network upgrades on a schedule that fits their budgets, instead of waiting for large upfront approvals. They can also avoid keeping aging systems that fall behind modern threats.",
+   "commercial": "Use Cisco Capital to reframe stalled deals as budget-timing problems rather than lost needs. Bundling hardware, software and services under financing can support larger deals and built-in refresh cycles. Cisco Refresh gives a lower price point on competitive bids while keeping the intended architecture.",
+   "buyers": "Partner sales leads and account managers working with CIOs and CFOs; Cisco Capital finance specialists for deal structuring.",
+   "objection": "Customers may worry about long-term cost. Answer by comparing the total cost of financing and Cisco Refresh against the risk and expense of keeping obsolete systems, and by checking the exact terms with Cisco Capital, since they vary by country and credit approval applies.",
+   "pitch": "Many customers want to upgrade for AI and security but their budgets cannot absorb big upfront costs. Cisco Capital can spread payments over time, defer them, or match them to when the technology delivers results, and Cisco Refresh can lower the total cost with remanufactured components. That lets you move deals forward instead of waiting a year or more for approval.",
+   "next": "No specific upcoming milestone is stated in the article.",
+   "glossary": [
+    {
+     "term": "Cisco Capital",
+     "meaning": "Cisco's own financing business that helps customers pay for technology over time."
+    },
+    {
+     "term": "Residual-based financing",
+     "meaning": "A payment plan where lower regular payments are based on what the equipment is expected to be worth at the end of the term."
+    },
+    {
+     "term": "Step payments",
+     "meaning": "A payment plan that starts low and rises on an agreed schedule as the technology starts delivering results."
+    },
+    {
+     "term": "Deferral",
+     "meaning": "Delaying part of the payments so the customer has more time before paying."
+    },
+    {
+     "term": "Cisco Refresh",
+     "meaning": "Remanufactured Cisco components that customers can mix into their equipment to reduce costs."
+    },
+    {
+     "term": "Tech debt",
+     "meaning": "The cost of keeping old systems that still work but no longer meet modern security or business needs."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "microsoft-patch-tuesday-for-december-2026-snort-ru-69d7bd",
    "date": "2026-12-08",
    "area": "Security",
-   "product": "",
-   "title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
-   "summary": "Microsoft has released its monthly security update for December 2026, which includes 1330 vulnerabilities affecting a range of products, including 108 that Microsoft marked as \"critical.\" Microsoft notes that 2 of the vulnerabilities disclosed this month have been exploited in the wild.",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
-   "numbers": [],
+   "product": "Snort, Talos threat intelligence (Microsoft Windows and Office flaws)",
+   "title": "Microsoft's December patch fixes 1,330 flaws, two already exploited in the wild",
+   "summary": "Microsoft's December 2026 security update fixes 1,330 vulnerabilities, 108 rated critical, and two are already being exploited. Cisco Talos summarises the most serious ones and says Snort rules are available to help detect them.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "1,330 vulnerabilities fixed in total; 108 marked critical by Microsoft.",
+    "Two vulnerabilities disclosed this month are confirmed exploited in the wild.",
+    "CVE-2026-145693: Exchange Server cross-site scripting, CVSS 9.3; Microsoft says a fix is coming and interim guidance is available.",
+    "CVE-2026-139934: Azure API Management privilege escalation, CVSS 9.8.",
+    "Of the 108 critical flaws, 79 are remote code execution flaws.",
+    "CVE-2026-130134: Office Visio remote code execution, CVSS 9.8, rated as more likely to be exploited.",
+    "Many Windows Hyper-V flaws are listed, mostly local attacks with CVSS scores of about 7 to 8.2.",
+    "Talos says Snort rules cover the threats described (details in the full post)."
+   ],
+   "compare": [
+    {
+     "aspect": "Volume of flaws",
+     "before": "Monthly fix lists were read by each customer to decide priorities.",
+     "now": "1,330 fixes this month, with Talos highlighting the most serious and exploited ones."
+    }
+   ],
+   "numbers": [
+    {
+     "value": "1,330",
+     "label": "Vulnerabilities fixed in December 2026"
+    },
+    {
+     "value": "108",
+     "label": "Rated critical by Microsoft"
+    },
+    {
+     "value": "2",
+     "label": "Already exploited in the wild"
+    },
+    {
+     "value": "9.8",
+     "label": "Highest CVSS score cited for the Azure and Visio flaws"
+    }
+   ],
    "talk": [],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Microsoft has released its monthly batch of security fixes for its software, and this month it is very large, with 1,330 separate weaknesses. Weaknesses like these are gaps that an attacker could try to use to take control of a computer or reach data it should not see. Two of them are already being used by attackers in real attacks, so customers should apply the fixes quickly. Cisco's security research team Talos has listed the most serious ones and says its Snort detection rules can help spot attempts to exploit them.",
+   "problem": "Microsoft products carry many security weaknesses at once, and attackers often try to use them within days of release. Customers struggle to know which fixes matter most and how quickly they need to act.",
+   "before": "Customers had to read Microsoft's long monthly list and work out which flaws were serious, exploited or relevant to their own systems. Network defences could only be updated once the detection rules for a flaw were ready.",
+   "now": "Microsoft released fixes for 1,330 vulnerabilities in December 2026, with 108 rated critical and 2 already exploited in the wild. Talos highlights the most significant ones, including an Exchange Server cross-site scripting flaw (CVSS 9.3), an Azure API Management privilege escalation flaw (CVSS 9.8) and a critical Office Visio remote code execution flaw (CVSS 9.8). Talos also says Snort rules are available to help detect these threats.",
+   "customer_impact": "Customers running Microsoft Exchange, Azure, Office, SharePoint or Windows should prioritise the critical and exploited flaws. Customers with Snort-based intrusion prevention can add detection while patching.",
+   "commercial": "This is a reason to talk about security hygiene and patch management, and to check whether customers have Snort-based intrusion prevention on their Secure Firewalls or IPS. It is a conversation starter rather than a direct product sale.",
+   "buyers": "Security operations leads, IT infrastructure and patch management teams, and Microsoft platform owners.",
+   "objection": "\"We already get Microsoft patches, so why do we need anything else?\" Answer: patching can take weeks across large estates, and network-level Snort rules can block exploit attempts in the meantime.",
+   "pitch": "Microsoft has released 1,330 security fixes this month, and two are already being used by attackers. Cisco Talos has highlighted the most serious ones and says its Snort rules can help detect attempts to exploit them. Patch the critical Exchange, Azure and Office flaws first, and check your network detection is switched on.",
+   "next": "Microsoft says a security update for the Exchange Server flaw is still forthcoming, so customers should watch for that fix.",
+   "next_date": "2026-12",
+   "glossary": [
+    {
+     "term": "Patch Tuesday",
+     "meaning": "Microsoft's regular monthly release of security fixes, published on the second Tuesday of each month."
+    },
+    {
+     "term": "Snort rules",
+     "meaning": "Instructions used by Cisco's Snort intrusion detection tool to recognise and flag suspicious network traffic."
+    },
+    {
+     "term": "CVE",
+     "meaning": "A standard public reference number given to a specific security weakness so it can be tracked."
+    },
+    {
+     "term": "CVSS score",
+     "meaning": "A 0 to 10 severity rating for a security weakness, where higher means more serious."
+    },
+    {
+     "term": "Remote code execution (RCE)",
+     "meaning": "A weakness that lets an attacker run their own commands on a system they do not control."
+    },
+    {
+     "term": "Hyper-V",
+     "meaning": "Microsoft's built-in software for running virtual computers on a Windows server or PC."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "drive-netops-efficiency-with-the-cisco-agentic-wor-dcf466",
@@ -6126,22 +7355,83 @@
    "id": "enforcing-post-quantum-safe-crypto-with-shirudo-afeb32",
    "date": "2026-12-07",
    "area": "Security",
-   "product": "",
-   "title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
-   "summary": "How do you enfore your post-quantum crypto usage? With Shirudo!",
-   "status": "Announced",
-   "impact": "Low",
-   "details": [],
-   "compare": [],
+   "product": "Shirudo, Isovalent (eBPF kernel shields), NGINX, OpenSSL",
+   "title": "Shirudo blocks non-quantum-safe TLS connections on servers without config changes or redeploys",
+   "summary": "Shirudo, an open-source project from Cisco and OpenAI, can block TLS connections that lack post-quantum key exchange, applied at the operating system kernel level. It lets teams enforce post-quantum protection across many servers without editing each configuration file.",
+   "status": "Insight",
+   "impact": "Medium",
+   "details": [
+    "Open-source project released by Cisco and OpenAI; the upatch targets libssl.so.3 from Ubuntu 26.04 (libssl3t64 3.5.5-1ubuntu3.7) on x86-64.",
+    "Validated against NGINX 1.28.3; the demo uses Ubuntu 26.04 with NGINX.",
+    "Blocks TLS 1.2 and any TLS 1.3 handshake without ML-KEM; policy applied to /usr/sbin/nginx and /usr/sbin/apache2.",
+    "Requires a service restart after the first load; no configuration edits needed.",
+    "The upatch removes weak key exchanges but adds none; servers whose OpenSSL build lacks ML-KEM will complete no handshakes once loaded.",
+    "Build ID must match the target's libssl.so.3, otherwise the load fails with a binary_mismatch error.",
+    "Packages are signed with an ML-DSA-87 key and delivered through an operator-signed chain."
+   ],
+   "compare": [
+    {
+     "aspect": "Enabling post-quantum protection",
+     "before": "Edit each server's configuration file and restart the service, one server at a time.",
+     "now": "Load one signed upatch; every workload using the library is covered without config changes."
+    },
+    {
+     "aspect": "Blocking weak connections",
+     "before": "Depended on each server being configured correctly and reachable.",
+     "now": "Kernel-level policy refuses TLS 1.2 and non-ML-KEM TLS 1.3 handshakes on labelled processes."
+    },
+    {
+     "aspect": "Proof of enforcement",
+     "before": "Manual checks per server.",
+     "now": "Per-server counters of accepted and refused handshakes, plus TPM-signed evidence the upatch is loaded."
+    }
+   ],
    "numbers": [],
    "talk": [],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/enforcing-post-quantum-safe-crypto-with-shirudo/",
-   "origin": "auto",
+   "origin": "auto+ai",
    "added": "2027-01-01T01:40:00Z",
    "raw_title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
    "kind": "blog",
-   "src_ok": true
+   "src_ok": true,
+   "plain": "Secure internet connections rely on maths that future quantum computers could break, and attackers may already be recording encrypted traffic to decrypt later. Shirudo is a free, open-source tool that can stop a server from accepting the weaker kind of connection. It works at the level of the computer's core software, so it does not require changing each server's settings one by one. This helps large organisations meet the urgent advice to move to quantum-safe encryption across many systems at once.",
+   "problem": "Large companies run many public-facing servers, and updating the encryption settings on each one by hand is slow and error-prone. Meanwhile, attackers can record encrypted traffic today and decrypt it once quantum computers are powerful enough.",
+   "before": "Teams had to edit the configuration file of each server, such as NGINX, to enable post-quantum key exchange, then restart the service. This only worked where the team could reach each server individually, and it did not stop weaker connections on its own.",
+   "now": "Shirudo loads a post-quantum TLS upatch that hooks into OpenSSL, the library that handles encrypted connections for servers like NGINX and Apache. The upatch refuses TLS 1.2 connections and any TLS 1.3 connection that does not use ML-KEM, even where the server's own configuration would allow them. It requires no configuration changes, and a one-time service restart is needed after the first load. The upatch also records counts of accepted and refused handshakes, with TPM-signed evidence that it is loaded.",
+   "customer_impact": "Security teams can enforce post-quantum key exchange across many public servers at once, without touching each configuration. They also get measurable evidence of what was accepted and refused.",
+   "commercial": "Shirudo is an open-source project, so it is not a direct licence sale, but it opens conversations about post-quantum readiness, kernel-level enforcement and Isovalent platform services. It is a useful hook for customers responding to the NSA's call for an immediate move to post-quantum cryptography. Position it alongside Cisco's broader quantum-safe products as a fast first step.",
+   "buyers": "Security architects, platform or infrastructure engineering leads, and teams running public-facing web servers such as NGINX and Apache.",
+   "objection": "Shirudo is open source and early-stage, so is it ready for production? Answer: it is validated for specific builds (Ubuntu 26.04 libssl 3.5.5 and NGINX 1.28.3), so test on those versions first and confirm build IDs match before rollout. Pair it with a longer-term plan for configuration and certificate migration.",
+   "next": "A recorded panel deep dive with OpenAI and the Cisco Isovalent team is available; a virtual event is also open for registration. No date is given in the article.",
+   "glossary": [
+    {
+     "term": "Post-quantum cryptography (PQC)",
+     "meaning": "Encryption methods designed to stay secure even against future quantum computers."
+    },
+    {
+     "term": "TLS handshake",
+     "meaning": "The opening step of a secure connection where the client and server agree on how to encrypt their traffic."
+    },
+    {
+     "term": "Key exchange",
+     "meaning": "The process where two sides agree on a secret key used to encrypt their conversation."
+    },
+    {
+     "term": "ML-KEM",
+     "meaning": "A post-quantum key exchange method standardised to resist quantum computer attacks."
+    },
+    {
+     "term": "Kernel",
+     "meaning": "The core part of an operating system that controls the computer's hardware and software access."
+    },
+    {
+     "term": "Upatch (shield)",
+     "meaning": "A small, targeted security fix loaded into the kernel to block a specific threat without changing software."
+    }
+   ],
+   "pv": 6,
+   "full_v": 1
   },
   {
    "id": "agents-prepared-humans-decided-inside-the-cisco-li-171f35",
