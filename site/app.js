@@ -151,8 +151,10 @@
   function renderJustIn() {
     const ol = $('#justIn'); ol.replaceChildren();
     const lead = (bigOnes()[0] || {}).id;
+    // Newest first, but minor ("Low") posts only fill spare slots, so real news isn't pushed out.
+    const minorLast = (list) => list.filter((i) => i.impact !== 'Low').concat(list.filter((i) => i.impact === 'Low'));
     const wk = items.filter((i) => ageDays(i.date) <= 7 && i.id !== lead);
-    const show = (wk.length >= 3 ? wk : items.filter((i) => i.id !== lead)).slice(0, 6);
+    const show = minorLast(wk.length >= 3 ? wk : items.filter((i) => i.id !== lead && ageDays(i.date) <= 42)).slice(0, 6);
     show.forEach((it) => ol.append(card(it)));
     $('#wkCount').textContent = wk.length > show.length ? `${show.length} of ${wk.length}` : '';
   }
@@ -337,10 +339,10 @@
     const sk = (status && Array.isArray(status.skipped)) ? status.skipped : [];
     if (sk.length) {
       const li = el('li'), d = el('details', 'skipped');
-      d.append(el('summary', null, `${sk.length} Cisco post${sk.length > 1 ? 's' : ''} skipped as not news this week`));
+      d.append(el('summary', null, `${sk.length} Cisco post${sk.length > 1 ? 's' : ''} left out this week`));
       const list = el('ul');
       sk.forEach((x) => { const r = el('li'); r.append(el('span', 'when', fmtShort(x.date)), ' ', el('span', null, x.title), el('small', null, x.why)); list.append(r); });
-      d.append(list, el('p', 'tiny', 'If something here looks like real news, tell Claude and the filter can be adjusted.'));
+      d.append(list, el('p', 'tiny', 'Only posts older than 30 days, links that lead off Cisco’s sites and security advisories below High are left out.'));
       li.append(d); ul.append(li);
     }
   }
