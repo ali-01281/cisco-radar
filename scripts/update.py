@@ -294,8 +294,8 @@ Return ONLY one JSON object, no prose, with these keys:
 "customer_impact": 1-2 sentences.
 "commercial": 2-3 sentences of SE analysis: what it helps sell (refresh, licence tier, attach, services, cross-sell, competitive angle).
 "buyers": who to talk to (roles/teams).
-"talk": 3-4 talking points; start with a discovery question.
-"objection": a likely pushback and how to answer it, or "".
+"talk": always 3-4 talking points, even for minor posts; start with a discovery question.
+"objection": always fill this: a question or pushback a customer might raise about this and how to answer it.
 "pitch": a 30-second spoken pitch in plain English (3 sentences max).
 "next": what happens next with any date, or "".
 "next_date": "YYYY-MM" for that milestone, or "".
@@ -321,6 +321,7 @@ KNOWN = []     # titles already on the site in the last 45 days, so the AI can s
 
 _S = {"type": "string"}
 _L = {"type": "array", "items": {"type": "string"}}
+_L3 = {"type": "array", "items": {"type": "string"}, "minItems": 3}
 _OBJ = lambda *keys: {"type": "array", "items": {"type": "object", "properties": {k: _S for k in keys}}}  # noqa: E731
 BRIEF_TOOL = {
     "name": "save_briefing",
@@ -329,7 +330,7 @@ BRIEF_TOOL = {
         "relevant": {"type": "boolean"}, "area": _S, "product": _S, "title": _S, "summary": _S, "status": _S,
         "impact": _S, "plain": _S, "glossary": _OBJ("term", "meaning"), "problem": _S, "before": _S, "now": _S,
         "details": _L, "compare": _OBJ("aspect", "before", "now"), "numbers": _OBJ("value", "label"),
-        "customer_impact": _S, "commercial": _S, "buyers": _S, "talk": _L, "objection": _S, "pitch": _S,
+        "customer_impact": _S, "commercial": _S, "buyers": _S, "talk": _L3, "objection": _S, "pitch": _S,
         "next": _S, "next_date": _S, "same_as": _S},
         "required": ["relevant", "title", "summary", "status", "impact", "plain", "glossary", "problem", "before", "now",
                      "details", "customer_impact", "commercial", "buyers", "talk", "objection", "next"]},
@@ -391,7 +392,7 @@ def apply_brief(it, d):
         it["title"] = it["raw_title"]  # never let two briefings share a headline
     it["origin"] = "auto+ai"
     it["pv"] = PROMPT_V
-    it["full_v"] = 1
+    it["full_v"] = 2
     KNOWN.insert(0, it.get("title", ""))
 
 
@@ -697,7 +698,9 @@ def main():
             todo = ((it.get("origin") == "auto" and it.get("ai_fail", 0) < 2 and age <= 42)
                     or (it.get("origin") == "auto+ai" and it.get("pv", 1) < PROMPT_V and it.get("ai_fail", 0) < 2 and age <= 42)
                     or (it.get("origin") == "auto+ai" and not it.get("full_v") and not (it.get("problem") and it.get("now"))
-                        and it.get("ai_fail", 0) < 2 and age <= 42))  # once: fill briefings that came back with sections missing
+                        and it.get("ai_fail", 0) < 2 and age <= 42)  # once: fill briefings that came back with sections missing
+                    or (it.get("origin") == "auto+ai" and it.get("full_v", 0) < 2 and not (it.get("talk") and it.get("objection"))
+                        and it.get("ai_fail", 0) < 2 and age <= 42))  # once: add missing talking points / customer questions
             if budget > 0 and todo:
                 budget -= 1
                 try:
