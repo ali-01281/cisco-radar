@@ -1,30 +1,40 @@
 {
- "generated": "2027-01-01T20:25:27Z",
+ "generated": "2027-01-02T00:20:16Z",
  "items": [
   {
    "id": "day-12-everything-we-covered-and-what-to-learn-nex-ece603",
    "date": "2027-01-01",
    "area": "Partners & Company",
    "product": "Cisco U., Networking Academy, Cisco Certifications",
-   "title": "12 Days of Learning wraps with a recap, learning paths and a certification exam giveaway",
-   "summary": "Cisco's 12 Days of Learning series has ended, and the final post recaps every topic with links to free Cisco U. tutorials and Networking Academy courses. Entries for a giveaway of 12 Associate-level certification exam vouchers close on February 1, 2027.",
+   "title": "12 Days of Learning wraps with a recap and a free Associate exam voucher giveaway",
+   "summary": "Cisco's 12 Days of Learning series ends with a recap of every tutorial and a suggested learning path by experience level. A giveaway of 12 Associate-level certification exam vouchers closes on February 1, 2027, with winners notified February 2.",
    "status": "Insight",
    "impact": "Low",
    "details": [
-    "Topics covered include AI and LLMs, Vim and Linux, ACLs, Python and Git, prompting, SSH defence, eBPF, ISE posture and MCP servers.",
-    "Giveaway: 12 Associate-level certification exam vouchers.",
-    "Giveaway entry closes February 1, 2027 at 11:59 p.m. Pacific Time.",
-    "Winners are chosen at random and notified by email on February 2, 2027.",
-    "Discussion happens in the Cisco Learning Network."
+    "Topics covered include AI and LLMs, Vim and Linux, ACLs, Python and Git, prompting, SSH defence, eBPF, ISE posture and MCP.",
+    "Giveaway: 12 Associate-level exam vouchers.",
+    "Entry period closes February 1, 2027 at 11:59 p.m. Pacific Time.",
+    "Winners chosen at random and notified by email on February 2, 2027."
    ],
-   "compare": [],
+   "compare": [
+    {
+     "aspect": "Finding learning content",
+     "before": "Content spread across 12 separate daily posts.",
+     "now": "One summary table with every topic and matching course."
+    }
+   ],
    "numbers": [
     {
      "value": "12",
      "label": "Associate-level exam vouchers in the giveaway"
     }
    ],
-   "talk": [],
+   "talk": [
+    "What skills does your team need most over the next year?",
+    "The 12-day list gives a free starting point for networking, security and automation topics.",
+    "Networking Academy and Cisco U. can support staff who are working toward Associate-level certifications.",
+    "The giveaway closes February 1, 2027, so staff who want to enter need to act soon."
+   ],
    "source": "Cisco Blogs",
    "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-12",
    "origin": "auto+ai",
@@ -32,15 +42,15 @@
    "raw_title": "Day 12: Everything We Covered and What to Learn Next",
    "kind": "blog",
    "src_ok": true,
-   "plain": "This is the closing post of a 12-day series of free learning lessons from Cisco about technology topics such as computer networks, security and AI. It gathers all the lessons in one list and suggests which ones to start with depending on whether someone is a beginner, studying for a certificate, or interested in automation or security. It also reminds readers of a prize draw where 12 people can win a free exam for an entry-level Cisco certification. Nothing in it is a new product or a sales change.",
-   "problem": "People who want to learn networking, security, automation or AI often do not know where to start or which free resources to use. Scattered lessons make it hard to follow a clear learning path.",
-   "before": "During the 12-day series, lessons were published as separate daily posts, so readers had to find and track each one themselves.",
-   "now": "The final post collects all 12 topics in one table, pairing each with a Cisco U. tutorial and a Networking Academy course. It also gives starting suggestions for beginners, certification candidates, automation learners and security learners.",
-   "customer_impact": "Learners and new IT staff get a clear free path to build skills, and those aiming for certification get a chance at a free exam.",
-   "commercial": "This is a learning and certification marketing post with no product to sell. It can still help SEs point prospects and junior staff at free Cisco U. resources, which builds goodwill and future skills in the market. The certification giveaway may be a useful prompt for customers' staff to engage with Cisco certifications.",
-   "buyers": "Not a sales item. Relevant for customer IT managers and training leads, and for partners running skills programmes.",
-   "pitch": "Cisco has just finished 12 days of free learning lessons covering networking, security, AI and automation. The final post gathers them all and suggests where to start. It is a good resource to share with your team, and there is a chance to win a free Associate-level certification exam.",
-   "next": "Giveaway entries close on February 1, 2027, and winners are notified on February 2, 2027.",
+   "plain": "Cisco ran a series of free short lessons over 12 days, covering topics from artificial intelligence to network security. This final post lists all the lessons in one place and suggests where a newcomer might start. It also offers a chance to win a free certification exam for people studying for an entry-level Cisco qualification. There is nothing new for a customer to buy or act on.",
+   "problem": "Many people studying IT and networking do not know where to start or what to learn next. The series tries to give them a clear path through the topics.",
+   "before": "Learners had to find the 12 separate daily posts and their matching courses themselves, with no single list to follow.",
+   "now": "The post brings all 12 topics, and their linked Cisco U. tutorials and Networking Academy courses, into one table. It also suggests starting paths for beginners, people working toward a certification, automation learners and security-focused learners. A giveaway of 12 Associate-level exam vouchers is open until February 1, 2027.",
+   "customer_impact": "Customers' staff or students can use the list to plan their own training. It has no direct effect on products or services.",
+   "commercial": "This is a learning resource rather than a sales item. It can be shared with customers who run training or want to grow their teams' skills, which can support later adoption conversations. Certification interest may also lead to discussions about Networking Academy or Cisco U. subscriptions.",
+   "buyers": "Customer IT training leads, HR or learning and development teams, and network engineers early in their careers.",
+   "pitch": "Cisco has just finished a 12-day series of free learning tutorials covering networking, security and AI. The final post brings them all together with a suggested path for each type of learner. It is a useful resource to share with customers who are building their teams' skills.",
+   "next": "Giveaway entry closes February 1, 2027, and winners are notified February 2, 2027.",
    "next_date": "2027-02",
    "glossary": [
     {
@@ -49,23 +59,24 @@
     },
     {
      "term": "Networking Academy",
-     "meaning": "Cisco's programme that offers free or low-cost IT and networking courses worldwide."
+     "meaning": "Cisco's programme offering free and low-cost IT and networking courses to students and schools."
     },
     {
      "term": "Associate-level certification",
-     "meaning": "An entry-level professional qualification from Cisco, proving basic skills in a technology area."
+     "meaning": "An entry-level professional Cisco qualification, such as CCNA."
     },
     {
-     "term": "Access Control List (ACL)",
-     "meaning": "A set of rules on a network device that decides which traffic is allowed or blocked."
+     "term": "ACL",
+     "meaning": "Access Control List, a set of rules on a network device that decides which traffic is allowed through."
     },
     {
-     "term": "MCP server",
-     "meaning": "A tool that lets AI assistants safely connect to and control other systems, such as network devices."
+     "term": "LLM",
+     "meaning": "Large Language Model, the type of AI system behind chat tools that generate text."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2,
+   "objection": "Question: Is this free training useful for our business, or just for students? Answer: The courses are free and cover practical skills such as ACLs, automation and security basics, which help staff support and manage Cisco environments day to day."
   },
   {
    "id": "day-11-build-an-mcp-server-to-manage-cisco-devices-f9ac6e",
@@ -260,36 +271,41 @@
    "id": "day-9-trace-and-filter-traffic-inside-the-linux-ke-36d721",
    "date": "2026-12-29",
    "area": "Networking",
-   "product": "Cisco U. tutorial, Cisco Networking Academy, eBPF (Linux)",
-   "title": "Day 9 of 12 Days of Learning: free eBPF tutorial on tracing Linux traffic",
-   "summary": "Cisco's Day 9 learning post points to a free Cisco U. tutorial on eBPF, a way to observe and filter traffic inside the Linux kernel. It is a training entry in the 12 Days of Learning series, with a giveaway open until February 2027.",
+   "product": "Cisco U. (eBPF tutorial), Cisco Networking Academy, Isovalent",
+   "title": "Day 9 tutorial teaches eBPF tracing and packet filtering inside Linux, free on Cisco U.",
+   "summary": "Day 9 of the 12 Days of Learning series points to a free Cisco U. tutorial on eBPF, a way to watch and filter network traffic inside the Linux kernel. It is a learning resource for engineers who want to understand how network traffic is handled on Linux hosts.",
    "status": "Insight",
    "impact": "Low",
    "details": [
-    "Post is Day 9 of the 12 Days of Learning series, published 29 December 2026",
-    "Free Cisco U. tutorial: Introduction to eBPF; a follow-up Packet Filtering with eBPF tutorial is also recommended",
-    "Covers tracing system calls, filtering packets and the BPF Compiler Collection toolkit",
-    "Recommended starting point is free from Cisco Networking Academy (Linux Essentials, LPI exam prep)",
-    "Giveaway: 12 Cisco Associate-level (CCNA) exam vouchers, entry by 1 February 2027"
+    "Part of the Day 9 entry in the 12 Days of Learning series, dated 29 December 2026.",
+    "Paired with the Cisco U. tutorial 'Introduction to Extended Berkeley Packet Filter (eBPF)'.",
+    "Follow-up: Packet Filtering with eBPF tutorial, ebpf.io and interactive labs at isovalent.com/labs.",
+    "Recommended prerequisite: Linux Essentials on Cisco Networking Academy, preparing for the LPI Linux Essentials exam.",
+    "Giveaway: enter by 1 February 2027 for one of 12 Cisco Associate-level exam vouchers."
    ],
    "compare": [
     {
-     "aspect": "Changing Linux traffic handling",
-     "before": "Rewrite kernel source code or load a custom kernel module",
-     "now": "Run small sandboxed eBPF programs triggered by events, with a verifier check first"
+     "aspect": "Changing kernel behaviour",
+     "before": "Required rewriting kernel source code or loading a custom kernel module.",
+     "now": "Small sandboxed eBPF programs run in the kernel when events occur, with a verifier checking them first."
     }
    ],
    "numbers": [
     {
      "value": "12",
-     "label": "CCNA exam vouchers in the giveaway"
+     "label": "Cisco Associate-level exam vouchers in the giveaway"
     },
     {
      "value": "1 Feb 2027",
      "label": "Giveaway entry deadline"
     }
    ],
-   "talk": [],
+   "talk": [
+    "Do your network engineers have much experience with Linux hosts, or does traffic on those servers sit outside their view?",
+    "eBPF lets teams see and filter traffic inside the Linux kernel without rewriting it, which is useful where apps and containers run.",
+    "Cisco U. offers a free hands-on tutorial on tracing and filtering with eBPF, with a Linux Essentials course as a starting point.",
+    "This is a learning item, so position it as skills-building that supports later discussions on Isovalent and observability."
+   ],
    "source": "Cisco Blogs",
    "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-9",
    "origin": "auto+ai",
@@ -297,45 +313,45 @@
    "raw_title": "Day 9: Trace and Filter Traffic Inside the Linux Kernel with eBPF",
    "kind": "blog",
    "src_ok": true,
-   "plain": "This is a training post from Cisco's learning team, not a new product. It points to a free online lesson about a technique that lets people watch and filter network traffic inside the core of the Linux operating system, which runs many servers. The lesson is aimed at engineers with solid Linux skills and is the most advanced topic in this holiday series so far. There is nothing new to buy or switch on.",
-   "problem": "Engineers often cannot see what is happening inside Linux systems that run applications and containers, and changing the core of the system is risky. This makes network traffic hard to understand on the servers that carry it.",
-   "before": "To change how the Linux core handled traffic, people usually had to rewrite kernel source code or load a custom kernel module, which is slow and risky.",
-   "now": "The post explains that eBPF lets users run small sandboxed programs triggered by events such as system calls or arriving packets. A verifier checks each program before it runs to help keep the kernel safe. A free Cisco U. tutorial walks through tracing system calls and filtering packets.",
-   "customer_impact": "Engineers gain a free way to learn how to see and filter traffic on Linux hosts. No change to any customer environment is required.",
-   "commercial": "There is no product or licence to sell from this post. It can support skills-building conversations with customers' network and platform teams, and may help with Networking Academy or CCNA enrolment.",
-   "buyers": "Not a sales item. Relevant for customer network engineers and Linux or platform teams who want upskilling, and for SEs supporting Networking Academy or certification discussions.",
-   "objection": "\"We have no time for training.\" Answer: the lessons are free and can be taken in short steps, and the post says none of it needs to happen in one sitting.",
-   "pitch": "Cisco's free learning series this week includes a tutorial on eBPF, a way to see and filter traffic inside Linux servers without rewriting their core software. It is aimed at engineers with solid Linux skills. It is a useful way to build skills that connect networking, observability and security on the same hosts.",
-   "next": "The giveaway closes on 1 February 2027. The series continues with daily posts.",
+   "plain": "This is a free lesson from Cisco about a technology that lets people watch and control network data at the very core of a computer's operating system. The core is called the kernel, and it handles almost everything a computer does. Normally, changing the kernel is hard and risky, but this technology lets small, safe programs run there without rewriting it. The lesson is for learners and is aimed at technical staff rather than a product for sale.",
+   "problem": "Network traffic passes through the Linux kernel on every host, but the kernel is hard to observe and risky to change. Engineers need a safe way to see and control that traffic where their applications run.",
+   "before": "Seeing or changing what happens inside the Linux kernel usually meant rewriting kernel source code or loading a custom kernel module. Both are complex and carry risk to the system.",
+   "now": "The article points learners to a free Cisco U. tutorial that teaches eBPF, which runs small sandboxed programs in the kernel when events occur. A verifier checks each program before it runs to help keep the kernel safe. The lesson covers tracing system calls and filtering packets, and introduces the BPF Compiler Collection toolkit.",
+   "customer_impact": "Engineers gain a safe, hands-on way to understand traffic on Linux hosts, which helps them work across networking, observability and security.",
+   "commercial": "This is a learning resource with no direct product sale. It can support skills-building conversations with customers and partners and link to certification paths like CCNA, which can help with future Cisco adoption.",
+   "buyers": "Network engineers, Linux platform teams, and training or skills managers at customers and partners.",
+   "objection": "Customer: 'Why should my network team learn kernel technology?' Answer: Traffic on Linux hosts is now part of the network, and eBPF shows what is happening there. The lesson is free and builds skills without a purchase.",
+   "pitch": "Cisco's Day 9 learning lesson explains eBPF, a way to watch and filter network traffic inside the Linux operating system safely. It needs no kernel rewrites, and the tutorial is free on Cisco U. It is a good way to build skills that network and Linux teams increasingly need.",
+   "next": "Giveaway entries close on 1 February 2027.",
    "next_date": "2027-02",
    "glossary": [
     {
      "term": "eBPF",
-     "meaning": "A technology that runs small, safe programs inside the Linux operating system core to watch or act on events such as network packets."
+     "meaning": "A technology that runs small, safe programs inside the Linux operating system core to watch or filter activity."
     },
     {
      "term": "Linux kernel",
-     "meaning": "The central core of the Linux operating system that controls the computer's hardware and traffic."
-    },
-    {
-     "term": "Cisco U.",
-     "meaning": "Cisco's free online learning platform that hosts tutorials and courses."
-    },
-    {
-     "term": "Cisco Networking Academy",
-     "meaning": "Cisco's programme offering free and paid networking and IT courses."
-    },
-    {
-     "term": "CCNA",
-     "meaning": "Cisco Certified Network Associate, an entry-level networking certification."
+     "meaning": "The core part of the Linux operating system that controls the computer's hardware and programs."
     },
     {
      "term": "Packet",
      "meaning": "A small chunk of data sent across a network."
+    },
+    {
+     "term": "System call",
+     "meaning": "A request a program makes to the operating system, such as opening a file or sending data."
+    },
+    {
+     "term": "Packet filtering",
+     "meaning": "Selecting which network data is allowed through or examined based on set rules."
+    },
+    {
+     "term": "Cisco U.",
+     "meaning": "Cisco's online learning platform that hosts free tutorials and courses."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2
   },
   {
    "id": "day-8-how-ssh-password-cracking-works-and-how-to-d-dec7c6",
@@ -704,40 +720,40 @@
    "date": "2026-12-24",
    "area": "Networking",
    "product": "Cisco CCNA, Cisco Networking Academy, Cisco U.",
-   "title": "Day 4 of 12 Days of Learning: free hands-on tutorial on building your first ACL",
-   "summary": "Cisco's Day 4 learning post offers a free CCNA tutorial on configuring an access control list (ACL) that filters network traffic. It also includes a giveaway of 12 CCNA exam vouchers for entries by 1 February 2027.",
+   "title": "Day 4 tutorial teaches building a first access control list, free on Cisco U.",
+   "summary": "Day 4 of the 12 Days of Learning offers a free hands-on CCNA tutorial on configuring a first access control list (ACL) to filter network traffic. It also promotes a February 2027 giveaway of 12 CCNA exam vouchers.",
    "status": "Insight",
    "impact": "Low",
    "details": [
     "Free CCNA tutorial: Configure Your First ACL",
-    "Example: extended ACL blocks guest network SSH access, permits everything else",
-    "Applied inbound on router GigabitEthernet 0/1 interface",
-    "Key rules: order matters, implicit deny drops unmatched traffic, wildcard 0 means must match and 1 means ignore",
-    "Giveaway: 12 Cisco Associate-level exam vouchers on 2 February 2027; sign up by 1 February 2027",
-    "Free Networking Basics course on Cisco Networking Academy recommended as a starting point for CCST preparation"
+    "Video covers standard and extended ACLs, numbered and named ACLs, and wildcard masks",
+    "Standard ACLs match source IP only; extended ACLs match source and destination IP, protocol and port",
+    "Example: extended ACL blocks guest network SSH access and permits everything else, applied inbound on GigabitEthernet 0/1",
+    "Giveaway: 12 Cisco Associate-level exam vouchers; sign up by 1 February 2027; drawing on 2 February 2027",
+    "Networking Basics on Cisco Networking Academy is a free prerequisite for CCST preparation"
    ],
    "compare": [
     {
-     "aspect": "Learning an ACL",
-     "before": "Concepts spread across separate material",
-     "now": "A free guided tutorial with a hands-on build and video"
+     "aspect": "Learning access control",
+     "before": "Self-directed study with no hands-on starting point",
+     "now": "Free guided tutorial and video on building a first ACL"
     }
    ],
    "numbers": [
     {
      "value": "12",
-     "label": "CCNA exam vouchers in the giveaway"
+     "label": "Free Cisco Associate-level exam vouchers in the giveaway"
     },
     {
-     "value": "1 Feb 2027",
-     "label": "Entry deadline for the giveaway"
+     "value": "Day 4",
+     "label": "Of the 12 Days of Learning series"
     }
    ],
    "talk": [
-    "Discovery question: How are you preparing your newer network engineers for security basics?",
-    "The free CCNA ACL tutorial gives a hands-on start without cost.",
-    "Networking Basics on Networking Academy is a free route before CCST.",
-    "The giveaway closes 1 February 2027 and is separate from calendar sign-up."
+    "Discovery question: How does your team currently train junior engineers on access control?",
+    "The free CCNA tutorial gives hands-on practice with ACLs at no cost.",
+    "Networking Academy offers a free Networking Basics course as a starting point for new staff.",
+    "Certification paths such as CCNA and CCST give teams a clear skills roadmap."
    ],
    "source": "Cisco Blogs",
    "url": "https://blogs.cisco.com/learning/12-days-of-learning-2026-day-4",
@@ -746,40 +762,45 @@
    "raw_title": "Day 4: Configure Your First ACL: A Hands-On Start to Network Security",
    "kind": "blog",
    "src_ok": true,
-   "plain": "This is a free learning day from Cisco's 12 Days of Learning series, aimed at people new to computer networks. It explains a basic tool called an access control list, which is a set of rules that lets a network allow or block certain traffic. A free hands-on tutorial and a prize draw for certification exam vouchers are included. It is training content rather than a product update, so there is nothing new to sell.",
-   "problem": "New network engineers need to control which devices can reach each other, and a poorly set up filter can either leave systems open or block normal work. Learning how to write these rules safely is an early and important skill.",
-   "before": "Learners had to piece together ACL concepts from separate sources, without a guided, hands-on exercise to build a first rule set.",
-   "now": "The post points to a free CCNA tutorial and video covering standard and extended ACLs, numbered and named ACLs, and wildcard masks. It gives a worked example that blocks SSH access from a guest network and permits all other traffic.",
-   "customer_impact": "Customers' new engineers can learn basic traffic filtering at no cost. The post does not change any product or service.",
-   "commercial": "There is no direct product sale here. It can support conversations about certification pathways and skills development, which can lead to Networking Academy or training conversations with customers who are building their teams.",
-   "buyers": "Learning and certification leads, network engineering managers, and Networking Academy partners.",
-   "pitch": "Cisco's Day 4 learning post gives new network engineers a free, hands-on tutorial on access control lists, the rules that decide which traffic a network lets through. It also explains the basic concepts in plain terms. It's a useful resource to share with teams building their skills, with a chance to win CCNA exam vouchers by 1 February 2027.",
-   "next": "Giveaway entries close 1 February 2027; winners are drawn for exam vouchers on 2 February 2027.",
+   "plain": "This is a free lesson for people learning to manage computer networks. It shows how to set up a list of rules that lets a network router allow or block certain traffic, such as stopping guest users from reaching devices over a remote-access connection. Knowing this basic skill is a core step in learning network security. The post also offers a chance to win a free certification exam voucher.",
+   "problem": "New network engineers need to control which traffic can reach which devices, but many find the rules for doing this confusing. Without this skill, networks can expose devices to unwanted access.",
+   "before": "Learners had to find their own way to understand how access control lists work, with no simple starting point.",
+   "now": "The post points learners to a free, hands-on CCNA tutorial and a video that explains standard and extended ACLs, numbered and named ACLs, and wildcard masks. It highlights three key ideas: rules are checked top to bottom, traffic matching no rule is denied, and wildcard masks differ from subnet masks.",
+   "customer_impact": "Customers' junior staff can build practical network security skills for free, which supports a stronger team capable of managing access controls.",
+   "commercial": "Useful for account teams building skills relationships with customer training or HR departments. It can support conversations about CCNA certification pathways and Networking Academy programmes. Not a direct product sale.",
+   "buyers": "Network engineering managers, training leads, HR or learning and development teams, and early-career network staff.",
+   "pitch": "Cisco is offering a free hands-on tutorial that teaches the basics of access control lists, the rules that decide which network traffic is allowed through. It's a practical way for new network engineers to build core security skills at no cost. Cisco also offers a chance to win CCNA exam vouchers.",
+   "next": "Giveaway entries close 1 February 2027, with winners drawn on 2 February 2027.",
    "next_date": "2027-02",
    "glossary": [
     {
-     "term": "Access control list (ACL)",
-     "meaning": "An ordered set of rules that a network device uses to allow or block traffic."
+     "term": "ACL (access control list)",
+     "meaning": "An ordered list of rules that a network device uses to decide which traffic to allow or block."
     },
     {
      "term": "CCNA",
-     "meaning": "Cisco Certified Network Associate, an entry-level Cisco networking certification."
+     "meaning": "Cisco Certified Network Associate, an entry-level Cisco certification for networking professionals."
+    },
+    {
+     "term": "SSH",
+     "meaning": "A secure way to remotely log in to and control a network device over a connection."
+    },
+    {
+     "term": "Router",
+     "meaning": "A network device that directs data between different networks."
     },
     {
      "term": "Exam voucher",
-     "meaning": "A prepaid code that pays for taking a certification exam."
+     "meaning": "A code that pays for or provides a certification exam attempt."
     },
     {
-     "term": "Wildcard mask",
-     "meaning": "A pattern of numbers used in ACL rules to say which parts of an address must match."
-    },
-    {
-     "term": "Extended ACL",
-     "meaning": "A more detailed type of ACL that checks source and destination addresses, protocol and port."
+     "term": "Cisco U.",
+     "meaning": "Cisco's free online learning platform with courses and tutorials."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2,
+   "objection": "Question: Is this relevant to our business if we're not training people? Answer: It's a free, no-commitment resource; it's mainly useful for building the skills your engineers will need to manage access controls safely."
   },
   {
    "id": "notestradamus-notes-to-predict-closed-llm-behavior-52d98e",
@@ -2329,23 +2350,30 @@
    "date": "2026-12-17",
    "area": "Partners & Company",
    "product": "Cisco Silicon One",
-   "title": "Meet three Cisco ASIC engineers building Silicon One chips and tools",
-   "summary": "Cisco profiles three ASIC (chip design) engineers from Serbia, Armenia and the wider global team who work on Silicon One networking chips. It is a career and culture feature with no new product, availability or capability to sell.",
+   "title": "Cisco profiles three ASIC engineers building Silicon One chips and tools",
+   "summary": "Cisco's People@Cisco blog profiles three ASIC engineers who work on Silicon One, Cisco's in-house networking chip family. It describes their roles and growth at Cisco, with a link to open Silicon One team roles.",
    "status": "Insight",
    "impact": "Low",
    "details": [
-    "Silicon One is a unified, programmable architecture with device families for switching, routing, access and AI networking.",
-    "Cisco designs its silicon together with its systems, software and optics.",
-    "Engineers cover chip verification, design flow tools (RTL to GDSII) and RTL coding.",
-    "The article is a People@Cisco career feature dated 17 December 2026.",
-    "It includes an invitation to explore ASIC openings on the Silicon One team."
+    "Cisco Silicon One is a unified, programmable chip architecture covering switching, routing, access and AI-networking roles.",
+    "Cisco designs its own silicon together with its systems, software and optics, giving it control over performance and efficiency.",
+    "Featured engineers: Dušica Kukrić (verification, Serbia), Lusine Martirosyan (ASIC Technical Leader, Armenia) and Yihan Wang (ASIC Design Engineer).",
+    "Lusine helped build a common design flow that works across chip projects.",
+    "Article links to open roles on the Cisco Silicon One team."
    ],
-   "compare": [],
+   "compare": [
+    {
+     "aspect": "Focus",
+     "before": "Not covered in the article",
+     "now": "Career stories of engineers who design Silicon One chips"
+    }
+   ],
    "numbers": [],
    "talk": [
-    "Ask the customer how much their network performance depends on the chips inside their equipment.",
-    "Silicon One is Cisco's own programmable chip family, designed together with its software and optics.",
-    "Use this as background if asked how Cisco engineers its silicon in-house."
+    "Discovery question: How important is it to you that your network vendor designs its own chips?",
+    "Cisco Silicon One is one architecture spanning switching, routing, access and AI networking.",
+    "Designing chips alongside systems, software and optics gives Cisco more control over performance and efficiency.",
+    "Cisco is hiring for Silicon One roles if your team is looking for engineering talent."
    ],
    "source": "Cisco Newsroom",
    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/what-do-asic-engineers-do-at-cisco.html",
@@ -2354,34 +2382,30 @@
    "raw_title": "What Do ASIC Engineers Do at Cisco?",
    "kind": "news",
    "src_ok": true,
-   "plain": "Cisco builds its own computer chips for networking equipment, and these chips decide how fast and efficiently data moves. This article introduces three engineers who design and check those chips, and explains what their jobs involve. It is about people and careers rather than a new product. There is nothing new to sell or act on from it.",
-   "problem": "The article does not describe a customer problem. It explains the people behind Cisco's in-house chip work, which supports performance and efficiency for customers indirectly.",
-   "before": "The article gives no earlier state of the work or of any product. It describes the current roles of the engineers.",
-   "now": "Cisco describes Silicon One as a unified, programmable chip architecture spanning switching, routing, access and AI networking. Its ASIC engineers design chip logic, find problems before manufacture and build tools used across projects. Three engineers describe their roles in Serbia, Armenia and the global team.",
-   "customer_impact": "The article gives customers no new capability. It indirectly reflects Cisco's control over the performance and efficiency of its silicon.",
-   "commercial": "There is no product, licence or service to sell from this feature. It may help SEs talk about Cisco's in-house silicon strategy if a customer asks about Silicon One's engineering depth. It is otherwise a recruiting piece.",
-   "buyers": "No buyer audience. Relevant only to recruiting or talent teams.",
-   "pitch": "Cisco designs its own networking chips under the Silicon One name, and this article shows some of the engineers who build them. It is a career story, not a product launch. It is useful background if a customer asks how deep Cisco's chip expertise goes.",
+   "plain": "Cisco makes its own computer chips that sit inside its network equipment and help move data quickly. This article is a career story about three engineers who design and test those chips, in Serbia, Armenia and elsewhere. It explains what their jobs involve and how the team supports growth. There is no new product or change for customers to act on.",
+   "problem": "Networks must carry more data using less power as AI grows, and that depends on the chips inside the equipment. The article does not describe a specific customer problem being solved.",
+   "before": "The article does not describe earlier ways of working or earlier chip designs.",
+   "now": "The article profiles three ASIC engineers in Serbia, Armenia and elsewhere who design chip logic, check designs for faults before manufacture, and build shared tools. Their work supports the Silicon One family, which Cisco designs alongside its systems, software and optics. The article describes their roles and career growth rather than a new product.",
+   "customer_impact": "There is no direct change for customers. The article shows the people behind the Silicon One chips that power Cisco's networking products.",
+   "commercial": "There is no product, licence or price change to sell. SEs can use it as background when a customer asks how Cisco controls its own chip design. It is also a useful link for candidates who ask about careers.",
+   "buyers": "No customer buyer is targeted. For recruiting questions, refer candidates to Cisco talent teams or the Silicon One team listings.",
+   "pitch": "Cisco designs its own networking chips, called Silicon One, and builds them together with its software, systems and optics. This article profiles three engineers who design and test those chips. It is background on how Cisco controls performance, not a new product to buy.",
    "glossary": [
     {
-     "term": "Silicon One",
-     "meaning": "Cisco's own family of networking chips that can be programmed and used across switching, routing and AI networking."
+     "term": "ASIC",
+     "meaning": "A custom-built chip designed for one specific job rather than general use."
     },
     {
-     "term": "ASIC",
-     "meaning": "Application-specific integrated circuit, a chip designed for one particular job rather than general use."
+     "term": "Silicon One",
+     "meaning": "Cisco's family of in-house networking chips that run switching, routing and AI networking equipment."
     },
     {
      "term": "RTL",
-     "meaning": "Register-Transfer Level, a written description of how a chip's logic works before it is manufactured."
+     "meaning": "Register-Transfer Level, a way of describing how a chip's logic works before it is manufactured."
     },
     {
      "term": "GDSII",
-     "meaning": "A standard file format that holds the final physical layout of a chip, sent to the factory that makes it."
-    },
-    {
-     "term": "Foundry",
-     "meaning": "The factory that manufactures the chips from the final design files."
+     "meaning": "The standard file format that holds the final chip layout sent to the manufacturer."
     },
     {
      "term": "Optics",
@@ -2389,52 +2413,59 @@
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2,
+   "objection": "Question: Does Cisco's in-house chip work affect what I can buy? Answer: The article describes engineering roles and does not announce a product change. Silicon One's common architecture is what supports the switching, routing and AI networking products customers already use."
   },
   {
    "id": "from-the-antarctic-peninsula-a-call-to-global-acti-6976ba",
    "date": "2026-12-17",
    "area": "Partners & Company",
-   "product": "Fault Managed Power (FMP), Panduit FMP switches, Cisco Engineering Sustainability Office",
-   "title": "Cisco and NTT DATA push Fault Managed Power as a safer, greener power option",
-   "summary": "Cisco's energy networking lead describes Fault Managed Power, a touch-safe power distribution approach being developed with NTT DATA and Panduit for buildings and data centres. The piece is mainly a sustainability interview from an Antarctic expedition, so it is a background story rather than a product launch.",
+   "product": "Fault Managed Power (FMP), Panduit FMP switches",
+   "title": "Cisco's Fault Managed Power pitches safer, leaner power for AI-era data centres",
+   "summary": "Cisco's energy networking lead describes Fault Managed Power, a touch-safe power distribution approach being developed with NTT DATA and Panduit. It is presented as a sustainability and efficiency story rather than a new product launch.",
    "status": "Insight",
    "impact": "Low",
    "details": [
-    "Fault Managed Power is described as touch-safe power that removes multiple AC/DC conversions and distributed UPS systems.",
-    "Cisco is partnering with Panduit to offer FMP switches.",
-    "Cisco is still working on industry standards and regulations for FMP.",
-    "NTT has been a Cisco partner for 35 years and was an early proponent of FMP.",
-    "Cisco's Engineering Sustainability Office was founded five years ago and standardised five key energy metrics across the portfolio.",
-    "The expedition was on the research vessel Magellan Explorer with more than 70 participants."
+    "FMP is described as touch-safe power that builds on Cisco's Power over Ethernet portfolio.",
+    "Removes the need for multiple AC/DC conversions and distributed UPS systems, according to Cisco.",
+    "Panduit partnership to offer FMP switches.",
+    "Cisco and industry standards and regulations are still in progress.",
+    "Five key energy metrics standardised across Cisco's portfolio.",
+    "Work with NTT DATA, a Cisco partner for 35 years, on integrated solutions for critical infrastructure.",
+    "A documentary called A Better Way is being produced."
    ],
    "compare": [
     {
-     "aspect": "Power delivery",
+     "aspect": "Power distribution",
      "before": "Multiple AC/DC conversions and distributed UPS systems",
-     "now": "Touch-safe Fault Managed Power without multiple conversions or distributed UPS"
+     "now": "Touch-safe Fault Managed Power, removing those conversion steps and UPS units, according to Cisco"
     },
     {
-     "aspect": "Energy measurement",
-     "before": "No common energy metrics across the portfolio",
-     "now": "Five key energy metrics standardised across Cisco's portfolio"
+     "aspect": "Energy reporting",
+     "before": "No common energy measurement across the portfolio",
+     "now": "Five standardised energy metrics across Cisco's portfolio"
     }
    ],
    "numbers": [
     {
-     "value": "35 years",
-     "label": "NTT partnership with Cisco"
-    },
-    {
      "value": "5",
      "label": "Standardised energy metrics across Cisco's portfolio"
+    },
+    {
+     "value": "35 years",
+     "label": "NTT partnership with Cisco"
     },
     {
      "value": "70+",
      "label": "Expedition participants from business, academia and industry"
     }
    ],
-   "talk": [],
+   "talk": [
+    "Discovery question: How are power and energy costs shaping your data centre or campus plans this year?",
+    "Cisco is developing Fault Managed Power, a touch-safe approach that aims to cut energy conversion losses.",
+    "FMP switches are being offered with Panduit, while industry standards are still being finalised.",
+    "Cisco has standardised five energy metrics across its portfolio to give customers trusted energy data."
+   ],
    "source": "Cisco Newsroom",
    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/from-the-antarctic-peninsula-a-call-to-global-action.html",
    "origin": "auto+ai",
@@ -2442,40 +2473,44 @@
    "raw_title": "From the Antarctic Peninsula, a call to global action",
    "kind": "news",
    "src_ok": true,
-   "plain": "Cisco is working on a new way to deliver electricity to equipment in buildings and data centres, called Fault Managed Power. It sends power in a way that is safe to touch and needs fewer conversion steps, which can waste energy. This interview, recorded on an Antarctic expedition, explains the idea and Cisco's sustainability goals. There is no new product to buy or order in this article.",
-   "problem": "Power distribution in buildings, campuses and data centres uses a lot of energy, needs multiple conversion steps and often relies on distributed battery backups. As AI drives rapid data centre growth, this makes power systems harder to scale efficiently and safely.",
-   "before": "Power systems typically rely on several AC/DC conversions and distributed UPS units, which waste energy and add material and installation effort. Standard power distribution is not touch-safe in the same way.",
-   "now": "Cisco is building on its Power over Ethernet portfolio with Fault Managed Power, which is touch-safe and removes the need for multiple AC/DC conversions and distributed UPS systems. Cisco is partnering with Panduit to offer FMP switches while it works on industry standards and regulations. The article says the technology is still in development alongside standards work, with a planned documentary called A Better Way.",
-   "customer_impact": "Customers building or retrofitting buildings and data centres may eventually get more efficient, safer power options. Today this is early-stage and tied to standards work, so it is a conversation starter rather than a purchase.",
-   "commercial": "FMP is not yet a sellable product in this article, so SEs should not forecast it in deals. It can be used to open conversations about sustainability and data centre efficiency with facilities and sustainability leaders. Watch for FMP switch availability from the Panduit partnership.",
-   "buyers": "Sustainability leads, facilities and data centre infrastructure managers, and energy or building management teams.",
-   "objection": "Pushback: Is this available to buy now? Answer: No, the article describes ongoing development and standards work with Panduit, so position it as a future option and check with the product team before committing to timelines.",
-   "pitch": "Cisco is developing Fault Managed Power, a way to deliver touch-safe electricity that avoids several energy-wasting conversion steps. It is being built with Panduit for switches and aims to make buildings and data centres more efficient and safer. It is still in development alongside industry standards, so it is one to discuss as a future sustainability option.",
-   "next": "Cisco plans a documentary called A Better Way on FMP and sustainability; no release date is given in the article.",
+   "plain": "This is a feature interview about a trip to Antarctica, where a Cisco executive talked about a new way to deliver electrical power to buildings and data centres. The power method, called Fault Managed Power, is designed to be safe to touch and to waste less energy. Cisco says it is still working on industry rules for it. The article is mainly about sustainability and awareness, not a product you can order today.",
+   "problem": "Data centres and buildings use a lot of energy and power systems with many conversion steps and backup units, which can be costly, wasteful and hard to install. Scaling new energy-efficient designs is also slow, and many people are unaware that better options exist.",
+   "before": "Power distribution in buildings and data centres typically relies on multiple AC/DC conversions and distributed UPS systems. Each conversion step loses some energy.",
+   "now": "Cisco is working on Fault Managed Power, which it describes as touch-safe and able to remove the need for multiple conversions and distributed UPS systems. Cisco has partnered with Panduit to offer FMP switches while industry standards and regulations are still being developed. Cisco has also set five energy metrics standardised across its portfolio, as a foundation for energy telemetry.",
+   "customer_impact": "Customers looking to cut energy use and simplify installation in buildings, campuses and data centres may be interested in FMP as it matures. Timelines depend on standards and regulation still in progress.",
+   "commercial": "FMP is not yet a sellable product in this article, so avoid committing to dates or features. It can still open conversations about energy efficiency and sustainability with facilities and data centre teams. The Panduit FMP switches are the closest thing to an offer, so check availability with the account team before discussing them.",
+   "buyers": "Data centre facilities leads, sustainability officers, building and campus infrastructure managers, and Cisco energy networking specialists.",
+   "objection": "Question: Is FMP ready to buy? Answer: Cisco presents it as work in progress, with standards and regulations still being developed. Check current availability with your account team before making any commitment.",
+   "pitch": "Cisco is working on Fault Managed Power, a way to deliver power that is safe to touch and wastes less energy. It aims to remove some of the power conversion steps that cost energy in buildings and data centres. Cisco and Panduit are already offering FMP switches while industry rules are still being written.",
+   "next": "Cisco says it is producing a documentary called A Better Way and continuing work on industry standards and regulations for FMP. No dates were given in the article.",
    "glossary": [
     {
      "term": "Fault Managed Power (FMP)",
-     "meaning": "A power distribution method that limits the electrical current so the cables are safe to touch, even if damaged."
+     "meaning": "A power distribution method designed so that the power is safe to touch and cuts down on wasted energy."
+    },
+    {
+     "term": "Power distribution",
+     "meaning": "The way electricity is carried from the source to equipment in a building or data centre."
     },
     {
      "term": "Power over Ethernet (PoE)",
-     "meaning": "A method of sending electrical power to devices such as phones and access points over the same network cable as data."
-    },
-    {
-     "term": "Panduit",
-     "meaning": "A company that makes cabling and infrastructure products, and which partners with Cisco on FMP switches."
+     "meaning": "A method of sending electrical power through the same network cable that carries data."
     },
     {
      "term": "UPS (uninterruptible power supply)",
-     "meaning": "A battery backup unit that keeps equipment running during a power cut."
+     "meaning": "A battery backup unit that keeps equipment running during power cuts."
+    },
+    {
+     "term": "Panduit",
+     "meaning": "A company that makes cabling and network infrastructure, and which Cisco is working with on FMP switches."
     },
     {
      "term": "AC/DC conversion",
-     "meaning": "Changing electricity between alternating current (used by the grid) and direct current (used by electronics), which loses some energy each time."
+     "meaning": "Changing electricity between alternating current (the mains type) and direct current (battery type), which wastes some energy each time."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2
   },
   {
    "id": "announcing-splunk-cloud-platform-version-10-9-and-275a03",
@@ -3462,29 +3497,29 @@
    "id": "a-rising-young-golf-star-s-journey-to-the-pros-d90e37",
    "date": "2026-12-16",
    "area": "Partners & Company",
-   "product": "None (corporate sponsorship story)",
-   "title": "Cisco-sponsored video profiles rising golfer Evan Pena's path to the pros",
-   "summary": "Cisco's newsroom publishes a video about 18-year-old golfer Evan Pena, who is rising on Stephen Curry's UNDERRATED Golf Tour and the Cisco APGA Invitational. The piece is a sports story with no product, capability or availability change.",
+   "product": "Cisco APGA Invitational, Stephen Curry's UNDERRATED Golf Tour",
+   "title": "Cisco profiles 18-year-old golfer Evan Pena and his route to the pros",
+   "summary": "Cisco's newsroom shares a video profile of 18-year-old golfer Evan Pena, who is rising on Stephen Curry's UNDERRATED Golf Tour and the Cisco APGA Invitational. The piece is a sports-sponsorship story with no product, service or technology update.",
    "status": "Insight",
    "impact": "Low",
    "details": [
-    "Golfer: Evan Pena, 18, from Puerto Rico",
+    "Golfer: Evan Pena, age 18, from Puerto Rico",
     "Events named: Stephen Curry's UNDERRATED Golf Tour and the Cisco APGA Invitational",
-    "Format: video feature, published 16 Dec 2026",
-    "No product, pricing, licence or availability change"
+    "Format: video profile on Cisco Newsroom, dated 16 December 2026",
+    "No product, licence or pricing information"
    ],
    "compare": [
     {
      "aspect": "Focus",
      "before": "Not applicable",
-     "now": "Sports sponsorship and athlete story, not technology"
+     "now": "Sports sponsorship story about a young golfer"
     }
    ],
    "numbers": [],
    "talk": [
-    "Do you run sponsorships or fan experiences where the network is part of the story?",
-    "Cisco supports several sports events, including the APGA Invitational; are you interested in how that kind of work is delivered?",
-    "Use this only as a light rapport point, not as a technical pitch."
+    "Discovery question: Do you have sponsorship or community programmes that your customers or staff care about?",
+    "Cisco backs young athletes through the APGA Invitational and Stephen Curry's UNDERRATED Golf Tour.",
+    "Sports stories like this show how Cisco works with venues and teams, which may lead to a wider conversation about their events."
    ],
    "source": "Cisco Newsroom",
    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/a-rising-young-golf-star-journey-to-the-pros.html",
@@ -3493,45 +3528,62 @@
    "raw_title": "A rising young golf star's journey to the pros",
    "kind": "news",
    "src_ok": true,
-   "plain": "This is a video story about a young golfer named Evan Pena, who is 18 and working his way toward a professional career. Cisco is linked to the golf events he plays in, so the post is about sport and sponsorship rather than technology. There is nothing new to sell or to act on. It is mainly useful as background if a customer brings up Cisco's sports sponsorships.",
-   "problem": "None stated in the article; it profiles a young golfer's career journey rather than a customer problem.",
-   "before": "Not applicable; the article does not describe a prior product or process.",
-   "now": "Cisco's newsroom publishes a video profile of Evan Pena, an 18-year-old golfer from Puerto Rico. The article notes his rise on the UNDERRATED Golf Tour and the Cisco APGA Invitational. No new product or service is announced.",
-   "customer_impact": "None for product decisions. Useful only as background on Cisco's sports sponsorships.",
-   "commercial": "There is no product to sell from this post. It could help an SE open a conversation with a sports, media or hospitality customer about Cisco's sponsorship work, but it does not support a deal on its own.",
-   "buyers": "Not applicable. Marketing or sponsorship teams may be the right contacts if a customer asks about Cisco's sports work.",
-   "pitch": "Cisco has shared a video about a young golfer named Evan Pena, who is working his way toward the pro game. It shows Cisco's links to sports events. It is a sponsorship story, not a product update, so it is mainly a conversation starter.",
+   "plain": "Cisco has shared a short video about a young golfer named Evan Pena, who is 18 and trying to turn professional. It tells his story of learning the game from his father in Puerto Rico. Cisco is a sponsor of a golf event that helps young players, so this is about sport and people rather than anything Cisco sells. There is nothing new for customers to buy or set up.",
+   "problem": "The article does not describe a customer problem. It profiles a young athlete's path into professional golf.",
+   "before": "Not applicable; the article reports no product or process change.",
+   "now": "Cisco published a video profile of Evan Pena, 18, who is rising on Stephen Curry's UNDERRATED Golf Tour and the Cisco APGA Invitational. No new capability, offer or availability is announced.",
+   "customer_impact": "None for product decisions. It may be useful as a conversation starter with sports or hospitality customers who value Cisco's sponsorships.",
+   "commercial": "There is no sales angle for product or services. Cisco's sports sponsorships, such as the Formula 1 and Capitals stories in the related content, can help build relationships with sports and venue customers. Do not present this as a product conversation.",
+   "buyers": "Not applicable. If a customer is interested, the marketing or sponsorship team at Cisco would be the contact.",
+   "pitch": "Cisco has shared a video about Evan Pena, an 18-year-old golfer on Stephen Curry's UNDERRATED Golf Tour and the Cisco APGA Invitational. It is a story about a young athlete rather than a product update. Use it only to open a relationship conversation with sports-focused customers.",
    "glossary": [
     {
      "term": "APGA Invitational",
-     "meaning": "A golf event that Cisco is linked to as a sponsor, in which young golfers compete."
+     "meaning": "A golf event that Cisco supports, which helps young golfers work towards their goals."
     },
     {
      "term": "UNDERRATED Golf Tour",
-     "meaning": "A golf tour backed by Stephen Curry that helps young players reach professional golf."
+     "meaning": "A golf tour backed by Stephen Curry that gives young players a route into the sport."
+    },
+    {
+     "term": "Sports sponsorship",
+     "meaning": "When a company pays to support a sports event or team, usually for brand visibility and goodwill."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2,
+   "objection": "Question: Why should I care about a golf sponsorship? Answer: This post has no product news. It is useful only as background on Cisco's sports work, so keep it out of technical or buying conversations."
   },
   {
    "id": "bridging-pr-and-cyber-research-with-blake-thompson-25eedb",
    "date": "2026-12-16",
    "area": "Partners & Company",
    "product": "Cisco Talos",
-   "title": "Talos PR lead explains why trust and plain language matter for threat research",
-   "summary": "An interview in the Humans of Talos series profiles Blake Thompson Heuer, who runs public relations for Cisco Talos. He explains how he moved from journalism into security PR and why translating technical research for non-specialists is the hard part.",
+   "title": "Talos PR lead shares how he translates technical research for non-experts",
+   "summary": "A Humans of Talos interview profiles Blake Thompson Heuer, who runs public relations for Cisco Talos after a career in journalism. He explains the challenge of making technical security research understandable to non-specialists, and why trust matters most.",
    "status": "Insight",
    "impact": "Low",
    "details": [
-    "Published 16 December 2026 in the Humans of Talos series",
-    "Speaker joined Cisco's security PR team about a year before the interview",
-    "Earlier career included journalism at the Associated Press and Politico, and penetration testing firm Synack",
-    "Full video interview and a YouTube channel are referenced"
+    "Episode of the Humans of Talos series, published 16 December 2026",
+    "Guest is Blake Thompson Heuer, who leads PR for Cisco Talos",
+    "Previously a journalist covering cybersecurity and critical infrastructure, and worked at penetration testing firm Synac",
+    "Joined Cisco's security PR team about a year before the interview",
+    "Full interview available on the Talos YouTube channel"
    ],
-   "compare": [],
+   "compare": [
+    {
+     "aspect": "Communicating research",
+     "before": "Technical findings reached mainly practitioners who could act on them directly",
+     "now": "Findings are being reframed so that non-specialists can understand their importance"
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Question to ask: how does your team currently share security research with executives who are not specialists?",
+    "Talos has built trust in the industry over many years, which customers can rely on when assessing threat information.",
+    "The interview is a useful reference if a customer asks how Talos research is communicated.",
+    "Watch the full interview on the Talos YouTube channel for more background."
+   ],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/bridging-pr-and-cyber-research-with-blake-thompson-heuer/",
    "origin": "auto+ai",
@@ -3539,34 +3591,39 @@
    "raw_title": "Bridging PR and cyber research with Blake Thompson Heuer",
    "kind": "blog",
    "src_ok": true,
-   "plain": "This is a career and culture interview with the person who handles public relations for Cisco's Talos threat research team. It contains no new product, price or capability. The main message is that trust is hard to earn in security and that explaining technical findings clearly to ordinary people is difficult. There is nothing here for a customer to buy or act on.",
-   "problem": "Cyber research is often highly technical, so its value can be lost when it is explained to journalists, executives and the public. Trust in security vendors is also easily damaged.",
-   "before": "The article does not describe a prior process or product change. It covers the speaker's career path from journalism to security PR.",
-   "now": "The interview shares the speaker's career background, from early reporting on critical infrastructure security to joining Cisco's security PR team about a year before the interview. It also sets out his view that clear translation of technical research is central to PR work.",
-   "customer_impact": "None directly. This is background on the people behind Talos research and may help customers understand Talos as a trusted source.",
-   "commercial": "There is no sales motion in this post. It could be useful as a conversation starter about Talos research with security leaders, but it does not support a deal on its own.",
-   "buyers": "Not applicable. Could be shared with marketing or communications teams who want to understand Talos publicity.",
-   "pitch": "This Talos interview features the person who leads public relations for Cisco's threat research team. He talks about why trust is the most valuable asset in security and how hard it is to explain technical findings to non-specialists. It is a good read for anyone who wants to understand how Talos communicates its research.",
+   "plain": "This is an interview with the person who handles media relations for Cisco's Talos security research team. He explains how he moved from reporting on cyber news into security, and how hard it can be to explain complex security findings to people who are not experts. The main message is that trust is hard to earn and easy to lose in security. There is no new product or offer in the piece.",
+   "problem": "Technical security research is valuable only if the people who need it can understand it. Security teams, executives and the public often lack the background to grasp what a finding means.",
+   "before": "Security research was often shared in technical language aimed mainly at practitioners. Translating it for wider audiences relied on individual communicators working through the challenge case by case.",
+   "now": "The interview describes the PR lead's approach: translating technical detail into context that non-practitioners can use. It also offers advice for researchers and PR staff on working together more effectively. No new product or capability is announced.",
+   "customer_impact": "Customers and non-specialist stakeholders may better understand why Talos findings matter. There is no direct change to any product or service.",
+   "commercial": "This is culture and background content with nothing to sell or quote. It may help SEs explain Talos's credibility when talking about its research, but it has no licence, refresh or attach angle.",
+   "buyers": "No specific buyer. Useful context for marketing or communications colleagues working with Talos.",
+   "pitch": "Talos is Cisco's threat intelligence team, and this interview shows how its public relations lead works to make complex security research understandable. The main lesson is that trust is central to security and has to be earned over time. There is no new product to buy, but it helps explain why Talos research is widely respected.",
    "glossary": [
     {
      "term": "Talos",
-     "meaning": "Cisco's threat intelligence team that researches cyber attacks and publishes findings."
+     "meaning": "Cisco's threat intelligence team that researches cyber attacks and publishes findings to help defenders."
     },
     {
      "term": "Public relations (PR)",
-     "meaning": "The work of managing how a company and its experts are presented to the media and the public."
+     "meaning": "The work of managing how an organisation and its findings are communicated to the media and public."
     },
     {
      "term": "Snort rule",
-     "meaning": "A short written instruction that tells a security tool how to spot and block a particular kind of network attack."
+     "meaning": "A written instruction that tells a security tool how to spot and block a specific type of malicious network traffic."
     },
     {
      "term": "Threat intelligence",
      "meaning": "Information about current cyber threats and attackers, used to help organisations defend themselves."
+    },
+    {
+     "term": "Critical infrastructure",
+     "meaning": "Essential systems such as power, water and fuel networks that society depends on."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2,
+   "objection": "Q: Is this relevant to our security purchase? A: Not directly. It is background on Talos's communications team, so it is best used as context on the credibility of Talos research rather than as a product message."
   },
   {
    "id": "5-ways-to-uplevel-identity-compliance-in-2027-25569d",
@@ -4497,36 +4554,41 @@
    "date": "2026-12-15",
    "area": "Security",
    "product": "Isovalent Universe labs, Cilium, eBPF, Tetragon, Shirudo",
-   "title": "eBee winter quest runs December 15 to January 27 with leaderboard and prizes",
-   "summary": "Isovalent is running a free holiday lab competition from December 15 to January 27, with a leaderboard and prizes for the top places. Winners will be announced at the free virtual eBPF Summit 2027, which focuses on security.",
-   "status": "Announced",
+   "title": "Isovalent's eBee winter quest runs hands-on labs over the holidays, with prizes",
+   "summary": "Isovalent's eBee quest lets learners complete hands-on cloud networking and security labs from 15 December to 27 January, competing on a leaderboard. Winners get branded hoodies and eBPF books and are announced at the free eBPF Summit 2027.",
+   "status": "Insight",
    "impact": "Low",
    "details": [
-    "Quest runs December 15 to January 27",
-    "Winners announced at the eBPF Summit 2027 on January 27",
-    "eBPF Summit 2027 is a free virtual conference focused on security",
-    "Prizes: branded hoodies and eBPF Explained copies for top of leaderboard",
-    "Isovalent Universe has seven worlds, covering Cilium, eBPF, Tetragon, Shirudo and more",
-    "Slack support via the Cilium Slack workspace"
+    "Quest runs 15 December 2026 to 27 January 2027",
+    "Seven themed worlds in the Isovalent Universe, including getting started",
+    "Labs are self-guided, real-life environments ending in a challenge",
+    "Prizes: branded hoodies and eBPF explained copies for top of leaderboard",
+    "Winners announced at the free virtual eBPF Summit 2027 (security focus)",
+    "Support via the eBee Quest Slack group in the Cilium Slack"
    ],
    "compare": [
     {
-     "aspect": "Learning approach",
-     "before": "Self-directed study with no common goal",
-     "now": "Gamified quest with badges, leaderboard and prizes"
+     "aspect": "Learning access",
+     "before": "Labs available on demand",
+     "now": "Time-limited holiday quest with badges, leaderboard and prizes"
     }
    ],
    "numbers": [
     {
-     "value": "7",
-     "label": "Worlds in the Isovalent Universe"
+     "value": "15 Dec - 27 Jan",
+     "label": "Quest duration"
     },
     {
-     "value": "Dec 15 - Jan 27",
-     "label": "Quest dates"
+     "value": "7",
+     "label": "Themed worlds in the Isovalent Universe"
     }
    ],
-   "talk": [],
+   "talk": [
+    "Discovery question: Does your team have time to build hands-on eBPF or Cilium skills before next year?",
+    "The eBee quest is free, self-guided and runs until 27 January.",
+    "Labs cover networking, security and observability, with badges to track progress.",
+    "The winners are announced at the free eBPF Summit 2027, which focuses on security."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/virtual-ebee-quest-winter-2026/",
    "origin": "auto+ai",
@@ -4534,41 +4596,45 @@
    "raw_title": "A Virtual ebee Quest for the Winter Holiday 2026-2027",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Isovalent, a Cisco company, is running a free game-style challenge over the winter holidays. People work through hands-on online exercises, earn badges and compete on a public scoreboard for prizes. The exercises teach how modern cloud computer systems are kept secure and observable. It is mainly a learning and engagement event rather than a new product.",
-   "problem": "Security threats and new vulnerabilities appear almost every day, and IT teams need hands-on skills to keep up. Many people want practical training but struggle to find time or a safe place to practise.",
-   "before": "Learners had to find their own courses or labs and work through them without a common goal or recognition. Hands-on practice often meant setting up test environments themselves.",
-   "now": "Isovalent's eBee quest runs from December 15 to January 27 in its Isovalent Universe lab platform. Participants pick a themed world, complete labs in a real working environment, earn badges and compete on a leaderboard. The winners will be announced at the eBPF Summit 2027.",
-   "customer_impact": "Engineers and security staff can build hands-on skills over the holidays at no cost. It is a low-pressure way to learn the security side of cloud and container systems.",
-   "commercial": "This is a free enablement tool rather than a sales offer. SEs can use it to build Isovalent and Cilium skills in their team and to warm up prospects interested in eBPF security. It gives a natural reason to reconnect with technical contacts over the holidays.",
-   "buyers": "Platform engineers, DevOps and security teams, and SEs who want to build technical skills.",
-   "objection": "Why would we spend time on a holiday game? Answer: it is free, self-paced, and the labs are hands-on practice on real environments that can be done in short sessions.",
-   "pitch": "Isovalent is running a free holiday lab challenge from December 15 to January 27. Engineers work through hands-on security and networking labs, earn badges and compete for prizes. It is a free way for your team to build cloud security skills over the holidays.",
-   "next": "Winners will be announced during the eBPF Summit 2027 on January 27.",
+   "plain": "Isovalent, a Cisco company, is running a holiday learning game where people work through practical online exercises. Participants earn badges and compete on a public scoreboard for small prizes. The focus is on building hands-on skills, with a security theme this season. It is a training and engagement activity rather than a product change.",
+   "problem": "Security teams need staff who can handle fast-moving new vulnerabilities, and many people want practical experience rather than theory alone.",
+   "before": "Learners could already use the Isovalent Universe labs, but there was no time-limited holiday challenge with a leaderboard and prizes.",
+   "now": "From 15 December to 27 January, participants can join the eBee quest in the Isovalent Universe and work through self-guided labs. Earned badges track progress, and a leaderboard ranks participants. Winners are announced at the eBPF Summit 2027 on 27 January.",
+   "customer_impact": "Engineers and security staff can build hands-on eBPF, Cilium and security skills over the holidays at no cost.",
+   "commercial": "This is a free engagement activity with little direct sales value. It can help SEs keep technical contacts engaged with eBPF and Cilium skills over the holidays. Use it as a low-pressure conversation starter, not a deal lever.",
+   "buyers": "Platform engineers, DevOps leads and security engineers who are learning eBPF and Cilium.",
+   "objection": "Question: Is this worth my team's time over the holidays? Answer: It is optional and free, so it suits people who want practical skills at their own pace, not a commitment.",
+   "pitch": "Isovalent is running a free holiday lab challenge called the eBee quest from 15 December to 27 January. Engineers can build hands-on skills in eBPF, Cilium and security at their own pace, earning badges and competing on a leaderboard. Winners are announced at the free eBPF Summit 2027.",
+   "next": "Winners announced during the eBPF Summit 2027 on 27 January.",
    "next_date": "2027-01",
    "glossary": [
     {
+     "term": "Isovalent",
+     "meaning": "A Cisco-owned company that builds cloud networking and security software."
+    },
+    {
      "term": "eBPF",
-     "meaning": "A technology that lets software safely watch and control what happens inside a computer's operating system, in real time."
+     "meaning": "A technology that lets software safely observe and control activity inside the Linux operating system."
     },
     {
      "term": "Cilium",
-     "meaning": "An open-source networking and security tool used to connect and protect container-based applications."
+     "meaning": "Open-source networking and security software for cloud container platforms such as Kubernetes."
     },
     {
      "term": "Tetragon",
-     "meaning": "A tool that monitors security-relevant activity on systems in real time, built on eBPF."
+     "meaning": "A tool that watches what is happening on a system in real time and can enforce rules on it."
     },
     {
      "term": "Shirudo",
-     "meaning": "A Cisco-linked security product and lab theme focused on sandboxing and shielding workloads."
+     "meaning": "A Cisco-linked security technology that the article mentions in connection with new labs."
     },
     {
-     "term": "Kubernetes",
-     "meaning": "A system for automatically running and managing large numbers of containerised applications."
+     "term": "Leaderboard",
+     "meaning": "A ranked list that shows which participants have completed the most work."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2
   },
   {
    "id": "splunk-and-aws-partner-to-deliver-ai-native-aws-cl-986482",
@@ -5122,43 +5188,48 @@
    "id": "microsoft-releases-update-to-address-cve-2026-1055-4426a9",
    "date": "2026-12-11",
    "area": "Security",
-   "product": "Snort (IPS signatures); Cisco Talos",
-   "title": "Critical Microsoft IIS flaw is under attack; Snort rules cover it now",
-   "summary": "Talos is tracking CVE-2026-105519, a critical remote code execution flaw in Microsoft IIS web server that attackers are already exploiting. Microsoft's out-of-band patch should be applied immediately, and Snort intrusion rules have been updated to detect it.",
+   "product": "Snort (Talos), Microsoft IIS",
+   "title": "Critical Microsoft IIS flaw under active attack: patch now, Snort rules cover it",
+   "summary": "Talos is tracking CVE-2026-105519, a critical remote code execution flaw in Microsoft IIS web server that attackers are already exploiting and that CISA has added to its known-exploited list. Microsoft's out-of-band patch should be applied immediately, and Snort intrusion rules now detect it.",
    "status": "Insight",
    "impact": "High",
    "details": [
-    "CVE-2026-105519, CVSS 3.1 score 8.1, critical RCE in Microsoft IIS",
+    "CVE-2026-105519, CVSS 3.1 score 8.1, critical remote code execution in Microsoft IIS",
     "Already exploited in the wild and added to CISA KEV list",
-    "Exploit needs ASP.NET Forms authentication and configuration-based access restrictions on a protected host, so complexity is high",
-    "Related to CVE-2026-142748 (NemesIIS); the patch is cumulative",
+    "Exploit is unauthenticated but complexity is high: needs ASP.NET Forms authentication and configuration-based access restrictions on a protected host",
+    "Related to CVE-2026-142748 (NemesIIS); the out-of-band patch is cumulative",
     "Snort2 SIDs: 67595, 67594, 67593",
     "Snort3 SIDs: 301787, 301786, 67594, 67593",
-    "Talos published on 10 December 2026 at 20:30"
+    "Talos published on 10 December 2026"
    ],
    "compare": [
     {
-     "aspect": "Detection",
-     "before": "Existing Snort coverage for NemesIIS only",
-     "now": "Snort coverage modified to cover both CVE-2026-105519 and NemesIIS"
+     "aspect": "Patch timing",
+     "before": "Scheduled Microsoft updates",
+     "now": "Emergency out-of-band patch released to address the exploited flaw"
     },
     {
-     "aspect": "Patching",
-     "before": "Earlier Microsoft patch for related flaws from 8 December",
-     "now": "Cumulative out-of-band patch to apply immediately"
+     "aspect": "Network detection",
+     "before": "Existing Snort coverage for NemesIIS",
+     "now": "Snort rules modified to cover both CVE-2026-105519 and NemesIIS"
     }
    ],
    "numbers": [
     {
      "value": "8.1",
-     "label": "CVSS 3.1 severity score (critical)"
+     "label": "CVSS 3.1 severity score"
     },
     {
      "value": "7",
-     "label": "Snort SIDs updated across Snort2 and Snort3"
+     "label": "Snort SIDs now covering these flaws across Snort2 and Snort3"
     }
    ],
-   "talk": [],
+   "talk": [
+    "Discovery question: Do you know which of your web servers run IIS with ASP.NET Forms authentication, and how quickly can you patch them?",
+    "This flaw is already being exploited and is on CISA's known-exploited list, so the patch should be treated as urgent.",
+    "Microsoft's out-of-band patch is cumulative and covers the related NemesIIS flaw as well.",
+    "Snort rules from Talos now detect both flaws, giving you network-level coverage while you roll out the fix."
+   ],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/",
    "origin": "auto+ai",
@@ -5166,28 +5237,28 @@
    "raw_title": "Microsoft Releases Update to Address CVE-2026-105519",
    "kind": "blog",
    "src_ok": true,
-   "plain": "A flaw has been found in Microsoft's IIS, a web server software that many businesses use to run websites and web applications. Attackers can send a specially crafted request over the network and take control of the server without logging in. The flaw is already being used in real attacks, and it is on the government list of actively exploited weaknesses. Microsoft has released an emergency update, and Cisco has updated its security rules so that its monitoring tools can spot attempts to use it.",
-   "problem": "Web servers that run public-facing applications can be taken over by attackers who need no password. The flaw is already being exploited, so organisations face immediate risk of data theft or disruption.",
-   "before": "Organisations relied on Microsoft's earlier patches and related monitoring. Talos had been tracking the related NemesIIS and IIS2Bleed flaws, which Microsoft patched on 8 December 2026.",
-   "now": "Microsoft has released an out-of-band patch that is designed to be cumulative, meaning it covers the related issue too. Talos has updated existing Snort coverage to detect both this flaw and CVE-2026-142748 (NemesIIS). Microsoft has also published extra guidance and mitigations.",
-   "customer_impact": "Any customer running Microsoft IIS with the affected configuration is at risk and should patch now. Customers with Snort-based intrusion prevention can gain detection coverage without waiting for a patch.",
-   "commercial": "This is a reason to raise urgent vulnerability and patch services, and to check whether Snort-based IPS is deployed on networks in front of IIS servers. Secure Firewall customers with Snort rules enabled can gain coverage through rule updates, which supports conversations about subscription and managed security services.",
-   "buyers": "Security operations leads, IT infrastructure and web server owners, and CISOs in organisations running Microsoft IIS.",
-   "objection": "We already patched the NemesIIS issue, so we are covered. Answer: this is a separate critical flaw, and Microsoft's new patch is cumulative but must still be applied. Check the patch level and confirm the Snort rules are updated.",
-   "pitch": "Microsoft IIS has a critical flaw that attackers are already using to take over web servers. Microsoft has released an emergency patch, and Cisco Snort rules now detect attempts to exploit it. We recommend patching now and confirming your Snort rules are up to date.",
-   "next": "Customers should apply the Microsoft out-of-band patch immediately. No further date is given in the article.",
+   "plain": "Microsoft's IIS is a web server program that many businesses use to run websites and applications. A serious security hole was found in it that lets an outsider take control of the server by sending it a specially crafted message over the internet, and criminals are already using it. Microsoft has released an emergency fix, and Cisco's security team has updated its network protection rules so that these attacks can be spotted and blocked. Customers who run this server should install the fix straight away.",
+   "problem": "Web servers that are exposed to the internet are a common target, and a flaw allowing unauthenticated remote takeover lets attackers gain control without any password. Attackers are already exploiting this one, so delay raises the risk of compromise.",
+   "before": "Organisations had to wait for Microsoft's scheduled updates and rely on their own monitoring to spot attacks against IIS servers.",
+   "now": "Microsoft released an out-of-band (emergency, off-schedule) patch on 10 December 2026, designed to be cumulative, meaning it covers this flaw together with the related NemesIIS flaw. Talos has updated Snort rules so both vulnerabilities are detected, with the existing coverage modified to cover both.",
+   "customer_impact": "Customers running IIS with the affected configuration face an actively exploited, unauthenticated takeover risk and should patch immediately. Customers with Snort-based IPS can gain detection coverage while they patch.",
+   "commercial": "This is an urgent conversation starter for security and IPS attach, since Snort coverage gives customers detection while patching windows are pressured. Use it to discuss Secure Firewall IPS subscriptions and managed detection services for customers who cannot patch quickly. Avoid overstating Cisco's role: the fix itself comes from Microsoft.",
+   "buyers": "Security operations leads, IT infrastructure and web server administrators, CISOs for organisations hosting IIS-based applications.",
+   "objection": "Question: We already patched for NemesIIS, so are we covered? Answer: Not necessarily. Microsoft says the new out-of-band patch is cumulative and CVE-2026-105519 is a separate flaw, so apply the applicable Microsoft patch and confirm your Snort rules include the new SIDs.",
+   "pitch": "Microsoft IIS has a critical flaw that attackers are already using to take over servers. Microsoft has released an emergency fix, and Talos has updated Snort rules to detect both this flaw and the related NemesIIS flaw. Customers should patch now and make sure their network protection is up to date.",
+   "next": "Customers should apply Microsoft's patch now; no further date is given in the article.",
    "glossary": [
     {
-     "term": "IIS",
-     "meaning": "Internet Information Services, Microsoft's web server software for hosting websites and applications."
+     "term": "Microsoft IIS",
+     "meaning": "Internet Information Services, Microsoft's web server software that hosts websites and web applications."
     },
     {
      "term": "Remote code execution (RCE)",
-     "meaning": "A flaw that lets an attacker run their own commands on a system from a distance."
+     "meaning": "A flaw that lets an attacker run their own commands on a system from a distance, over the network."
     },
     {
-     "term": "Out-of-band (OOB) patch",
-     "meaning": "An urgent fix released outside the normal scheduled update cycle."
+     "term": "Out-of-band patch",
+     "meaning": "An emergency software fix released by the vendor outside its normal scheduled update cycle."
     },
     {
      "term": "CISA KEV list",
@@ -5195,15 +5266,16 @@
     },
     {
      "term": "Snort",
-     "meaning": "Cisco's intrusion prevention rule engine that spots and can block malicious network traffic."
+     "meaning": "Cisco's network intrusion detection and prevention engine that uses rules to spot and block attack traffic."
     },
     {
-     "term": "CVSS",
-     "meaning": "A standard 0 to 10 score showing how severe a security flaw is."
+     "term": "ASP.NET Forms authentication",
+     "meaning": "A login method used by some ASP.NET web applications, which is a condition for this flaw to be exploitable."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2,
+   "next_date": "2026-12"
   },
   {
    "id": "patching-at-the-speed-of-risk-accelerating-securit-7ee26e",
@@ -5400,52 +5472,48 @@
    "id": "small-business-cybersecurity-5-trends-to-watch-in-0f5719",
    "date": "2026-12-10",
    "area": "Security",
-   "product": "Cisco Secure Email Threat Defense, Cisco Duo, Cisco Talos, Cisco Meraki, Cisco Firewall",
-   "title": "Five SMB security trends for 2027: AI phishing, AI risk, ransomware, connectivity",
-   "summary": "Cisco's cybersecurity experts outline five trends small and medium businesses should prepare for in 2027, led by harder-to-spot AI phishing. The post gives practical steps for each, such as verifying payment requests and testing backups, and points to Cisco tools that help.",
+   "product": "Cisco Secure Email Threat Defense, Cisco Duo, Cisco Secure Firewall, Cisco Meraki",
+   "title": "Five 2027 threats for SMBs: AI phishing, AI tool access, ransomware, connectivity",
+   "summary": "Cisco's partner blog outlines five security trends for small and medium businesses heading into 2027, from convincing AI phishing to ransomware and network outages. It pairs each trend with practical steps and points to Cisco products such as Secure Email Threat Defense, Duo, Secure Firewall and Meraki.",
    "status": "Insight",
-   "impact": "Medium",
+   "impact": "Low",
    "details": [
     "Cisco 2025 Cybersecurity Readiness Index: 42% of surveyed organisations had AI-enhanced social engineering incidents.",
-    "Cisco 2026 State of AI Security: 83% planned to deploy agentic AI, but only 29% felt prepared to do so securely.",
-    "Cisco Talos: ransomware and pre-ransomware activity made up 27% of its incident response engagements in Q3 2026.",
+    "Cisco 2026 State of AI Security: 83% planned to deploy agentic AI, but only 29% felt prepared to deploy it securely.",
+    "Cisco Talos: ransomware and pre-ransomware made up 27% of incident response engagements in Q3 2026.",
     "Cisco Secure Email Threat Defense identifies malicious messages and impersonation attempts.",
-    "Cisco Duo supports phishing-resistant MFA.",
-    "Cisco Meraki simplifies network administration and multi-site management.",
-    "Article also points to the 404 Script Not Found podcast episodes on cybersecurity."
+    "Cisco Duo supports phishing-resistant multifactor authentication.",
+    "Cisco Meraki helps simplify network administration across locations.",
+    "Article is a marketing blog with no new product, licence or availability change."
    ],
    "compare": [
     {
-     "aspect": "Spotting phishing",
-     "before": "Typos and poor grammar gave scams away",
-     "now": "AI-written emails look like trusted vendors, so checks must be procedural"
+     "aspect": "Phishing defence",
+     "before": "Typos and poor grammar were the usual warning signs.",
+     "now": "AI-written emails copy real branding closely, so checks must rely on verification steps and tools."
     },
     {
      "aspect": "AI tool access",
-     "before": "AI tools were adopted with little access control",
-     "now": "Treat AI tools like new hires with only the permissions they need"
-    },
-    {
-     "aspect": "Security approach",
-     "before": "Patched old defences and fixed issues one at a time",
-     "now": "Partner with trusted security teams and use integrated, well-tested tools"
+     "before": "Not a major concern for most SMBs.",
+     "now": "Treat AI tools like new hires and limit their access to what they need."
     }
    ],
    "numbers": [
     {
-     "value": "42%",
-     "label": "Organisations with AI-enhanced social engineering incidents (2025 index)"
-    },
-    {
-     "value": "83% vs 29%",
-     "label": "Planned agentic AI deployment vs felt prepared to deploy securely"
-    },
-    {
      "value": "27%",
-     "label": "Share of Talos incident response work that was ransomware or pre-ransomware, Q3 2026"
+     "label": "Share of Talos incident response engagements tied to ransomware or pre-ransomware in Q3 2026"
+    },
+    {
+     "value": "29%",
+     "label": "Organisations feeling ready to deploy agentic AI securely (vs 83% planning to)"
     }
    ],
-   "talk": [],
+   "talk": [
+    "Discovery question: How does your team verify a payment request that arrives by email?",
+    "Phishing is now hard to spot by eye, so point to email threat filtering such as Secure Email Threat Defense.",
+    "Duo adds phishing-resistant MFA so stolen passwords alone do not open accounts.",
+    "Ask how recently they tested their backups, then link to Meraki and Secure Firewall for visibility and continuity."
+   ],
    "source": "Cisco Blogs: Partner",
    "url": "https://blogs.cisco.com/partner/small-business-cybersecurity-5-trends-to-watch-in-2027-and-how-to-prepare/",
    "origin": "auto+ai",
@@ -5453,44 +5521,44 @@
    "raw_title": "Small Business Cybersecurity: 5 Trends to Watch in 2027 and How to Prepare",
    "kind": "blog",
    "src_ok": true,
-   "plain": "This is an advice article from Cisco about the cyber threats that small and medium businesses are likely to face in 2027. It says criminals are using AI to write very convincing fake emails and invoices, so businesses need to be more careful about who they trust. It also covers the risk of giving AI tools too much access to company data, ransomware (software that locks a company out of its files), and the need for reliable internet. Cisco names a few of its products that help with these problems.",
-   "problem": "Small and medium businesses face more convincing scams, new risks from AI tools, and ransomware, but often lack dedicated security staff. Many rely on patchy or outdated tools. Connectivity outages can also stop daily sales.",
-   "before": "SMBs often relied on a patchwork of older security tools and quick fixes, and owners had to learn to spot threats themselves. Suspicious emails were once easy to spot because of typos and poor grammar.",
-   "now": "The article sets out five 2027 trends and a practical response to each. It recommends verifying unexpected payment requests by calling the vendor on a known number, limiting AI tools to the access they need, and regularly testing backups. It also suggests planning for connectivity outages, such as a backup internet link. Cisco tools named are Secure Email Threat Defense for suspicious messages and Duo for phishing-resistant MFA.",
-   "customer_impact": "SMB owners get a clear checklist of likely 2027 threats and practical habits to adopt now. They can also see where Cisco tools fit in for email, identity, networks and connectivity.",
-   "commercial": "This gives SEs a conversation starter with SMB customers and channel partners about bundling email security, MFA and managed networking. Duo and Secure Email Threat Defense are natural attach points for customers who have already had phishing incidents. Meraki fits the connectivity and continuity angle for multi-site businesses such as cafés and retailers.",
-   "buyers": "SMB owners and office managers, channel partners serving SMBs, and IT leads at multi-site small businesses.",
-   "objection": "\"We're too small to be targeted.\" Answer: the article notes attackers do not need a company to be large to target it, and Talos data shows ransomware remains a major share of incidents.",
-   "pitch": "Small businesses face AI-written scams, risks from new AI tools and ransomware, and they rarely have security staff to cope. Cisco's advice is to pair simple habits, like verifying payment requests and testing backups, with trusted tools such as Secure Email Threat Defense and Duo. We can help you set that up without needing in-house experts.",
+   "plain": "Small and medium businesses are being targeted by smarter scams, especially fake invoices and emails that look exactly like real ones. This article explains the main risks for 2027 and gives simple habits to reduce them, such as checking payment requests by phone. It also names Cisco tools that can help filter dangerous emails, add stronger login checks, and keep networks running. It is mainly advice and opinion rather than a new product launch.",
+   "problem": "Small businesses face AI-written scams that look genuine, AI tools that may see more company data than intended, and ransomware that can lock them out of work. Many lack the time or staff to follow every new threat.",
+   "before": "SMBs often relied on a patchwork of older security tools and quick fixes. Owners had to keep up with threats themselves, and many were not ready for secure AI adoption.",
+   "now": "The article sets out five trends for 2027 and practical steps for each. It suggests verifying unexpected payment requests by phoning the vendor, limiting AI tool permissions to what they need, testing backups, and planning for outages. It names Cisco Secure Email Threat Defense, Cisco Duo, Cisco Secure Firewall and Cisco Meraki as supporting tools.",
+   "customer_impact": "SMB owners can cut risk by combining staff habits, such as verifying payment requests, with tools that filter email and strengthen logins. The article encourages working with a trusted partner to keep up with threats.",
+   "commercial": "Useful as a conversation opener with SMB and partner-led accounts about email security, MFA and network protection bundles. It supports attach selling of Secure Email Threat Defense and Duo alongside Meraki or Secure Firewall. Position as a partner-delivered managed security story rather than a product launch.",
+   "buyers": "SMB owners and office managers; Cisco channel partners serving small business; IT leads at small organisations.",
+   "objection": "Question: We are too small to be a target. Answer: The article notes that attackers do not need a big name to pick a target, and ransomware affects businesses of any size. A small, focused set of controls is a sensible start.",
+   "pitch": "Small businesses are now facing AI-written scams that look exactly like real invoices, plus ransomware and outages that can stop trade. Cisco's advice is to combine simple staff checks with tools such as Secure Email Threat Defense, Duo and Meraki. A trusted partner can keep those protections current for you.",
    "next": "No dated milestone in the article.",
    "glossary": [
+    {
+     "term": "SMB",
+     "meaning": "Small and medium-sized business."
+    },
     {
      "term": "Phishing",
      "meaning": "Fake messages designed to trick people into sending money or revealing passwords."
     },
     {
      "term": "Ransomware",
-     "meaning": "Malicious software that locks a company's files or systems until a ransom is paid."
+     "meaning": "Malicious software that locks a company's files or systems until a payment is made."
     },
     {
-     "term": "MFA (multifactor authentication)",
-     "meaning": "A login check that needs a second proof of identity, such as a code or device approval, besides a password."
+     "term": "Multifactor authentication (MFA)",
+     "meaning": "A login check that asks for a second proof of identity, such as a code on a phone, beyond a password."
     },
     {
      "term": "Agentic AI",
-     "meaning": "AI systems that can take actions on their own, such as reading email or using business apps."
-    },
-    {
-     "term": "Talos",
-     "meaning": "Cisco's threat research team that tracks cyber attacks and publishes findings."
+     "meaning": "AI systems that can carry out tasks on their own, such as reading email or using business apps."
     },
     {
      "term": "Meraki",
-     "meaning": "Cisco's cloud-managed networking brand for Wi-Fi, switches and security devices, run from a web dashboard."
+     "meaning": "Cisco's cloud-managed networking brand for Wi-Fi, switches and security devices."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2
   },
   {
    "id": "planning-for-the-holidays-and-your-next-cybersecur-5b9b6a",
@@ -6635,47 +6703,57 @@
    "id": "microsoft-patch-tuesday-for-december-2026-snort-ru-69d7bd",
    "date": "2026-12-08",
    "area": "Security",
-   "product": "Snort, Talos threat intelligence (Microsoft Windows and Office flaws)",
+   "product": "Snort, Talos (Microsoft Patch Tuesday coverage)",
    "title": "Microsoft's December patch fixes 1,330 flaws, two already exploited in the wild",
-   "summary": "Microsoft's December 2026 security update fixes 1,330 vulnerabilities, 108 rated critical, and two are already being exploited. Cisco Talos summarises the most serious ones and says Snort rules are available to help detect them.",
+   "summary": "Talos summarises Microsoft's December 2026 security update, which covers 1,330 vulnerabilities, 108 rated critical, and two already being exploited by attackers. Talos highlights the Exchange, Azure API Management, Office Visio, Hyper-V and SharePoint flaws and says Snort rules are available for them.",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "1,330 vulnerabilities fixed in total; 108 marked critical by Microsoft.",
-    "Two vulnerabilities disclosed this month are confirmed exploited in the wild.",
-    "CVE-2026-145693: Exchange Server cross-site scripting, CVSS 9.3; Microsoft says a fix is coming and interim guidance is available.",
-    "CVE-2026-139934: Azure API Management privilege escalation, CVSS 9.8.",
-    "Of the 108 critical flaws, 79 are remote code execution flaws.",
-    "CVE-2026-130134: Office Visio remote code execution, CVSS 9.8, rated as more likely to be exploited.",
-    "Many Windows Hyper-V flaws are listed, mostly local attacks with CVSS scores of about 7 to 8.2.",
-    "Talos says Snort rules cover the threats described (details in the full post)."
+    "1,330 vulnerabilities in December 2026's Microsoft update, 108 rated critical",
+    "79 of the critical flaws are remote code execution flaws",
+    "2 flaws disclosed this month are known to be exploited in the wild",
+    "Exchange Server CVE-2026-145693 (CVSS 9.3): security update still forthcoming, interim mitigations available",
+    "Azure API Management CVE-2026-139934 (CVSS 9.8): elevation of privilege",
+    "Office Visio CVE-2026-130134 (CVSS 9.8): Microsoft considers exploitation more likely",
+    "Multiple Windows Hyper-V flaws, most rated CVSS 7.0 to 8.2",
+    "Talos notes Snort rules cover the highlighted vulnerabilities"
    ],
    "compare": [
     {
-     "aspect": "Volume of flaws",
-     "before": "Monthly fix lists were read by each customer to decide priorities.",
-     "now": "1,330 fixes this month, with Talos highlighting the most serious and exploited ones."
+     "aspect": "Scope",
+     "before": "Security teams reviewed Microsoft's full monthly advisory list",
+     "now": "Talos highlights the critical and most likely to be exploited flaws"
+    },
+    {
+     "aspect": "Protection",
+     "before": "Patching only, for each flaw",
+     "now": "Patching plus Snort rules that detect attempts to exploit the flaws"
     }
    ],
    "numbers": [
     {
      "value": "1,330",
-     "label": "Vulnerabilities fixed in December 2026"
+     "label": "Vulnerabilities in the December 2026 Microsoft update"
     },
     {
      "value": "108",
-     "label": "Rated critical by Microsoft"
+     "label": "Rated critical"
     },
     {
      "value": "2",
      "label": "Already exploited in the wild"
     },
     {
-     "value": "9.8",
-     "label": "Highest CVSS score cited for the Azure and Visio flaws"
+     "value": "9.3",
+     "label": "CVSS score of the Exchange Server flaw"
     }
    ],
-   "talk": [],
+   "talk": [
+    "Discovery question: how quickly does your team currently patch critical Microsoft vulnerabilities, and who decides the priority?",
+    "Talos highlights 1,330 flaws this month, with two already exploited, so prioritisation matters more than ever.",
+    "Snort rules can detect attempts to exploit these flaws while patches are still being rolled out.",
+    "Suggest a review of whether Snort-based intrusion prevention is enabled on the customer's firewalls."
+   ],
    "source": "Talos Intelligence Blog",
    "url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/",
    "origin": "auto+ai",
@@ -6683,16 +6761,16 @@
    "raw_title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Microsoft has released its monthly batch of security fixes for its software, and this month it is very large, with 1,330 separate weaknesses. Weaknesses like these are gaps that an attacker could try to use to take control of a computer or reach data it should not see. Two of them are already being used by attackers in real attacks, so customers should apply the fixes quickly. Cisco's security research team Talos has listed the most serious ones and says its Snort detection rules can help spot attempts to exploit them.",
-   "problem": "Microsoft products carry many security weaknesses at once, and attackers often try to use them within days of release. Customers struggle to know which fixes matter most and how quickly they need to act.",
-   "before": "Customers had to read Microsoft's long monthly list and work out which flaws were serious, exploited or relevant to their own systems. Network defences could only be updated once the detection rules for a flaw were ready.",
-   "now": "Microsoft released fixes for 1,330 vulnerabilities in December 2026, with 108 rated critical and 2 already exploited in the wild. Talos highlights the most significant ones, including an Exchange Server cross-site scripting flaw (CVSS 9.3), an Azure API Management privilege escalation flaw (CVSS 9.8) and a critical Office Visio remote code execution flaw (CVSS 9.8). Talos also says Snort rules are available to help detect these threats.",
-   "customer_impact": "Customers running Microsoft Exchange, Azure, Office, SharePoint or Windows should prioritise the critical and exploited flaws. Customers with Snort-based intrusion prevention can add detection while patching.",
-   "commercial": "This is a reason to talk about security hygiene and patch management, and to check whether customers have Snort-based intrusion prevention on their Secure Firewalls or IPS. It is a conversation starter rather than a direct product sale.",
-   "buyers": "Security operations leads, IT infrastructure and patch management teams, and Microsoft platform owners.",
-   "objection": "\"We already get Microsoft patches, so why do we need anything else?\" Answer: patching can take weeks across large estates, and network-level Snort rules can block exploit attempts in the meantime.",
-   "pitch": "Microsoft has released 1,330 security fixes this month, and two are already being used by attackers. Cisco Talos has highlighted the most serious ones and says its Snort rules can help detect attempts to exploit them. Patch the critical Exchange, Azure and Office flaws first, and check your network detection is switched on.",
-   "next": "Microsoft says a security update for the Exchange Server flaw is still forthcoming, so customers should watch for that fix.",
+   "plain": "Microsoft has released its monthly batch of security fixes for its software, covering 1,330 separate weaknesses. Of these, 108 are rated critical, meaning they could let an attacker take control of a computer or server. Two of the weaknesses are already being used by attackers in real attacks. Cisco's security research team Talos has written up the most serious ones and says its Snort protection rules can help spot attempts to exploit them.",
+   "problem": "Security teams face a very large monthly list of software flaws, and some are already being used in live attacks. They need to know which ones matter most so they can patch quickly.",
+   "before": "Customers had to work through Microsoft's long advisory list themselves to find the critical and actively exploited flaws. Talos summarises the key ones each month so teams can prioritise.",
+   "now": "Talos lists the most serious December 2026 Microsoft flaws, including a critical Exchange Server cross-site scripting flaw (CVSS 9.3) with interim mitigations while a fix is pending. It also flags an Azure API Management flaw (CVSS 9.8), an Office Visio remote code execution flaw (CVSS 9.8) and many Windows Hyper-V flaws. Talos says Snort rules cover these issues.",
+   "customer_impact": "Customers running Microsoft Exchange, Azure, Office or Windows Hyper-V should prioritise patching the critical and exploited flaws this week. Snort rules can add a layer of protection while patches are rolled out.",
+   "commercial": "This is a security hygiene update rather than a product sale, but it gives SEs a timely reason to discuss threat protection with customers. Snort-based intrusion prevention on Secure Firewall can be positioned as a compensating control while patching is delayed. It also supports conversations on vulnerability management and faster patch prioritisation.",
+   "buyers": "Chief information security officers, security operations managers, IT infrastructure and Microsoft platform administrators.",
+   "objection": "Question: we already patch monthly, so why do we need anything else? Answer: monthly patching leaves a window, and with two flaws already exploited, detection rules can cover the gap while systems are being updated.",
+   "pitch": "Microsoft's December update fixes 1,330 flaws, including 108 critical ones and two already being used by attackers. Cisco Talos has highlighted the most serious ones and says Snort rules can detect attempts to exploit them. That gives customers a way to reduce risk while they patch.",
+   "next": "Microsoft has said a security update for the Exchange Server flaw CVE-2026-145693 is forthcoming, with interim mitigations available until then.",
    "next_date": "2026-12",
    "glossary": [
     {
@@ -6701,27 +6779,27 @@
     },
     {
      "term": "Snort rules",
-     "meaning": "Instructions used by Cisco's Snort intrusion detection tool to recognise and flag suspicious network traffic."
+     "meaning": "Pre-written detection patterns used by Cisco security tools to spot and block known attacks on the network."
     },
     {
      "term": "CVE",
-     "meaning": "A standard public reference number given to a specific security weakness so it can be tracked."
+     "meaning": "A unique reference number given to a publicly known security weakness so it can be tracked."
     },
     {
      "term": "CVSS score",
-     "meaning": "A 0 to 10 severity rating for a security weakness, where higher means more serious."
+     "meaning": "A 0 to 10 severity score for a security weakness, where higher means more dangerous."
     },
     {
      "term": "Remote code execution (RCE)",
-     "meaning": "A weakness that lets an attacker run their own commands on a system they do not control."
+     "meaning": "A flaw that lets an attacker run their own commands on a machine they do not control."
     },
     {
      "term": "Hyper-V",
-     "meaning": "Microsoft's built-in software for running virtual computers on a Windows server or PC."
+     "meaning": "Microsoft's virtualisation software that runs several virtual computers on one physical server."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2
   },
   {
    "id": "drive-netops-efficiency-with-the-cisco-agentic-wor-dcf466",
@@ -7531,20 +7609,32 @@
    "id": "the-switch-ep-2-optics-connecting-at-the-speed-of-fefbc3",
    "date": "2026-12-07",
    "area": "Networking",
-   "product": "Optics (pluggable transceivers)",
-   "title": "The Switch Ep. 2 explores optics, the light-based links that connect data centres",
-   "summary": "Episode 2 of Cisco's The Switch video series covers optics, the components that carry data as light. The article text gives no product, launch or performance details, so it is a general explainer rather than news.",
+   "product": "Optics (optical transceivers)",
+   "title": "The Switch Ep. 2 explains how optics carry data at the speed of light",
+   "summary": "Cisco's Switch video series episode 2 introduces optics, the technology that moves data over light. The article text provided contains no product, performance or availability details beyond the episode title and series description.",
    "status": "Insight",
    "impact": "Low",
    "details": [
-    "Series: The Switch, Episode 2",
-    "Topic: optics, connecting at the speed of light",
-    "Format: video series page; no figures, models or dates in the text",
-    "Published 2026-12-07 on Cisco Newsroom"
+    "Series: The Switch, episode 2",
+    "Topic: Optics",
+    "Format: video series from Cisco Story Lab",
+    "Published 2026-12-07",
+    "Article text contains no models, speeds, or availability dates"
    ],
-   "compare": [],
+   "compare": [
+    {
+     "aspect": "Content",
+     "before": "Episode 1 of the series (not covered here)",
+     "now": "Episode 2 focuses on optics and light-based data connections"
+    }
+   ],
    "numbers": [],
-   "talk": [],
+   "talk": [
+    "Discovery question: How much does your team already understand about the optical links that connect your switches and data centre?",
+    "Optics carry data as light, which can move large volumes quickly over distance.",
+    "Use the video as a simple explainer for non-technical stakeholders before a deeper technical discussion.",
+    "Point to the wider Cisco optics portfolio if the customer's upgrade plans involve faster links."
+   ],
    "source": "Cisco Newsroom",
    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/the-switch-ep-2-optics-connecting-at-the-speed-of-light.html",
    "origin": "auto+ai",
@@ -7552,66 +7642,85 @@
    "raw_title": "The Switch Ep. 2: Optics - Connecting at the Speed of Light",
    "kind": "news",
    "src_ok": true,
-   "plain": "This is a video episode from Cisco's explainer series about the technology behind modern life. This episode looks at optics, which are the parts that send information along cables as pulses of light. The page itself contains only the title, a short description and sign-up prompts, so there is no new product or offer to act on. It is useful background at most.",
-   "problem": "The article does not state a customer problem. It is a general explainer about how data is carried over light.",
-   "before": "The article does not describe a prior way of working or any change from it.",
-   "now": "Cisco has published episode 2 of The Switch, titled \"Optics: Connecting at the Speed of Light\". The series explores the technology and systems behind modern life. The page text contains no specifics beyond this.",
-   "customer_impact": "No direct customer impact is stated. It may help customers understand optical connectivity as background.",
-   "commercial": "There is nothing new to sell from this item. It could be shared as education content in conversations about data centre networking, but it does not create a sales trigger.",
-   "buyers": "Not applicable. Share with data centre or networking teams who want background.",
-   "objection": "\"Is there anything new here?\" Answer: No specific product or launch is stated; it is an explainer episode.",
-   "pitch": "Cisco has released episode 2 of its video series The Switch, which covers optics, the light-based parts that carry data between equipment. It is background content rather than a product launch. Use it as a conversation starter about high-speed connectivity.",
+   "plain": "This is an episode of a Cisco video series about the technology behind modern life. This episode looks at optics, which means using light to send information along cables between computers and network equipment. Light can carry large amounts of data very quickly over long distances. The article itself gives no new product details, so it is best treated as background learning rather than something to sell.",
+   "problem": "The article text does not state a specific customer problem. It introduces the general topic of how data moves using light.",
+   "before": "The article text does not describe earlier approaches or what customers previously had to do.",
+   "now": "The article announces episode 2 of The Switch, titled Optics: Connecting at the Speed of Light. The series explores the technology and systems that power modern life. The provided text contains no technical specifics.",
+   "customer_impact": "There is no direct customer change in this item. It may help SEs explain the basics of optical connectivity to non-technical stakeholders.",
+   "commercial": "Nothing in the article is a product, licence or price change, so there is no direct sale here. It can be shared as a shareable explainer when discussing high-speed data centre or network links with customers.",
+   "buyers": "Not applicable. Suitable for sharing with marketing, executive or non-technical stakeholders.",
+   "objection": "Question: Is this video just marketing with no real value for us? Answer: It is a general explainer and not a product announcement. Use it as a starting point, then move to the technical details that matter for your own network.",
+   "pitch": "Cisco has released a new episode of its video series The Switch, this time on optics. Optics use light to move data, which is central to fast modern networks. It is a useful starting point for explaining how high-speed connections work to non-technical colleagues.",
    "next": "None stated.",
    "glossary": [
     {
      "term": "Optics",
-     "meaning": "Parts that turn electrical signals into light pulses so data can travel along fibre-optic cables."
+     "meaning": "Devices that turn electrical signals into light pulses and back again so data can travel over fibre-optic cables."
     },
     {
      "term": "The Switch",
-     "meaning": "Cisco's video series that explains the technology behind modern systems."
+     "meaning": "Cisco's video series that explains the technology and systems behind modern life."
+    },
+    {
+     "term": "Cisco Story Lab",
+     "meaning": "Cisco's storytelling team that publishes video and feature content."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2
   },
   {
    "id": "enforcing-post-quantum-safe-crypto-with-shirudo-afeb32",
    "date": "2026-12-07",
    "area": "Security",
-   "product": "Shirudo, Isovalent (eBPF kernel shields), NGINX, OpenSSL",
-   "title": "Shirudo blocks non-quantum-safe TLS connections on servers without config changes or redeploys",
-   "summary": "Shirudo, an open-source project from Cisco and OpenAI, can block TLS connections that lack post-quantum key exchange, applied at the operating system kernel level. It lets teams enforce post-quantum protection across many servers without editing each configuration file.",
+   "product": "Shirudo, NGINX, Apache, OpenSSL",
+   "title": "Shirudo blocks non-post-quantum TLS connections on servers with no config changes",
+   "summary": "Shirudo, an open-source project from Cisco and OpenAI, uses kernel-level \"upatches\" to refuse TLS handshakes that lack post-quantum key exchange, without editing server configuration. The headline benefit is fleet-wide protection against harvest-now, decrypt-later attacks, applied in one load across every virtual host on a server.</summary>\n<parameter name=\"status\">Insight",
    "status": "Insight",
    "impact": "Medium",
    "details": [
-    "Open-source project released by Cisco and OpenAI; the upatch targets libssl.so.3 from Ubuntu 26.04 (libssl3t64 3.5.5-1ubuntu3.7) on x86-64.",
-    "Validated against NGINX 1.28.3; the demo uses Ubuntu 26.04 with NGINX.",
-    "Blocks TLS 1.2 and any TLS 1.3 handshake without ML-KEM; policy applied to /usr/sbin/nginx and /usr/sbin/apache2.",
-    "Requires a service restart after the first load; no configuration edits needed.",
-    "The upatch removes weak key exchanges but adds none; servers whose OpenSSL build lacks ML-KEM will complete no handshakes once loaded.",
-    "Build ID must match the target's libssl.so.3, otherwise the load fails with a binary_mismatch error.",
-    "Packages are signed with an ML-DSA-87 key and delivered through an operator-signed chain."
+    "Open-source project released by Cisco and OpenAI",
+    "Tool named tls-pqc-kex; blocks TLS 1.2 and TLS 1.3 handshakes without ML-KEM",
+    "Targets libssl.so.3 from Ubuntu 26.04 (libssl3t64 3.5.5-1ubuntu3.7) on x86-64",
+    "Validated against NGINX 1.28.3; Apache policy also included",
+    "Requires a one-time service restart after first load",
+    "Counters show accepted and refused handshakes per server; TPM-signed evidence confirms load",
+    "Does not add key exchanges; servers without ML-KEM support will complete no handshakes once loaded",
+    "Package signed with ML-DSA-87 keys"
    ],
    "compare": [
     {
-     "aspect": "Enabling post-quantum protection",
-     "before": "Edit each server's configuration file and restart the service, one server at a time.",
-     "now": "Load one signed upatch; every workload using the library is covered without config changes."
+     "aspect": "Configuration",
+     "before": "Edit each server's config file and restart",
+     "now": "No config change; one upatch load labels the server binary"
     },
     {
-     "aspect": "Blocking weak connections",
-     "before": "Depended on each server being configured correctly and reachable.",
-     "now": "Kernel-level policy refuses TLS 1.2 and non-ML-KEM TLS 1.3 handshakes on labelled processes."
+     "aspect": "Scope",
+     "before": "Per server, per virtual host",
+     "now": "Every workload using the target library on the machine"
     },
     {
-     "aspect": "Proof of enforcement",
-     "before": "Manual checks per server.",
-     "now": "Per-server counters of accepted and refused handshakes, plus TPM-signed evidence the upatch is loaded."
+     "aspect": "Evidence",
+     "before": "Manual checks",
+     "now": "Per-group counters of accepted and refused handshakes, plus TPM-signed evidence"
     }
    ],
-   "numbers": [],
-   "talk": [],
+   "numbers": [
+    {
+     "value": "TLS 1.2 + TLS 1.3 without ML-KEM",
+     "label": "Handshakes blocked"
+    },
+    {
+     "value": "1 load",
+     "label": "Needed for all virtual hosts on a server"
+    }
+   ],
+   "talk": [
+    "Discovery question: how many web servers and virtual hosts do you run, and how do you currently roll out TLS setting changes?",
+    "Post-quantum exposure is about traffic recorded today and decrypted later, so key exchange is the first thing to fix.",
+    "Shirudo enforces the policy at the kernel level with no config edits and gives measured evidence of what was blocked.",
+    "Check that your OpenSSL build supports ML-KEM before loading the policy, or handshakes will fail."
+   ],
    "source": "Isovalent Blog",
    "url": "https://isovalent.com/blog/post/enforcing-post-quantum-safe-crypto-with-shirudo/",
    "origin": "auto+ai",
@@ -7619,43 +7728,43 @@
    "raw_title": "Enforcing Post-Quantum Safe Crypto With Shirudo",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Secure internet connections rely on maths that future quantum computers could break, and attackers may already be recording encrypted traffic to decrypt later. Shirudo is a free, open-source tool that can stop a server from accepting the weaker kind of connection. It works at the level of the computer's core software, so it does not require changing each server's settings one by one. This helps large organisations meet the urgent advice to move to quantum-safe encryption across many systems at once.",
-   "problem": "Large companies run many public-facing servers, and updating the encryption settings on each one by hand is slow and error-prone. Meanwhile, attackers can record encrypted traffic today and decrypt it once quantum computers are powerful enough.",
-   "before": "Teams had to edit the configuration file of each server, such as NGINX, to enable post-quantum key exchange, then restart the service. This only worked where the team could reach each server individually, and it did not stop weaker connections on its own.",
-   "now": "Shirudo loads a post-quantum TLS upatch that hooks into OpenSSL, the library that handles encrypted connections for servers like NGINX and Apache. The upatch refuses TLS 1.2 connections and any TLS 1.3 connection that does not use ML-KEM, even where the server's own configuration would allow them. It requires no configuration changes, and a one-time service restart is needed after the first load. The upatch also records counts of accepted and refused handshakes, with TPM-signed evidence that it is loaded.",
-   "customer_impact": "Security teams can enforce post-quantum key exchange across many public servers at once, without touching each configuration. They also get measurable evidence of what was accepted and refused.",
-   "commercial": "Shirudo is an open-source project, so it is not a direct licence sale, but it opens conversations about post-quantum readiness, kernel-level enforcement and Isovalent platform services. It is a useful hook for customers responding to the NSA's call for an immediate move to post-quantum cryptography. Position it alongside Cisco's broader quantum-safe products as a fast first step.",
-   "buyers": "Security architects, platform or infrastructure engineering leads, and teams running public-facing web servers such as NGINX and Apache.",
-   "objection": "Shirudo is open source and early-stage, so is it ready for production? Answer: it is validated for specific builds (Ubuntu 26.04 libssl 3.5.5 and NGINX 1.28.3), so test on those versions first and confirm build IDs match before rollout. Pair it with a longer-term plan for configuration and certificate migration.",
-   "next": "A recorded panel deep dive with OpenAI and the Cisco Isovalent team is available; a virtual event is also open for registration. No date is given in the article.",
+   "plain": "Secure internet connections rely on maths that future quantum computers could break, and criminals may already be recording encrypted traffic to decrypt later. Post-quantum cryptography is new maths designed to resist those computers. This project, called Shirudo, lets a company make its web servers refuse old-style connections that do not use the new protection, and it does this without rewriting each server's settings one by one. It is useful for large companies with many servers.",
+   "problem": "Large companies run many servers, and changing the encryption settings on each one by hand is slow and error-prone. Attackers can record encrypted traffic today and decrypt it later once quantum computers are capable enough.",
+   "before": "On a single server, teams edit the configuration file to require post-quantum key exchange and restart the service. Across a large fleet with many virtual hosts, this has to be done server by server and verified individually.",
+   "now": "A Shirudo upatch hooks into the OpenSSL library that handles TLS for servers such as NGINX and Apache. It blocks TLS 1.2 and any TLS 1.3 handshake that does not use ML-KEM, with no configuration change. The policy is labelled onto the server binary, and a one-time service restart activates it.",
+   "customer_impact": "Security teams can enforce post-quantum key exchange across many web servers at once, with no per-server config work. Servers lacking ML-KEM support will stop completing handshakes, so compatibility must be checked first.",
+   "commercial": "This is a technical Insight rather than a product launch, but it supports conversations about post-quantum readiness and security services. It gives SEs a concrete, low-effort step for customers with large fleets. Shirudo is open source, so the angle is advisory and integration work rather than licence sales.",
+   "buyers": "Security architects, platform or infrastructure teams running web servers, and teams responsible for post-quantum migration planning.",
+   "objection": "Will this break customers who can't connect? Yes, clients without post-quantum key exchange will be refused, and servers without ML-KEM support complete no handshakes. Answer by auditing client and OpenSSL support first, then rolling out to a test server before the fleet.",
+   "next": "Watch the Shirudo panel recording with OpenAI and Cisco for a technical deep dive; a virtual event is also open for registration.",
    "glossary": [
     {
      "term": "Post-quantum cryptography (PQC)",
-     "meaning": "Encryption methods designed to stay secure even against future quantum computers."
+     "meaning": "Encryption methods designed to stay safe even against future quantum computers."
     },
     {
      "term": "TLS handshake",
-     "meaning": "The opening step of a secure connection where the client and server agree on how to encrypt their traffic."
-    },
-    {
-     "term": "Key exchange",
-     "meaning": "The process where two sides agree on a secret key used to encrypt their conversation."
+     "meaning": "The opening step where a browser and a server agree how to encrypt their connection."
     },
     {
      "term": "ML-KEM",
-     "meaning": "A post-quantum key exchange method standardised to resist quantum computer attacks."
+     "meaning": "A post-quantum method for agreeing a secret key between two machines."
     },
     {
      "term": "Kernel",
-     "meaning": "The core part of an operating system that controls the computer's hardware and software access."
+     "meaning": "The core control layer of a computer's operating system that manages hardware and processes."
     },
     {
-     "term": "Upatch (shield)",
-     "meaning": "A small, targeted security fix loaded into the kernel to block a specific threat without changing software."
+     "term": "Upatch",
+     "meaning": "A small, targeted security fix loaded into the kernel without changing the software it protects."
+    },
+    {
+     "term": "NGINX",
+     "meaning": "A widely used web server software that serves websites and applications."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2
   },
   {
    "id": "agents-prepared-humans-decided-inside-the-cisco-li-171f35",
@@ -8515,31 +8624,41 @@
    "date": "2026-12-03",
    "area": "Partners & Company",
    "product": "Cisco SkillBridge (MISL) programme",
-   "title": "Cisco's SkillBridge programme helps US service members move into tech careers",
-   "summary": "Three Cisco employees who joined through the Military in Sales and Leadership (MISL) SkillBridge programme share their transition stories. It shows how Cisco supports US veterans and service members leaving active duty.",
+   "title": "Cisco's MISL SkillBridge programme turns military service leavers into tech sales and recruiting careers",
+   "summary": "Cisco's Military in Sales and Leadership (MISL) SkillBridge programme offers service members internships and training in their last 180 days of service. Three alumni now working at Cisco describe how the programme led to full-time roles.",
    "status": "Insight",
    "impact": "Low",
    "details": [
-    "Available in the US under the Military in Sales and Leadership (MISL) SkillBridge programme",
-    "Covers the last 180 days of active military service",
+    "Programme: Military in Sales and Leadership (MISL), US SkillBridge",
     "Spans every Cisco department",
-    "Offers industry training, apprenticeships or internships",
-    "Alumni now work in US Public Sector sales, talent acquisition and sales operations"
+    "Offers training, apprenticeships or internships in the last 180 days of active service",
+    "Alumni roles include Account Executive for Navy services and Sales Operations Manager for Workspace for Government",
+    "Cisco is building a continuous veteran talent pipeline mapped to open requisitions"
    ],
    "compare": [
     {
-     "aspect": "Route into Cisco",
-     "before": "Veterans applied through general hiring channels",
-     "now": "A structured SkillBridge programme starting in the last 180 days of service"
+     "aspect": "Veteran hiring",
+     "before": "Single-day career fair touch points",
+     "now": "Continuous pipeline of vetted veteran talent mapped to open roles"
+    },
+    {
+     "aspect": "Transition support",
+     "before": "Largely self-directed job search",
+     "now": "SkillBridge internships, mentorship and alumni community"
     }
    ],
    "numbers": [
     {
      "value": "180 days",
-     "label": "Length of the pre-separation window covered by the programme"
+     "label": "Length of the SkillBridge window before service ends"
     }
    ],
-   "talk": [],
+   "talk": [
+    "Ask the customer whether their own team includes veterans or transitioning service members they want to hire.",
+    "Mention that Cisco's US Public Sector teams have staff with military backgrounds who understand defence and government missions.",
+    "If a customer asks about Cisco's veteran programmes, point them to Cisco's military and veterans careers website.",
+    "Use this as a conversation starter about workforce pipelines in defence and government technology."
+   ],
    "source": "Cisco Newsroom",
    "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m12/the-journey-from-active-military-service-to-cisco.html",
    "origin": "auto+ai",
@@ -8547,36 +8666,36 @@
    "raw_title": "The Journey from Active Military Service to Cisco",
    "kind": "news",
    "src_ok": true,
-   "plain": "This is a personal story about people leaving the armed forces and starting careers at Cisco. Cisco runs a programme that lets service members train and work with the company during their final months of military service. Three former participants describe how it helped them settle into civilian work. There is no new product or sales change in this article.",
-   "problem": "Service members leaving the military often find it hard to move into private-sector jobs. They need mentoring, training and a route into a new career.",
-   "before": "Transitioning service members had to find their own way into civilian employers. Cisco's SkillBridge route was not available as a structured path into technology roles.",
-   "now": "Cisco's MISL programme spans every department and offers training, apprenticeships or internships during the last 180 days of active service. Alumni say it gave them mentoring, portfolio support and a route into full-time roles. Three alumni now work in public sector sales, recruiting and sales operations.",
-   "customer_impact": "There is no direct customer impact. The article concerns Cisco's hiring and veteran-support practices.",
-   "commercial": "There is no product or licence angle. For SEs, this is useful background when talking to public sector customers about Cisco's commitment to veterans and defence-sector talent.",
-   "buyers": "Not applicable. Relevant to Cisco's US Public Sector HR and talent teams.",
-   "objection": "\"Is this relevant to my technology purchase?\" Answer: it is not a product update. It is useful context on Cisco's public sector culture and talent pipeline.",
-   "pitch": "Cisco's MISL SkillBridge programme lets service members train and work with us in their final 180 days of service. Three alumni now work in US public sector sales, recruiting and operations. It is a good example of how Cisco supports veterans entering tech.",
-   "next": "Not stated in the article.",
+   "plain": "Cisco runs a programme that helps people leaving the military move into civilian jobs. Service members can do an internship or training with Cisco during their final six months in uniform. This article shares the stories of three former participants who now work at Cisco. It is mainly about careers and culture rather than anything new to sell.",
+   "problem": "Service members leaving the military often find the move into the private sector hard. They need a route into technology careers that values their experience.",
+   "before": "Transitioning service members had to find civilian roles largely on their own. Cisco's veteran hiring was not yet a continuous pipeline, with career fairs described as single-day touch points.",
+   "now": "Cisco's MISL programme offers internships, apprenticeships and training across every department during the last 180 days of active service. Alumni say it led to full-time roles. Cisco's veteran recruiting team is also building a continuous pipeline of vetted veteran candidates linked to open jobs.",
+   "customer_impact": "Customers working with US public sector and defence teams may see Cisco staff with military backgrounds. The programme does not change any product or service.",
+   "commercial": "This is an employer-brand story with no product, licence or pricing change. It is not a selling point for a deal. It may help SEs who work with defence and government customers by showing Cisco's ties to the military community.",
+   "buyers": "Not applicable for customer sales. Relevant for hiring managers and talent teams in US Public Sector.",
+   "objection": "Question: Does this change anything for our contract or product? Answer: No. This is a workforce and careers story. It does not change any Cisco product, licence or service terms.",
+   "pitch": "Cisco runs a SkillBridge programme called MISL that helps service members move into tech careers during their last six months in uniform. Three alumni now work in sales, recruiting and sales operations at Cisco. It is a good story about how Cisco builds its public sector teams, though it does not change any product or offer.",
+   "next": "Cisco's veteran talent pipeline is ongoing, with no specific date given.",
    "glossary": [
     {
      "term": "SkillBridge",
-     "meaning": "A US military scheme that lets service members spend their last months of service training or working with a private employer."
+     "meaning": "A US military programme that lets service members spend their last months of service training or working with a civilian employer."
     },
     {
      "term": "MISL",
-     "meaning": "Military in Sales and Leadership, Cisco's own SkillBridge programme for service members."
+     "meaning": "Military in Sales and Leadership, Cisco's own SkillBridge programme for US service members."
     },
     {
      "term": "Account Executive",
-     "meaning": "A salesperson who manages and grows relationships with a customer."
+     "meaning": "A sales role that manages relationships and deals with a set of customers."
     },
     {
      "term": "Smart Account",
-     "meaning": "A Cisco licensing account that groups a customer's licences and devices in one place."
+     "meaning": "A Cisco online account that holds and manages a customer's software licences in one place."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2
   },
   {
    "id": "the-good-chocolate-3630b5",
@@ -9312,53 +9431,62 @@
    "id": "we-redesigned-cisco-offices-for-an-intelligent-wor-cf2a7a",
    "date": "2026-12-02",
    "area": "Collaboration",
-   "product": "Cisco Workplace devices, Catalyst 9500 and 9300X switches, Wi-Fi 7 access points, Cisco Spaces",
-   "title": "Cisco shares its office redesign blueprint, using one network and sensors for smarter spaces",
-   "summary": "Cisco describes how it redesigned its global offices around collaboration intent, video-enabled rooms and a single network fabric. The data from sensors, run through Cisco Spaces, now guides decisions on furniture, layouts and building systems.",
+   "product": "Cisco Spaces, Catalyst 9500, Catalyst 9300X, Wi-Fi 7 Access Points, Cisco Collaboration Devices",
+   "title": "Cisco's office redesign shows how sensors and Power over Ethernet make workplaces smarter",
+   "summary": "Chris Palermo shares lessons from redesigning Cisco's own offices around collaboration, video-enabled rooms and a single network cable for power and data. Cisco Spaces turns sensor data from the network into occupancy insight used to plan real estate.",
    "status": "Insight",
    "impact": "Medium",
    "details": [
     "Cisco's global office portfolio is about 1.56 million square metres for 80,000 employees, costing around a billion dollars a year.",
-    "Penn 1 office in New York covers about 45,000 square feet on one floor with 19 types of collaboration space.",
-    "Current mix is roughly 10% focus space, 55% collaboration space and 35% flexible space.",
-    "Singapore office attendance rose once every space was video-enabled and the footprint was right-sized.",
-    "Newer offices run 100% of base building systems (lighting, shades, sensors, thermostats) on Power over Ethernet.",
-    "Cisco's net-zero goal is for 2040.",
-    "Hardware named: Catalyst 9500 and 9300X switches, Wi-Fi 7 access points and Cisco Collaboration Devices.",
-    "Cisco Spaces is used in redesigned offices including Austin and London."
+    "Penn 1 office in New York covers about 45,000 sq ft on one floor with 19 types of collaboration space.",
+    "Space mix is roughly 10% focus, 55% collaboration and 35% flexible.",
+    "Hybrid training rooms seat 30 to 40 in person and thousands virtually.",
+    "Huddle rooms for three to five people.",
+    "Singapore office: attendance rose once every space had video and rooms were right-sized.",
+    "Newer offices run 100% of base building systems on Power over Ethernet, supporting a net-zero goal for 2040.",
+    "Sensors capture occupancy, people count and environmental data with no extra hardware required."
    ],
    "compare": [
     {
      "aspect": "Room design",
-     "before": "Rooms built around headcount and fixed layouts",
-     "now": "Rooms designed by intended activity, such as brainstorming or decision-making"
+     "before": "Rooms built for one purpose, often without video",
+     "now": "Rooms designed by intent, with video in every space"
     },
     {
-     "aspect": "Room equipment",
-     "before": "Dongles and third-party add-ons",
-     "now": "Single-cable devices carrying audio, video, network and power"
+     "aspect": "Cabling",
+     "before": "Separate cables for power, data and building systems",
+     "now": "Single cable for audio, video, network and power"
     },
     {
-     "aspect": "Space data",
-     "before": "Little visibility into how rooms were used",
-     "now": "Sensor data via Cisco Spaces shows which spaces people use and avoid"
+     "aspect": "Space planning",
+     "before": "Based on headcount and guesswork",
+     "now": "Based on sensor data showing how spaces are used"
     }
    ],
    "numbers": [
     {
-     "value": "1.56M m²",
-     "label": "Global office space for 80,000 employees"
+     "value": "1.56M sq m",
+     "label": "Global office portfolio"
     },
     {
-     "value": "~$1bn",
-     "label": "Approximate annual office cost"
+     "value": "80,000",
+     "label": "Employees served"
     },
     {
-     "value": "19",
-     "label": "Collaboration space types on one floor in Penn 1"
+     "value": "~$1B a year",
+     "label": "Estimated office cost"
+    },
+    {
+     "value": "55%",
+     "label": "Collaboration space in Cisco's mix"
     }
    ],
-   "talk": [],
+   "talk": [
+    "Discovery question: How do you currently know which meeting rooms and desks your people actually use?",
+    "Cisco redesigned its own offices around intent, with video in every space and right-sized rooms, and saw attendance rise in Singapore.",
+    "Using one cable for power, data and devices cuts the dongles and add-ons that make rooms hard to use.",
+    "Cisco Spaces turns sensor data already on the network into occupancy insight, with no extra hardware needed."
+   ],
    "source": "Webex Blog",
    "url": "https://blog.webex.com/workspaces/we-redesigned-cisco-offices-for-an-intelligent-workplace-experience-here-is-our-blueprint/",
    "origin": "auto+ai",
@@ -9366,44 +9494,44 @@
    "raw_title": "We Redesigned Cisco Offices for an Intelligent Workplace Experience: Here Is Our Blueprint | Webex Blog",
    "kind": "blog",
    "src_ok": true,
-   "plain": "Cisco has rebuilt its own offices for a world where people work partly from home. Instead of one type of room, it now designs each space for a specific job, such as brainstorming or quick calls. The office network also carries sensor data about how rooms are used, so managers can see which spaces people use and which they avoid. For customers, this is a real-world example of how an office can be planned around the people in it rather than the number of desks.",
-   "problem": "Hybrid working has changed how and when people use offices, so many buildings are now too large, poorly equipped or rarely used at full capacity. Organisations must decide how to spend large sums on property while still getting staff to come in.",
-   "before": "Offices were often built around desks and headcount, with many rooms lacking video and some large meeting rooms used only once or twice a month. Room equipment often relied on dongles and third-party add-ons, which made rooms hard to use.",
-   "now": "Cisco now designs each space by its intended use, with different furniture, technology and layout for each activity. Every room is video-enabled and right-sized, and newer devices use a single cable for audio, video, network and power. Sensors across the network capture occupancy and environmental data, which Cisco Spaces turns into insights for managing real estate.",
-   "customer_impact": "Customers facing high property costs and low office use can see how Cisco redesigned its own buildings and which devices and data tools it used. This gives a practical model for cutting wasted space and improving attendance.",
-   "commercial": "This supports conversations about meeting room devices, Wi-Fi 7 and switching refreshes, plus Cisco Spaces for occupancy analytics. Customers planning real estate changes may need a combined network, device and analytics package rather than single products.",
-   "buyers": "Workplace and real estate leaders, facilities managers, IT infrastructure leads and HR or employee experience teams.",
-   "objection": "\"This is Cisco's own office, so it doesn't apply to us.\" Answer: the same principles (intent-based design, video in every room, single-cable devices and occupancy data) apply to any organisation managing hybrid offices, and the customer's own data will shape the specifics.",
+   "plain": "Cisco has rebuilt many of its own offices so that people want to come in, rather than being told to. The offices use rooms designed for specific jobs, such as brainstorming or quick huddles, and every room has video. The building's lights, blinds and sensors run on the same network cable that carries data, and sensors measure how busy each space is. Cisco says this data shows which spaces people like and which they avoid, helping it decide where to invest.",
+   "problem": "Many offices have well-designed rooms that sit empty, lack video, or are too big for the meetings held in them. Hybrid work has also made it harder to get people to come back to the office. Facilities teams often lack data on how space is really used.",
+   "before": "Rooms were often built without video, used dongles and third-party add-ons to connect, and had separate cabling for power, data and building systems. Teams had little data about which spaces were used or avoided.",
+   "now": "Cisco now designs spaces by intent, with video in every room and devices that carry audio, video, network and power over one cable. Building systems such as lighting and blinds run on Power over Ethernet, and the network's sensors measure occupancy and environment. Cisco Spaces turns this data into insights used to plan furniture, layouts and heating and cooling.",
+   "customer_impact": "Customers can see how Cisco applied its own workplace design, cabling and sensor approach to cut wasted space and raise office attendance. This gives SEs a real-world reference for workplace conversations.",
+   "commercial": "This is a reference story rather than a product launch, but it supports selling Cisco Spaces, collaboration devices, Wi-Fi 7 and Catalyst switching as one workplace package. It helps open conversations with real estate and facilities leaders, not just IT, and can support attach of sensors and analytics subscriptions.",
+   "buyers": "Real estate and facilities leaders, workplace experience teams, CIOs and IT infrastructure managers, and HR leads for employee return-to-office policy.",
+   "objection": "Question: Is this just Cisco promoting its own office, and will it work for us? Answer: It is a reference from Cisco's own offices, so treat the figures as Cisco's results. Start with a space utilisation review in your own sites to see if the same gaps exist.",
    "pitch": "Cisco has redesigned its own offices for hybrid work, covering about 1.56 million square metres for 80,000 staff. Each room is now built for a specific task, every space has video, and one cable carries power, network and audio. Sensor data through Cisco Spaces shows how people use each room, helping customers cut wasted space.",
    "next": "The on-demand webinar \"Your Blueprint for Building the Intelligent Workplace\" is available to watch.",
    "glossary": [
     {
-     "term": "Collaboration space",
-     "meaning": "A room or area designed for teams to work together, such as brainstorming or deciding things."
-    },
-    {
      "term": "Power over Ethernet",
-     "meaning": "A method of sending electrical power to devices over the same network cable that carries data."
-    },
-    {
-     "term": "Catalyst 9500 and 9300X switches",
-     "meaning": "Cisco network switches, the devices that connect office equipment and send data between them."
-    },
-    {
-     "term": "Wi-Fi 7 access points",
-     "meaning": "Cisco wireless devices that provide fast, newer-generation Wi-Fi to people and devices in a building."
+     "meaning": "A method of sending electrical power through the same network cable that carries data, so devices need no separate power supply."
     },
     {
      "term": "Cisco Spaces",
-     "meaning": "Cisco software that turns building and network data into insights about how space is used."
+     "meaning": "A Cisco cloud platform that uses data from the network and sensors to show how buildings and rooms are used."
     },
     {
-     "term": "Return on commute",
-     "meaning": "Cisco's term for the balance between the pain of travelling to the office and the value people get once they arrive."
+     "term": "Catalyst 9300X and 9500 switches",
+     "meaning": "Cisco network switches that connect devices in a building and carry their data."
+    },
+    {
+     "term": "Wi-Fi 7 access points",
+     "meaning": "Wireless devices that give people and equipment a fast, resilient Wi-Fi connection using the latest Wi-Fi standard."
+    },
+    {
+     "term": "Collaboration devices",
+     "meaning": "Room equipment such as video bars and touch boards that let people meet and share with others, in the room or remotely."
+    },
+    {
+     "term": "HVAC",
+     "meaning": "Heating, ventilation and air conditioning systems that control the temperature and air in a building."
     }
    ],
    "pv": 6,
-   "full_v": 1
+   "full_v": 2
   },
   {
    "id": "augmenting-microsoft-with-flexible-security-for-th-0dd1fa",
