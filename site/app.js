@@ -111,7 +111,7 @@
   function renderScan() {
     const run = status && status.last_run;
     const n = items.filter(isNew).length;
-    $('#scan').textContent = (run ? `Last checked ${ago(run)} · checks Cisco about every 30 minutes` : 'Waiting for the first automatic check') + (prevVisit && n ? ` · ${n} new since your last visit` : '');
+    $('#scan').textContent = (run ? `Last checked ${ago(run)} · checks Cisco every few hours` : 'Waiting for the first automatic check') + (prevVisit && n ? ` · ${n} new since your last visit` : '');
   }
   // Biggest-news card: the most important update from the last 7 days (widening to 14, then 42, only if a week is empty).
   // Order: product news before advisories, then High > Medium > Low, then real product changes before insight posts, then newest.
